@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/mcp_tunnels/rotate_token
-fetched_at: 2026-12-19T02:10:55.234426Z
-sha256: 5c3ee81ef15763a8bbd137c58dec6b5cc05b59edbc90ebfdad91893e3151a399
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: 5fe31634fccac3b5ec3047424cb85ad05807fa57095921584e21e99099127766
 ---
 
 ---
@@ -151,6 +151,8 @@ restarted after rotation must use the new value. An optional
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 

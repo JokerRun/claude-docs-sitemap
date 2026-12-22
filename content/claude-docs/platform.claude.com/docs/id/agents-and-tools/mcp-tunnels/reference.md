@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/agents-and-tools/mcp-tunnels/reference
-fetched_at: 2026-12-17T02:12:45.298633Z
-sha256: cf21289473555c1645dfe419915c8510d11f091a9c23fc20f391cb9716d297f0
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: 14ae68d607ee207c9f0243a963c4d07afe535d91d8c345bde3d8a39d547d6c16
 ---
 
 ---
@@ -50,7 +50,7 @@ Tunnels REST API berada di `/v1/tunnels` dan mendukung pembuatan, pencantuman, d
 </Note>
 
 <Warning>
-  Semua endpoint MCP tunnels memerlukan bearer token dengan scope `workspace:manage_tunnels` yang diperoleh melalui [Workload Identity Federation](https://platform.claude.com/docs/id/manage-claude/workload-identity-federation). Kunci API Admin tidak diterima.
+  Semua endpoint tunnel MCP memerlukan bearer token dengan scope `workspace:manage_tunnels` yang diperoleh melalui [Workload Identity Federation](https://platform.claude.com/docs/id/manage-claude/workload-identity-federation). Kunci Admin API tidak diterima.
 </Warning>
 
 Token dan header di bagian ini berlaku untuk Claude Platform. Tunnel di Claude Enterprise memiliki [kredensial tunnel](https://platform.claude.com/docs/id/agents-and-tools/mcp-tunnels/claude-enterprise/limits#tunnel-credentials) tersendiri.

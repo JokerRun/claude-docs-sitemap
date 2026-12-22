@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/connector_request_blocks
-fetched_at: 2026-12-19T02:10:55.234426Z
-sha256: 234e4b8d3f694bbed68f33ad3e26f2acffe782c344b5e05a6c8f65997cbf07ef
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: 18560f0ef459fe01095aa7bbae3048ca7e4c212e9fdbd4c51710bf59bb8bac0f
 ---
 
 ---
@@ -162,6 +162,8 @@ Every request must include the beta header `anthropic-beta: ce-connectors-2026-0
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 
@@ -385,6 +387,8 @@ Every request must include the beta header `anthropic-beta: ce-connectors-2026-0
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 
@@ -611,6 +615,8 @@ Every request must include the beta header `anthropic-beta: ce-connectors-2026-0
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 
@@ -841,6 +847,8 @@ Every request must include the beta header `anthropic-beta: ce-connectors-2026-0
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 

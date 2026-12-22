@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/compliance-content-data
-fetched_at: 2026-12-19T02:10:55.234426Z
-sha256: 28b19215f0352acc0fb2575d81c09032dfd3f68f491fb3e55eaf3f8ad5c114da
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: 0c0460b47ae3f413184e157b4c6794ee332ce466e4d09bc6432dd88e088e0b5b
 ---
 
 ---
@@ -55,7 +55,7 @@ curl --fail-with-body -sS -G \
       "updated_at": "2026-04-10T09:10:11Z",
       "deleted_at": null,
       "href": "https://claude.ai/chat/abcdef01-2345-6789-abcd-ef0123456789",
-      "model": "claude-opus-5-5",
+      "model": "claude-opus-5-6",
       "organization_uuid": "91012d09-e48b-438e-a489-1bebfd8fa6f9",
       "project_id": null,
       "user": {
@@ -110,7 +110,7 @@ Endpoint pesan mengembalikan metadata chat beserta array `chat_messages` yang di
   "updated_at": "2026-04-10T09:10:11Z",
   "deleted_at": null,
   "href": "https://claude.ai/chat/abcdef01-2345-6789-abcd-ef0123456789",
-  "model": "claude-opus-5-5",
+  "model": "claude-opus-5-6",
   "organization_uuid": "91012d09-e48b-438e-a489-1bebfd8fa6f9",
   "project_id": null,
   "user": {
@@ -184,7 +184,7 @@ Endpoint pesan mengembalikan metadata chat beserta array `chat_messages` yang di
 }
 ```
 
-`files`, `generated_files`, dan `artifacts` masing-masing dapat bernilai `null` pada pesan tertentu. `files` adalah file dan lampiran teks (misalnya, PDF, gambar, spreadsheet, dokumen, dan teks yang ditempel) yang dilampirkan pengguna ke pesan, sebagaimana disimpan oleh claude.ai. Pada pesan asisten, `files` juga dapat menyertakan file yang diberikan Claude kepada pengguna dari sesi di cloud. `generated_files` adalah file biner yang dibuat asisten selama percakapan melalui penggunaan alat (misalnya, PDF, spreadsheet, atau slide deck). `artifacts` adalah dokumen berversi (misalnya, kode atau markdown) yang dihasilkan atau diperbarui asisten dalam responsnya; sebuah artifact dapat direvisi di beberapa giliran asisten dalam chat yang sama, dan setiap revisi muncul sebagai `version_id` baru di bawah `id` artifact yang sama. Kirimkan `id` setiap entri (atau `version_id` untuk artifact) ke endpoint konten yang sesuai di [Mengambil file dan artifact](https://platform.claude.com/docs/id/manage-claude/compliance-content-data#retrieve-files-and-artifacts) untuk mengunduhnya. `id` di `generated_files` diawali dengan `claude_gen_file_` atau `claude_file_`. Pilih endpoint berdasarkan prefiks, bukan berdasarkan array asal entri.
+`files`, `generated_files`, dan `artifacts` masing-masing dapat bernilai `null` pada pesan tertentu. `files` adalah file dan lampiran teks (misalnya, PDF, gambar, spreadsheet, dokumen, dan teks yang ditempel) yang dilampirkan pengguna ke pesan, sebagaimana disimpan oleh claude.ai. Pada pesan asisten, `files` juga dapat menyertakan file yang diberikan Claude kepada pengguna dari sesi di cloud. `generated_files` adalah file biner yang dibuat asisten selama percakapan melalui penggunaan alat (misalnya, PDF, spreadsheet, atau slide deck). `artifacts` adalah dokumen berversi (misalnya, kode atau Markdown) yang dihasilkan atau diperbarui asisten dalam responsnya; sebuah artifact dapat direvisi di beberapa giliran asisten dalam chat yang sama, dan setiap revisi muncul sebagai `version_id` baru di bawah `id` artifact yang sama. Kirimkan `id` setiap entri (atau `version_id` untuk artifact) ke endpoint konten yang sesuai di [Mengambil file dan artifact](https://platform.claude.com/docs/id/manage-claude/compliance-content-data#retrieve-files-and-artifacts) untuk mengunduhnya. `id` di `generated_files` diawali dengan `claude_gen_file_` atau `claude_file_`. Pilih endpoint berdasarkan prefiks, bukan berdasarkan array asal entri.
 
 Sebagai gantinya, artifact yang dibuat Claude dalam chat dapat berupa artifact kode (prefiks ID `cart_`). Artifact kode tidak ada di `artifacts`. [Mencantumkan artifact kode](https://platform.claude.com/docs/id/api/compliance/apps/code/artifacts/list) mengembalikannya, tetapi tidak mengidentifikasi chat asal masing-masing artifact.
 
@@ -273,7 +273,11 @@ Organisasi menggunakan Microsoft Purview Information Protection untuk mengklasif
 
 Label tersedia dalam versi beta untuk organisasi Claude Enterprise, tanpa perlu diaktifkan. Beberapa organisasi, seperti yang menggunakan paket Enterprise yang siap HIPAA atau dengan “zero data retention” (retensi data nol), tidak mendapatkannya.
 
-Beberapa konten yang sampai ke Claude hanya sebagai teks tidak memiliki label di tempat-tempat ini. Contohnya adalah teks konektor, serta file Word dan PowerPoint dalam proyek di claude.ai atau chat dengan eksekusi kode dinonaktifkan.
+Beberapa konten yang sampai ke Claude hanya sebagai teks tidak memiliki label di tempat-tempat ini. Contohnya antara lain:
+
+* Teks dari [konektor Claude](https://claude.com/docs/connectors/getting-started)
+* File Word dan PowerPoint dalam proyek di claude.ai
+* File Word dan PowerPoint dalam chat dengan [eksekusi kode](https://support.claude.com/en/articles/12111783-create-and-edit-files-with-claude) nonaktif
 
 Setiap tempat dapat memiliki field ini:
 
@@ -305,11 +309,13 @@ Field `type` menunjukkan apakah Anthropic membaca label tersebut:
 
 Perlakukan `type` yang tidak ada dalam tabel ini sebagai `not_checked`.
 
-Di metadata file dan pesan chat, field ini selalu tidak ada atau bernilai `null` untuk file proyek. File tanpa field ini masih dapat memiliki label, dan Activity Feed mungkin menampilkannya.
+Di metadata file dan pesan chat, `purview_sensitivity_labels` selalu tidak ada atau bernilai `null` untuk file proyek. File tanpa field ini masih dapat memiliki label, dan Activity Feed mungkin menampilkannya.
 
-`label_id`, yaitu GUID label, selalu ada. Field lainnya dapat bernilai null atau tidak ada. Siapa pun yang dapat mengedit file dapat mengubah atau menghapus nilai-nilai ini.
+Setiap entri di `labels` memiliki `label_id`, yaitu GUID label. Field lainnya dapat bernilai `null` atau tidak ada. Siapa pun yang dapat mengedit file dapat mengubah atau menghapus nilai-nilai ini sebelum diunggah. Untuk deskripsi field, lihat [Mendapatkan metadata file](https://platform.claude.com/docs/id/api/compliance/apps/chats/files/retrieve).
 
-Compliance API tidak mengembalikan nama label. Untuk memetakan GUID ke nama, [tampilkan daftar label Anda di Microsoft Purview](https://learn.microsoft.com/purview/create-sensitivity-labels).
+Entri di `labels` dapat menyertakan `label_name`, yaitu nama label yang disimpan di dalam file. Metadata file dan pesan chat dapat mengembalikannya, tetapi Activity Feed tidak. File yang diunggah sebelum 9 Desember 2026 tidak memiliki `label_name`, dan beberapa file yang lebih baru tidak menyimpannya.
+
+`label_name` dapat berbeda dari nama tampilan label di Microsoft Purview. Untuk memetakan setiap `label_id` ke nama tampilannya, [tampilkan daftar label Anda di Microsoft Purview](https://learn.microsoft.com/purview/create-sensitivity-labels).
 
 Untuk mengizinkan atau menolak unggahan berdasarkan label, lihat [pemeriksaan label di Inference hooks](https://platform.claude.com/docs/id/manage-claude/inference-hooks-configuration#check-labels-only).
 

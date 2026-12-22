@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/user_profiles/create
-fetched_at: 2026-12-19T02:10:55.234426Z
-sha256: 11422482fb8d388a832395fd3ffc29253fc7afff7b2d64126d5eced5072f6675
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: 2e5ca4a77faa5b96d9f428f0500b8897ae452924e32e5985a834ff1790d55613
 ---
 
 ---
@@ -139,6 +139,8 @@ See the [User profiles guide](https://platform.claude.com/docs/en/manage-claude/
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/platforms-amazon-bedrock
-fetched_at: 2026-12-18T02:11:50.851957Z
-sha256: c58de4542054553626f6c6a5022476f278b1ecd54f2fc44c5d806467e91c1985
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: b9c45081b63f81214838400c2d6d1f0842c7e06f42bc3169709bf9b85f9f57aa
 ---
 
 ---
@@ -1107,7 +1107,7 @@ Some end customers need a change to their user profile:
 
 End customers without EFS don’t need a project. [Create their user profile](https://platform.claude.com/docs/en/manage-claude/user-profiles/attribute-requests#send-the-create-request) without the attestation, and send only their [user profile ID](https://platform.claude.com/docs/en/manage-claude/user-profiles/platforms#amazon-bedrock-models). If their requests are retained, Amazon stores and reviews them.
 
-To serve them Claude Fable models, set your account’s retention mode in each Region that you use:
+To serve them Claude Fable models or Claude Opus 5.6, set your account’s retention mode in each Region that you use:
 
 ```bash
 aws bedrock put-account-data-retention --mode aws_review --region us-east-1

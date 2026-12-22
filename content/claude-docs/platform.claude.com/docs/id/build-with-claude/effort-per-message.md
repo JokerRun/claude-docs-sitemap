@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/effort-per-message
-fetched_at: 2026-12-20T02:11:22.297106Z
-sha256: ced41239c268755588da9f089108b325b94da8f62a9d5bfc3f2ff1cb6c0f5b0c
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: ecdb925aabe03cf8dff0f044efd14f1e4b80719a1de68771369ce8e9b5addac9
 ---
 
 ---
@@ -17,8 +17,10 @@ featureMetadata:
     - claude-mythos-5-2
     - claude-fable-5-1
     - claude-mythos-5-1
+    - claude-opus-5-6
     - claude-opus-5-5
     - claude-opus-5
+    - claude-sonnet-5-6
     - claude-sonnet-5-5
     - claude-haiku-5-5
   supportedPlatforms:
@@ -54,7 +56,7 @@ Contoh berikut mempertahankan nilai tingkat atas pada `high` dan beralih ke `low
     -H "anthropic-beta: mid-conversation-output-config-2026-07-01" \
     -H "content-type: application/json" \
     -d '{
-      "model": "claude-opus-5-5",
+      "model": "claude-opus-5-6",
       "max_tokens": 4096,
       "output_config": {"effort": "high"},
       "messages": [
@@ -69,7 +71,7 @@ Contoh berikut mempertahankan nilai tingkat atas pada `high` dan beralih ke `low
   ```bash CLI
   ant beta:messages create \
     --beta mid-conversation-output-config-2026-07-01 <<'YAML'
-  model: claude-opus-5-5
+  model: claude-opus-5-6
   max_tokens: 4096
   output_config:
     effort: high
@@ -92,7 +94,7 @@ Contoh berikut mempertahankan nilai tingkat atas pada `high` dan beralih ke `low
   client = anthropic.Anthropic()
 
   response = client.beta.messages.create(
-      model="claude-opus-5-5",
+      model="claude-opus-5-6",
       max_tokens=4096,
       output_config={"effort": "high"},
       messages=[
@@ -120,7 +122,7 @@ Contoh berikut mempertahankan nilai tingkat atas pada `high` dan beralih ke `low
   const client = new Anthropic();
 
   const response = await client.beta.messages.create({
-    model: "claude-opus-5-5",
+    model: "claude-opus-5-6",
     max_tokens: 4096,
     output_config: { effort: "high" },
     messages: [
@@ -156,7 +158,7 @@ Contoh berikut mempertahankan nilai tingkat atas pada `high` dan beralih ke `low
 
   var response = await client.Beta.Messages.Create(new MessageCreateParams
   {
-      Model = Model.ClaudeOpus5_5,
+      Model = Model.ClaudeOpus5_6,
       MaxTokens = 4096,
       OutputConfig = new() { Effort = Effort.High },
       Messages =
@@ -187,7 +189,7 @@ Contoh berikut mempertahankan nilai tingkat atas pada `high` dan beralih ke `low
   client := anthropic.NewClient()
 
   response, err := client.Beta.Messages.New(context.Background(), anthropic.BetaMessageNewParams{
-  	Model:     anthropic.ModelClaudeOpus5_5,
+  	Model:     anthropic.ModelClaudeOpus5_6,
   	MaxTokens: 4096,
   	OutputConfig: anthropic.BetaOutputConfigParam{
   		Effort: anthropic.BetaOutputConfigEffortHigh,
@@ -229,7 +231,7 @@ Contoh berikut mempertahankan nilai tingkat atas pada `high` dan beralih ke `low
       AnthropicClient client = AnthropicOkHttpClient.fromEnv();
 
       MessageCreateParams params = MessageCreateParams.builder()
-          .model(Model.CLAUDE_OPUS_5_5)
+          .model(Model.CLAUDE_OPUS_5_6)
           .maxTokens(4096L)
           .addBeta(AnthropicBeta.MID_CONVERSATION_OUTPUT_CONFIG_2026_07_01)
           .outputConfig(BetaOutputConfig.builder()
@@ -265,7 +267,7 @@ Contoh berikut mempertahankan nilai tingkat atas pada `high` dan beralih ke `low
   $client = new Client();
 
   $response = $client->beta->messages->create(
-      model: Model::CLAUDE_OPUS_5_5,
+      model: Model::CLAUDE_OPUS_5_6,
       maxTokens: 4096,
       outputConfig: BetaOutputConfig::with(effort: 'high'),
       messages: [
@@ -293,7 +295,7 @@ Contoh berikut mempertahankan nilai tingkat atas pada `high` dan beralih ke `low
   client = Anthropic::Client.new
 
   response = client.beta.messages.create(
-    model: Anthropic::Model::CLAUDE_OPUS_5_5,
+    model: Anthropic::Model::CLAUDE_OPUS_5_6,
     max_tokens: 4096,
     output_config: { effort: :high },
     messages: [
@@ -347,7 +349,7 @@ Contoh berikut mempertahankan nilai tingkat atas pada `high` dan beralih ke `low
           BetaMessageParam::user("Summarize the plan in one sentence."),
       ];
       let params = MessageCreateParams::builder()
-          .model(Model::ClaudeOpus5_5)
+          .model(Model::ClaudeOpus5_6)
           .max_tokens(4096)
           .messages(messages)
           .output_config(BetaOutputConfig::new().effort(BetaEffortLevel::High))
@@ -406,7 +408,7 @@ Effort per pesan dalam versi beta di model tertentu.
 
 | API | Status | Model |
 | ----- | ----- | ----- |
-| [Messages API](https://platform.claude.com/docs/id/build-with-claude/working-with-messages) | Beta | [Claude Fable 5.2](https://platform.claude.com/docs/id/models/fable-5-2/overview), [Claude Mythos 5.2](https://platform.claude.com/docs/id/models/mythos-5-2/overview), [Claude Fable 5.1](https://platform.claude.com/docs/id/models/fable-5-1/overview), [Claude Mythos 5.1](https://platform.claude.com/docs/id/models/mythos-5-1/overview), [Claude Opus 5.5](https://platform.claude.com/docs/id/models/opus-5-5/overview), [Claude Opus 5](https://platform.claude.com/docs/id/models/opus-5/overview), [Claude Sonnet 5.5](https://platform.claude.com/docs/id/models/sonnet-5-5/overview), [Claude Haiku 5.5](https://platform.claude.com/docs/id/models/haiku-5-5/overview) |
+| [Messages API](https://platform.claude.com/docs/id/build-with-claude/working-with-messages) | Beta | [Claude Fable 5.2](https://platform.claude.com/docs/id/models/fable-5-2/overview), [Claude Mythos 5.2](https://platform.claude.com/docs/id/models/mythos-5-2/overview), [Claude Fable 5.1](https://platform.claude.com/docs/id/models/fable-5-1/overview), [Claude Mythos 5.1](https://platform.claude.com/docs/id/models/mythos-5-1/overview), [Claude Opus 5.6](https://platform.claude.com/docs/id/models/opus-5-6/overview), [Claude Opus 5.5](https://platform.claude.com/docs/id/models/opus-5-5/overview), [Claude Opus 5](https://platform.claude.com/docs/id/models/opus-5/overview), [Claude Sonnet 5.6](https://platform.claude.com/docs/id/models/sonnet-5-6/overview), [Claude Sonnet 5.5](https://platform.claude.com/docs/id/models/sonnet-5-5/overview), [Claude Haiku 5.5](https://platform.claude.com/docs/id/models/haiku-5-5/overview) |
 
 #### [Amazon Bedrock](https://platform.claude.com/docs/id/build-with-claude/claude-in-amazon-bedrock)
 
@@ -418,7 +420,7 @@ Effort per pesan dalam versi beta di model tertentu.
 
 | API | Status | Model |
 | ----- | ----- | ----- |
-| [Messages API](https://platform.claude.com/docs/id/build-with-claude/working-with-messages) | Beta<sup>1</sup> | Claude Fable 5.2, Claude Mythos 5.2, Claude Fable 5.1, Claude Opus 5.5 |
+| [Messages API](https://platform.claude.com/docs/id/build-with-claude/working-with-messages) | Beta<sup>1</sup> | Claude Fable 5.2, Claude Mythos 5.2, Claude Fable 5.1, Claude Opus 5.6, Claude Opus 5.5, Claude Sonnet 5.6 |
 
 1. Kirim nilai beta dalam array `anthropic_beta` pada body permintaan.
 
@@ -426,13 +428,13 @@ Effort per pesan dalam versi beta di model tertentu.
 
 | API | Status | Model |
 | ----- | ----- | ----- |
-| [Messages API](https://platform.claude.com/docs/id/build-with-claude/working-with-messages) | Beta | Claude Fable 5.2, Claude Fable 5.1, Claude Opus 5.5, Claude Opus 5, Claude Sonnet 5.5, Claude Haiku 5.5 |
+| [Messages API](https://platform.claude.com/docs/id/build-with-claude/working-with-messages) | Beta | Claude Fable 5.2, Claude Fable 5.1, Claude Opus 5.6, Claude Opus 5.5, Claude Opus 5, Claude Sonnet 5.6, Claude Sonnet 5.5, Claude Haiku 5.5 |
 
 #### [Microsoft Foundry (hosted on Azure)](https://platform.claude.com/docs/id/build-with-claude/claude-in-microsoft-foundry)
 
 | API | Status | Model |
 | ----- | ----- | ----- |
-| [Messages API](https://platform.claude.com/docs/id/build-with-claude/working-with-messages) | Beta | Claude Opus 5.5, Claude Opus 5, Claude Sonnet 5.5, Claude Haiku 5.5 |
+| [Messages API](https://platform.claude.com/docs/id/build-with-claude/working-with-messages) | Beta | Claude Opus 5.5, Claude Opus 5, Claude Sonnet 5.6, Claude Sonnet 5.5, Claude Haiku 5.5 |
 
 ### Header beta yang diperlukan
 

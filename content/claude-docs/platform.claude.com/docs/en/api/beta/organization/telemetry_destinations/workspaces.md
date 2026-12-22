@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/telemetry_destinations/workspaces
-fetched_at: 2026-12-19T02:10:55.234426Z
-sha256: d3b177d40e0ee234d64891487c8d325da40efec27c85fb3140850b6d6943ff04
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: 88b65bbb35b79c712fad34763ee6a5c4b37c4aefbb755bdf613e4bfb72b9c297
 ---
 
 ---
@@ -161,6 +161,8 @@ See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 
@@ -358,6 +360,8 @@ See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"thinking-display-titles-2026-12-01"`
+
   - `"user-profiles-billing-2026-10-01"`
 
 ### Returns
@@ -548,6 +552,8 @@ See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/build-with-claude/fallback-credit/pricing
-fetched_at: 2026-12-21T02:13:29.159046Z
-sha256: f2c7f43d5b560295ca9d0341b6196a756fac0179195ddadddbf5b680be71a6a2
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: c3038cd046fe656ce09c367b24267a0a1063b5b071a06b4d3e033ee900fee289
 ---
 
 ---
@@ -18,8 +18,10 @@ featureMetadata:
     - claude-fable-5-1
     - claude-mythos-5-1
     - claude-fable-5
+    - claude-opus-5-6
     - claude-opus-5-5
     - claude-opus-5
+    - claude-sonnet-5-6
     - claude-sonnet-5-5
   supportedPlatforms:
     Claude API: beta

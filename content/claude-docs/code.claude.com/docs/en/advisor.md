@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/advisor
-fetched_at: 2026-12-20T02:11:22.297106Z
-sha256: 1b51ace9ba17a6a00ab396f52dac5d51b924b24b4d06b071a7c26ece17b1f5bf
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: 783221e8967c48cf796316c17bcc28f4c8d86067f7c1039643a05f52e630bc1f
 ---
 
 ---
@@ -117,9 +117,10 @@ Claude Code ranks models by capability for the advisor role, and an advisor must
 | Sonnet 4.6 | Fable, Opus, Sonnet, Haiku 5.5 |
 | Opus 4.6 | Fable, Opus, Sonnet 5 or later, Haiku 5.5 |
 | Sonnet 5 or Haiku 5.5 | Fable, Opus 4.7 or later, Sonnet 5 or later, Haiku 5.5 |
-| Opus 4.7 or Opus 4.8 | Fable, Opus 4.7 or later, Sonnet 5.5 |
-| Sonnet 5.5 | Fable, Opus 5 or later, Sonnet 5.5 |
-| Opus 5 or Opus 5.5 | Fable, Opus 5 or later |
+| Opus 4.7 or Opus 4.8 | Fable, Opus 4.7 or later, Sonnet 5.5 or later |
+| Sonnet 5.5 | Fable, Opus 5 or later, Sonnet 5.5 or later |
+| Sonnet 5.6 | Fable, Opus 5 or later, Sonnet 5.6 |
+| Opus 5 or later | Fable, Opus 5 or later |
 | Fable 5 | Fable 5.2, Fable 5.1, or Fable 5 |
 | Fable 5.1 | Fable 5.2 or Fable 5.1 |
 | Fable 5.2 | Fable 5.2 |

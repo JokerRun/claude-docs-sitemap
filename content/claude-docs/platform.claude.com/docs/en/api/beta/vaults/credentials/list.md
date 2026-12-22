@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/vaults/credentials/list
-fetched_at: 2026-12-19T02:10:55.234426Z
-sha256: 56f9f9cda3646aac6cb9ce6a5da7d5d0cc8bcdbc8df5484453a2bbbdc4174b55
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: 9f867316986de6ee73618a9cc4c2c102f25059263199e62211fdd610968a4d12
 ---
 
 ---
@@ -159,6 +159,8 @@ List Credentials
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 

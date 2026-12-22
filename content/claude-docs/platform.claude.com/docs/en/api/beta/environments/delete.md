@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/environments/delete
-fetched_at: 2026-12-19T02:10:55.234426Z
-sha256: 417a888cea524aefb9d8f3b78bfb8d3dd2c22627feb28e21eb4be1640e3f9a39
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: 3e12ff1477403b06288445792b50c9c60655c3800347cbc68a93cab289206083
 ---
 
 ---
@@ -141,6 +141,8 @@ Delete an environment by ID. Returns a confirmation of the deletion.
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 

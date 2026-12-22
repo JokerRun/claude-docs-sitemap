@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/sessions/threads/events/stream
-fetched_at: 2026-12-19T02:10:55.234426Z
-sha256: 0f6590abedbe3d89e9a205d2b983bdb478c5744be79a5abd291491ae39f13bf4
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: 80e070db5731f2fc46f733775324c6a64ebf28b6f3abc80ec9a7ba50b8ed1594
 ---
 
 ---
@@ -155,6 +155,8 @@ Stream Session Thread Events
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 
@@ -2139,6 +2141,14 @@ Stream Session Thread Events
           The model that will power your agent.
 
           See [models](https://docs.anthropic.com/en/docs/models-overview) for additional details and options.
+
+          - `"claude-opus-5-6"`
+
+            Powerful intelligence for coding, knowledge work, and long-running agents
+
+          - `"claude-sonnet-5-6"`
+
+            Efficient model for coding and agents
 
           - `"claude-fable-5-2"`
 

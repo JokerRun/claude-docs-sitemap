@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/cache-diagnostics
-fetched_at: 2026-12-20T02:11:22.297106Z
-sha256: 30e164d15aeb208f8e953ae93f225024f07166cbbfecc5361816fb2b68712967
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: 92408c05d3c3a58007058eca4b437876d53a74c31d8377b83f5b49ad04ad51a7
 ---
 
 ---
@@ -22,8 +22,10 @@ featureMetadata:
     - claude-fable-5
     - claude-mythos-5
     - claude-mythos-preview
+    - claude-opus-5-6
     - claude-opus-5-5
     - claude-opus-5
+    - claude-sonnet-5-6
     - claude-sonnet-5-5
     - claude-sonnet-5
     - claude-haiku-5-5
@@ -62,7 +64,7 @@ Sertakan objek `diagnostics` pada setiap giliran. Objek inilah yang menjadi tand
     -H "anthropic-version: 2026-10-21" \
     -H "content-type: application/json" \
     -d '{
-      "model": "claude-opus-5-5",
+      "model": "claude-opus-5-6",
       "max_tokens": 1024,
       "cache_control": {"type": "ephemeral"},
       "system": "You are an AI assistant analyzing a large document. <document>...</document>",
@@ -77,7 +79,7 @@ Sertakan objek `diagnostics` pada setiap giliran. Objek inilah yang menjadi tand
     -H "anthropic-version: 2026-10-21" \
     -H "content-type: application/json" \
     -d '{
-      "model": "claude-opus-5-5",
+      "model": "claude-opus-5-6",
       "max_tokens": 1024,
       "cache_control": {"type": "ephemeral"},
       "system": "You are an AI assistant analyzing a large document. <document>...</document>",
@@ -93,7 +95,7 @@ Sertakan objek `diagnostics` pada setiap giliran. Objek inilah yang menjadi tand
   ```bash CLI
   # Giliran 1: buat cache dan aktifkan diagnostik
   ant beta:messages create <<'YAML'
-  model: claude-opus-5-5
+  model: claude-opus-5-6
   max_tokens: 1024
   cache_control:
     type: ephemeral
@@ -107,7 +109,7 @@ Sertakan objek `diagnostics` pada setiap giliran. Objek inilah yang menjadi tand
 
   # Giliran 2: teruskan id dari respons giliran 1 sebagai previous_message_id
   ant beta:messages create <<YAML
-  model: claude-opus-5-5
+  model: claude-opus-5-6
   max_tokens: 1024
   cache_control:
     type: ephemeral
@@ -131,7 +133,7 @@ Sertakan objek `diagnostics` pada setiap giliran. Objek inilah yang menjadi tand
 
   # Giliran 1: ikut serta dengan previous_message_id=None
   r1 = client.beta.messages.create(
-      model="claude-opus-5-5",
+      model="claude-opus-5-6",
       max_tokens=1024,
       cache_control={"type": "ephemeral"},
       system=SYSTEM,
@@ -141,7 +143,7 @@ Sertakan objek `diagnostics` pada setiap giliran. Objek inilah yang menjadi tand
 
   # Giliran 2: rujuk id respons sebelumnya
   r2 = client.beta.messages.create(
-      model="claude-opus-5-5",
+      model="claude-opus-5-6",
       max_tokens=1024,
       cache_control={"type": "ephemeral"},
       system=SYSTEM,
@@ -169,7 +171,7 @@ Sertakan objek `diagnostics` pada setiap giliran. Objek inilah yang menjadi tand
 
   // Giliran 1: ikut serta dengan previous_message_id: null
   const r1 = await client.beta.messages.create({
-    model: "claude-opus-5-5",
+    model: "claude-opus-5-6",
     max_tokens: 1024,
     cache_control: { type: "ephemeral" },
     system: SYSTEM,
@@ -179,7 +181,7 @@ Sertakan objek `diagnostics` pada setiap giliran. Objek inilah yang menjadi tand
 
   // Giliran 2: rujuk id respons sebelumnya
   const r2 = await client.beta.messages.create({
-    model: "claude-opus-5-5",
+    model: "claude-opus-5-6",
     max_tokens: 1024,
     cache_control: { type: "ephemeral" },
     system: SYSTEM,
@@ -212,7 +214,7 @@ Sertakan objek `diagnostics` pada setiap giliran. Objek inilah yang menjadi tand
   var r1 = await client.Beta.Messages.Create(
       new()
       {
-          Model = Messages::Model.ClaudeOpus5_5,
+          Model = Messages::Model.ClaudeOpus5_6,
           MaxTokens = 1024,
           CacheControl = new(),
           System = system,
@@ -224,7 +226,7 @@ Sertakan objek `diagnostics` pada setiap giliran. Objek inilah yang menjadi tand
   var r2 = await client.Beta.Messages.Create(
       new()
       {
-          Model = Messages::Model.ClaudeOpus5_5,
+          Model = Messages::Model.ClaudeOpus5_6,
           MaxTokens = 1024,
           CacheControl = new(),
           System = system,
@@ -258,7 +260,7 @@ Sertakan objek `diagnostics` pada setiap giliran. Objek inilah yang menjadi tand
   }
 
   r1, err := client.Beta.Messages.New(ctx, anthropic.BetaMessageNewParams{
-  	Model:        anthropic.ModelClaudeOpus5_5,
+  	Model:        anthropic.ModelClaudeOpus5_6,
   	MaxTokens:    1024,
   	CacheControl: anthropic.BetaCacheControlEphemeralParam{},
   	System:       system,
@@ -274,7 +276,7 @@ Sertakan objek `diagnostics` pada setiap giliran. Objek inilah yang menjadi tand
   }
 
   r2, err := client.Beta.Messages.New(ctx, anthropic.BetaMessageNewParams{
-  	Model:        anthropic.ModelClaudeOpus5_5,
+  	Model:        anthropic.ModelClaudeOpus5_6,
   	MaxTokens:    1024,
   	CacheControl: anthropic.BetaCacheControlEphemeralParam{},
   	System:       system,
@@ -314,7 +316,7 @@ Sertakan objek `diagnostics` pada setiap giliran. Objek inilah yang menjadi tand
 
       var r1 = client.beta().messages().create(
           MessageCreateParams.builder()
-              .model(Model.CLAUDE_OPUS_5_5)
+              .model(Model.CLAUDE_OPUS_5_6)
               .maxTokens(1024)
               .cacheControl(BetaCacheControlEphemeral.builder().build())
               .system(system)
@@ -326,7 +328,7 @@ Sertakan objek `diagnostics` pada setiap giliran. Objek inilah yang menjadi tand
 
       var r2 = client.beta().messages().create(
           MessageCreateParams.builder()
-              .model(Model.CLAUDE_OPUS_5_5)
+              .model(Model.CLAUDE_OPUS_5_6)
               .maxTokens(1024)
               .cacheControl(BetaCacheControlEphemeral.builder().build())
               .system(system)
@@ -358,7 +360,7 @@ Sertakan objek `diagnostics` pada setiap giliran. Objek inilah yang menjadi tand
   $system = 'You are an AI assistant analyzing a large document. <document>...</document>';
 
   $r1 = $client->beta->messages->create(
-      model: Model::CLAUDE_OPUS_5_5,
+      model: Model::CLAUDE_OPUS_5_6,
       maxTokens: 1024,
       cacheControl: new BetaCacheControlEphemeral,
       system: $system,
@@ -369,7 +371,7 @@ Sertakan objek `diagnostics` pada setiap giliran. Objek inilah yang menjadi tand
   );
 
   $r2 = $client->beta->messages->create(
-      model: Model::CLAUDE_OPUS_5_5,
+      model: Model::CLAUDE_OPUS_5_6,
       maxTokens: 1024,
       cacheControl: new BetaCacheControlEphemeral,
       system: $system,
@@ -394,7 +396,7 @@ Sertakan objek `diagnostics` pada setiap giliran. Objek inilah yang menjadi tand
   SYSTEM = "You are an AI assistant analyzing a large document. <document>...</document>"
 
   r1 = client.beta.messages.create(
-    model: Anthropic::Model::CLAUDE_OPUS_5_5,
+    model: Anthropic::Model::CLAUDE_OPUS_5_6,
     max_tokens: 1024,
     cache_control: {type: "ephemeral"},
     system_: SYSTEM,
@@ -405,7 +407,7 @@ Sertakan objek `diagnostics` pada setiap giliran. Objek inilah yang menjadi tand
   )
 
   r2 = client.beta.messages.create(
-    model: Anthropic::Model::CLAUDE_OPUS_5_5,
+    model: Anthropic::Model::CLAUDE_OPUS_5_6,
     max_tokens: 1024,
     cache_control: {type: "ephemeral"},
     system_: SYSTEM,
@@ -447,7 +449,7 @@ Sertakan objek `diagnostics` pada setiap giliran. Objek inilah yang menjadi tand
       // Giliran 1: ikut serta dengan previous_message_id bernilai null
       let question = BetaMessageParam::user("Summarize section 1.");
       let params = MessageCreateParams::builder()
-          .model(Model::ClaudeOpus5_5)
+          .model(Model::ClaudeOpus5_6)
           .max_tokens(1024)
           .messages([question])
           .cache_control(BetaCacheControl::ephemeral())
@@ -488,7 +490,7 @@ Dalam respons streaming, `diagnostics` muncul pada event `message_start`.
     -H "anthropic-version: 2026-10-21" \
     -H "content-type: application/json" \
     -d '{
-      "model": "claude-opus-5-5",
+      "model": "claude-opus-5-6",
       "max_tokens": 1024,
       "stream": true,
       "cache_control": {"type": "ephemeral"},
@@ -506,7 +508,7 @@ Dalam respons streaming, `diagnostics` muncul pada event `message_start`.
   # Giliran 2: streaming. Dengan --stream, CLI mengeluarkan setiap event SSE sebagai satu objek JSON.
   # diagnostics tiba pada event message_start.
   ant beta:messages create --stream <<YAML
-  model: claude-opus-5-5
+  model: claude-opus-5-6
   max_tokens: 1024
   cache_control:
     type: ephemeral
@@ -526,7 +528,7 @@ Dalam respons streaming, `diagnostics` muncul pada event `message_start`.
   ```python Python
   # Giliran 2: streaming, merujuk ke id respons sebelumnya
   with client.beta.messages.stream(
-      model="claude-opus-5-5",
+      model="claude-opus-5-6",
       max_tokens=1024,
       cache_control={"type": "ephemeral"},
       system=SYSTEM,
@@ -553,7 +555,7 @@ Dalam respons streaming, `diagnostics` muncul pada event `message_start`.
 
   ```typescript TypeScript
   const stream = client.beta.messages.stream({
-    model: "claude-opus-5-5",
+    model: "claude-opus-5-6",
     max_tokens: 1024,
     cache_control: { type: "ephemeral" },
     system: SYSTEM,
@@ -591,7 +593,7 @@ Dalam respons streaming, `diagnostics` muncul pada event `message_start`.
   var stream = client.Beta.Messages.CreateStreaming(
       new()
       {
-          Model = Messages::Model.ClaudeOpus5_5,
+          Model = Messages::Model.ClaudeOpus5_6,
           MaxTokens = 1024,
           CacheControl = new(),
           System = system,
@@ -633,7 +635,7 @@ Dalam respons streaming, `diagnostics` muncul pada event `message_start`.
   ```go Go
   // Giliran 2: streaming, merujuk ke id respons sebelumnya
   stream := client.Beta.Messages.NewStreaming(ctx, anthropic.BetaMessageNewParams{
-  	Model:        anthropic.ModelClaudeOpus5_5,
+  	Model:        anthropic.ModelClaudeOpus5_6,
   	MaxTokens:    1024,
   	CacheControl: anthropic.BetaCacheControlEphemeralParam{},
   	System:       system,
@@ -672,7 +674,7 @@ Dalam respons streaming, `diagnostics` muncul pada event `message_start`.
   ```java Java
   // Giliran 2: streaming, merujuk ke id respons sebelumnya
   var params = MessageCreateParams.builder()
-      .model(Model.CLAUDE_OPUS_5_5)
+      .model(Model.CLAUDE_OPUS_5_6)
       .maxTokens(1024)
       .cacheControl(BetaCacheControlEphemeral.builder().build())
       .system(system)
@@ -707,7 +709,7 @@ Dalam respons streaming, `diagnostics` muncul pada event `message_start`.
   ```php PHP
   // Giliran 2: streaming, merujuk ke id respons sebelumnya
   $stream = $client->beta->messages->createStream(
-      model: Model::CLAUDE_OPUS_5_5,
+      model: Model::CLAUDE_OPUS_5_6,
       maxTokens: 1024,
       cacheControl: new BetaCacheControlEphemeral,
       system: $system,
@@ -745,7 +747,7 @@ Dalam respons streaming, `diagnostics` muncul pada event `message_start`.
   ```ruby Ruby
   # Giliran 2: streaming, merujuk ke id respons sebelumnya
   stream = client.beta.messages.stream(
-    model: Anthropic::Model::CLAUDE_OPUS_5_5,
+    model: Anthropic::Model::CLAUDE_OPUS_5_6,
     max_tokens: 1024,
     cache_control: {type: "ephemeral"},
     system_: SYSTEM,
@@ -831,7 +833,7 @@ Dalam percakapan multi-giliran, bawa `id` respons terbaru ke depan sebagai `prev
       messages.append({"role": "user", "content": user_message})
 
       response = client.beta.messages.create(
-          model="claude-opus-5-5",
+          model="claude-opus-5-6",
           max_tokens=1024,
           cache_control={"type": "ephemeral"},
           system=SYSTEM,
@@ -867,7 +869,7 @@ Dalam percakapan multi-giliran, bawa `id` respons terbaru ke depan sebagai `prev
     messages.push({ role: "user", content: prompt });
 
     const response: BetaMessage = await client.beta.messages.create({
-      model: "claude-opus-5-5",
+      model: "claude-opus-5-6",
       max_tokens: 1024,
       cache_control: { type: "ephemeral" },
       system: SYSTEM,
@@ -906,7 +908,7 @@ Dalam percakapan multi-giliran, bawa `id` respons terbaru ke depan sebagai `prev
       var response = await client.Beta.Messages.Create(
           new()
           {
-              Model = Messages::Model.ClaudeOpus5_5,
+              Model = Messages::Model.ClaudeOpus5_6,
               MaxTokens = 1024,
               CacheControl = new(),
               System = system,
@@ -947,7 +949,7 @@ Dalam percakapan multi-giliran, bawa `id` respons terbaru ke depan sebagai `prev
   	messages = append(messages, anthropic.NewBetaUserMessage(anthropic.NewBetaTextBlock(prompt)))
 
   	response, err := client.Beta.Messages.New(ctx, anthropic.BetaMessageNewParams{
-  		Model:        anthropic.ModelClaudeOpus5_5,
+  		Model:        anthropic.ModelClaudeOpus5_6,
   		MaxTokens:    1024,
   		CacheControl: anthropic.BetaCacheControlEphemeralParam{},
   		System:       system,
@@ -990,7 +992,7 @@ Dalam percakapan multi-giliran, bawa `id` respons terbaru ke depan sebagai `prev
 
           var response = client.beta().messages().create(
               MessageCreateParams.builder()
-                  .model(Model.CLAUDE_OPUS_5_5)
+                  .model(Model.CLAUDE_OPUS_5_6)
                   .maxTokens(1024)
                   .cacheControl(BetaCacheControlEphemeral.builder().build())
                   .system(system)
@@ -1027,7 +1029,7 @@ Dalam percakapan multi-giliran, bawa `id` respons terbaru ke depan sebagai `prev
       $messages[] = ['role' => 'user', 'content' => $userMsg];
 
       $response = $client->beta->messages->create(
-          model: Model::CLAUDE_OPUS_5_5,
+          model: Model::CLAUDE_OPUS_5_6,
           maxTokens: 1024,
           cacheControl: new BetaCacheControlEphemeral,
           system: $system,
@@ -1056,7 +1058,7 @@ Dalam percakapan multi-giliran, bawa `id` respons terbaru ke depan sebagai `prev
     messages << {role: "user", content: user_msg}
 
     response = client.beta.messages.create(
-      model: Anthropic::Model::CLAUDE_OPUS_5_5,
+      model: Anthropic::Model::CLAUDE_OPUS_5_6,
       max_tokens: 1024,
       cache_control: {type: "ephemeral"},
       system_: SYSTEM,
@@ -1092,7 +1094,7 @@ Dalam percakapan multi-giliran, bawa `id` respons terbaru ke depan sebagai `prev
       let questions = ["Summarize section 1.", "Now section 2.", "Now section 3."];
 
       let mut params = MessageCreateParams::builder()
-          .model(Model::ClaudeOpus5_5)
+          .model(Model::ClaudeOpus5_6)
           .max_tokens(1024)
           .messages([])
           .cache_control(BetaCacheControl::ephemeral())

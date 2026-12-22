@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/claude-tag-api
-fetched_at: 2026-12-18T02:11:50.851957Z
-sha256: b168f2346e830b8f9b34389aa8cfd882411154ecddb555a7f106e35eae1c81a1
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: 679b6a64d46fc725b8c2d761b6d525e358de27e4cd6c009bee53de5a94ba8dbd
 ---
 
 ---
@@ -357,7 +357,7 @@ Sebagai contoh, sebuah organisasi menyimpan instruksi pada default Slack-nya, me
   "settings": {
     "enabled": false,
     "instructions": "Be brief.",
-    "model": "claude-opus-5-5",
+    "model": "claude-opus-5-6",
     "environment_id": null,
     "guest_policy": { "type": "restrict" },
     "reply_mode": null

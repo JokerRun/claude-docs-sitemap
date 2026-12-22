@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/files/delete
-fetched_at: 2026-12-19T02:10:55.234426Z
-sha256: cf3efb96fa96cabb05fe5506b5ac5b910839af772970d63e8147eed66a6248ea
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: 27bbe2d1f7ec701f97e75117383f329eb264e0dba8bb78c7501f71d6756cffbe
 ---
 
 ---
@@ -143,6 +143,8 @@ Delete File
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 

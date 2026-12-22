@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/cross-session-messaging
-fetched_at: 2026-12-17T02:12:45.298633Z
-sha256: d548f1ba196f191e528104c6907124219b0b67d8407dc83251108190e089cd9d
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: 215da63c92b40847c33ad71aee9065275bed0a501653a44f9782cbe8967ac07a
 ---
 
 ---
@@ -85,7 +85,7 @@ Claude Code refuses a message in the following cases:
 The receiving session checks each arriving message against its own [inbound controls](#control-inbound-messages), and the check ends in one of three outcomes:
 
 * **Delivered**: Claude Code passes the message to the receiving Claude.
-* **Held**: Claude Code sets the message aside undelivered. A held message reaches Claude only when you approve it or a later mode or settings change allows it.
+* **Held**: Claude Code sets the message aside, and delivers it when you approve it or when a later permission mode or settings change allows it.
 * **Refused**: Claude Code drops the message without delivering it.
 
 Once delivered, the message counts toward [usage](https://code.claude.com/docs/en/costs.md) like a prompt you type. The receiving Claude can reply to the sender with `SendMessage`, except in the cases under [Replies from other machines and cloud sessions](#replies-from-other-machines-and-cloud-sessions) and [Turn off cross-session messaging](#turn-off-cross-session-messaging).

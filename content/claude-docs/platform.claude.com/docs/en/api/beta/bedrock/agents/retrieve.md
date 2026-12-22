@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/bedrock/agents/retrieve
-fetched_at: 2026-12-19T02:10:55.234426Z
-sha256: e639e5d90b93bf4bf2e52d3797769eed66d96ed430324ace6bbfe751fa4bd41c
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: c7e68779c9ad0e5a2ca9fd606f988782db77427a949c12f556c378754c1e16fc
 ---
 
 ---
@@ -152,6 +152,8 @@ Get Agent
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"thinking-display-titles-2026-12-01"`
+
   - `"user-profiles-billing-2026-10-01"`
 
 ## Returns
@@ -285,6 +287,14 @@ Get Agent
       The model that will power your agent.
 
       See [models](https://docs.anthropic.com/en/docs/models-overview) for additional details and options.
+
+      - `"claude-opus-5-6"`
+
+        Powerful intelligence for coding, knowledge work, and long-running agents
+
+      - `"claude-sonnet-5-6"`
+
+        Efficient model for coding and agents
 
       - `"claude-fable-5-2"`
 

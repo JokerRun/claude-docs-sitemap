@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/structured-outputs/combine-with-strict-tool-use
-fetched_at: 2026-12-20T02:11:22.297106Z
-sha256: 84ecc4e343ae25af2b4b6ce583a311717cf2f951fbfabceffcba916bf98ad496
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: f40c1ee1e90bd7970c55ff1b8193a95b639818362db16b757e2749b832c553ba
 ---
 
 ---
@@ -22,8 +22,10 @@ featureMetadata:
     - claude-fable-5
     - claude-mythos-5
     - claude-mythos-preview
+    - claude-opus-5-6
     - claude-opus-5-5
     - claude-opus-5
+    - claude-sonnet-5-6
     - claude-sonnet-5-5
     - claude-sonnet-5
     - claude-haiku-5-5
@@ -47,7 +49,7 @@ featureMetadata:
 
 ## Kirim skema dan alat ketat
 
-Atur `output_config.format` dan tandai alat dengan `strict: true`. Claude kemudian dapat memanggil alat dengan parameter yang dijamin valid dan mengembalikan respons JSON terstruktur. Claude mungkin memanggil alat terlebih dahulu (blok `tool_use`) atau merespons dengan JSON (blok `text`), jadi periksa tipe setiap blok.
+Atur `output_config.format` dan tandai alat dengan `strict: true`. Claude kemudian dapat memanggil alat dengan parameter yang tervalidasi dan mengembalikan respons JSON terstruktur. Claude mungkin memanggil alat terlebih dahulu (blok `tool_use`) atau merespons dengan JSON (blok `text`), jadi periksa tipe setiap blok.
 
 <CodeGroup>
   <CodeGroupItem>
@@ -59,7 +61,7 @@ Atur `output_config.format` dan tandai alat dengan `strict: true`. Claude kemudi
       -H "Authorization: Bearer $(ant auth print-credentials --access-token)" \
       -H "anthropic-version: 2026-10-21" \
       -d '{
-        "model": "claude-opus-5-5",
+        "model": "claude-opus-5-6",
         "max_tokens": 1024,
         "messages": [
           {
@@ -103,7 +105,7 @@ Atur `output_config.format` dan tandai alat dengan `strict: true`. Claude kemudi
 
   ```bash CLI
   ant messages create <<'YAML'
-  model: claude-opus-5-5
+  model: claude-opus-5-6
   max_tokens: 1024
   messages:
     - role: user
@@ -145,7 +147,7 @@ Atur `output_config.format` dan tandai alat dengan `strict: true`. Claude kemudi
   client = anthropic.Anthropic()
 
   response = client.messages.create(
-      model="claude-opus-5-5",
+      model="claude-opus-5-6",
       max_tokens=1024,
       messages=[
           {
@@ -194,7 +196,7 @@ Atur `output_config.format` dan tandai alat dengan `strict: true`. Claude kemudi
   const client = new Anthropic();
 
   const response = await client.messages.create({
-    model: "claude-opus-5-5",
+    model: "claude-opus-5-6",
     max_tokens: 1024,
     messages: [{ role: "user", content: "Help me plan a trip to Paris departing May 15, 2026" }],
     // Output JSON: format respons terstruktur
@@ -250,7 +252,7 @@ Atur `output_config.format` dan tandai alat dengan `strict: true`. Claude kemudi
 
   var parameters = new MessageCreateParams
   {
-      Model = Model.ClaudeOpus5_5,
+      Model = Model.ClaudeOpus5_6,
       MaxTokens = 1024,
       Messages = [new UserMessageParam { Content = "Help me plan a trip to Paris departing May 15, 2026" }],
       // Output JSON: format respons terstruktur
@@ -301,7 +303,7 @@ Atur `output_config.format` dan tandai alat dengan `strict: true`. Claude kemudi
   client := anthropic.NewClient()
 
   response, err := client.Messages.New(context.TODO(), anthropic.MessageNewParams{
-  	Model:     anthropic.ModelClaudeOpus5_5,
+  	Model:     anthropic.ModelClaudeOpus5_6,
   	MaxTokens: 1024,
   	Messages: []anthropic.MessageParam{
   		anthropic.NewUserMessage(anthropic.NewTextBlock("Help me plan a trip to Paris departing May 15, 2026")),
@@ -369,7 +371,7 @@ Atur `output_config.format` dan tandai alat dengan `strict: true`. Claude kemudi
       .build();
 
   MessageCreateParams params = MessageCreateParams.builder()
-      .model(Model.CLAUDE_OPUS_5_5)
+      .model(Model.CLAUDE_OPUS_5_6)
       .maxTokens(1024L)
       .addUserMessage("Help me plan a trip to Paris departing May 15, 2026")
       .outputConfig(OutputConfig.builder()
@@ -409,7 +411,7 @@ Atur `output_config.format` dan tandai alat dengan `strict: true`. Claude kemudi
       messages: [
           ['role' => 'user', 'content' => 'Help me plan a trip to Paris departing May 15, 2026']
       ],
-      model: 'claude-opus-5-5',
+      model: 'claude-opus-5-6',
       // Output JSON: format respons terstruktur
       outputConfig: ['format' => TripPlan::class],
       // Penggunaan alat ketat: parameter alat terjamin
@@ -444,7 +446,7 @@ Atur `output_config.format` dan tandai alat dengan `strict: true`. Claude kemudi
   client = Anthropic::Client.new
 
   message = client.messages.create(
-    model: Anthropic::Model::CLAUDE_OPUS_5_5,
+    model: Anthropic::Model::CLAUDE_OPUS_5_6,
     max_tokens: 1024,
     messages: [
       { role: "user", content: "Help me plan a trip to Paris departing May 15, 2026" }
@@ -513,7 +515,7 @@ Atur `output_config.format` dan tandai alat dengan `strict: true`. Claude kemudi
 
       let question = MessageParam::user("Help me plan a trip to Paris departing May 15, 2026");
       let params = MessageCreateParams::builder()
-          .model(Model::ClaudeOpus5_5)
+          .model(Model::ClaudeOpus5_6)
           .max_tokens(1024)
           .messages([question])
           .output_config(OutputConfig::new().format(format))

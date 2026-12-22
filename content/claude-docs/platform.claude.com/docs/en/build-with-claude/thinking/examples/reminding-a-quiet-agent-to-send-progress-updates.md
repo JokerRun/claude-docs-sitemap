@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/build-with-claude/thinking/examples/reminding-a-quiet-agent-to-send-progress-updates
-fetched_at: 2026-12-21T02:13:29.159046Z
-sha256: d3612f8d9b2074e07059fad4aad8a179ea342cc3b3a253446f7c7793194dfd62
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: 1f4cd0dcdc10355d11ee5f050c7b1607c17eebc69f815636285b689ec3e70d4a
 ---
 
 ---
@@ -21,7 +21,9 @@ featureMetadata:
     - claude-fable-5-1
     - claude-mythos-5-1
     - claude-fable-5
+    - claude-opus-5-6
     - claude-opus-5-5
+    - claude-sonnet-5-6
     - claude-sonnet-5-5
   supportedPlatforms:
     Claude API: beta
@@ -75,7 +77,7 @@ The loop asks for [progress updates](https://platform.claude.com/docs/en/build-w
 
   while True:
       response = client.beta.messages.create(
-          model="claude-opus-5-5",
+          model="claude-opus-5-6",
           max_tokens=16000,
           betas=[
               "thinking-display-updates-2026-08-18",
@@ -160,7 +162,7 @@ The loop asks for [progress updates](https://platform.claude.com/docs/en/build-w
 
   while (true) {
     const response = await client.beta.messages.create({
-      model: "claude-opus-5-5",
+      model: "claude-opus-5-6",
       max_tokens: 16000,
       betas: [
         "thinking-display-updates-2026-08-18",
@@ -272,7 +274,7 @@ The loop asks for [progress updates](https://platform.claude.com/docs/en/build-w
   {
       var response = await client.Beta.Messages.Create(new()
       {
-          Model = Model.ClaudeOpus5_5,
+          Model = Model.ClaudeOpus5_6,
           MaxTokens = 16000,
           Betas =
           [
@@ -402,7 +404,7 @@ The loop asks for [progress updates](https://platform.claude.com/docs/en/build-w
   	ctx := context.Background()
   	for {
   		params := anthropic.BetaMessageNewParams{
-  			Model:     anthropic.ModelClaudeOpus5_5,
+  			Model:     anthropic.ModelClaudeOpus5_6,
   			MaxTokens: 16000,
   			Betas: []anthropic.AnthropicBeta{
   				"thinking-display-updates-2026-08-18",
@@ -506,7 +508,7 @@ The loop asks for [progress updates](https://platform.claude.com/docs/en/build-w
 
       while (true) {
           var params = MessageCreateParams.builder()
-              .model(Model.CLAUDE_OPUS_5_5)
+              .model(Model.CLAUDE_OPUS_5_6)
               .maxTokens(16000)
               .addBeta("thinking-display-updates-2026-08-18")
               .addBeta("mid-conversation-system-clear-at-2026-08-21")
@@ -611,7 +613,7 @@ The loop asks for [progress updates](https://platform.claude.com/docs/en/build-w
 
   while (true) {
       $response = $client->beta->messages->create(
-          model: Model::CLAUDE_OPUS_5_5,
+          model: Model::CLAUDE_OPUS_5_6,
           maxTokens: 16000,
           betas: [
               'thinking-display-updates-2026-08-18',
@@ -707,7 +709,7 @@ The loop asks for [progress updates](https://platform.claude.com/docs/en/build-w
 
   loop do
     response = client.beta.messages.create(
-      model: Anthropic::Model::CLAUDE_OPUS_5_5,
+      model: Anthropic::Model::CLAUDE_OPUS_5_6,
       max_tokens: 16000,
       betas: [
         "thinking-display-updates-2026-08-18",
@@ -796,7 +798,7 @@ The loop asks for [progress updates](https://platform.claude.com/docs/en/build-w
           .description("Read a text file from the project.");
       let question = BetaMessageParam::user("Find out why app.py fails at startup.");
       let mut params = MessageCreateParams::builder()
-          .model(Model::ClaudeOpus5_5)
+          .model(Model::ClaudeOpus5_6)
           .max_tokens(16_000)
           .messages([question])
           .add_beta(AnthropicBeta::ThinkingDisplayUpdates2026_08_18)

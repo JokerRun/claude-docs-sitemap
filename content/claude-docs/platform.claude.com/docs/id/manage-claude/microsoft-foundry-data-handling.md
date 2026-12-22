@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/microsoft-foundry-data-handling
-fetched_at: 2026-12-19T02:10:55.234426Z
-sha256: 446670eeac61f5fe24bac299b4cbd66fd2905b787bf7eaf9786c935e59863243
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: f3ac6ff3a6acf31fe1ab0bfccaedd66f829fa74ad75dc0748851351b5e27d0e9
 ---
 
 ---
@@ -40,7 +40,7 @@ Di Foundry, [Legacy ZDR](https://platform.claude.com/docs/id/manage-claude/api-a
 * **Tempat pengaktifannya:** Di Foundry, Legacy ZDR tidak aktif kecuali Anthropic telah mengaktifkannya untuk langganan Azure Anda. ZDR pada organisasi Claude Console atau pada langganan Azure lain tidak ikut berlaku.
 * **Apa yang dicakup:** Legacy ZDR mencakup fitur-fitur yang ditandai sebagai memenuhi syarat oleh [tabel kelayakan fitur](https://platform.claude.com/docs/id/manage-claude/api-and-data-retention#feature-eligibility). Untuk memeriksa fitur mana yang ditawarkan Microsoft Foundry, lihat [Dukungan fitur pada Claude di Microsoft Foundry](https://platform.claude.com/docs/id/build-with-claude/claude-in-microsoft-foundry#feature-support). Untuk pengecualian, lihat [Apa yang tidak dicakup Legacy ZDR](https://platform.claude.com/docs/id/manage-claude/api-and-data-retention#what-zdr-does-not-cover).
 * **[Claude Managed Agents yang di-host sendiri](https://platform.claude.com/docs/id/managed-agents/self-hosted):** Jika Legacy ZDR diaktifkan untuk langganan yang memuat resource Foundry Anda, Legacy ZDR mencakup panggilan model dari server Anda dengan cara yang sama seperti panggilan Foundry lainnya.
-* **[Covered Models](https://platform.claude.com/docs/id/manage-claude/api-and-data-retention#model-specific-data-retention-requirements):** Model-model ini memerlukan retensi data 30 hari dan tidak tersedia di bawah Legacy ZDR kecuali diizinkan secara tegas oleh Anthropic. Untuk menggunakan model-model ini di Foundry dengan retensi 30 hari, ikuti artikel dukungan [Praktik retensi data untuk Covered Models](https://support.claude.com/en/articles/15425996-data-retention-practices-for-covered-models), bukan [langkah-langkah Claude Console](https://platform.claude.com/docs/id/manage-claude/api-and-data-retention#enable-30-day-retention-for-a-workspace).
+* **[Covered Models](https://platform.claude.com/docs/id/manage-claude/api-and-data-retention#model-specific-data-retention-requirements):** Model-model ini memerlukan retensi data 30 hari kecuali Anda memenuhi syarat untuk menggunakannya dengan zero data retention. Meskipun langganan Anda memiliki Legacy ZDR, tanyakan kepada tim akun Anthropic Anda apakah Anda memenuhi syarat. Untuk menggunakan model-model ini di Foundry dengan retensi 30 hari, ikuti artikel dukungan [Praktik retensi data untuk Covered Models](https://support.claude.com/en/articles/15425996-data-retention-practices-for-covered-models), bukan [langkah-langkah Claude Console](https://platform.claude.com/docs/id/manage-claude/api-and-data-retention#enable-30-day-retention-for-a-workspace).
 
 ## Kesiapan HIPAA
 

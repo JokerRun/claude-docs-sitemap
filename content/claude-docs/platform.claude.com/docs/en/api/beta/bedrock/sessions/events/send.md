@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/bedrock/sessions/events/send
-fetched_at: 2026-12-19T02:10:55.234426Z
-sha256: b8dd858106ee430cf9e3a3d350fcc6869c247e6f4102a11e4fd2d56dcc99797d
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: 9185ebf19f087afc346940eea8d968cb94a695ccd3502420e14c5bf55fae0892
 ---
 
 ---
@@ -143,6 +143,8 @@ Sends events to the session. Unless it holds only `user.interrupt` events, the r
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 

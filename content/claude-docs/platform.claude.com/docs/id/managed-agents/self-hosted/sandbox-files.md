@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/managed-agents/self-hosted/sandbox-files
-fetched_at: 2026-12-17T02:12:45.298633Z
-sha256: bcd274be7116769224b53c7aa07d03f8f543c259b7fad07769c7cd30414400f0
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: 46c300246706b14ee6c78b78336d816a62ebab5d8c1d8d47b169636b38880973
 ---
 
 ---
@@ -41,8 +41,10 @@ Di Kubernetes dan Docker Compose, setiap sesi memiliki volume `/workspace` sendi
     | ----- | ----- |
     | Diarsipkan | Dalam waktu sekitar 1 jam |
     | Dihapus | Dalam waktu sekitar 2 jam |
-    | Idle | 7 hari setelah giliran terakhirnya |
+    | Idle tanpa pemanggilan alat yang menunggu | 7 hari setelah giliran terakhirnya |
     | Berakhir karena kegagalan, bahkan jika Anda mengarsipkannya | 7 hari setelah giliran terakhirnya |
+
+    Sesi yang sedang [menunggu klien Anda atau worker](https://platform.claude.com/docs/id/managed-agents/self-hosted/call-the-api#send-a-message-and-read-the-reply) menjawab pemanggilan alat mempertahankan volumenya selama sesi tersebut menunggu.
 
     Sesi yang berlanjut tanpa volumenya mendapatkan clone baru dari repositorinya dan tidak mendapatkan file lainnya.
 
@@ -56,6 +58,16 @@ Di Kubernetes dan Docker Compose, setiap sesi memiliki volume `/workspace` sendi
     Volume tetap ada hingga sesinya berakhir atau melewati batas idle yang Anda tetapkan. Untuk menghapus volume atau menetapkan batas tersebut, ikuti [Membebaskan volume sesi](https://platform.claude.com/docs/id/managed-agents/self-hosted/kubernetes#free-a-sessions-volume).
   </Tab>
 </Tabs>
+
+Menghapus sesi akan menghilangkan [perubahan pada memory store](https://platform.claude.com/docs/id/managed-agents/self-hosted-sandboxes-memory#how-the-worker-handles-memory) apa pun yang belum disimpan oleh sandbox-nya. [Mengarsipkan sesi terlebih dahulu](https://platform.claude.com/docs/id/managed-agents/self-hosted/troubleshooting#archive-before-deleting) memberi sandbox waktu untuk menyimpannya.
+
+## Ruang disk di Docker Compose
+
+Volume sesi berbagi disk dengan database dan tidak memiliki batas ukuran, sehingga volume tersebut dapat memenuhi disk dan menghentikan database. Pantau disk tersebut dan [kosongkan ruang saat hampir penuh](https://platform.claude.com/docs/id/managed-agents/self-hosted/troubleshooting#low-disk-space). Perintah `docker system df -v` menampilkan ukuran setiap volume.
+
+<Warning>
+  Jangan pernah menjalankan `docker volume prune --all` di host Docker. Perintah tersebut menghapus file dari sesi aktif yang sedang berada di antara giliran.
+</Warning>
 
 ## Batas 1 jam
 

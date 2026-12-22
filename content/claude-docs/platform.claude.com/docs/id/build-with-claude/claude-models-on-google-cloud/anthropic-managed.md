@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed
-fetched_at: 2026-12-21T02:13:29.159046Z
-sha256: 90e2725c4ba1d970bcfc649317cb05cbd0881055ce45af4bc4a8a13b9d7c7c05
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: 04d9e7b9ed996b2793ed906807e13bd9e7162852fd9ff4c6ac5148cbce3f9bed
 ---
 
 ---
@@ -236,8 +236,8 @@ Instal paket yang menyediakan klien tersebut:
     <Tabs>
       <Tab title="Gradle">
         ```kotlin
-        implementation("com.anthropic:anthropic-java:3.25.0")
-        implementation("com.anthropic:anthropic-java-google-cloud:3.25.0")
+        implementation("com.anthropic:anthropic-java:3.26.0")
+        implementation("com.anthropic:anthropic-java-google-cloud:3.26.0")
         ```
       </Tab>
 
@@ -246,12 +246,12 @@ Instal paket yang menyediakan klien tersebut:
         <dependency>
             <groupId>com.anthropic</groupId>
             <artifactId>anthropic-java</artifactId>
-            <version>3.25.0</version>
+            <version>3.26.0</version>
         </dependency>
         <dependency>
             <groupId>com.anthropic</groupId>
             <artifactId>anthropic-java-google-cloud</artifactId>
-            <version>3.25.0</version>
+            <version>3.26.0</version>
         </dependency>
         ```
       </Tab>
@@ -316,7 +316,7 @@ Satu pengecualian adalah ukuran permintaan: permintaan Messages dan Token Counti
 
 Contoh kode di bagian lain dokumentasi ini membuat klien Claude API dan membaca kunci API. Untuk menjalankannya dengan Claude Models on Google Cloud (Anthropic managed), ganti impor dan konstruktor kliennya dengan yang ada di contoh berikut. Untuk contoh cURL, terapkan tiga perbedaan yang tercantum sebelumnya.
 
-Sebelum menjalankan contoh-contoh ini, selesaikan langkah-langkah di [Sebelum melakukan panggilan API](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed#before-making-api-calls).
+Sebelum menjalankan contoh-contoh ini, selesaikan langkah-langkah di [Sebelum melakukan panggilan API](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed#before-making-api-calls). Jika Anda memiliki pengaturan zero data retention (ZDR), [periksa bahwa pengaturan tersebut berlaku untuk Claude Opus 5.6](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed#data-retention) sebelum Anda memanggil model tersebut.
 
 <CodeGroup>
   ```bash cURL
@@ -325,7 +325,7 @@ Sebelum menjalankan contoh-contoh ini, selesaikan langkah-langkah di [Sebelum me
     -H "content-type: application/json" \
     -H "anthropic-version: 2026-10-21" \
     -d '{
-      "model": "claude-opus-5-5",
+      "model": "claude-opus-5-6",
       "max_tokens": 1024,
       "messages": [
         {"role": "user", "content": "Hello, Claude"}
@@ -335,7 +335,7 @@ Sebelum menjalankan contoh-contoh ini, selesaikan langkah-langkah di [Sebelum me
 
   ```bash CLI
   ant messages create \
-    --model claude-opus-5-5 \
+    --model claude-opus-5-6 \
     --max-tokens 1024 \
     --message '{role: user, content: "Hello, Claude"}'
   ```
@@ -346,7 +346,7 @@ Sebelum menjalankan contoh-contoh ini, selesaikan langkah-langkah di [Sebelum me
   client = AnthropicGoogleCloud()
 
   message = client.messages.create(
-      model="claude-opus-5-5",
+      model="claude-opus-5-6",
       max_tokens=1024,
       messages=[{"role": "user", "content": "Hello, Claude"}],
   )
@@ -359,7 +359,7 @@ Sebelum menjalankan contoh-contoh ini, selesaikan langkah-langkah di [Sebelum me
   const client = new AnthropicGoogleCloud();
 
   const message = await client.messages.create({
-    model: "claude-opus-5-5",
+    model: "claude-opus-5-6",
     max_tokens: 1024,
     messages: [{ role: "user", content: "Hello, Claude" }]
   });
@@ -374,7 +374,7 @@ Sebelum menjalankan contoh-contoh ini, selesaikan langkah-langkah di [Sebelum me
 
   var parameters = new MessageCreateParams
   {
-      Model = Model.ClaudeOpus5_5,
+      Model = Model.ClaudeOpus5_6,
       MaxTokens = 1024,
       Messages = [new UserMessageParam { Content = "Hello, Claude" }]
   };
@@ -399,7 +399,7 @@ Sebelum menjalankan contoh-contoh ini, selesaikan langkah-langkah di [Sebelum me
   	}
 
   	message, err := client.Messages.New(context.Background(), anthropic.MessageNewParams{
-  		Model:     anthropic.ModelClaudeOpus5_5,
+  		Model:     anthropic.ModelClaudeOpus5_6,
   		MaxTokens: 1024,
   		Messages: []anthropic.MessageParam{
   			anthropic.NewUserMessage(anthropic.NewTextBlock("Hello, Claude")),
@@ -428,7 +428,7 @@ Sebelum menjalankan contoh-contoh ini, selesaikan langkah-langkah di [Sebelum me
 
       Message message = client.messages().create(
           MessageCreateParams.builder()
-              .model(Model.CLAUDE_OPUS_5_5)
+              .model(Model.CLAUDE_OPUS_5_6)
               .maxTokens(1024)
               .addUserMessage("Hello, Claude")
               .build()
@@ -445,7 +445,7 @@ Sebelum menjalankan contoh-contoh ini, selesaikan langkah-langkah di [Sebelum me
   $client = new Client();
 
   $message = $client->messages->create(
-      model: Model::CLAUDE_OPUS_5_5,
+      model: Model::CLAUDE_OPUS_5_6,
       maxTokens: 1024,
       messages: [['role' => 'user', 'content' => 'Hello, Claude']],
   );
@@ -459,7 +459,7 @@ Sebelum menjalankan contoh-contoh ini, selesaikan langkah-langkah di [Sebelum me
   client = Anthropic::GoogleCloudClient.new
 
   message = client.messages.create(
-    model: Anthropic::Model::CLAUDE_OPUS_5_5,
+    model: Anthropic::Model::CLAUDE_OPUS_5_6,
     max_tokens: 1024,
     messages: [{ role: "user", content: "Hello, Claude" }]
   )
@@ -476,7 +476,7 @@ Sebelum menjalankan contoh-contoh ini, selesaikan langkah-langkah di [Sebelum me
   let client = google_cloud::Client::from_env()?;
 
   let question = MessageParam::user("Hello, Claude");
-  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024);
+  let params = MessageCreateParams::new(Model::ClaudeOpus5_6, [question], 1024);
   let message = client.messages().create(params).await?;
   println!("{message:#?}");
   ```
@@ -496,12 +496,14 @@ Claude Models on Google Cloud (Anthropic managed) menggunakan ID model yang sama
 | Claude Mythos 5.1 ([limited availability](https://support.claude.com/articles/14604842)) | `claude-mythos-5-1` |
 | Claude Fable 5 | `claude-fable-5` |
 | Claude Mythos 5 ([limited availability](https://support.claude.com/articles/14604842)) | `claude-mythos-5` |
+| Claude Opus 5.6 | `claude-opus-5-6` |
 | Claude Opus 5.5 | `claude-opus-5-5` |
 | Claude Opus 5 | `claude-opus-5` |
 | Claude Opus 4.8 | `claude-opus-4-8` |
 | Claude Opus 4.7 | `claude-opus-4-7` |
 | Claude Opus 4.6 | `claude-opus-4-6` |
 | Claude Opus 4.5 ([deprecated](https://platform.claude.com/docs/id/about-claude/model-deprecations)) | `claude-opus-4-5-20251101` |
+| Claude Sonnet 5.6 | `claude-sonnet-5-6` |
 | Claude Sonnet 5.5 | `claude-sonnet-5-5` |
 | Claude Sonnet 5 | `claude-sonnet-5` |
 | Claude Sonnet 4.6 | `claude-sonnet-4-6` |
@@ -689,6 +691,7 @@ Untuk memeriksa model mana yang mendukung suatu fitur, lihat bagian **Ketersedia
   * [Interleaved thinking](https://platform.claude.com/docs/id/build-with-claude/thinking/interleaved)
   * [Pemikiran yang dipertahankan](https://platform.claude.com/docs/id/build-with-claude/preserved-thinking)
   * [Progress updates](https://platform.claude.com/docs/id/build-with-claude/thinking/progress-updates) (Beta)
+  * [Thinking titles](https://platform.claude.com/docs/id/build-with-claude/thinking/titles) (Beta)
   * [Turning off thinking](https://platform.claude.com/docs/id/build-with-claude/thinking/turn-off)
 * [Compaction ambang batas](https://platform.claude.com/docs/id/build-with-claude/compaction-threshold) (Beta)
 * [Penghitungan token](https://platform.claude.com/docs/id/build-with-claude/token-counting)
@@ -892,6 +895,8 @@ Claude Models on Google Cloud (Anthropic managed) mengikuti [kebijakan retensi d
 
 Untuk meminta “zero data retention” (retensi data nol), atau ZDR, hubungi perwakilan akun Anthropic Anda. Pengaturan ZDR pada organisasi Anthropic lain tidak berlaku untuk organisasi Anda untuk Claude Models on Google Cloud (Anthropic managed).
 
+Pengaturan ZDR mungkin tidak berlaku untuk setiap model. [Covered Models](https://platform.claude.com/docs/id/manage-claude/api-and-data-retention#model-specific-data-retention-requirements), termasuk Claude Opus 5.6, memerlukan retensi data selama 30 hari kecuali organisasi Anda memenuhi syarat untuk menggunakannya di bawah ZDR. Tanyakan kepada perwakilan akun Anda apakah Anda memenuhi syarat. Jika Anda tidak memenuhi syarat, jalankan beban kerja yang memerlukan ZDR pada model tanpa persyaratan ini, atau lihat [cara lain untuk menggunakan Covered Model](https://platform.claude.com/docs/id/manage-claude/api-and-data-retention#model-specific-data-retention-requirements).
+
 ### Pemantauan dan logging
 
 [Cloud Audit Logs](https://cloud.google.com/logging/docs/audit) mencatat aktivitas API untuk Claude Models on Google Cloud (Anthropic managed) di proyek Anda. Entri muncul di bawah layanan `claude.googleapis.com`. Entri tersebut hanya mencakup permintaan yang melewati layanan tersebut. Entri tersebut menunjukkan kapan seseorang membuka Claude Console (di log Admin Activity), tetapi dapat melewatkan apa yang terjadi setelahnya. Untuk mencatat perubahan yang dibuat di Claude Console, [aktifkan Compliance API](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed#compliance-api) dan baca [Activity Feed](https://platform.claude.com/docs/id/manage-claude/compliance-activity-feed)-nya.
@@ -943,7 +948,7 @@ Untuk beralih ke Claude Models on Google Cloud (Anthropic managed), selesaikan l
 
     <CodeGroup exclude="shell:CLI">
       ```bash cURL
-      curl https://aiplatform.googleapis.com/v1/projects/MY_PROJECT_ID/locations/global/publishers/anthropic/models/claude-opus-5-5:rawPredict \
+      curl https://aiplatform.googleapis.com/v1/projects/MY_PROJECT_ID/locations/global/publishers/anthropic/models/claude-opus-5-6:rawPredict \
         -H "Authorization: Bearer $(gcloud auth print-access-token)" \
         -H "Content-Type: application/json" \
         -d '{
@@ -1057,7 +1062,7 @@ Untuk beralih ke Claude Models on Google Cloud (Anthropic managed), selesaikan l
         -H "content-type: application/json" \
         -H "anthropic-version: 2026-10-21" \
         -d '{
-          "model": "claude-opus-5-5",
+          "model": "claude-opus-5-6",
           "max_tokens": 1024,
           "messages": [
             {"role": "user", "content": "Hello, Claude"}
@@ -1067,7 +1072,7 @@ Untuk beralih ke Claude Models on Google Cloud (Anthropic managed), selesaikan l
 
       ```bash CLI
       ant messages create \
-        --model claude-opus-5-5 \
+        --model claude-opus-5-6 \
         --max-tokens 1024 \
         --message '{role: user, content: "Hello, Claude"}'
       ```

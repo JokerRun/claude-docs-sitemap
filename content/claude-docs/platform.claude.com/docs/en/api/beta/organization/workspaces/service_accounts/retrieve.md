@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/workspaces/service_accounts/retrieve
-fetched_at: 2026-12-19T02:10:55.234426Z
-sha256: ad6d572909e3a972ff9d13b63daf2a1cc236ea9c6fc634c7143735a3d8b47fa5
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: 847435c9f9366f4b3e812099bc575ea56a85fd02a47943f23264bba1dc1ba1da
 ---
 
 ---
@@ -156,6 +156,8 @@ account returns 404.
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 

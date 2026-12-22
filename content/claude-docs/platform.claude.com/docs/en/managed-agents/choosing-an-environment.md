@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/managed-agents/choosing-an-environment
-fetched_at: 2026-12-17T02:12:45.298633Z
-sha256: 1e1732f93292e074e2f758c86c9e7c34bbf8586ae6f0770a0ac166010292f454
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: 207dfddf69d86f68c1181b374d3b2517e5bb510db23c5d147524db819168eaf9
 ---
 
 ---
@@ -26,8 +26,10 @@ featureMetadata:
     - claude-fable-5
     - claude-mythos-5
     - claude-mythos-preview
+    - claude-opus-5-6
     - claude-opus-5-5
     - claude-opus-5
+    - claude-sonnet-5-6
     - claude-sonnet-5-5
     - claude-sonnet-5
     - claude-haiku-5-5

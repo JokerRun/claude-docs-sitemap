@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/dreams/list
-fetched_at: 2026-12-19T02:10:55.234426Z
-sha256: d4bfe79c682c967dc0b66f8a60a3102a1b198040ef417bb2ffc9fd9e0afecf84
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: 756d3a295b5c3a695584022e66d5e9eb7b748dd892b241bf100b2c81e7870fa6
 ---
 
 ---
@@ -205,6 +205,8 @@ See the [Dreams guide](https://platform.claude.com/docs/en/managed-agents/dreams
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 

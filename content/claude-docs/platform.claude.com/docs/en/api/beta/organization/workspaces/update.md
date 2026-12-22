@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/workspaces/update
-fetched_at: 2026-12-19T02:10:55.234426Z
-sha256: ff48bf73b64654c536eefac5e87c1ea5b32eaa413ee85b1ccc81b94a4301c152
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: 2e7df111e7a3a5e006e4a951621b3ead258b4e4a71ebc3aa12d7a59ebf94c737
 ---
 
 ---
@@ -141,6 +141,8 @@ Update Workspace
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 

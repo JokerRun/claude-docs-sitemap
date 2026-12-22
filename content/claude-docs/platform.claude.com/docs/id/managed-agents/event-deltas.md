@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/managed-agents/event-deltas
-fetched_at: 2026-12-20T02:11:22.297106Z
-sha256: bb124edc36dddf1d29a14596da909ca9ce6b0b748ad369fa26ec2d13afd522d0
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: 668aa3ccc2cfedbb65d1cdef4c2602d213c493459646178a02e5418e9a8f92ce
 ---
 
 ---
@@ -26,8 +26,10 @@ featureMetadata:
     - claude-fable-5
     - claude-mythos-5
     - claude-mythos-preview
+    - claude-opus-5-6
     - claude-opus-5-5
     - claude-opus-5
+    - claude-sonnet-5-6
     - claude-sonnet-5-5
     - claude-sonnet-5
     - claude-haiku-5-5

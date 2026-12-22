@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/structured-outputs/classify-content
-fetched_at: 2026-12-20T02:11:22.297106Z
-sha256: 9c1f425a2c43c76a88cb59dcfb1ef052df0c5485f6bad6912ab1273e5e5dc01d
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: 8255d7bbf850c5c333f4f4d96e9b7b5054dcc62d9d98d001d2022ecf2ec69ddb
 ---
 
 ---
@@ -22,8 +22,10 @@ featureMetadata:
     - claude-fable-5
     - claude-mythos-5
     - claude-mythos-preview
+    - claude-opus-5-6
     - claude-opus-5-5
     - claude-opus-5
+    - claude-sonnet-5-6
     - claude-sonnet-5-5
     - claude-sonnet-5
     - claude-haiku-5-5
@@ -59,7 +61,7 @@ Permintaan ini meminta kategori, skor kepercayaan, tag, dan sentimen dari umpan 
       -H "Authorization: Bearer $(ant auth print-credentials --access-token)" \
       -H "anthropic-version: 2026-10-21" \
       -d '{
-        "model": "claude-opus-5-5",
+        "model": "claude-opus-5-6",
         "max_tokens": 1024,
         "messages": [
           {
@@ -89,7 +91,7 @@ Permintaan ini meminta kategori, skor kepercayaan, tag, dan sentimen dari umpan 
 
   ```bash CLI
   ant messages create <<'YAML'
-  model: claude-opus-5-5
+  model: claude-opus-5-6
   max_tokens: 1024
   messages:
     - role: user
@@ -134,7 +136,7 @@ Permintaan ini meminta kategori, skor kepercayaan, tag, dan sentimen dari umpan 
 
   feedback_text = "Great product, but the delivery was slow."
   response = client.messages.parse(
-      model="claude-opus-5-5",
+      model="claude-opus-5-6",
       max_tokens=1024,
       output_format=Classification,
       messages=[{"role": "user", "content": f"Classify this feedback: {feedback_text}"}],
@@ -158,7 +160,7 @@ Permintaan ini meminta kategori, skor kepercayaan, tag, dan sentimen dari umpan 
 
   const feedbackText = "Great product, but the delivery was slow.";
   const response = await client.messages.parse({
-    model: "claude-opus-5-5",
+    model: "claude-opus-5-6",
     max_tokens: 1024,
     output_config: { format: zodOutputFormat(ClassificationSchema) },
     messages: [{ role: "user", content: `Classify this feedback: ${feedbackText}` }]
@@ -174,7 +176,7 @@ Permintaan ini meminta kategori, skor kepercayaan, tag, dan sentimen dari umpan 
 
   var parameters = new MessageCreateParams
   {
-      Model = Model.ClaudeOpus5_5,
+      Model = Model.ClaudeOpus5_6,
       MaxTokens = 1024,
       Messages = [new UserMessageParam { Content = $"Classify this feedback: {feedbackText}" }],
       OutputConfig = new OutputConfig
@@ -220,7 +222,7 @@ Permintaan ini meminta kategori, skor kepercayaan, tag, dan sentimen dari umpan 
   }
 
   response, err := client.Messages.New(context.TODO(), anthropic.MessageNewParams{
-  	Model:     anthropic.ModelClaudeOpus5_5,
+  	Model:     anthropic.ModelClaudeOpus5_6,
   	MaxTokens: 1024,
   	OutputConfig: anthropic.OutputConfigParam{
   		Format: anthropic.JSONOutputFormatParam{
@@ -267,7 +269,7 @@ Permintaan ini meminta kategori, skor kepercayaan, tag, dan sentimen dari umpan 
       String feedbackText = "Great product, fast shipping!";
 
       StructuredMessageCreateParams<Classification> params = MessageCreateParams.builder()
-          .model(Model.CLAUDE_OPUS_5_5)
+          .model(Model.CLAUDE_OPUS_5_6)
           .maxTokens(1024L)
           .outputConfig(Classification.class)
           .addUserMessage("Classify this feedback: " + feedbackText)
@@ -304,7 +306,7 @@ Permintaan ini meminta kategori, skor kepercayaan, tag, dan sentimen dari umpan 
       messages: [
           ['role' => 'user', 'content' => "Classify this feedback: {$feedbackText}"]
       ],
-      model: 'claude-opus-5-5',
+      model: 'claude-opus-5-6',
       outputConfig: ['format' => Classification::class],
   );
 
@@ -327,7 +329,7 @@ Permintaan ini meminta kategori, skor kepercayaan, tag, dan sentimen dari umpan 
   feedback_text = "Great product, fast shipping!"
 
   message = client.messages.create(
-    model: Anthropic::Model::CLAUDE_OPUS_5_5,
+    model: Anthropic::Model::CLAUDE_OPUS_5_6,
     max_tokens: 1024,
     output_config: { format: Classification },
     messages: [
@@ -354,7 +356,7 @@ Permintaan ini meminta kategori, skor kepercayaan, tag, dan sentimen dari umpan 
       let feedback_text = "Great product, but the delivery was slow.";
       let question = MessageParam::user(format!("Classify this feedback: {feedback_text}"));
       let params = MessageCreateParams::builder()
-          .model(Model::ClaudeOpus5_5)
+          .model(Model::ClaudeOpus5_6)
           .max_tokens(1024)
           .messages([question])
           .build();

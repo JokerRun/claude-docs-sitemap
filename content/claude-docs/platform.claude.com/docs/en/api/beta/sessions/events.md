@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/sessions/events
-fetched_at: 2026-12-19T02:10:55.234426Z
-sha256: f47b24660bf03fe9639bbc90dc3d4ea340449c1b4e3caf08ab898cab671d086f
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: 7f1b9fe7d8f4f8bc23c1602d69413276cee4f799ff93d43adcf0fed655cfa57f
 ---
 
 ---
@@ -273,6 +273,8 @@ List Events
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 
@@ -2258,6 +2260,14 @@ List Events
 
           See [models](https://docs.anthropic.com/en/docs/models-overview) for additional details and options.
 
+          - `"claude-opus-5-6"`
+
+            Powerful intelligence for coding, knowledge work, and long-running agents
+
+          - `"claude-sonnet-5-6"`
+
+            Efficient model for coding and agents
+
           - `"claude-fable-5-2"`
 
             Built for the most ambitious work in coding, enterprise workflows, and the sciences
@@ -3643,6 +3653,8 @@ Send Events
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"thinking-display-titles-2026-12-01"`
+
   - `"user-profiles-billing-2026-10-01"`
 
 - `"anthropic-workspace-id": optional string`
@@ -4645,6 +4657,8 @@ Stream Events
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 
@@ -6629,6 +6643,14 @@ Stream Events
           The model that will power your agent.
 
           See [models](https://docs.anthropic.com/en/docs/models-overview) for additional details and options.
+
+          - `"claude-opus-5-6"`
+
+            Powerful intelligence for coding, knowledge work, and long-running agents
+
+          - `"claude-sonnet-5-6"`
+
+            Efficient model for coding and agents
 
           - `"claude-fable-5-2"`
 
@@ -13761,6 +13783,14 @@ curl https://api.anthropic.com/v1/sessions/$SESSION_ID/events/stream \
 
           See [models](https://docs.anthropic.com/en/docs/models-overview) for additional details and options.
 
+          - `"claude-opus-5-6"`
+
+            Powerful intelligence for coding, knowledge work, and long-running agents
+
+          - `"claude-sonnet-5-6"`
+
+            Efficient model for coding and agents
+
           - `"claude-fable-5-2"`
 
             Built for the most ambitious work in coding, enterprise workflows, and the sciences
@@ -17744,6 +17774,14 @@ curl https://api.anthropic.com/v1/sessions/$SESSION_ID/events/stream \
           The model that will power your agent.
 
           See [models](https://docs.anthropic.com/en/docs/models-overview) for additional details and options.
+
+          - `"claude-opus-5-6"`
+
+            Powerful intelligence for coding, knowledge work, and long-running agents
+
+          - `"claude-sonnet-5-6"`
+
+            Efficient model for coding and agents
 
           - `"claude-fable-5-2"`
 

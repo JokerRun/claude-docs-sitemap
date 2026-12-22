@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/analytics/cost
-fetched_at: 2026-12-19T02:10:55.234426Z
-sha256: 0c36500cf3465e2b6b268294ffd428c6e1f5b6e6e7f5deaf652269284808d665
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: ac40355a59b1e106ac36a78d10e48cabbd9658c7d5ffecf50fe154a2d6404d3a
 ---
 
 ---
@@ -473,6 +473,8 @@ returns a 400 error.
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 

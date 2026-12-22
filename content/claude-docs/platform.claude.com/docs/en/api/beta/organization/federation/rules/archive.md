@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/federation/rules/archive
-fetched_at: 2026-12-19T02:10:55.234426Z
-sha256: 5d14e2ec00549766259a9157ef40c92de0e9afc7600f9db7c9d9c5e37dea090e
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: f46105c43e2c92571548fd0f24fb762edde69c06ea1c603265b635ca9cf33e6d
 ---
 
 ---
@@ -153,6 +153,8 @@ other scopes require a Console session.
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 

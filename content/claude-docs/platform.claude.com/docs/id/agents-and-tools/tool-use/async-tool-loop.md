@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/agents-and-tools/tool-use/async-tool-loop
-fetched_at: 2026-12-18T02:11:50.851957Z
-sha256: 67e490f5974ee345f87543bbcf6db4d9a1cdebe4fab1d49d738c017e57c5cd3b
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: 59f0f6da755262a5146aab08647a575a385a55d313eda406d49ce9d654a177d5
 ---
 
 ---
@@ -1198,7 +1198,7 @@ Aturan berikut juga berlaku:
   def run_loop() -> None:
       while True:
           response = client.messages.create(
-              model="claude-opus-5-5",
+              model="claude-opus-5-6",
               max_tokens=1024,
               tools=tools,
               messages=messages,
@@ -1281,7 +1281,7 @@ Aturan berikut juga berlaku:
   async function runLoop() {
     while (true) {
       const response = await client.messages.create({
-        model: "claude-opus-5-5",
+        model: "claude-opus-5-6",
         max_tokens: 1024,
         tools,
         messages
@@ -1375,7 +1375,7 @@ Aturan berikut juga berlaku:
           var response = await client.Messages.Create(
               new MessageCreateParams
               {
-                  Model = Model.ClaudeOpus5_5,
+                  Model = Model.ClaudeOpus5_6,
                   MaxTokens = 1024,
                   Tools = tools,
                   Messages = messages,
@@ -1478,7 +1478,7 @@ Aturan berikut juga berlaku:
   func runLoop(ctx context.Context) error {
   	for {
   		response, err := client.Messages.New(ctx, anthropic.MessageNewParams{
-  			Model:     anthropic.ModelClaudeOpus5_5,
+  			Model:     anthropic.ModelClaudeOpus5_6,
   			MaxTokens: 1024,
   			Tools:     tools,
   			Messages:  messages,
@@ -1579,7 +1579,7 @@ Aturan berikut juga berlaku:
   void runLoop() {
       while (true) {
           Message response = client.messages().create(MessageCreateParams.builder()
-              .model(Model.CLAUDE_OPUS_5_5)
+              .model(Model.CLAUDE_OPUS_5_6)
               .maxTokens(1024)
               .tools(tools)
               .messages(messages)
@@ -1666,7 +1666,7 @@ Aturan berikut juga berlaku:
   {
       while (true) {
           $response = $client->messages->create(
-              model: Model::CLAUDE_OPUS_5_5,
+              model: Model::CLAUDE_OPUS_5_6,
               maxTokens: 1024,
               tools: $tools,
               messages: $conversation->messages,
@@ -1753,7 +1753,7 @@ Aturan berikut juga berlaku:
   def run_loop
     loop do
       response = CLIENT.messages.create(
-        model: Anthropic::Model::CLAUDE_OPUS_5_5,
+        model: Anthropic::Model::CLAUDE_OPUS_5_6,
         max_tokens: 1024,
         tools: TOOLS,
         messages: @messages
@@ -1835,7 +1835,7 @@ Aturan berikut juga berlaku:
       loop {
           let messages = conversation.messages.clone();
           let params = MessageCreateParams::builder()
-              .model(Model::ClaudeOpus5_5)
+              .model(Model::ClaudeOpus5_6)
               .max_tokens(1024)
               .messages(messages)
               .tools(tools())

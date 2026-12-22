@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/channels
-fetched_at: 2026-12-16T02:11:42.247658Z
-sha256: 8ec22de947c2cf904071e370f671c48c05490a7bc885c5c2ebfe01a99cc170d2
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: 0d60720c05f7baf9d2ddc8f193fb6e67813ed2a6a85888e38d361e6bce2093be
 ---
 
 ---
@@ -351,7 +351,7 @@ Each entry names a plugin and the marketplace it comes from:
 
 If you set an empty array, you block all channel plugins from the allowlist, but `--dangerously-load-development-channels` can still bypass that block for local testing. To block the development flag too for Team, Enterprise, and Console sign-ins, leave `channelsEnabled` unset instead.
 
-This setting requires `channelsEnabled: true`. If a user passes a plugin to `--channels` that isn't on your list, Claude Code starts normally but the channel doesn't register, and the startup notice explains that the plugin isn't on the organization's approved list. On the v2 MCP client runtime, a channel can also fail to register because Claude Code [doesn't register a channel server that negotiates protocol revision 2026-07-28](https://code.claude.com/docs/en/mcp.md#push-messages-with-channels).
+The `allowedChannelPlugins` setting requires `channelsEnabled: true`. If a user passes a plugin to `--channels` that isn't on your list, Claude Code starts normally but the channel doesn't register. A channel on your list also fails to register if its server [negotiates MCP protocol revision 2026-07-28](https://code.claude.com/docs/en/mcp.md#push-messages-with-channels).
 
 ## Research preview
 

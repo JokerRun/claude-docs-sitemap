@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/examples/retrying-refused-batch-requests
-fetched_at: 2026-12-21T02:13:29.159046Z
-sha256: 8cc2a0d2e027d2bc4f0599529a1657b3638ed6a19e773857391029aa29a38750
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: aef214594ec7e895871f22d0629e9091442e9a9d49de81e7ca2b93af0f63fe9b
 ---
 
 ---
@@ -17,8 +17,10 @@ featureMetadata:
     - claude-mythos-5-1
     - claude-fable-5
     - claude-mythos-5
+    - claude-opus-5-6
     - claude-opus-5-5
     - claude-opus-5
+    - claude-sonnet-5-6
     - claude-sonnet-5-5
     - claude-haiku-5-5
   supportedPlatforms:

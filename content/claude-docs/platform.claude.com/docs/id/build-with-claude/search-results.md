@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/search-results
-fetched_at: 2026-12-20T02:11:22.297106Z
-sha256: ea338dce6d90fa42cea9d03df5137667ba82e5f30de2a09d1f4df08aca2bd036
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: b952918dfd75732001c1363ca7aed1a5a938a4ee65a27984bd5bf7b5fc7fde7a
 ---
 
 ---
@@ -22,8 +22,10 @@ featureMetadata:
     - claude-fable-5
     - claude-mythos-5
     - claude-mythos-preview
+    - claude-opus-5-6
     - claude-opus-5-5
     - claude-opus-5
+    - claude-sonnet-5-6
     - claude-sonnet-5-5
     - claude-sonnet-5
     - claude-haiku-5-5
@@ -912,7 +914,7 @@ Anda juga dapat menyediakan hasil pencarian langsung di pesan pengguna. Ini berg
     -H "anthropic-version: 2026-10-21" \
     -H "content-type: application/json" \
     -d '{
-      "model": "claude-opus-5-5",
+      "model": "claude-opus-5-6",
       "max_tokens": 1024,
       "messages": [
         {
@@ -958,7 +960,7 @@ Anda juga dapat menyediakan hasil pencarian langsung di pesan pengguna. Ini berg
 
   ```bash CLI
   ant messages create <<'YAML'
-  model: claude-opus-5-5
+  model: claude-opus-5-6
   max_tokens: 1024
   messages:
     - role: user
@@ -999,7 +1001,7 @@ Anda juga dapat menyediakan hasil pencarian langsung di pesan pengguna. Ini berg
 
   # Berikan hasil pencarian langsung di pesan pengguna
   response = client.messages.create(
-      model="claude-opus-5-5",
+      model="claude-opus-5-6",
       max_tokens=1024,
       messages=[
           {
@@ -1046,7 +1048,7 @@ Anda juga dapat menyediakan hasil pencarian langsung di pesan pengguna. Ini berg
 
   // Berikan hasil pencarian langsung di dalam pesan pengguna
   const response = await client.messages.create({
-    model: "claude-opus-5-5",
+    model: "claude-opus-5-6",
     max_tokens: 1024,
     messages: [
       {
@@ -1094,7 +1096,7 @@ Anda juga dapat menyediakan hasil pencarian langsung di pesan pengguna. Ini berg
   // Berikan hasil pencarian langsung di dalam pesan pengguna
   var response = await client.Messages.Create(new()
   {
-      Model = Model.ClaudeOpus5_5,
+      Model = Model.ClaudeOpus5_6,
       MaxTokens = 1024,
       Messages =
       [
@@ -1129,7 +1131,7 @@ Anda juga dapat menyediakan hasil pencarian langsung di pesan pengguna. Ini berg
   client := anthropic.NewClient()
 
   response, err := client.Messages.New(context.TODO(), anthropic.MessageNewParams{
-  	Model:     anthropic.ModelClaudeOpus5_5,
+  	Model:     anthropic.ModelClaudeOpus5_6,
   	MaxTokens: 1024,
   	Messages: []anthropic.MessageParam{
   		anthropic.NewUserMessage(
@@ -1171,7 +1173,7 @@ Anda juga dapat menyediakan hasil pencarian langsung di pesan pengguna. Ini berg
       AnthropicClient client = AnthropicOkHttpClient.fromEnv();
 
       MessageCreateParams params = MessageCreateParams.builder()
-          .model(Model.CLAUDE_OPUS_5_5)
+          .model(Model.CLAUDE_OPUS_5_6)
           .maxTokens(1024L)
           .addUserMessageOfContentBlockParams(List.of(
               ContentBlockParam.ofSearchResult(
@@ -1255,7 +1257,7 @@ Anda juga dapat menyediakan hasil pencarian langsung di pesan pengguna. Ini berg
               ]
           ]
       ],
-      model: Model::CLAUDE_OPUS_5_5,
+      model: Model::CLAUDE_OPUS_5_6,
   );
 
   echo json_encode($message, JSON_PRETTY_PRINT);
@@ -1265,7 +1267,7 @@ Anda juga dapat menyediakan hasil pencarian langsung di pesan pengguna. Ini berg
   client = Anthropic::Client.new
 
   message = client.messages.create(
-    model: Anthropic::Model::CLAUDE_OPUS_5_5,
+    model: Anthropic::Model::CLAUDE_OPUS_5_6,
     max_tokens: 1024,
     messages: [
       {
@@ -1338,7 +1340,7 @@ Anda juga dapat menyediakan hasil pencarian langsung di pesan pengguna. Ini berg
       ContentBlockParam::text(prompt),
   ]);
   let params = MessageCreateParams::builder()
-      .model(Model::ClaudeOpus5_5)
+      .model(Model::ClaudeOpus5_6)
       .max_tokens(1024)
       .messages([question])
       .build();
@@ -1467,7 +1469,7 @@ Contoh berikut memutar ulang percakapan lengkap. Pesan pengguna pertama membawa 
     -H "anthropic-version: 2026-10-21" \
     -H "content-type: application/json" \
     -d '{
-      "model": "claude-opus-5-5",
+      "model": "claude-opus-5-6",
       "max_tokens": 1024,
       "tools": [
         {
@@ -1548,7 +1550,7 @@ Contoh berikut memutar ulang percakapan lengkap. Pesan pengguna pertama membawa 
 
   ```bash CLI
   ant messages create <<'YAML'
-  model: claude-opus-5-5
+  model: claude-opus-5-6
   max_tokens: 1024
   tools:
     - name: search_knowledge_base
@@ -1625,7 +1627,7 @@ Contoh berikut memutar ulang percakapan lengkap. Pesan pengguna pertama membawa 
   # Putar ulang percakapan yang menyediakan hasil pencarian dengan dua cara: pesan
   # pengguna pertama membawa hasil yang sudah diambil, dan hasil alat mengembalikan hasil lain
   response = client.messages.create(
-      model="claude-opus-5-5",
+      model="claude-opus-5-6",
       max_tokens=1024,
       tools=[knowledge_base_tool],
       messages=[
@@ -1711,7 +1713,7 @@ Contoh berikut memutar ulang percakapan lengkap. Pesan pengguna pertama membawa 
   // Putar ulang percakapan yang menyediakan hasil pencarian dengan dua cara: pesan
   // pengguna pertama membawa hasil yang sudah diambil sebelumnya, dan hasil alat mengembalikan yang lain
   const response = await client.messages.create({
-    model: "claude-opus-5-5",
+    model: "claude-opus-5-6",
     max_tokens: 1024,
     tools: [knowledgeBaseTool],
     messages: [
@@ -1784,7 +1786,7 @@ Contoh berikut memutar ulang percakapan lengkap. Pesan pengguna pertama membawa 
   // pengguna pertama membawa hasil yang telah diambil sebelumnya, dan hasil alat mengembalikan hasil lain
   var response = await client.Messages.Create(new()
   {
-      Model = Model.ClaudeOpus5_5,
+      Model = Model.ClaudeOpus5_6,
       MaxTokens = 1024,
       Tools =
       [
@@ -1879,7 +1881,7 @@ Contoh berikut memutar ulang percakapan lengkap. Pesan pengguna pertama membawa 
   // Putar ulang percakapan yang menyediakan hasil pencarian dengan dua cara: pesan
   // pengguna pertama membawa hasil yang diambil sebelumnya, dan hasil alat mengembalikan satu lagi
   response, err := client.Messages.New(context.TODO(), anthropic.MessageNewParams{
-  	Model:     anthropic.ModelClaudeOpus5_5,
+  	Model:     anthropic.ModelClaudeOpus5_6,
   	MaxTokens: 1024,
   	Tools:     []anthropic.ToolUnionParam{knowledgeBaseTool},
   	Messages: []anthropic.MessageParam{
@@ -1954,7 +1956,7 @@ Contoh berikut memutar ulang percakapan lengkap. Pesan pengguna pertama membawa 
       // Putar ulang percakapan yang menyediakan hasil pencarian dengan dua cara: pesan
       // pengguna pertama membawa hasil yang sudah diambil sebelumnya, dan hasil alat mengembalikan hasil lain
       MessageCreateParams params = MessageCreateParams.builder()
-          .model(Model.CLAUDE_OPUS_5_5)
+          .model(Model.CLAUDE_OPUS_5_6)
           .maxTokens(1024L)
           .addTool(knowledgeBaseTool)
           .addUserMessageOfContentBlockParams(List.of(
@@ -2084,7 +2086,7 @@ Contoh berikut memutar ulang percakapan lengkap. Pesan pengguna pertama membawa 
               ]
           ]
       ],
-      model: Model::CLAUDE_OPUS_5_5,
+      model: Model::CLAUDE_OPUS_5_6,
   );
 
   echo json_encode($response, JSON_PRETTY_PRINT);
@@ -2108,7 +2110,7 @@ Contoh berikut memutar ulang percakapan lengkap. Pesan pengguna pertama membawa 
   # Putar ulang percakapan yang menyediakan hasil pencarian dengan dua cara: pesan
   # pengguna pertama membawa hasil yang diambil sebelumnya, dan hasil alat mengembalikan yang lain
   response = client.messages.create(
-    model: Anthropic::Model::CLAUDE_OPUS_5_5,
+    model: Anthropic::Model::CLAUDE_OPUS_5_6,
     max_tokens: 1024,
     tools: [knowledge_base_tool],
     messages: [
@@ -2229,7 +2231,7 @@ Contoh berikut memutar ulang percakapan lengkap. Pesan pengguna pertama membawa 
           MessageParam::user([ContentBlockParam::tool_result(tool_use_id, [pricing])]),
       ];
       let params = MessageCreateParams::builder()
-          .model(Model::ClaudeOpus5_5)
+          .model(Model::ClaudeOpus5_6)
           .max_tokens(1024)
           .messages(messages)
           .add_tool(knowledge_base_tool)

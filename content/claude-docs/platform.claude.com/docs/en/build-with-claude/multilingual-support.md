@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/build-with-claude/multilingual-support
-fetched_at: 2026-12-20T02:11:22.297106Z
-sha256: 5d10de4f98d2341caef7a57c54980fb70c1b6b50566f80c57c22795729990e45
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: 18d64ce6fbf5b31ec6a7b294a6c8c43fbe01b4b2e2090d57bc2086d286de017f
 ---
 
 ---
@@ -19,8 +19,10 @@ featureMetadata:
     - claude-fable-5
     - claude-mythos-5
     - claude-mythos-preview
+    - claude-opus-5-6
     - claude-opus-5-5
     - claude-opus-5
+    - claude-sonnet-5-6
     - claude-sonnet-5-5
     - claude-sonnet-5
     - claude-haiku-5-5
@@ -50,23 +52,23 @@ Claude is capable in many languages beyond those benchmarked in the following ta
 
 The following table shows zero-shot scores for Claude models on [Global-MMLU](https://arxiv.org/abs/2412.03304), which extends the [MMLU (Massive Multitask Language Understanding)](https://en.wikipedia.org/wiki/MMLU) test set to 42 languages. Each score is a percentage of the same model’s English score:
 
-| Language | Claude Fable 5.2 | Claude Opus 5.5 | Claude Sonnet 5.5 | Claude Haiku 5.5 |
+| Language | Claude Fable 5.2 | Claude Opus 5.6 | Claude Sonnet 5.6 | Claude Haiku 5.5 |
 | ----- | ----- | ----- | ----- | ----- |
 | English | 100% | 100% | 100% | 100% |
-| Spanish | 99.8% | 99.3% | 99.0% | 98.1% |
-| Portuguese (Brazil) | 99.4% | 99.2% | 98.7% | 98.1% |
-| Italian | 99.5% | 99.2% | 98.4% | 97.7% |
-| French | 99.6% | 99.3% | 98.7% | 97.7% |
-| Indonesian | 99.4% | 99.1% | 98.6% | 97.1% |
-| German | 99.5% | 99.1% | 98.5% | 97.4% |
-| Arabic | 99.6% | 99.3% | 98.3% | 96.6% |
-| Chinese (Simplified) | 99.6% | 99.3% | 98.5% | 97.7% |
-| Korean | 99.6% | 99.1% | 98.3% | 97.0% |
-| Japanese | 99.5% | 99.2% | 98.4% | 97.4% |
-| Hindi | 99.4% | 99.2% | 98.5% | 96.6% |
-| Bengali | 99.2% | 98.6% | 97.2% | 95.4% |
-| Swahili | 99.2% | 98.3% | 96.9% | 94.0% |
-| Yoruba | 98.5% | 96.3% | 93.6% | 87.0% |
+| Spanish | 99.8% | 99.6% | 99.2% | 98.1% |
+| Portuguese (Brazil) | 99.4% | 99.3% | 99.1% | 98.1% |
+| Italian | 99.5% | 99.3% | 99.0% | 97.7% |
+| French | 99.6% | 99.2% | 99.0% | 97.7% |
+| Indonesian | 99.4% | 99.2% | 98.6% | 97.1% |
+| German | 99.5% | 99.1% | 98.8% | 97.4% |
+| Arabic | 99.6% | 99.2% | 98.7% | 96.6% |
+| Chinese (Simplified) | 99.6% | 99.2% | 98.9% | 97.7% |
+| Korean | 99.6% | 99.0% | 98.5% | 97.0% |
+| Japanese | 99.5% | 99.0% | 98.7% | 97.4% |
+| Hindi | 99.4% | 99.2% | 98.8% | 96.6% |
+| Bengali | 99.2% | 98.8% | 98.0% | 95.4% |
+| Swahili | 99.2% | 98.4% | 97.7% | 94.0% |
+| Yoruba | 98.5% | 97.2% | 95.0% | 87.0% |
 
 All scores use [adaptive thinking](https://platform.claude.com/docs/en/build-with-claude/thinking) at the `max` [effort level](https://platform.claude.com/docs/en/build-with-claude/effort). Scores exclude questions that safety classifiers blocked or that went unanswered. For each score in the table, at most 1.7 percent of the questions are excluded.
 
@@ -87,7 +89,7 @@ Claude infers the response language from the conversation, but for production ap
     -H "x-api-key: $ANTHROPIC_API_KEY" \
     -H "anthropic-version: 2026-10-21" \
     -d '{
-      "model": "claude-opus-5-5",
+      "model": "claude-opus-5-6",
       "max_tokens": 1024,
       "system": "Always respond in French, regardless of the language the user writes in.",
       "messages": [
@@ -98,7 +100,7 @@ Claude infers the response language from the conversation, but for production ap
 
   ```bash CLI
   ant messages create \
-    --model claude-opus-5-5 \
+    --model claude-opus-5-6 \
     --max-tokens 1024 \
     --system "Always respond in French, regardless of the language the user writes in." \
     --message '{role: user, content: "How do I reset my password?"}'
@@ -108,7 +110,7 @@ Claude infers the response language from the conversation, but for production ap
   client = anthropic.Anthropic()
 
   message = client.messages.create(
-      model="claude-opus-5-5",
+      model="claude-opus-5-6",
       max_tokens=1024,
       system="Always respond in French, regardless of the language the user writes in.",
       messages=[{"role": "user", "content": "How do I reset my password?"}],
@@ -121,7 +123,7 @@ Claude infers the response language from the conversation, but for production ap
   const client = new Anthropic();
 
   const message = await client.messages.create({
-    model: "claude-opus-5-5",
+    model: "claude-opus-5-6",
     max_tokens: 1024,
     system: "Always respond in French, regardless of the language the user writes in.",
     messages: [{ role: "user", content: "How do I reset my password?" }]
@@ -135,7 +137,7 @@ Claude infers the response language from the conversation, but for production ap
 
   var parameters = new MessageCreateParams
   {
-      Model = Model.ClaudeOpus5_5,
+      Model = Model.ClaudeOpus5_6,
       MaxTokens = 1024,
       System = "Always respond in French, regardless of the language the user writes in.",
       Messages = [new UserMessageParam { Content = "How do I reset my password?" }]
@@ -149,7 +151,7 @@ Claude infers the response language from the conversation, but for production ap
   client := anthropic.NewClient()
 
   message, err := client.Messages.New(context.TODO(), anthropic.MessageNewParams{
-  	Model:     anthropic.ModelClaudeOpus5_5,
+  	Model:     anthropic.ModelClaudeOpus5_6,
   	MaxTokens: 1024,
   	System: []anthropic.TextBlockParam{
   		{Text: "Always respond in French, regardless of the language the user writes in."},
@@ -168,7 +170,7 @@ Claude infers the response language from the conversation, but for production ap
   AnthropicClient client = AnthropicOkHttpClient.fromEnv();
 
   MessageCreateParams params = MessageCreateParams.builder()
-      .model(Model.CLAUDE_OPUS_5_5)
+      .model(Model.CLAUDE_OPUS_5_6)
       .maxTokens(1024)
       .system("Always respond in French, regardless of the language the user writes in.")
       .addUserMessage("How do I reset my password?")
@@ -186,7 +188,7 @@ Claude infers the response language from the conversation, but for production ap
       messages: [
           ['role' => 'user', 'content' => 'How do I reset my password?']
       ],
-      model: Model::CLAUDE_OPUS_5_5,
+      model: Model::CLAUDE_OPUS_5_6,
       system: 'Always respond in French, regardless of the language the user writes in.',
   );
 
@@ -197,7 +199,7 @@ Claude infers the response language from the conversation, but for production ap
   client = Anthropic::Client.new
 
   message = client.messages.create(
-    model: Anthropic::Model::CLAUDE_OPUS_5_5,
+    model: Anthropic::Model::CLAUDE_OPUS_5_6,
     max_tokens: 1024,
     system: "Always respond in French, regardless of the language the user writes in.",
     messages: [
@@ -213,7 +215,7 @@ Claude infers the response language from the conversation, but for production ap
 
   let question = MessageParam::user("How do I reset my password?");
   let params = MessageCreateParams::builder()
-      .model(Model::ClaudeOpus5_5)
+      .model(Model::ClaudeOpus5_6)
       .max_tokens(1024)
       .messages([question])
       .system("Always respond in French, regardless of the language the user writes in.")

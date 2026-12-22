@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/federation
-fetched_at: 2026-12-19T02:10:55.234426Z
-sha256: b3bd4725f7818b8f38a0a8840d282261f2b792dd568f5ae15da3af293cabd05e
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: 02d3926ecba63ea8330f434bd1640a5dec38e8d90f63c804950a32a7e23084ee
 ---
 
 ---
@@ -153,6 +153,8 @@ matched as the JWT's `iss` claim and is not fetched.
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 
@@ -572,6 +574,8 @@ Archived issuers are excluded unless `include_archived=true`.
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"thinking-display-titles-2026-12-01"`
+
   - `"user-profiles-billing-2026-10-01"`
 
 #### Returns
@@ -890,6 +894,8 @@ Retrieve a federation issuer by its ID (`fdis_...`).
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 
@@ -1212,6 +1218,8 @@ session.
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 
@@ -1623,6 +1631,8 @@ issuer cannot be changed), or recreate them against another issuer.
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"thinking-display-titles-2026-12-01"`
+
   - `"user-profiles-billing-2026-10-01"`
 
 #### Returns
@@ -1959,6 +1969,8 @@ manage rules whose `oauth_scope` is `workspace:developer` or
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 
@@ -2411,6 +2423,8 @@ unless `include_archived=true`.
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"thinking-display-titles-2026-12-01"`
+
   - `"user-profiles-billing-2026-10-01"`
 
 #### Returns
@@ -2729,6 +2743,8 @@ Retrieve a federation rule by its ID (`fdrl_...`).
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 
@@ -3066,6 +3082,8 @@ Console session.
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 
@@ -3486,6 +3504,8 @@ other scopes require a Console session.
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"thinking-display-titles-2026-12-01"`
+
   - `"user-profiles-billing-2026-10-01"`
 
 #### Returns
@@ -3830,6 +3850,8 @@ other scopes require a Console session.
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"thinking-display-titles-2026-12-01"`
+
   - `"user-profiles-billing-2026-10-01"`
 
 #### Body parameters
@@ -4057,6 +4079,8 @@ rules with `applies_to_all_workspaces` or a legacy single
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"thinking-display-titles-2026-12-01"`
+
   - `"user-profiles-billing-2026-10-01"`
 
 #### Returns
@@ -4263,6 +4287,8 @@ Console session.
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 

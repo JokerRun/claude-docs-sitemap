@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/service_accounts/archive
-fetched_at: 2026-12-19T02:10:55.234426Z
-sha256: 361ee499330e382851296ce110e61e26f1dea6b455375217ff82e224d148c865
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: fbe569656315907395e6e8da3f6d1751ac23ac2053bee55a14598195251d1c43
 ---
 
 ---
@@ -150,6 +150,8 @@ those rules first or change their target to another service account.
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 

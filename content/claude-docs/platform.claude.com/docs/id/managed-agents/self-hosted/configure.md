@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/managed-agents/self-hosted/configure
-fetched_at: 2026-12-17T02:12:45.298633Z
-sha256: 3488af310157eec27f4e0922e28bd93f738c595b45c84b74e42b6c3f1157d5e7
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: b4c4d887b547b5bf440c1e2800e43c3cabfbae7843ecc6a9c22ae40cd3132d76
 ---
 
 ---
@@ -27,6 +27,10 @@ Halaman ini menunjukkan cara menambahkan penyedia identitas Anda, apa yang dapat
   </Step>
 
   <Step title="Cantumkan penyedia identitas di file pengaturan">
+    <Warning>
+      Beberapa penyedia, seperti Google dan GitHub Actions, menandatangani token untuk semua pelanggan mereka di bawah satu URL issuer. Dengan penyedia tersebut, pihak luar dapat memperoleh token untuk audience Anda, sehingga entri `roles` dalam contoh pada langkah ini tidak aman. Jika penyedia Anda bekerja dengan cara ini, ikuti [Penyedia yang digunakan bersama oleh organisasi lain](https://platform.claude.com/docs/id/managed-agents/self-hosted/configure#shared-issuer) saat Anda menulis entri.
+    </Warning>
+
     Tambahkan entri di bawah `auth.issuers` di [file pengaturan](https://platform.claude.com/docs/id/managed-agents/self-hosted/configuration-reference#where-settings-go):
 
     ```yaml
@@ -47,7 +51,7 @@ Halaman ini menunjukkan cara menambahkan penyedia identitas Anda, apa yang dapat
     * `audiences` mencantumkan nilai yang dapat dibawa oleh klaim `aud` sebuah token, seperti pengidentifikasi dari langkah pertama.
     * `roles` memetakan sebuah grup ke `admin`, `developer`, atau `user`. Peran tertinggi yang cocok yang berlaku.
 
-    Untuk field lainnya, lihat [Entri issuer](https://platform.claude.com/docs/id/managed-agents/self-hosted/configuration-reference#issuer-entries). Jika penyedia Anda adalah Microsoft Entra ID, lihat juga [Microsoft Entra ID](https://platform.claude.com/docs/id/managed-agents/self-hosted/configure#microsoft-entra-id).
+    Untuk field lainnya, lihat [Entri penerbit](https://platform.claude.com/docs/id/managed-agents/self-hosted/configuration-reference#issuer-entries). Jika penyedia Anda adalah Microsoft Entra ID, lihat juga [Microsoft Entra ID](https://platform.claude.com/docs/id/managed-agents/self-hosted/configure#microsoft-entra-id).
   </Step>
 
   <Step title="Mulai ulang server Anda dan periksa sign-in">
@@ -61,8 +65,8 @@ Halaman ini menunjukkan cara menambahkan penyedia identitas Anda, apa yang dapat
 
 | Respons | Penyebab | Baris log server berisi |
 | ----- | ----- | ----- |
-| `401`, sama seperti untuk kunci API yang salah | Token gagal dalam pemeriksaan. Baris log memuat alasannya. | `oidc token` |
-| `403` | Grup token tidak cocok dengan entri `roles` mana pun | `token holds no role` |
+| `401` | Token gagal dalam pemeriksaan. Baris log memuat alasannya. | `oidc token` |
+| `403` | Grup token tidak cocok dengan entri `roles` mana pun. | `token holds no role` |
 
 ### Microsoft Entra ID
 
@@ -70,6 +74,16 @@ Entra ID berbeda dari penyedia lain dalam dua hal. Kedua pengaturan dimasukkan k
 
 * **Orangnya:** Entra ID memberikan `sub` yang berbeda kepada seseorang di setiap aplikasi klien, sehingga pengaturan default akan mencatat satu orang sebagai beberapa pembuat. Atur `subject_claim: oid`.
 * **Grupnya:** Entra ID menghilangkan klaim `groups` dari token jika orang tersebut menjadi anggota banyak grup. Orang tersebut kemudian tidak cocok dengan entri `roles` mana pun. Untuk mencegah hal ini, minta Entra ID mengeluarkan hanya grup yang ditetapkan ke aplikasi. Atau tetapkan app role kepada orang-orang di Entra ID, dan atur `groups_claim: roles` agar server membaca app role sebagai pengganti grup.
+
+### Penyedia yang digunakan bersama oleh organisasi lain
+
+Jika penyedia Anda memiliki satu `issuer_url` untuk semua pelanggannya, hanya entri `roles` Anda yang mencegah pihak luar masuk. Ikuti aturan berikut dalam entri issuer:
+
+* Atur `groups_claim` ke klaim yang nilainya hanya dimiliki oleh pemanggil Anda sendiri, seperti `repository_owner_id` untuk GitHub Actions. Untuk Google, gunakan `sub`, karena token Google tidak memiliki grup. Jangan mencocokkan berdasarkan `email`, karena akun pribadi dapat memiliki alamat perusahaan.
+* Cantumkan setiap nilai tersebut dalam tanda kutip sebagai `group`, tanpa `*` atau `?`. Hapus semua entri `roles` lainnya.
+* Jangan mengatur `default_role`.
+
+Jika layanan otorisasi Anda sendiri menggantikan peran bawaan, server tidak membaca `roles`, sehingga layanan tersebut harus menolak pihak luar.
 
 ## Apa yang dapat dilakukan setiap peran
 
@@ -157,4 +171,4 @@ Untuk mencantumkan flag lainnya, tambahkan `-h` ke perintah `login`.
 
 ## Mengizinkan orang sign in ke konsol di server Anda
 
-Konsol di server Anda membuat orang melakukan sign-in melalui aplikasi yang Anda daftarkan untuk [login terminal](https://platform.claude.com/docs/id/managed-agents/self-hosted/configure#let-developers-log-in-from-a-terminal). Untuk menyelesaikan penyiapannya, lihat [Menyiapkan sign-in](https://platform.claude.com/docs/id/managed-agents/self-hosted/console#set-up-sign-in).
+Konsol di server Anda membuat orang melakukan sign-in melalui aplikasi yang Anda daftarkan untuk [login terminal](https://platform.claude.com/docs/id/managed-agents/self-hosted/configure#let-developers-log-in-from-a-terminal). Untuk menyelesaikan penyiapannya, lihat [Siapkan proses masuk](https://platform.claude.com/docs/id/managed-agents/self-hosted/console#set-up-sign-in).

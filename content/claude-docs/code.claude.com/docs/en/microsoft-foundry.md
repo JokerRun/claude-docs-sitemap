@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/microsoft-foundry
-fetched_at: 2026-12-11T02:15:53.901275Z
-sha256: 303755fd891c74ef32b69527e5c27211f942c7b5557f8f97ef2b21239d2bec8b
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: e9392694725865c12ad075bf633d1b70ac06f440f6af9521d2a27afae39c8d58
 ---
 
 ---
@@ -137,7 +137,7 @@ Set `ANTHROPIC_FOUNDRY_RESOURCE` to the resource name alone, such as `my-resourc
 >
 > When your resource has no deployment for the default, Claude Code switches to an older model or the request fails. A switch shows a message that starts with `Switched to <fallback> because <model> is not available`. When you create Azure deployments, select a specific model version rather than "auto-update to latest."
 
-Without `ANTHROPIC_DEFAULT_OPUS_MODEL`, the `opus` alias on Microsoft Foundry resolves to Opus 5.5. Before v2.1.332 it resolves to Opus 4.6.
+For each alias's default version on Microsoft Foundry, see [Model aliases](https://code.claude.com/docs/en/model-config.md#model-aliases).
 
 For each model you [deployed](#1-provision-microsoft-foundry-resource), set the matching variable, such as `ANTHROPIC_DEFAULT_OPUS_MODEL` for an Opus model, to the deployment name.
 
@@ -212,6 +212,10 @@ If you receive an error "Failed to get token from azureADTokenProvider: ChainedT
 If requests fail with repeated connection errors on the first prompt:
 
 * Check that `ANTHROPIC_FOUNDRY_RESOURCE` is set to your actual resource name rather than a placeholder. Claude Code builds the endpoint URL from this value, so an incorrect name points at a host that doesn't exist.
+
+If the API rejects requests with `The requested model is not available from any serving location permitted for this request`:
+
+* Switch to a deployment of an earlier model version [where you set the model](https://code.claude.com/docs/en/model-config.md#setting-your-model) or [pinned it](#4-pin-model-versions).
 
 ## Additional resources
 

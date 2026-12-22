@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/get-started
-fetched_at: 2026-12-19T02:10:55.234426Z
-sha256: 3389ff90353833272cab3884f9848a84e22caac9ff17ac38f9dbf7a5282fd970
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: f7d71e3c2829a9be36e1821cb5f3c0fd52a4854e22fc56869b9a3550132c04ab
 ---
 
 ---
@@ -109,7 +109,7 @@ Di akhir panduan mulai cepat ini, Anda sudah mengirimkan pertanyaan kepada Claud
           -H "Authorization: Bearer $(ant auth print-credentials --access-token)" \
           -H "anthropic-version: 2026-10-21" \
           -d '{
-            "model": "claude-opus-5-5",
+            "model": "claude-opus-5-6",
             "max_tokens": 1000,
             "messages": [
               {
@@ -130,7 +130,7 @@ Di akhir panduan mulai cepat ini, Anda sudah mengirimkan pertanyaan kepada Claud
           -H "x-api-key: $ANTHROPIC_API_KEY" \
           -H "anthropic-version: 2026-10-21" \
           -d '{
-            "model": "claude-opus-5-5",
+            "model": "claude-opus-5-6",
             "max_tokens": 1000,
             "messages": [
               {
@@ -145,7 +145,7 @@ Di akhir panduan mulai cepat ini, Anda sudah mengirimkan pertanyaan kepada Claud
 
         ```json Output
         {
-          "model": "claude-opus-5-5",
+          "model": "claude-opus-5-6",
           "id": "msg_013mHbppMPd2PrVJzGMZPt2D",
           "type": "message",
           "role": "assistant",
@@ -209,7 +209,7 @@ Di akhir panduan mulai cepat ini, Anda sudah mengirimkan pertanyaan kepada Claud
 
         ```bash CLI
         ant messages create \
-          --model claude-opus-5-5 \
+          --model claude-opus-5-6 \
           --max-tokens 1000 \
           --message '{
             role: user,
@@ -221,7 +221,7 @@ Di akhir panduan mulai cepat ini, Anda sudah mengirimkan pertanyaan kepada Claud
 
         ```json Output
         {
-          "model": "claude-opus-5-5",
+          "model": "claude-opus-5-6",
           "id": "msg_01N1ycuCkM5Mzd7WhTU4fwST",
           "type": "message",
           "role": "assistant",
@@ -260,7 +260,7 @@ Di akhir panduan mulai cepat ini, Anda sudah mengirimkan pertanyaan kepada Claud
         client = anthropic.Anthropic()
 
         message = client.messages.create(
-            model="claude-opus-5-5",
+            model="claude-opus-5-6",
             max_tokens=1000,
             messages=[
                 {
@@ -312,7 +312,7 @@ Di akhir panduan mulai cepat ini, Anda sudah mengirimkan pertanyaan kepada Claud
         const client = new Anthropic();
 
         const message = await client.messages.create({
-          model: "claude-opus-5-5",
+          model: "claude-opus-5-6",
           max_tokens: 1000,
           messages: [
             {
@@ -369,7 +369,7 @@ Di akhir panduan mulai cepat ini, Anda sudah mengirimkan pertanyaan kepada Claud
 
         var message = await client.Messages.Create(new MessageCreateParams
         {
-            Model = Model.ClaudeOpus5_5,
+            Model = Model.ClaudeOpus5_6,
             MaxTokens = 1000,
             Messages =
             [
@@ -436,7 +436,7 @@ Di akhir panduan mulai cepat ini, Anda sudah mengirimkan pertanyaan kepada Claud
         	client := anthropic.NewClient()
 
         	message, err := client.Messages.New(context.Background(), anthropic.MessageNewParams{
-        		Model:     anthropic.ModelClaudeOpus5_5,
+        		Model:     anthropic.ModelClaudeOpus5_6,
         		MaxTokens: 1000,
         		Messages: []anthropic.MessageParam{
         			anthropic.NewUserMessage(anthropic.NewTextBlock("What should I search for to find the latest developments in renewable energy?")),
@@ -502,7 +502,7 @@ Di akhir panduan mulai cepat ini, Anda sudah mengirimkan pertanyaan kepada Claud
             }
 
             dependencies {
-                implementation("com.anthropic:anthropic-java:3.25.0")
+                implementation("com.anthropic:anthropic-java:3.26.0")
             }
 
             application {
@@ -528,7 +528,7 @@ Di akhir panduan mulai cepat ini, Anda sudah mengirimkan pertanyaan kepada Claud
                 <dependency>
                   <groupId>com.anthropic</groupId>
                   <artifactId>anthropic-java</artifactId>
-                  <version>3.25.0</version>
+                  <version>3.26.0</version>
                 </dependency>
               </dependencies>
             </project>
@@ -550,7 +550,7 @@ Di akhir panduan mulai cepat ini, Anda sudah mengirimkan pertanyaan kepada Claud
             var client = AnthropicOkHttpClient.fromEnv();
 
             var params = MessageCreateParams.builder()
-                .model(Model.CLAUDE_OPUS_5_5)
+                .model(Model.CLAUDE_OPUS_5_6)
                 .maxTokens(1000)
                 .addUserMessage(
                     "What should I search for to find the latest developments in renewable energy?"
@@ -614,7 +614,7 @@ Di akhir panduan mulai cepat ini, Anda sudah mengirimkan pertanyaan kepada Claud
         $client = new Client();
 
         $message = $client->messages->create(
-            model: Model::CLAUDE_OPUS_5_5,
+            model: Model::CLAUDE_OPUS_5_6,
             maxTokens: 1000,
             messages: [
                 [
@@ -667,7 +667,7 @@ Di akhir panduan mulai cepat ini, Anda sudah mengirimkan pertanyaan kepada Claud
         client = Anthropic::Client.new
 
         message = client.messages.create(
-          model: Anthropic::Model::CLAUDE_OPUS_5_5,
+          model: Anthropic::Model::CLAUDE_OPUS_5_6,
           max_tokens: 1000,
           messages: [
             {
@@ -726,7 +726,7 @@ Di akhir panduan mulai cepat ini, Anda sudah mengirimkan pertanyaan kepada Claud
                 "What should I search for to find the latest developments in renewable energy?",
             );
             let params = MessageCreateParams::builder()
-                .model(Model::ClaudeOpus5_5)
+                .model(Model::ClaudeOpus5_6)
                 .max_tokens(1000)
                 .messages([question])
                 .build();

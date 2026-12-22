@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/bedrock/sessions/events/stream
-fetched_at: 2026-12-19T02:10:55.234426Z
-sha256: cf735d3a03173e0030345fab34f556960c3c114bcf2963cf9af838553d60e9c4
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: 857d75410e0999c6ace7e4e0a0df9faa251988985ab408556c3c455d2f3ec654
 ---
 
 ---
@@ -153,6 +153,8 @@ Streams the session's events. The result of a built-in tool call can be a `user.
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 
@@ -1883,6 +1885,14 @@ Streams the session's events. The result of a built-in tool call can be a `user.
           The model that will power your agent.
 
           See [models](https://docs.anthropic.com/en/docs/models-overview) for additional details and options.
+
+          - `"claude-opus-5-6"`
+
+            Powerful intelligence for coding, knowledge work, and long-running agents
+
+          - `"claude-sonnet-5-6"`
+
+            Efficient model for coding and agents
 
           - `"claude-fable-5-2"`
 

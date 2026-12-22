@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/managed-agents/agent-setup
-fetched_at: 2026-12-20T02:11:22.297106Z
-sha256: 4860cd0db38e2c8b4b8d5c2f0f212da1028b2f5add62a783450f4e9bf2d94563
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: 93a67ea9249bc3a28a7b651f034fdebdb7c80072c12dc3ff624d7c32166dd478
 ---
 
 ---
@@ -26,8 +26,10 @@ featureMetadata:
     - claude-fable-5
     - claude-mythos-5
     - claude-mythos-preview
+    - claude-opus-5-6
     - claude-opus-5-5
     - claude-opus-5
+    - claude-sonnet-5-6
     - claude-sonnet-5-5
     - claude-sonnet-5
     - claude-haiku-5-5
@@ -55,7 +57,7 @@ Di Amazon Bedrock, sebagian dari apa yang dijelaskan di halaman ini bekerja seca
 | Bidang | Deskripsi |
 | ----- | ----- |
 | `name` (csharp, go: `Name`) | Wajib. Nama agen yang mudah dibaca manusia. |
-| `model` (csharp, go: `Model`) | Wajib. Model Claude yang menjalankan agen (lihat [Ikhtisar model](https://platform.claude.com/docs/id/models/overview)). Menerima string ID model (misalnya, `"claude-opus-5-5"`) atau objek (misalnya, `{"id": "claude-opus-5-5", "speed": "standard", "effort": "high", "inference_geo": "global"}`). |
+| `model` (csharp, go: `Model`) | Wajib. Model Claude yang menjalankan agen (lihat [Ikhtisar model](https://platform.claude.com/docs/id/models/overview)). Menerima string ID model (misalnya, `"claude-opus-5-6"`) atau objek (misalnya, `{"id": "claude-opus-5-6", "speed": "standard", "effort": "high", "inference_geo": "global"}`). |
 | `system` (csharp, go: `System`; ruby: `system_`) | [“System prompt” (prompt sistem)](https://platform.claude.com/docs/id/build-with-claude/prompt-engineering/claude-prompting-best-practices#give-claude-a-role) yang mendefinisikan perilaku dan persona agen. Prompt sistem berbeda dari [pesan pengguna](https://platform.claude.com/docs/id/managed-agents/reference#event-types), yang seharusnya menjelaskan pekerjaan yang harus dilakukan. |
 | `tools` (csharp, go: `Tools`) | Alat yang tersedia untuk agen. Menggabungkan [alat agen bawaan](https://platform.claude.com/docs/id/managed-agents/tools), [alat MCP](https://platform.claude.com/docs/id/managed-agents/mcp-connector), dan [alat kustom](https://platform.claude.com/docs/id/managed-agents/tools#custom-tools). |
 | `mcp_servers` (java, php: `mcpServers`; csharp: `McpServers`; go: `MCPServers`) | [Server MCP](https://platform.claude.com/docs/id/managed-agents/mcp-connector) yang menyediakan kemampuan pihak ketiga yang terstandar. |
@@ -81,7 +83,7 @@ Contoh-contoh ini menggunakan curl, CLI `ant`, atau SDK. Jika Anda belum menyiap
     -H "content-type: application/json" \
     -d '{
       "name": "Coding Assistant",
-      "model": "claude-opus-5-5",
+      "model": "claude-opus-5-6",
       "system": "You are a helpful coding agent.",
       "tools": [{"type": "agent_toolset_20260401"}]
     }'
@@ -96,7 +98,7 @@ Contoh-contoh ini menggunakan curl, CLI `ant`, atau SDK. Jika Anda belum menyiap
       ```markdown
       ---
       name: Coding Assistant
-      model: claude-opus-5-5
+      model: claude-opus-5-6
       tools:
         - type: agent_toolset_20260401
       ---
@@ -111,7 +113,7 @@ Contoh-contoh ini menggunakan curl, CLI `ant`, atau SDK. Jika Anda belum menyiap
   ```python Python
   agent = client.beta.agents.create(
       name="Coding Assistant",
-      model="claude-opus-5-5",
+      model="claude-opus-5-6",
       system="You are a helpful coding agent.",
       tools=[
           {"type": "agent_toolset_20260401"},
@@ -122,7 +124,7 @@ Contoh-contoh ini menggunakan curl, CLI `ant`, atau SDK. Jika Anda belum menyiap
   ```typescript TypeScript
   const agent = await client.beta.agents.create({
     name: "Coding Assistant",
-    model: "claude-opus-5-5",
+    model: "claude-opus-5-6",
     system: "You are a helpful coding agent.",
     tools: [{ type: "agent_toolset_20260401" }]
   });
@@ -132,7 +134,7 @@ Contoh-contoh ini menggunakan curl, CLI `ant`, atau SDK. Jika Anda belum menyiap
   var agent = await client.Beta.Agents.Create(new()
   {
       Name = "Coding Assistant",
-      Model = BetaManagedAgentsModel.ClaudeOpus5_5,
+      Model = BetaManagedAgentsModel.ClaudeOpus5_6,
       System = "You are a helpful coding agent.",
       Tools = [new BetaManagedAgentsAgentToolset20260401Params()],
   });
@@ -142,7 +144,7 @@ Contoh-contoh ini menggunakan curl, CLI `ant`, atau SDK. Jika Anda belum menyiap
   agent, err := client.Beta.Agents.New(ctx, anthropic.BetaAgentNewParams{
   	Name: "Coding Assistant",
   	Model: anthropic.BetaManagedAgentsModelConfigParams{
-  		ID: anthropic.BetaManagedAgentsModelClaudeOpus5_5,
+  		ID: anthropic.BetaManagedAgentsModelClaudeOpus5_6,
   	},
   	System: anthropic.String("You are a helpful coding agent."),
   	Tools: []anthropic.BetaAgentNewParamsToolUnion{{
@@ -158,7 +160,7 @@ Contoh-contoh ini menggunakan curl, CLI `ant`, atau SDK. Jika Anda belum menyiap
   var agent = client.beta().agents().create(
       AgentCreateParams.builder()
           .name("Coding Assistant")
-          .model(BetaManagedAgentsModel.CLAUDE_OPUS_5_5)
+          .model(BetaManagedAgentsModel.CLAUDE_OPUS_5_6)
           .system("You are a helpful coding agent.")
           .addTool(BetaManagedAgentsAgentToolset20260401Params.builder().build())
           .build()
@@ -168,7 +170,7 @@ Contoh-contoh ini menggunakan curl, CLI `ant`, atau SDK. Jika Anda belum menyiap
   ```php PHP
   $agent = $client->beta->agents->create(
       name: 'Coding Assistant',
-      model: 'claude-opus-5-5',
+      model: 'claude-opus-5-6',
       system: 'You are a helpful coding agent.',
       tools: [
           BetaManagedAgentsAgentToolset20260401Params::with(),
@@ -179,7 +181,7 @@ Contoh-contoh ini menggunakan curl, CLI `ant`, atau SDK. Jika Anda belum menyiap
   ```ruby Ruby
   agent = client.beta.agents.create(
     name: "Coding Assistant",
-    model: Anthropic::Beta::BetaManagedAgentsModel::CLAUDE_OPUS_5_5,
+    model: Anthropic::Beta::BetaManagedAgentsModel::CLAUDE_OPUS_5_6,
     system_: "You are a helpful coding agent.",
     tools: [{type: "agent_toolset_20260401"}]
   )
@@ -188,7 +190,7 @@ Contoh-contoh ini menggunakan curl, CLI `ant`, atau SDK. Jika Anda belum menyiap
   ```rust Rust
   let params = AgentCreateParams::builder()
       .name("Coding Assistant")
-      .model(BetaManagedAgentsModel::ClaudeOpus5_5)
+      .model(BetaManagedAgentsModel::ClaudeOpus5_6)
       .system("You are a helpful coding agent.")
       .add_tool(BetaManagedAgentsAgentToolParams::agent_toolset_20260401())
       .build();
@@ -198,7 +200,7 @@ Contoh-contoh ini menggunakan curl, CLI `ant`, atau SDK. Jika Anda belum menyiap
   ```hcl Terraform
   resource "anthropic_beta_agent" "coding_assistant" {
     name   = "Coding Assistant"
-    model  = { id = "claude-opus-5-5" }
+    model  = { id = "claude-opus-5-6" }
     system = "You are a helpful coding agent."
     tools = [
       { agent_toolset_20260401 = {} },
@@ -215,7 +217,7 @@ Respons menggemakan konfigurasi Anda dan mengisi nilai default untuk bidang `mod
   "type": "agent",
   "name": "Coding Assistant",
   "model": {
-    "id": "claude-opus-5-5",
+    "id": "claude-opus-5-6",
     "effort": { "type": "medium" },
     "speed": "standard"
   },
@@ -244,7 +246,7 @@ Respons menggemakan konfigurasi Anda dan mengisi nilai default untuk bidang `mod
 
 ### Atur effort dan kecepatan
 
-Untuk mengatur [tingkat effort](https://platform.claude.com/docs/id/build-with-claude/effort#effort-levels), berikan `model` (csharp, go: `Model`) sebagai objek, seperti `{"id": "claude-opus-5-5", "effort": "high"}`. Bidang `effort` (csharp, go: `Effort`) menerima string tingkat (`low`, `medium`, `high`, `xhigh`, atau `max`) atau objek seperti `{"type": "high"}`.
+Untuk mengatur [tingkat effort](https://platform.claude.com/docs/id/build-with-claude/effort#effort-levels), berikan `model` (csharp, go: `Model`) sebagai objek, seperti `{"id": "claude-opus-5-6", "effort": "high"}`. Bidang `effort` (csharp, go: `Effort`) menerima string tingkat (`low`, `medium`, `high`, `xhigh`, atau `max`) atau objek seperti `{"type": "high"}`.
 
 Untuk menggunakan [mode cepat](https://platform.claude.com/docs/id/build-with-claude/fast-mode), pilih [model yang mendukungnya](https://platform.claude.com/docs/id/build-with-claude/fast-mode#feature-availability) di Claude Managed Agents. Kemudian, atur `speed` (csharp, go: `Speed`) di dalam objek model, seperti pada `{"id": "claude-opus-5-5", "speed": "fast"}`.
 
@@ -263,7 +265,7 @@ Contoh berikut menyematkan agen ke inferensi AS. Respons membawa nilai `inferenc
     -H "content-type: application/json" \
     -d '{
       "name": "Geo-pinned assistant",
-      "model": {"id": "claude-opus-5-5", "inference_geo": "us"},
+      "model": {"id": "claude-opus-5-6", "inference_geo": "us"},
       "system": "You are a helpful assistant."
     }'
   ```
@@ -278,7 +280,7 @@ Contoh berikut menyematkan agen ke inferensi AS. Respons membawa nilai `inferenc
       ---
       name: Geo-pinned assistant
       model:
-        id: claude-opus-5-5
+        id: claude-opus-5-6
         inference_geo: us
       ---
 
@@ -291,7 +293,7 @@ Contoh berikut menyematkan agen ke inferensi AS. Respons membawa nilai `inferenc
   agent = client.beta.agents.create(
       name="Geo-pinned assistant",
       model={
-          "id": "claude-opus-5-5",
+          "id": "claude-opus-5-6",
           "inference_geo": "us",
       },
       system="You are a helpful assistant.",
@@ -303,7 +305,7 @@ Contoh berikut menyematkan agen ke inferensi AS. Respons membawa nilai `inferenc
   ```typescript TypeScript
   const agent = await client.beta.agents.create({
     name: "Geo-pinned assistant",
-    model: { id: "claude-opus-5-5", inference_geo: "us" },
+    model: { id: "claude-opus-5-6", inference_geo: "us" },
     system: "You are a helpful assistant."
   });
 
@@ -316,7 +318,7 @@ Contoh berikut menyematkan agen ke inferensi AS. Respons membawa nilai `inferenc
       Name = "Geo-pinned assistant",
       Model = new BetaManagedAgentsModelConfigParams
       {
-          ID = BetaManagedAgentsModel.ClaudeOpus5_5,
+          ID = BetaManagedAgentsModel.ClaudeOpus5_6,
           InferenceGeo = "us",
       },
       System = "You are a helpful assistant.",
@@ -329,7 +331,7 @@ Contoh berikut menyematkan agen ke inferensi AS. Respons membawa nilai `inferenc
   agent, err := client.Beta.Agents.New(ctx, anthropic.BetaAgentNewParams{
   	Name: "Geo-pinned assistant",
   	Model: anthropic.BetaManagedAgentsModelConfigParams{
-  		ID:           anthropic.BetaManagedAgentsModelClaudeOpus5_5,
+  		ID:           anthropic.BetaManagedAgentsModelClaudeOpus5_6,
   		InferenceGeo: anthropic.String("us"),
   	},
   	System: anthropic.String("You are a helpful assistant."),
@@ -347,7 +349,7 @@ Contoh berikut menyematkan agen ke inferensi AS. Respons membawa nilai `inferenc
           .name("Geo-pinned assistant")
           .model(
               BetaManagedAgentsModelConfigParams.builder()
-                  .id(BetaManagedAgentsModel.CLAUDE_OPUS_5_5)
+                  .id(BetaManagedAgentsModel.CLAUDE_OPUS_5_6)
                   .inferenceGeo("us")
                   .build()
           )
@@ -362,7 +364,7 @@ Contoh berikut menyematkan agen ke inferensi AS. Respons membawa nilai `inferenc
   $agent = $client->beta->agents->create(
       name: 'Geo-pinned assistant',
       model: BetaManagedAgentsModelConfigParams::with(
-          id: 'claude-opus-5-5',
+          id: 'claude-opus-5-6',
           inferenceGeo: 'us',
       ),
       system: 'You are a helpful assistant.',
@@ -374,7 +376,7 @@ Contoh berikut menyematkan agen ke inferensi AS. Respons membawa nilai `inferenc
   ```ruby Ruby
   agent = client.beta.agents.create(
     name: "Geo-pinned assistant",
-    model: {id: "claude-opus-5-5", inference_geo: "us"},
+    model: {id: "claude-opus-5-6", inference_geo: "us"},
     system_: "You are a helpful assistant."
   )
 
@@ -382,7 +384,7 @@ Contoh berikut menyematkan agen ke inferensi AS. Respons membawa nilai `inferenc
   ```
 
   ```rust Rust
-  let model = BetaManagedAgentsModelConfigParams::new(BetaManagedAgentsModel::ClaudeOpus5_5)
+  let model = BetaManagedAgentsModelConfigParams::new(BetaManagedAgentsModel::ClaudeOpus5_6)
       .inference_geo("us");
   let params = AgentCreateParams::builder()
       .name("Geo-pinned assistant")
@@ -400,7 +402,7 @@ Contoh berikut menyematkan agen ke inferensi AS. Respons membawa nilai `inferenc
   resource "anthropic_beta_agent" "geo_pinned_assistant" {
     name = "Geo-pinned assistant"
     model = {
-      id            = "claude-opus-5-5"
+      id            = "claude-opus-5-6"
       inference_geo = "us"
     }
     system = "You are a helpful assistant."
@@ -448,7 +450,7 @@ Untuk memindahkan agen dari model yang akan dipensiunkan, lihat [Ketika model di
       ```markdown
       ---
       name: Coding Assistant
-      model: claude-opus-5-5
+      model: claude-opus-5-6
       tools:
         - type: agent_toolset_20260401
       ---
@@ -545,7 +547,7 @@ Untuk memindahkan agen dari model yang akan dipensiunkan, lihat [Ketika model di
   ```hcl Terraform
   resource "anthropic_beta_agent" "coding_assistant" {
     name   = "Coding Assistant"
-    model  = { id = "claude-opus-5-5" }
+    model  = { id = "claude-opus-5-6" }
     system = "You are a helpful coding agent. Always write tests."
     tools = [
       { agent_toolset_20260401 = {} },
@@ -696,7 +698,7 @@ Pembaruan berikut menghapus deskripsi, menghapus kunci `team` dari `metadata` (c
       ```markdown
       ---
       name: Code Reviewer
-      model: claude-opus-5-5
+      model: claude-opus-5-6
       tools:
         - type: agent_toolset_20260401
       metadata:

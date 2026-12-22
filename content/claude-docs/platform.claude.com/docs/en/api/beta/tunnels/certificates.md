@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/tunnels/certificates
-fetched_at: 2026-12-19T02:10:55.234426Z
-sha256: e90fd84900609461e1e8d7bc0ca7d2915013a398f59ce21bdb64a46196721276
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: c1f6c9d58a33eab9c8e7bec10d1eca8e1ee913eaa7a3b58a913218fe536e81f3
 ---
 
 ---
@@ -147,6 +147,8 @@ Registers a public CA certificate on a tunnel. Anthropic verifies the gateway's 
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 
@@ -369,6 +371,8 @@ Fetches a tunnel certificate by ID.
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"thinking-display-titles-2026-12-01"`
+
   - `"user-profiles-billing-2026-10-01"`
 
 - `"anthropic-workspace-id": optional string`
@@ -590,6 +594,8 @@ Lists the certificates registered on a tunnel. Archived certificates are exclude
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"thinking-display-titles-2026-12-01"`
+
   - `"user-profiles-billing-2026-10-01"`
 
 - `"anthropic-workspace-id": optional string`
@@ -807,6 +813,8 @@ Archives a tunnel certificate, removing it from the set Anthropic trusts for the
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 

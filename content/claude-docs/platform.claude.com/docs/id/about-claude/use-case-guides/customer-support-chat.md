@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/about-claude/use-case-guides/customer-support-chat
-fetched_at: 2026-12-19T02:10:55.234426Z
-sha256: e87df6b172a9d494862b4e579aa87c3c0ce0de05938810600afa9721fc422c9c
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: fb1c5421b71fa70a1f182d6d8110cd83f59e4c937bad268e9060862951c8b337
 ---
 
 ---
@@ -188,7 +188,7 @@ Berikut adalah kriteria dan tolok ukur yang dapat digunakan untuk mengevaluasi d
 
 ### Pilih model Claude yang tepat
 
-Pilihan model bergantung pada kompromi antara biaya, akurasi, dan waktu respons. Untuk keseimbangan ketiganya, mulailah dengan Claude Opus 5.5. Model ini cocok bahkan untuk skenario dukungan paling kompleks, yang memerlukan penalaran mendalam di sepanjang percakapan panjang dengan banyak langkah.
+Pilihan model bergantung pada kompromi antara biaya, akurasi, dan waktu respons. Untuk keseimbangan ketiganya, mulailah dengan Claude Opus 5.6. Model ini cocok bahkan untuk skenario dukungan paling kompleks, yang memerlukan penalaran mendalam di sepanjang percakapan panjang dengan banyak langkah.
 
 Untuk balasan yang lebih cepat, turunkan tingkat [effort](https://platform.claude.com/docs/id/build-with-claude/effort). Jika “retrieval-augmented generation” (generasi yang diperkaya pengambilan), atau RAG, penggunaan alat, atau prompt yang panjang masih membuat balasan terlalu lambat, cobalah Claude Haiku 5.5. Model tersebut paling cepat pada effort `low`, yang cocok untuk chat dan tugas alat yang singkat.
 
@@ -387,7 +387,7 @@ Tambahkan nama model, definisi alat, dan implementasi stub ke `config.py`:
 ```python
 import time
 
-MODEL = "claude-opus-5-5"
+MODEL = "claude-opus-5-6"
 
 TOOLS = [
     {

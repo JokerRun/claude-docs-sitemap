@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/authentication
-fetched_at: 2026-12-19T02:10:55.234426Z
-sha256: a026e8e916ecb14b9c4b1801ae960bdb95722a42c1a414520cbca6ca5d981250
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: a12cab2388014b30d6955390654de2ef26bc17be61030035e2a91ab63d5f1cf5
 ---
 
 ---
@@ -20,25 +20,25 @@ Untuk mengelola organisasi, seperti mengundang anggota atau membaca penggunaan, 
 Pilih berdasarkan tempat kode Anda berjalan:
 
 <CardGroup cols={2}>
-  <Card title="Masuk melalui CLI" image="https://platform.claude.com/docs/images/authentication/cli-sign-in.svg" imageHeight={32} href="https://platform.claude.com/docs/id/manage-claude/authentication#sign-in-with-the-cli">
+  <Card title="Masuk melalui CLI" icon="terminal" href="https://platform.claude.com/docs/id/manage-claude/authentication#sign-in-with-the-cli">
     Di komputer Anda sendiri, saat Anda bekerja
 
     Dibatasi cakupannya ke satu workspace, sebagai Anda
   </Card>
 
-  <Card title="Workload Identity Federation" image="https://platform.claude.com/docs/images/authentication/workload-identity-federation.svg" imageHeight={32} href="https://platform.claude.com/docs/id/manage-claude/workload-identity-federation">
+  <Card title="Workload Identity Federation" icon="cloud" href="https://platform.claude.com/docs/id/manage-claude/workload-identity-federation">
     Di CI atau di server atau klaster yang memiliki penyedia identitas
 
     Dibatasi cakupannya ke satu workspace, sebagai akun layanan
   </Card>
 
-  <Card title="App Attest" image="https://platform.claude.com/docs/images/authentication/app-attest.svg" imageHeight={32} href="https://platform.claude.com/docs/id/manage-claude/app-attest">
+  <Card title="App Attest" icon="verified" href="https://platform.claude.com/docs/id/manage-claude/app-attest">
     Di aplikasi iOS atau macOS
 
     Menjangkau Messages dan penghitungan token di satu workspace
   </Card>
 
-  <Card title="Kunci API pengembang" image="https://platform.claude.com/docs/images/authentication/developer-api-key.svg" imageHeight={32} href="https://platform.claude.com/docs/id/manage-claude/api-keys">
+  <Card title="Kunci API pengembang" icon="key" href="https://platform.claude.com/docs/id/manage-claude/api-keys">
     Di server tanpa penyedia identitas atau di alat yang meminta kunci
 
     Menjangkau satu workspace atau beberapa

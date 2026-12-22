@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/manage-claude/compliance-sessions
-fetched_at: 2026-12-19T02:10:55.234426Z
-sha256: a87b9707f244971033b0d0743fd059b041961c8134d4f16da7d4d07936a34db2
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: b9a38e8f373b43c598cb60f84d6351c193b77e25cc3c25f745c63e579a1d2c56
 ---
 
 ---
@@ -266,7 +266,7 @@ curl --fail-with-body -sS \
       "type": "compliance_local_session_message",
       "id": "clsm_01J4KpLmNoPqRsTuVwXyZaBd",
       "role": "assistant",
-      "model": "claude-opus-5-5",
+      "model": "claude-opus-5-6",
       "created_at": "2026-07-09T14:02:11Z",
       "provenance": null,
       "content": [
@@ -311,7 +311,7 @@ curl --fail-with-body -sS \
       "type": "compliance_local_session_message",
       "id": "clsm_01J4KpLmNoPqRsTuVwXyZaBf",
       "role": "assistant",
-      "model": "claude-opus-5-5",
+      "model": "claude-opus-5-6",
       "created_at": "2026-07-09T14:02:38Z",
       "provenance": null,
       "content": [
@@ -661,7 +661,14 @@ When a user deletes a project in the [new projects experience](https://platform.
 
 Deleting such a project through the Compliance API also deletes its remote sessions. See [Delete a project or file in the new projects experience](https://platform.claude.com/docs/en/manage-claude/compliance-content-data#delete-a-project-or-file-in-the-new-projects-experience).
 
-Claude Tag session transcripts also have no default retention period. They are deleted when [the channel is removed from Claude Tag](https://platform.claude.com/docs/en/manage-claude/claude-tag-api#remove-a-channel), when the channel is deleted in Slack, when the Slack workspace or Enterprise Grid is disconnected, and when the Slack app is uninstalled from a workspace. Removing the organization-wide installation from an Enterprise Grid does not delete them. Export any Claude Tag transcript you must keep before you remove a channel or disconnect a workspace.
+Claude Tag session transcripts also have no default retention period. They are deleted in these cases:
+
+* The channel is removed from Claude Tag, apart from [what a channel removal leaves](https://platform.claude.com/docs/en/manage-claude/claude-tag-api/remove-a-channel#after-removal).
+* The channel is deleted in Slack.
+* The Slack workspace or Enterprise Grid is disconnected.
+* The Slack app is uninstalled from a workspace.
+
+Removing the organization-wide installation from an Enterprise Grid does not delete them. Export any Claude Tag transcript you must keep before you remove a channel or disconnect a workspace.
 
 The remote session endpoints do not return a session after it is deleted, and its transcript is not recoverable through the Compliance API. To learn how session retention sits alongside Anthropic’s other retention arrangements, see [API and data retention](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention).
 

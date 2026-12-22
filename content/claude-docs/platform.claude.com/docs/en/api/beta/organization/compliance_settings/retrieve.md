@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/compliance_settings/retrieve
-fetched_at: 2026-12-19T02:10:55.234426Z
-sha256: 51465b151f907b39a1b47fc34fcbe6cf36c40a4edb357f2947b4aa365cee0fa4
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: b0fcc5bdfab75b9589fcff094deff2a2d0c7b8caef390c80d7974ef720288c0e
 ---
 
 ---
@@ -142,6 +142,8 @@ organization reads the state inherited from the parent's configuration.
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 

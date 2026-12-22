@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/corporate-launcher
-fetched_at: 2026-12-11T02:15:53.901275Z
-sha256: 7edf6a92eb918f99a95f4d6dc294be39b67da491a6dd1fdcadefdd2b8f97ba0e
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: ce7d7afff284a38e58b09cd20d146b5182d96bfe70ff6132fb6c9198bd25e791
 ---
 
 ---
@@ -54,6 +54,8 @@ The following processes don't start through the launcher:
 * A session opened from a `claude-cli://` deep link, which starts in a new terminal without your launcher. To prevent deep links from opening sessions for a new user, set [`disableDeepLinkRegistration`](https://code.claude.com/docs/en/settings-reference#disabledeeplinkregistration) to `"disable"` before that user first runs Claude Code. For a user who already has a [registered handler](https://code.claude.com/docs/en/deep-links.md#registration-and-supported-platforms), deep links keep opening sessions, because the setting doesn't remove the handler.
 * The relaunch that `--worktree` combined with `--tmux` performs: the terminal multiplexer starts that pane, not Claude Code's binary.
 * The native-messaging host that [Claude in Chrome](https://code.claude.com/docs/en/chrome.md) registers: the browser starts it, not Claude Code's binary.
+
+The VS Code extension's chat panel also starts outside the launcher. To include it, set [`claudeProcessWrapper`](https://code.claude.com/docs/en/vs-code-settings#startup-settings) in VS Code's user or remote settings to the launcher's path, or to a script that adds the launcher's arguments. The setting also [changes other behavior](https://code.claude.com/docs/en/vs-code-settings.md#run-your-own-claude-code-binary), such as the starting permission mode.
 
 ### Helper process names in process monitors
 

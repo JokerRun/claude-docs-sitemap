@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/bedrock/sessions/events/list
-fetched_at: 2026-12-19T02:10:55.234426Z
-sha256: 2167f789ee3be96c5aa50a44745809b15d7db2c76bf017b08134055282afa185
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: c578330ac1593f3bf756cf2052780350a397ea557ed4628d33a7f75d11b20cbd
 ---
 
 ---
@@ -263,6 +263,8 @@ Lists the session's events. The result of a built-in tool call can be a `user.to
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 
@@ -1993,6 +1995,14 @@ Lists the session's events. The result of a built-in tool call can be a `user.to
           The model that will power your agent.
 
           See [models](https://docs.anthropic.com/en/docs/models-overview) for additional details and options.
+
+          - `"claude-opus-5-6"`
+
+            Powerful intelligence for coding, knowledge work, and long-running agents
+
+          - `"claude-sonnet-5-6"`
+
+            Efficient model for coding and agents
 
           - `"claude-fable-5-2"`
 

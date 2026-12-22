@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/platforms-amazon-bedrock
-fetched_at: 2026-12-18T02:11:50.851957Z
-sha256: 8c62ecd0baed480cc552f551cd74168fe9c68abd34a16b998769b5ec364989d5
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: 644bfd04c34828ad58b81648be149dfad658b64a19c1cd0a1161bc8188e9d558
 ---
 
 ---
@@ -1107,7 +1107,7 @@ Beberapa pelanggan akhir memerlukan perubahan pada profil pengguna mereka:
 
 Pelanggan akhir tanpa EFS tidak memerlukan proyek. [Buat profil pengguna mereka](https://platform.claude.com/docs/id/manage-claude/user-profiles/attribute-requests#send-the-create-request) tanpa pernyataan, dan kirimkan hanya [ID profil pengguna](https://platform.claude.com/docs/id/manage-claude/user-profiles/platforms#amazon-bedrock-models) mereka. Jika permintaan mereka dipertahankan, Amazon menyimpan dan meninjaunya.
 
-Untuk menyediakan model Claude Fable kepada mereka, atur mode retensi akun Anda di setiap Region yang Anda gunakan:
+Untuk menyediakan model Claude Fable atau Claude Opus 5.6 kepada mereka, atur mode retensi akun Anda di setiap Region yang Anda gunakan:
 
 ```bash
 aws bedrock put-account-data-retention --mode aws_review --region us-east-1

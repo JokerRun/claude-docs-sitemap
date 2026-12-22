@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/agents-and-tools/agent-skills/overview
-fetched_at: 2026-12-20T02:11:22.297106Z
-sha256: b45036cda69500bf76f6dd19861f4e7b82a23aa8d7a73be30cdf2b7153e38559
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: ad56293d3c24d597dc83869bc27c7caf9e082d361f22b3259bbcc4d001cc507b
 ---
 
 ---
@@ -22,8 +22,10 @@ featureMetadata:
     - claude-fable-5
     - claude-mythos-5
     - claude-mythos-preview
+    - claude-opus-5-6
     - claude-opus-5-5
     - claude-opus-5
+    - claude-sonnet-5-6
     - claude-sonnet-5-5
     - claude-sonnet-5
     - claude-haiku-5-5

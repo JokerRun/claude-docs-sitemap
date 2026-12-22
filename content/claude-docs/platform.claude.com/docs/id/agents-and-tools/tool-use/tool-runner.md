@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/agents-and-tools/tool-use/tool-runner
-fetched_at: 2026-12-20T02:11:22.297106Z
-sha256: 082566329712b6683b719015a07edc1891250988a418dcebe3a20f10fb254e34
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: 2aa111aa280a46b70b688c58a61da3440f6710fb931811939a6a482ea944cb95
 ---
 
 ---
@@ -19,8 +19,10 @@ featureMetadata:
     - claude-fable-5
     - claude-mythos-5
     - claude-mythos-preview
+    - claude-opus-5-6
     - claude-opus-5-5
     - claude-opus-5
+    - claude-sonnet-5-6
     - claude-sonnet-5-5
     - claude-sonnet-5
     - claude-haiku-5-5
@@ -95,7 +97,7 @@ Bergantung pada signature alat di SDK, sebuah alat mengembalikan hasilnya sebaga
 
 
     runner = client.beta.messages.tool_runner(
-        model="claude-opus-5-5",
+        model="claude-opus-5-6",
         max_tokens=1024,
         tools=[get_weather, calculate_sum],
         messages=[
@@ -139,7 +141,7 @@ Bergantung pada signature alat di SDK, sebuah alat mengembalikan hasilnya sebaga
     });
 
     const finalMessage = await client.beta.messages.toolRunner({
-      model: "claude-opus-5-5",
+      model: "claude-opus-5-6",
       max_tokens: 1024,
       tools: [getWeatherTool],
       messages: [{ role: "user", content: "What's the weather like in Paris?" }]
@@ -181,7 +183,7 @@ Bergantung pada signature alat di SDK, sebuah alat mengembalikan hasilnya sebaga
     });
 
     const finalMessage = await client.beta.messages.toolRunner({
-      model: "claude-opus-5-5",
+      model: "claude-opus-5-6",
       max_tokens: 1024,
       tools: [calculateSumTool],
       messages: [{ role: "user", content: "What's 15 + 27?" }]
@@ -264,7 +266,7 @@ Bergantung pada signature alat di SDK, sebuah alat mengembalikan hasilnya sebaga
     var runner = client.Beta.Messages.ToolRunner(
         new MessageCreateParams
         {
-            Model = Model.ClaudeOpus5_5,
+            Model = Model.ClaudeOpus5_6,
             MaxTokens = 1024,
             Messages =
             [
@@ -343,7 +345,7 @@ Bergantung pada signature alat di SDK, sebuah alat mengembalikan hasilnya sebaga
     		[]anthropic.BetaTool{getWeather, calculateSum},
     		anthropic.BetaToolRunnerParams{
     			BetaMessageNewParams: anthropic.BetaMessageNewParams{
-    				Model:     anthropic.ModelClaudeOpus5_5,
+    				Model:     anthropic.ModelClaudeOpus5_6,
     				MaxTokens: 1024,
     				Messages: []anthropic.BetaMessageParam{
     					anthropic.NewBetaUserMessage(anthropic.NewBetaTextBlock(
@@ -442,7 +444,7 @@ Bergantung pada signature alat di SDK, sebuah alat mengembalikan hasilnya sebaga
         BetaToolRunner runner = client.beta()
             .messages()
             .toolRunner(MessageCreateParams.builder()
-                .model(Model.CLAUDE_OPUS_5_5)
+                .model(Model.CLAUDE_OPUS_5_6)
                 .maxTokens(1024)
                 .addUserMessage("What's the weather like in Paris? Also, what's 15 + 27?")
                 .addTool(getWeather)
@@ -535,7 +537,7 @@ Bergantung pada signature alat di SDK, sebuah alat mengembalikan hasilnya sebaga
         messages: [
             ['role' => 'user', 'content' => "What's the weather like in Paris? Also, what's 15 + 27?"],
         ],
-        model: Model::CLAUDE_OPUS_5_5,
+        model: Model::CLAUDE_OPUS_5_6,
         tools: [$getWeather, $calculateSum],
     );
 
@@ -597,7 +599,7 @@ Bergantung pada signature alat di SDK, sebuah alat mengembalikan hasilnya sebaga
 
     # Gunakan tool runner
     runner = client.beta.messages.tool_runner(
-      model: Anthropic::Model::CLAUDE_OPUS_5_5,
+      model: Anthropic::Model::CLAUDE_OPUS_5_6,
       max_tokens: 1024,
       tools: [GetWeather.new, CalculateSum.new],
       messages: [
@@ -638,7 +640,7 @@ Jika Anda tidak memerlukan pesan perantara, Anda dapat memperoleh pesan akhir se
     client = anthropic.Anthropic()
     # ...
     runner = client.beta.messages.tool_runner(
-        model="claude-opus-5-5",
+        model="claude-opus-5-6",
         max_tokens=1024,
         tools=[get_weather, calculate_sum],
         messages=[
@@ -662,7 +664,7 @@ Jika Anda tidak memerlukan pesan perantara, Anda dapat memperoleh pesan akhir se
     const client = new Anthropic();
     // ...
     const runner = client.beta.messages.toolRunner({
-      model: "claude-opus-5-5",
+      model: "claude-opus-5-6",
       max_tokens: 1024,
       tools: [getWeatherTool, calculateSumTool],
       messages: [
@@ -688,7 +690,7 @@ Jika Anda tidak memerlukan pesan perantara, Anda dapat memperoleh pesan akhir se
     var runner = client.Beta.Messages.ToolRunner(
         new MessageCreateParams
         {
-            Model = Model.ClaudeOpus5_5,
+            Model = Model.ClaudeOpus5_6,
             MaxTokens = 1024,
             Messages =
             [
@@ -723,7 +725,7 @@ Jika Anda tidak memerlukan pesan perantara, Anda dapat memperoleh pesan akhir se
     	[]anthropic.BetaTool{getWeather, calculateSum},
     	anthropic.BetaToolRunnerParams{
     		BetaMessageNewParams: anthropic.BetaMessageNewParams{
-    			Model:     anthropic.ModelClaudeOpus5_5,
+    			Model:     anthropic.ModelClaudeOpus5_6,
     			MaxTokens: 1024,
     			Messages: []anthropic.BetaMessageParam{
     				anthropic.NewBetaUserMessage(anthropic.NewBetaTextBlock(
@@ -755,7 +757,7 @@ Jika Anda tidak memerlukan pesan perantara, Anda dapat memperoleh pesan akhir se
     BetaToolRunner runner = client.beta()
         .messages()
         .toolRunner(MessageCreateParams.builder()
-            .model(Model.CLAUDE_OPUS_5_5)
+            .model(Model.CLAUDE_OPUS_5_6)
             .maxTokens(1024)
             .addUserMessage("What's the weather like in Paris? Also, what's 15 + 27?")
             .addTool(getWeather)
@@ -783,7 +785,7 @@ Jika Anda tidak memerlukan pesan perantara, Anda dapat memperoleh pesan akhir se
         messages: [
             ['role' => 'user', 'content' => "What's the weather like in Paris? Also, what's 15 + 27?"],
         ],
-        model: Model::CLAUDE_OPUS_5_5,
+        model: Model::CLAUDE_OPUS_5_6,
         tools: [$getWeather, $calculateSum],
     );
 
@@ -803,7 +805,7 @@ Jika Anda tidak memerlukan pesan perantara, Anda dapat memperoleh pesan akhir se
     client = Anthropic::Client.new
     # ...
     runner = client.beta.messages.tool_runner(
-      model: Anthropic::Model::CLAUDE_OPUS_5_5,
+      model: Anthropic::Model::CLAUDE_OPUS_5_6,
       max_tokens: 1024,
       tools: [GetWeather.new, CalculateSum.new],
       messages: [
@@ -858,6 +860,21 @@ sequenceDiagram
   end
 ```
 
+### Ketika output tidak pernah cocok dengan skemanya
+
+Pada [model yang lebih baru dari Claude 5.5](https://platform.claude.com/docs/id/build-with-claude/structured-outputs/later-models), permintaan dengan alat ketat atau format output JSON dapat berhenti dengan [`schema_enforcement_failed`](https://platform.claude.com/docs/id/build-with-claude/structured-outputs/output-that-never-matches). Kecuali kode Anda mengubah pesan pada giliran tersebut, runner keluar dari loop, jadi periksa alasan berhenti dari pesan akhir. Dengan format output JSON, runner dapat memunculkan error parsing sebagai gantinya. Untuk mencoba ulang, mulai runner baru tanpa giliran tersebut.
+
+Runner tidak menjalankan pemanggilan alat dari giliran yang gagal, kecuali dalam kasus berikut:
+
+* Versi SDK yang dirilis sebelum 26 Agustus 2026 dapat menjalankannya, bahkan pemanggilan yang belum selesai. Gunakan [versi terbaru SDK Anda](https://platform.claude.com/docs/id/cli-sdks-libraries/overview#latest-versions).
+* Di Python dan TypeScript, `generate_tool_call_response()` (typescript: `generateToolResponse()`) menjalankannya. Panggil hanya ketika alasan berhenti adalah `tool_use`.
+* Di TypeScript dan PHP, runner menjalankannya jika Anda menambahkan giliran tersebut sebagai pesan terakhir dengan `pushMessages()` atau `setMessagesParams()`. Jangan sertakan giliran tersebut.
+* Di Python dan TypeScript, pemanggilan yang lengkap dapat berjalan sebelum giliran berhenti jika Anda mengaktifkan `run_tools_eagerly` (typescript: `runToolsEagerly`). Biarkan nonaktif untuk alat yang memiliki efek samping.
+
+Jika Anda menjalankan pemanggilan di kode Anda sendiri, periksa terlebih dahulu bahwa alasan berhenti adalah `tool_use`.
+
+Di tempat [thread pesan](https://platform.claude.com/docs/id/build-with-claude/message-threads) tersedia, runner menggunakan thread secara default. Beberapa stream di sana berakhir dengan error API alih-alih alasan berhenti ini. Lihat [Setelah output yang tidak pernah cocok](https://platform.claude.com/docs/id/build-with-claude/message-threads#after-output-that-never-matches) di Thread pesan. Untuk berjalan tanpa thread, lihat [Metode helper lainnya](https://platform.claude.com/docs/id/build-with-claude/message-threads#sdk-helper-more) di halaman yang sama.
+
 ### Mengambil alih riwayat pesan
 
 Secara default, runner mengelola status percakapan untuk Anda: setelah setiap giliran pemanggilan alat, runner menambahkan pesan asisten dan hasil alat apa pun ke riwayat pesannya sendiri. Anda mengambil alih riwayat pesan ketika Anda ingin mencoba ulang suatu giliran (membuang respons dan mengirim ulang), menyisipkan pesan lanjutan, atau membangun hasil alat sendiri.
@@ -872,7 +889,7 @@ Ketika Anda mengambil alih untuk suatu iterasi, runner tidak menambahkan pesan a
 
     ```python
     runner = client.beta.messages.tool_runner(
-        model="claude-opus-5-5",
+        model="claude-opus-5-6",
         max_tokens=1024,
         max_iterations=10,
         tools=[get_weather],
@@ -911,7 +928,7 @@ Ketika Anda mengambil alih untuk suatu iterasi, runner tidak menambahkan pesan a
 
     ```typescript
     const runner = client.beta.messages.toolRunner({
-      model: "claude-opus-5-5",
+      model: "claude-opus-5-6",
       max_tokens: 1024,
       max_iterations: 10,
       tools: [getWeatherTool],
@@ -951,7 +968,7 @@ Ketika Anda mengambil alih untuk suatu iterasi, runner tidak menambahkan pesan a
     var runner = client.Beta.Messages.ToolRunner(
         new MessageCreateParams
         {
-            Model = Model.ClaudeOpus5_5,
+            Model = Model.ClaudeOpus5_6,
             MaxTokens = 1024,
             Messages = [new BetaUserMessageParam { Content = "What's the weather in San Francisco?" }],
         },
@@ -1003,7 +1020,7 @@ Ketika Anda mengambil alih untuk suatu iterasi, runner tidak menambahkan pesan a
     	[]anthropic.BetaTool{getWeather},
     	anthropic.BetaToolRunnerParams{
     		BetaMessageNewParams: anthropic.BetaMessageNewParams{
-    			Model:     anthropic.ModelClaudeOpus5_5,
+    			Model:     anthropic.ModelClaudeOpus5_6,
     			MaxTokens: 1024,
     			Messages: []anthropic.BetaMessageParam{
     				anthropic.NewBetaUserMessage(anthropic.NewBetaTextBlock(
@@ -1041,7 +1058,7 @@ Ketika Anda mengambil alih untuk suatu iterasi, runner tidak menambahkan pesan a
         .messages()
         .toolRunner(ToolRunnerCreateParams.builder()
             .initialMessageParams(MessageCreateParams.builder()
-                .model(Model.CLAUDE_OPUS_5_5)
+                .model(Model.CLAUDE_OPUS_5_6)
                 .maxTokens(1024)
                 .addUserMessage("Give me a detailed weather report for every major US city.")
                 .addTool(getWeather)
@@ -1086,7 +1103,7 @@ Ketika Anda mengambil alih untuk suatu iterasi, runner tidak menambahkan pesan a
         messages: [
             ['role' => 'user', 'content' => 'Give a detailed weather report for every major US city.'],
         ],
-        model: Model::CLAUDE_OPUS_5_5,
+        model: Model::CLAUDE_OPUS_5_6,
         tools: [$getWeather],
         maxIterations: 10,
     );
@@ -1122,7 +1139,7 @@ Ketika Anda mengambil alih untuk suatu iterasi, runner tidak menambahkan pesan a
 
     ```ruby
     runner = client.beta.messages.tool_runner(
-      model: Anthropic::Model::CLAUDE_OPUS_5_5,
+      model: Anthropic::Model::CLAUDE_OPUS_5_6,
       max_tokens: 1024,
       max_iterations: 10,
       tools: [GetWeather.new],
@@ -1199,7 +1216,7 @@ Secara default, tool runner meneruskan error alat kembali ke Claude, yang kemudi
     client = anthropic.Anthropic()
     # ...
     runner = client.beta.messages.tool_runner(
-        model="claude-opus-5-5",
+        model="claude-opus-5-6",
         max_tokens=1024,
         tools=[my_tool],
         messages=[{"role": "user", "content": "Run my_tool with the query 'hello'."}],
@@ -1235,7 +1252,7 @@ Secara default, tool runner meneruskan error alat kembali ke Claude, yang kemudi
     const client = new Anthropic();
     // ...
     const runner = client.beta.messages.toolRunner({
-      model: "claude-opus-5-5",
+      model: "claude-opus-5-6",
       max_tokens: 1024,
       tools: [myTool],
       messages: [{ role: "user", content: "Run my_tool with the query 'hello'." }]
@@ -1310,7 +1327,7 @@ Secara default, tool runner meneruskan error alat kembali ke Claude, yang kemudi
     var runner = client.Beta.Messages.ToolRunner(
         new MessageCreateParams
         {
-            Model = Model.ClaudeOpus5_5,
+            Model = Model.ClaudeOpus5_6,
             MaxTokens = 1024,
             Messages = [new BetaUserMessageParam { Content = "What's the weather in San Francisco?" }],
         },
@@ -1338,7 +1355,7 @@ Secara default, tool runner meneruskan error alat kembali ke Claude, yang kemudi
     client = Anthropic::Client.new
     # ...
     runner = client.beta.messages.tool_runner(
-      model: Anthropic::Model::CLAUDE_OPUS_5_5,
+      model: Anthropic::Model::CLAUDE_OPUS_5_6,
       max_tokens: 1024,
       tools: [MyTool.new],
       messages: [{role: "user", content: "Run my_tool with the query 'hello'."}]
@@ -1390,7 +1407,7 @@ Anda dapat memodifikasi hasil alat sebelum dikirim kembali ke Claude. Ini bergun
     client = anthropic.Anthropic()
     # ...
     runner = client.beta.messages.tool_runner(
-        model="claude-opus-5-5",
+        model="claude-opus-5-6",
         max_tokens=1024,
         tools=[search_documents],
         messages=[
@@ -1430,7 +1447,7 @@ Anda dapat memodifikasi hasil alat sebelum dikirim kembali ke Claude. Ini bergun
     const client = new Anthropic();
     // ...
     const runner = client.beta.messages.toolRunner({
-      model: "claude-opus-5-5",
+      model: "claude-opus-5-6",
       max_tokens: 1024,
       tools: [searchDocuments],
       messages: [
@@ -1497,7 +1514,7 @@ Anda dapat memodifikasi hasil alat sebelum dikirim kembali ke Claude. Ini bergun
     	[]anthropic.BetaTool{searchDocuments},
     	anthropic.BetaToolRunnerParams{
     		BetaMessageNewParams: anthropic.BetaMessageNewParams{
-    			Model:     anthropic.ModelClaudeOpus5_5,
+    			Model:     anthropic.ModelClaudeOpus5_6,
     			MaxTokens: 1024,
     			Messages: []anthropic.BetaMessageParam{
     				anthropic.NewBetaUserMessage(anthropic.NewBetaTextBlock(
@@ -1542,7 +1559,7 @@ Anda dapat memodifikasi hasil alat sebelum dikirim kembali ke Claude. Ini bergun
         BetaToolRunner runner = client.beta()
             .messages()
             .toolRunner(MessageCreateParams.builder()
-                .model(Model.CLAUDE_OPUS_5_5)
+                .model(Model.CLAUDE_OPUS_5_6)
                 .maxTokens(1024)
                 .addUserMessage("Search for information about the climate of San Francisco")
                 .addTool(searchDocuments)
@@ -1566,7 +1583,7 @@ Anda dapat memodifikasi hasil alat sebelum dikirim kembali ke Claude. Ini bergun
         messages: [
             ['role' => 'user', 'content' => 'Search for information about the climate of San Francisco.'],
         ],
-        model: Model::CLAUDE_OPUS_5_5,
+        model: Model::CLAUDE_OPUS_5_6,
         tools: [$searchDocuments],
     );
 
@@ -1602,7 +1619,7 @@ Anda dapat memodifikasi hasil alat sebelum dikirim kembali ke Claude. Ini bergun
     client = Anthropic::Client.new
     # ...
     runner = client.beta.messages.tool_runner(
-      model: Anthropic::Model::CLAUDE_OPUS_5_5,
+      model: Anthropic::Model::CLAUDE_OPUS_5_6,
       max_tokens: 1024,
       tools: [SearchDocuments.new],
       messages: [{role: "user", content: "Search for information about the climate of San Francisco"}]
@@ -1656,7 +1673,7 @@ Aktifkan streaming untuk memproses respons setiap giliran secara bertahap. Setia
     client = anthropic.Anthropic()
     # ...
     runner = client.beta.messages.tool_runner(
-        model="claude-opus-5-5",
+        model="claude-opus-5-6",
         max_tokens=1024,
         tools=[calculate_sum],
         messages=[{"role": "user", "content": "What is 15 + 27?"}],
@@ -1680,7 +1697,7 @@ Aktifkan streaming untuk memproses respons setiap giliran secara bertahap. Setia
     const client = new Anthropic();
     // ...
     const runner = client.beta.messages.toolRunner({
-      model: "claude-opus-5-5",
+      model: "claude-opus-5-6",
       max_tokens: 1024,
       messages: [{ role: "user", content: "What is 15 + 27?" }],
       tools: [calculateSumTool],
@@ -1708,7 +1725,7 @@ Aktifkan streaming untuk memproses respons setiap giliran secara bertahap. Setia
     var runner = client.Beta.Messages.ToolRunner(
         new MessageCreateParams
         {
-            Model = Model.ClaudeOpus5_5,
+            Model = Model.ClaudeOpus5_6,
             MaxTokens = 1024,
             Messages = [new BetaUserMessageParam { Content = "What is 15 + 27?" }],
         },
@@ -1743,7 +1760,7 @@ Aktifkan streaming untuk memproses respons setiap giliran secara bertahap. Setia
     	[]anthropic.BetaTool{calculateSum},
     	anthropic.BetaToolRunnerParams{
     		BetaMessageNewParams: anthropic.BetaMessageNewParams{
-    			Model:     anthropic.ModelClaudeOpus5_5,
+    			Model:     anthropic.ModelClaudeOpus5_6,
     			MaxTokens: 1024,
     			Messages: []anthropic.BetaMessageParam{
     				anthropic.NewBetaUserMessage(anthropic.NewBetaTextBlock("What is 15 + 27?")),
@@ -1786,7 +1803,7 @@ Aktifkan streaming untuk memproses respons setiap giliran secara bertahap. Setia
         BetaToolRunner runner = client.beta()
             .messages()
             .toolRunner(MessageCreateParams.builder()
-                .model(Model.CLAUDE_OPUS_5_5)
+                .model(Model.CLAUDE_OPUS_5_6)
                 .maxTokens(1024)
                 .addUserMessage("What is 15 + 27?")
                 .addTool(calculateSum)
@@ -1812,7 +1829,7 @@ Aktifkan streaming untuk memproses respons setiap giliran secara bertahap. Setia
     client = Anthropic::Client.new
     # ...
     runner = client.beta.messages.tool_runner(
-      model: Anthropic::Model::CLAUDE_OPUS_5_5,
+      model: Anthropic::Model::CLAUDE_OPUS_5_6,
       max_tokens: 1024,
       tools: [CalculateSum.new],
       messages: [{role: "user", content: "What is 15 + 27?"}]

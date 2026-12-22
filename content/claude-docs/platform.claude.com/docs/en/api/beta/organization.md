@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization
-fetched_at: 2026-12-21T02:13:29.159046Z
-sha256: a687952ed03d742ca684613d15d987f918efc51194b8b8f95987b62c060456e2
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: e69b5de8c6f89621c7209d667131dd32b53bd87519faef723fe58b1e35a16566
 ---
 
 ---
@@ -2059,6 +2059,8 @@ matched as the JWT's `iss` claim and is not fetched.
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"thinking-display-titles-2026-12-01"`
+
   - `"user-profiles-billing-2026-10-01"`
 
 #### Body parameters
@@ -2477,6 +2479,8 @@ Archived issuers are excluded unless `include_archived=true`.
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"thinking-display-titles-2026-12-01"`
+
   - `"user-profiles-billing-2026-10-01"`
 
 #### Returns
@@ -2795,6 +2799,8 @@ Retrieve a federation issuer by its ID (`fdis_...`).
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 
@@ -3117,6 +3123,8 @@ session.
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 
@@ -3528,6 +3536,8 @@ issuer cannot be changed), or recreate them against another issuer.
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"thinking-display-titles-2026-12-01"`
+
   - `"user-profiles-billing-2026-10-01"`
 
 #### Returns
@@ -3864,6 +3874,8 @@ manage rules whose `oauth_scope` is `workspace:developer` or
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 
@@ -4316,6 +4328,8 @@ unless `include_archived=true`.
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"thinking-display-titles-2026-12-01"`
+
   - `"user-profiles-billing-2026-10-01"`
 
 #### Returns
@@ -4634,6 +4648,8 @@ Retrieve a federation rule by its ID (`fdrl_...`).
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 
@@ -4971,6 +4987,8 @@ Console session.
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 
@@ -5391,6 +5409,8 @@ other scopes require a Console session.
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"thinking-display-titles-2026-12-01"`
+
   - `"user-profiles-billing-2026-10-01"`
 
 #### Returns
@@ -5735,6 +5755,8 @@ other scopes require a Console session.
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"thinking-display-titles-2026-12-01"`
+
   - `"user-profiles-billing-2026-10-01"`
 
 #### Body parameters
@@ -5962,6 +5984,8 @@ rules with `applies_to_all_workspaces` or a legacy single
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"thinking-display-titles-2026-12-01"`
+
   - `"user-profiles-billing-2026-10-01"`
 
 #### Returns
@@ -6168,6 +6192,8 @@ Console session.
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 
@@ -6912,6 +6938,8 @@ create `developer`-role service accounts.
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"thinking-display-titles-2026-12-01"`
+
   - `"user-profiles-billing-2026-10-01"`
 
 #### Body parameters
@@ -7191,6 +7219,8 @@ archived service accounts.
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"thinking-display-titles-2026-12-01"`
+
   - `"user-profiles-billing-2026-10-01"`
 
 #### Returns
@@ -7421,6 +7451,8 @@ Retrieve a service account by its ID (`svac_...`).
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 
@@ -7653,6 +7685,8 @@ interactive credential (a user OAuth token or a Console session).
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 
@@ -7914,6 +7948,8 @@ those rules first or change their target to another service account.
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"thinking-display-titles-2026-12-01"`
+
   - `"user-profiles-billing-2026-10-01"`
 
 #### Returns
@@ -8165,6 +8201,8 @@ rejected.
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 
@@ -8422,6 +8460,8 @@ page to recover.
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"thinking-display-titles-2026-12-01"`
+
   - `"user-profiles-billing-2026-10-01"`
 
 #### Returns
@@ -8640,6 +8680,8 @@ to the implicit `workspace_user` membership. Archived workspaces return
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"thinking-display-titles-2026-12-01"`
+
   - `"user-profiles-billing-2026-10-01"`
 
 #### Returns
@@ -8815,6 +8857,8 @@ as `pending_configuration` and verified when activated.
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 
@@ -9243,6 +9287,8 @@ List the organization's External Storage, newest first.
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"thinking-display-titles-2026-12-01"`
+
   - `"user-profiles-billing-2026-10-01"`
 
 #### Returns
@@ -9565,6 +9611,8 @@ Get one External Storage in the organization.
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 
@@ -9892,6 +9940,8 @@ Rename External Storage or clear its name, in any status.
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 
@@ -10240,6 +10290,8 @@ get the storage: if `status.removal_started` is true, delete it again later to f
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"thinking-display-titles-2026-12-01"`
+
   - `"user-profiles-billing-2026-10-01"`
 
 #### Returns
@@ -10437,6 +10489,8 @@ check.
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 
@@ -10798,6 +10852,8 @@ Your organization must have proved that it owns the project.
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 
@@ -11394,6 +11450,8 @@ Your organization must have proved that it owns the project. Only one organizati
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 
@@ -12536,6 +12594,8 @@ Every request must include the beta header `anthropic-beta: admin-user-sign-out-
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"thinking-display-titles-2026-12-01"`
+
   - `"user-profiles-billing-2026-10-01"`
 
 #### Returns
@@ -12821,6 +12881,8 @@ List Workspaces
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 
@@ -13165,6 +13227,8 @@ Create Workspace
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 
@@ -13711,6 +13775,8 @@ Get Workspace
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"thinking-display-titles-2026-12-01"`
+
   - `"user-profiles-billing-2026-10-01"`
 
 #### Returns
@@ -14039,6 +14105,8 @@ Update Workspace
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 
@@ -14598,6 +14666,8 @@ Archive Workspace
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 
@@ -15966,6 +16036,8 @@ omitted from the results.
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"thinking-display-titles-2026-12-01"`
+
   - `"user-profiles-billing-2026-10-01"`
 
 #### Returns
@@ -16180,6 +16252,8 @@ accounts cannot be added and are rejected.
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 
@@ -16422,6 +16496,8 @@ account returns 404.
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"thinking-display-titles-2026-12-01"`
+
   - `"user-profiles-billing-2026-10-01"`
 
 #### Returns
@@ -16629,6 +16705,8 @@ rejected.
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 
@@ -16864,6 +16942,8 @@ membership. Archived workspaces return 400.
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 
@@ -17255,6 +17335,8 @@ organization reads the state inherited from the parent's configuration.
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"thinking-display-titles-2026-12-01"`
+
   - `"user-profiles-billing-2026-10-01"`
 
 #### Returns
@@ -17455,6 +17537,8 @@ has a feature that requires it. The error message says which feature.
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 
@@ -17683,6 +17767,8 @@ Every request must include the beta header `anthropic-beta: admin-ip-allowlist-2
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 
@@ -17931,6 +18017,8 @@ Every request must include the beta header `anthropic-beta: admin-ip-allowlist-2
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 
@@ -18349,6 +18437,8 @@ This endpoint is part of the legacy Usage and Cost API. For new integrations, us
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 
@@ -18979,6 +19069,8 @@ This endpoint is part of the legacy Usage and Cost API. For new integrations, us
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"thinking-display-titles-2026-12-01"`
+
   - `"user-profiles-billing-2026-10-01"`
 
 #### Returns
@@ -19310,6 +19402,8 @@ archived tunnels are excluded unless `include_archived` is set.
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"thinking-display-titles-2026-12-01"`
+
   - `"user-profiles-billing-2026-10-01"`
 
 #### Returns
@@ -19524,6 +19618,8 @@ Retrieve a single tunnel in the caller's organization by ID.
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"thinking-display-titles-2026-12-01"`
+
   - `"user-profiles-billing-2026-10-01"`
 
 #### Returns
@@ -19733,6 +19829,8 @@ tunnel returns the existing record unchanged.
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 
@@ -19956,6 +20054,8 @@ access logs.
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"thinking-display-titles-2026-12-01"`
+
   - `"user-profiles-billing-2026-10-01"`
 
 #### Returns
@@ -20149,6 +20249,8 @@ restarted after rotation must use the new value. An optional
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 
@@ -20353,6 +20455,8 @@ holds at most two non-archived certificates.
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 
@@ -20604,6 +20708,8 @@ Archived certificates are excluded unless `include_archived` is set.
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"thinking-display-titles-2026-12-01"`
+
   - `"user-profiles-billing-2026-10-01"`
 
 #### Returns
@@ -20822,6 +20928,8 @@ Retrieve a single certificate registered on a tunnel by ID.
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"thinking-display-titles-2026-12-01"`
+
   - `"user-profiles-billing-2026-10-01"`
 
 #### Returns
@@ -21034,6 +21142,8 @@ certificate is added.
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 
@@ -23887,6 +23997,8 @@ returns a 400 error.
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"thinking-display-titles-2026-12-01"`
+
   - `"user-profiles-billing-2026-10-01"`
 
 #### Returns
@@ -24726,6 +24838,8 @@ returns a 400 error.
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 
@@ -26832,6 +26946,8 @@ Anthropic account team.
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"thinking-display-titles-2026-12-01"`
+
   - `"user-profiles-billing-2026-10-01"`
 
 #### Body parameters
@@ -27593,6 +27709,8 @@ come in a fixed order that is not creation order.
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 
@@ -31329,6 +31447,8 @@ The `anthropic-beta: ce-plugins-2026-09-01` header is accepted but not required.
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"thinking-display-titles-2026-12-01"`
+
   - `"user-profiles-billing-2026-10-01"`
 
 #### Body parameters (form-data)
@@ -31832,6 +31952,8 @@ The `anthropic-beta: ce-plugins-2026-09-01` header is accepted but not required.
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"thinking-display-titles-2026-12-01"`
+
   - `"user-profiles-billing-2026-10-01"`
 
 #### Returns
@@ -32301,6 +32423,8 @@ The `anthropic-beta: ce-plugins-2026-09-01` header is accepted but not required.
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 
@@ -32848,6 +32972,8 @@ The `anthropic-beta: ce-plugins-2026-09-01` header is accepted but not required.
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"thinking-display-titles-2026-12-01"`
+
   - `"user-profiles-billing-2026-10-01"`
 
 #### Returns
@@ -33315,6 +33441,8 @@ The `anthropic-beta: ce-plugins-2026-09-01` header is accepted but not required.
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"thinking-display-titles-2026-12-01"`
+
   - `"user-profiles-billing-2026-10-01"`
 
 #### Returns
@@ -33529,6 +33657,8 @@ The `anthropic-beta: ce-plugins-2026-09-01` header is accepted but not required.
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 
@@ -33971,6 +34101,8 @@ The `anthropic-beta: ce-plugins-2026-09-01` header is accepted but not required.
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"thinking-display-titles-2026-12-01"`
+
   - `"user-profiles-billing-2026-10-01"`
 
 #### Returns
@@ -34363,6 +34495,8 @@ The `anthropic-beta: ce-plugins-2026-09-01` header is accepted but not required.
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 
@@ -34766,6 +34900,8 @@ The `anthropic-beta: ce-plugins-2026-09-01` header is accepted but not required.
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"thinking-display-titles-2026-12-01"`
+
   - `"user-profiles-billing-2026-10-01"`
 
 #### Errors
@@ -34968,6 +35104,8 @@ The `anthropic-beta: ce-plugins-2026-09-01` header is accepted but not required.
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 
@@ -35220,6 +35358,8 @@ The `anthropic-beta: ce-plugins-2026-09-01` header is accepted but not required.
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 
@@ -35500,6 +35640,8 @@ The `anthropic-beta: ce-plugins-2026-09-01` header is accepted but not required.
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"thinking-display-titles-2026-12-01"`
+
   - `"user-profiles-billing-2026-10-01"`
 
 #### Returns
@@ -35750,6 +35892,8 @@ The `anthropic-beta: ce-plugins-2026-09-01` header is accepted but not required.
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 
@@ -36022,6 +36166,8 @@ The `anthropic-beta: ce-plugins-2026-09-01` header is accepted but not required.
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 
@@ -36307,6 +36453,8 @@ The `anthropic-beta: ce-plugins-2026-09-01` header is accepted but not required.
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"thinking-display-titles-2026-12-01"`
+
   - `"user-profiles-billing-2026-10-01"`
 
 #### Returns
@@ -36580,6 +36728,8 @@ The `anthropic-beta: ce-plugins-2026-09-01` header is accepted but not required.
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 
@@ -36887,6 +37037,8 @@ The `anthropic-beta: ce-plugins-2026-09-01` header is accepted but not required.
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"thinking-display-titles-2026-12-01"`
+
   - `"user-profiles-billing-2026-10-01"`
 
 #### Body parameters
@@ -37179,6 +37331,8 @@ The `anthropic-beta: ce-plugins-2026-09-01` header is accepted but not required.
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 
@@ -37515,6 +37669,8 @@ This endpoint is available to Claude Enterprise organizations only. It is not av
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"thinking-display-titles-2026-12-01"`
+
   - `"user-profiles-billing-2026-10-01"`
 
 #### Returns
@@ -37846,6 +38002,8 @@ Every request must include the beta header `anthropic-beta: ce-connectors-2026-0
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 
@@ -38224,6 +38382,8 @@ Every request must include the beta header `anthropic-beta: ce-connectors-2026-0
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 
@@ -38613,6 +38773,8 @@ Every request must include the beta header `anthropic-beta: ce-connectors-2026-0
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"thinking-display-titles-2026-12-01"`
+
   - `"user-profiles-billing-2026-10-01"`
 
 #### Returns
@@ -38861,6 +39023,8 @@ Every request must include the beta header `anthropic-beta: ce-connectors-2026-0
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 
@@ -39181,6 +39345,8 @@ Every request must include the beta header `anthropic-beta: ce-connectors-2026-0
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 
@@ -39522,6 +39688,8 @@ Every request must include the beta header `anthropic-beta: ce-connectors-2026-0
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 
@@ -39877,6 +40045,8 @@ Every request must include the beta header `anthropic-beta: ce-connectors-2026-0
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 
@@ -40247,6 +40417,8 @@ Every request must include the beta header `anthropic-beta: ce-connectors-2026-0
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"thinking-display-titles-2026-12-01"`
+
   - `"user-profiles-billing-2026-10-01"`
 
 #### Returns
@@ -40549,6 +40721,8 @@ Every request must include the beta header `anthropic-beta: ce-connectors-2026-0
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"thinking-display-titles-2026-12-01"`
+
   - `"user-profiles-billing-2026-10-01"`
 
 #### Returns
@@ -40771,6 +40945,8 @@ Every request must include the beta header `anthropic-beta: ce-connectors-2026-0
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 
@@ -40997,6 +41173,8 @@ Every request must include the beta header `anthropic-beta: ce-connectors-2026-0
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 
@@ -41228,6 +41406,8 @@ Every request must include the beta header `anthropic-beta: ce-connectors-2026-0
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"thinking-display-titles-2026-12-01"`
+
   - `"user-profiles-billing-2026-10-01"`
 
 #### Returns
@@ -41406,6 +41586,8 @@ See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 
@@ -41893,6 +42075,8 @@ See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"thinking-display-titles-2026-12-01"`
+
   - `"user-profiles-billing-2026-10-01"`
 
 #### Returns
@@ -42257,6 +42441,8 @@ See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"thinking-display-titles-2026-12-01"`
+
   - `"user-profiles-billing-2026-10-01"`
 
 #### Returns
@@ -42615,6 +42801,8 @@ See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 
@@ -43109,6 +43297,8 @@ See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"thinking-display-titles-2026-12-01"`
+
   - `"user-profiles-billing-2026-10-01"`
 
 #### Returns
@@ -43274,6 +43464,8 @@ Send one test span, named `anthropic.test`, to the destination with its register
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 
@@ -43478,6 +43670,8 @@ See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"thinking-display-titles-2026-12-01"`
+
   - `"user-profiles-billing-2026-10-01"`
 
 #### Returns
@@ -43674,6 +43868,8 @@ See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"thinking-display-titles-2026-12-01"`
+
   - `"user-profiles-billing-2026-10-01"`
 
 #### Returns
@@ -43865,6 +44061,8 @@ See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"thinking-display-titles-2026-12-01"`
+
   - `"user-profiles-billing-2026-10-01"`
 
 #### Returns
@@ -44039,6 +44237,8 @@ Every request must include the beta header `anthropic-beta: webhooks-2026-10-07`
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 
@@ -44338,6 +44538,8 @@ Every request must include the beta header `anthropic-beta: webhooks-2026-10-07`
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"thinking-display-titles-2026-12-01"`
+
   - `"user-profiles-billing-2026-10-01"`
 
 #### Returns
@@ -44588,6 +44790,8 @@ Every request must include the beta header `anthropic-beta: webhooks-2026-10-07`
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"thinking-display-titles-2026-12-01"`
+
   - `"user-profiles-billing-2026-10-01"`
 
 #### Returns
@@ -44819,6 +45023,8 @@ Every request must include the beta header `anthropic-beta: webhooks-2026-10-07`
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 
@@ -45096,6 +45302,8 @@ Every request must include the beta header `anthropic-beta: webhooks-2026-10-07`
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"thinking-display-titles-2026-12-01"`
+
   - `"user-profiles-billing-2026-10-01"`
 
 #### Returns
@@ -45288,6 +45496,8 @@ Every request must include the beta header `anthropic-beta: webhooks-2026-10-07`
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 
@@ -45485,6 +45695,8 @@ Every request must include the beta header `anthropic-beta: ce-project-tags-2026
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 
@@ -45707,6 +45919,8 @@ Every request must include the beta header `anthropic-beta: ce-project-tags-2026
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 
@@ -45953,6 +46167,8 @@ Every request must include the beta header `anthropic-beta: ce-project-tags-2026
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"thinking-display-titles-2026-12-01"`
+
   - `"user-profiles-billing-2026-10-01"`
 
 #### Returns
@@ -46172,6 +46388,8 @@ A write that returns `503` may have applied. Retrying it is safe.
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 
@@ -46408,6 +46626,8 @@ Every request must include the beta header `anthropic-beta: ce-project-tags-2026
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"thinking-display-titles-2026-12-01"`
+
   - `"user-profiles-billing-2026-10-01"`
 
 #### Returns
@@ -46606,6 +46826,8 @@ A write that returns `503` may have applied. Retrying it is safe.
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 
@@ -46830,6 +47052,8 @@ Every request must include the beta header `anthropic-beta: ce-claude-code-manag
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"thinking-display-titles-2026-12-01"`
+
   - `"user-profiles-billing-2026-10-01"`
 
 #### Returns
@@ -47040,6 +47264,8 @@ A write that returns `503` may have applied. Retrying it is safe.
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 
@@ -47312,6 +47538,8 @@ Every request must include the beta header `anthropic-beta: ce-claude-code-manag
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"thinking-display-titles-2026-12-01"`
+
   - `"user-profiles-billing-2026-10-01"`
 
 #### Returns
@@ -47539,6 +47767,8 @@ Every request must include the beta header `anthropic-beta: ce-claude-code-manag
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 
@@ -47787,6 +48017,8 @@ A write that returns `503` may have applied. Retrying it is safe.
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 
@@ -48066,6 +48298,8 @@ A write that returns `503` may have applied. Retrying it is safe.
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"thinking-display-titles-2026-12-01"`
+
   - `"user-profiles-billing-2026-10-01"`
 
 #### Returns
@@ -48257,6 +48491,8 @@ Every request must include the beta header `anthropic-beta: ce-claude-code-manag
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"thinking-display-titles-2026-12-01"`
+
   - `"user-profiles-billing-2026-10-01"`
 
 #### Returns
@@ -48447,6 +48683,8 @@ A write that returns `503` may have applied. Retrying it is safe.
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 
@@ -48662,6 +48900,8 @@ Set a Slack channel up for Claude Tag and return it with its identifier. If the 
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 
@@ -49236,6 +49476,8 @@ List the set-up Slack channels of one Slack workspace, newest first by `created_
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"thinking-display-titles-2026-12-01"`
+
   - `"user-profiles-billing-2026-10-01"`
 
 #### Returns
@@ -49688,6 +49930,8 @@ Get one Slack channel and its settings. By default `settings` holds what the cha
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"thinking-display-titles-2026-12-01"`
+
   - `"user-profiles-billing-2026-10-01"`
 
 #### Returns
@@ -50123,6 +50367,8 @@ Change the settings a Slack channel stores. The update is partial: a setting lef
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 
@@ -50652,6 +50898,8 @@ Remove a Slack channel from Claude Tag. This deletes the channel's stored settin
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"thinking-display-titles-2026-12-01"`
+
   - `"user-profiles-billing-2026-10-01"`
 
 #### Returns
@@ -50867,6 +51115,8 @@ List the set-up Slack workspaces the organization owns, newest first by `created
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 
@@ -51322,6 +51572,8 @@ Get one Slack workspace and its settings. By default `settings` holds what the w
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"thinking-display-titles-2026-12-01"`
+
   - `"user-profiles-billing-2026-10-01"`
 
 #### Returns
@@ -51760,6 +52012,8 @@ Change the settings a Slack workspace stores. The update is partial: a setting l
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 
@@ -52303,6 +52557,8 @@ List the organization's Bundles, newest first by `created_at`. A Bundle that Cla
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"thinking-display-titles-2026-12-01"`
+
   - `"user-profiles-billing-2026-10-01"`
 
 #### Returns
@@ -52529,6 +52785,8 @@ Get one Bundle. What the Bundle grants is not returned. Get Bundle Plugins and G
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"thinking-display-titles-2026-12-01"`
+
   - `"user-profiles-billing-2026-10-01"`
 
 #### Returns
@@ -52745,6 +53003,8 @@ Change a Bundle's instructions. The update is partial: a field left out is uncha
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 
@@ -52985,6 +53245,8 @@ Get the identifiers of the Plugins a Bundle holds.
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"thinking-display-titles-2026-12-01"`
+
   - `"user-profiles-billing-2026-10-01"`
 
 #### Returns
@@ -53179,6 +53441,8 @@ Replace the Plugins a Bundle holds. `plugin_ids` replaces the whole list, null o
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 
@@ -53421,6 +53685,8 @@ Get the GitHub repositories a Bundle grants Claude write access or read-only acc
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"thinking-display-titles-2026-12-01"`
+
   - `"user-profiles-billing-2026-10-01"`
 
 #### Returns
@@ -53623,6 +53889,8 @@ Replace the GitHub repositories a Bundle grants Claude write access or read-only
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 
@@ -53905,6 +54173,8 @@ List the Slack channels and Slack workspaces a Bundle is attached to, newest fir
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"thinking-display-titles-2026-12-01"`
+
   - `"user-profiles-billing-2026-10-01"`
 
 #### Returns
@@ -54137,6 +54407,8 @@ Attach a Bundle to a Slack channel or a Slack workspace. A Bundle attached to a 
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 
@@ -54399,6 +54671,8 @@ Get one Bundle Target. Returns 404 when `target_id` is the identifier of another
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"thinking-display-titles-2026-12-01"`
+
   - `"user-profiles-billing-2026-10-01"`
 
 #### Returns
@@ -54626,6 +54900,8 @@ Detach a Bundle from a Slack channel or a Slack workspace. A repeated detach ret
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 

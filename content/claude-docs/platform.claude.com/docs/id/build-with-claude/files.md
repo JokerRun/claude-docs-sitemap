@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/files
-fetched_at: 2026-12-20T02:11:22.297106Z
-sha256: e9e8c6017d9697caccef4f7693f9e8e5c6ce2a414ea6cc8011b867b49e74ddbe
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: 2230bb143a7f0c6e120388b577b5a7fe6078de0c42f74b7f536ea27ad5beeab9
 ---
 
 ---
@@ -22,8 +22,10 @@ featureMetadata:
     - claude-fable-5
     - claude-mythos-5
     - claude-mythos-preview
+    - claude-opus-5-6
     - claude-opus-5-5
     - claude-opus-5
+    - claude-sonnet-5-6
     - claude-sonnet-5-5
     - claude-sonnet-5
     - claude-haiku-5-5
@@ -224,7 +226,7 @@ Setelah diunggah, referensikan file dengan meneruskan `id` dari respons unggahan
     -H "anthropic-version: 2026-10-21" \
     -H "content-type: application/json" \
     -d '{
-      "model": "claude-opus-5-5",
+      "model": "claude-opus-5-6",
       "max_tokens": 1024,
       "messages": [
         {
@@ -249,7 +251,7 @@ Setelah diunggah, referensikan file dengan meneruskan `id` dari respons unggahan
 
   ```bash CLI
   ant messages create <<YAML
-  model: claude-opus-5-5
+  model: claude-opus-5-6
   max_tokens: 1024
   messages:
     - role: user
@@ -265,7 +267,7 @@ Setelah diunggah, referensikan file dengan meneruskan `id` dari respons unggahan
 
   ```python Python
   response = client.messages.create(
-      model="claude-opus-5-5",
+      model="claude-opus-5-6",
       max_tokens=1024,
       messages=[
           {
@@ -288,7 +290,7 @@ Setelah diunggah, referensikan file dengan meneruskan `id` dari respons unggahan
 
   ```typescript TypeScript
   const response = await client.messages.create({
-    model: "claude-opus-5-5",
+    model: "claude-opus-5-6",
     max_tokens: 1024,
     messages: [
       {
@@ -317,7 +319,7 @@ Setelah diunggah, referensikan file dengan meneruskan `id` dari respons unggahan
   var response = await client.Messages.Create(
       new MessageCreateParams
       {
-          Model = Model.ClaudeOpus5_5,
+          Model = Model.ClaudeOpus5_6,
           MaxTokens = 1024,
           Messages =
           [
@@ -341,7 +343,7 @@ Setelah diunggah, referensikan file dengan meneruskan `id` dari respons unggahan
   ```go Go
   msg, err := client.Messages.New(context.Background(),
   	anthropic.MessageNewParams{
-  		Model:     anthropic.ModelClaudeOpus5_5,
+  		Model:     anthropic.ModelClaudeOpus5_6,
   		MaxTokens: 1024,
   		Messages: []anthropic.MessageParam{
   			anthropic.NewUserMessage(
@@ -361,7 +363,7 @@ Setelah diunggah, referensikan file dengan meneruskan `id` dari respons unggahan
 
   ```java Java
   MessageCreateParams params = MessageCreateParams.builder()
-      .model(Model.CLAUDE_OPUS_5_5)
+      .model(Model.CLAUDE_OPUS_5_6)
       .maxTokens(1024)
       .addUserMessageOfContentBlockParams(List.of(
           ContentBlockParam.ofText(TextBlockParam.builder()
@@ -395,7 +397,7 @@ Setelah diunggah, referensikan file dengan meneruskan `id` dari respons unggahan
               ],
           ],
       ],
-      model: Model::CLAUDE_OPUS_5_5,
+      model: Model::CLAUDE_OPUS_5_6,
   );
 
   echo $response;
@@ -403,7 +405,7 @@ Setelah diunggah, referensikan file dengan meneruskan `id` dari respons unggahan
 
   ```ruby Ruby
   response = client.messages.create(
-    model: Anthropic::Model::CLAUDE_OPUS_5_5,
+    model: Anthropic::Model::CLAUDE_OPUS_5_6,
     max_tokens: 1024,
     messages: [
       {
@@ -431,7 +433,7 @@ Setelah diunggah, referensikan file dengan meneruskan `id` dari respons unggahan
       DocumentBlockParam::from_file_id(&file_id).into(),
   ]);
   let params = MessageCreateParams::builder()
-      .model(Model::ClaudeOpus5_5)
+      .model(Model::ClaudeOpus5_6)
       .max_tokens(1024)
       .messages([question])
       .build();
@@ -510,7 +512,7 @@ Contoh berikut membaca file teks dan mengirim kontennya sebagai teks biasa:
     -H "anthropic-version: 2026-10-21" \
     -d @- <<EOF
   {
-    "model": "claude-opus-5-5",
+    "model": "claude-opus-5-6",
     "max_tokens": 1024,
     "messages": [
       {
@@ -528,7 +530,7 @@ Contoh berikut membaca file teks dan mengirim kontennya sebagai teks biasa:
 
   ```bash CLI
   # Referensi "@./path" menyisipkan isi file langsung ke dalam field.
-  ant messages create --model claude-opus-5-5 --max-tokens 1024 <<'YAML'
+  ant messages create --model claude-opus-5-6 --max-tokens 1024 <<'YAML'
   messages:
     - role: user
       content:
@@ -549,7 +551,7 @@ Contoh berikut membaca file teks dan mengirim kontennya sebagai teks biasa:
       text_content = f.read()
 
   response = client.messages.create(
-      model="claude-opus-5-5",
+      model="claude-opus-5-6",
       max_tokens=1024,
       messages=[
           {
@@ -582,7 +584,7 @@ Contoh berikut membaca file teks dan mengirim kontennya sebagai teks biasa:
   const textContent = await fs.readFile("document.txt", "utf-8");
 
   const response = await client.messages.create({
-    model: "claude-opus-5-5",
+    model: "claude-opus-5-6",
     max_tokens: 1024,
     messages: [
       {
@@ -613,7 +615,7 @@ Contoh berikut membaca file teks dan mengirim kontennya sebagai teks biasa:
 
   var parameters = new MessageCreateParams
   {
-      Model = Model.ClaudeOpus5_5,
+      Model = Model.ClaudeOpus5_6,
       MaxTokens = 1024,
       Messages = [new UserMessageParam
       {
@@ -647,7 +649,7 @@ Contoh berikut membaca file teks dan mengirim kontennya sebagai teks biasa:
   }
 
   response, err := client.Messages.New(context.TODO(), anthropic.MessageNewParams{
-  	Model:     anthropic.ModelClaudeOpus5_5,
+  	Model:     anthropic.ModelClaudeOpus5_6,
   	MaxTokens: 1024,
   	Messages: []anthropic.MessageParam{
   		anthropic.NewUserMessage(anthropic.NewTextBlock(
@@ -673,7 +675,7 @@ Contoh berikut membaca file teks dan mengirim kontennya sebagai teks biasa:
   String textContent = Files.readString(Path.of("document.txt"));
 
   MessageCreateParams params = MessageCreateParams.builder()
-      .model(Model.CLAUDE_OPUS_5_5)
+      .model(Model.CLAUDE_OPUS_5_6)
       .maxTokens(1024L)
       .addUserMessage(
           """
@@ -717,7 +719,7 @@ Contoh berikut membaca file teks dan mengirim kontennya sebagai teks biasa:
               ]
           ]
       ],
-      model: Model::CLAUDE_OPUS_5_5,
+      model: Model::CLAUDE_OPUS_5_6,
   );
 
   foreach ($message->content as $block) {
@@ -734,7 +736,7 @@ Contoh berikut membaca file teks dan mengirim kontennya sebagai teks biasa:
   text_content = File.read("document.txt")
 
   message = client.messages.create(
-    model: Anthropic::Model::CLAUDE_OPUS_5_5,
+    model: Anthropic::Model::CLAUDE_OPUS_5_6,
     max_tokens: 1024,
     messages: [
       {
@@ -778,7 +780,7 @@ Contoh berikut membaca file teks dan mengirim kontennya sebagai teks biasa:
   Please summarize this document."
       ));
       let params = MessageCreateParams::builder()
-          .model(Model::ClaudeOpus5_5)
+          .model(Model::ClaudeOpus5_6)
           .max_tokens(1024)
           .messages([question])
           .build();

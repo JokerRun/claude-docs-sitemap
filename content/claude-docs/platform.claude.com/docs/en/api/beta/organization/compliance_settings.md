@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/compliance_settings
-fetched_at: 2026-12-19T02:10:55.234426Z
-sha256: dac7d85c48f9cb717229a3eaabd25957453b7e408ed5e2e2869f50e898d918ce
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: a110e40e1ea3fcf81a4362e4427e8ea9a4d1a7525e8df21f83755a4d0ff62b7c
 ---
 
 ---
@@ -144,6 +144,8 @@ organization reads the state inherited from the parent's configuration.
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 
@@ -345,6 +347,8 @@ has a feature that requires it. The error message says which feature.
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/manage-claude/wif-providers/okta
-fetched_at: 2026-12-18T02:11:50.851957Z
-sha256: 75bfc8b5960e02d42df0c5c1427df819dc710690c65ffda970dabc772377efc6
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: de60b9bd8325dff9e1ef8cb593d5d4710db7ee244e87287a05a18cf9a6fc7cab
 ---
 
 ---
@@ -114,7 +114,7 @@ Platform-native providers (AWS, Google Cloud, Kubernetes) make a token available
     -H "anthropic-version: 2026-10-21" \
     -H "content-type: application/json" \
     -d '{
-      "model": "claude-opus-5-5",
+      "model": "claude-opus-5-6",
       "max_tokens": 1024,
       "messages": [{"role": "user", "content": "Hello, Claude"}]
     }'
@@ -136,7 +136,7 @@ Platform-native providers (AWS, Google Cloud, Kubernetes) make a token available
   # For a rule enabled for all workspaces or more than one, set ANTHROPIC_PROFILE
   # to a federation profile that sets workspace_id.
   ant messages create \
-    --model claude-opus-5-5 \
+    --model claude-opus-5-6 \
     --max-tokens 1024 \
     --message '{role: user, content: "Hello, Claude"}'
   ```
@@ -174,7 +174,7 @@ Platform-native providers (AWS, Google Cloud, Kubernetes) make a token available
   )
 
   message = client.messages.create(
-      model="claude-opus-5-5",
+      model="claude-opus-5-6",
       max_tokens=1024,
       messages=[{"role": "user", "content": "Hello, Claude"}],
   )
@@ -214,7 +214,7 @@ Platform-native providers (AWS, Google Cloud, Kubernetes) make a token available
   });
 
   const message = await client.messages.create({
-    model: "claude-opus-5-5",
+    model: "claude-opus-5-6",
     max_tokens: 1024,
     messages: [{ role: "user", content: "Hello, Claude" }]
   });
@@ -241,7 +241,7 @@ Platform-native providers (AWS, Google Cloud, Kubernetes) make a token available
 
   var message = await client.Messages.Create(new()
   {
-      Model = Model.ClaudeOpus5_5,
+      Model = Model.ClaudeOpus5_6,
       MaxTokens = 1024,
       Messages = [new UserMessageParam { Content = "Hello, Claude" }],
   });
@@ -331,7 +331,7 @@ Platform-native providers (AWS, Google Cloud, Kubernetes) make a token available
   		}),
   	)
   	message, err := client.Messages.New(context.TODO(), anthropic.MessageNewParams{
-  		Model:     anthropic.ModelClaudeOpus5_5,
+  		Model:     anthropic.ModelClaudeOpus5_6,
   		MaxTokens: 1024,
   		Messages: []anthropic.MessageParam{
   			anthropic.NewUserMessage(anthropic.NewTextBlock("Hello, Claude")),
@@ -407,7 +407,7 @@ Platform-native providers (AWS, Google Cloud, Kubernetes) make a token available
           .build();
 
       var message = client.messages().create(MessageCreateParams.builder()
-          .model(Model.CLAUDE_OPUS_5_5)
+          .model(Model.CLAUDE_OPUS_5_6)
           .maxTokens(1024)
           .addUserMessage("Hello, Claude")
           .build());
@@ -457,7 +457,7 @@ Platform-native providers (AWS, Google Cloud, Kubernetes) make a token available
   );
 
   $message = $client->messages->create(
-      model: 'claude-opus-5-5',
+      model: 'claude-opus-5-6',
       maxTokens: 1024,
       messages: [['role' => 'user', 'content' => 'Hello, Claude']],
   );
@@ -493,7 +493,7 @@ Platform-native providers (AWS, Google Cloud, Kubernetes) make a token available
   )
 
   message = client.messages.create(
-    model: "claude-opus-5-5",
+    model: "claude-opus-5-6",
     max_tokens: 1024,
     messages: [{role: "user", content: "Hello, Claude"}]
   )
@@ -549,7 +549,7 @@ Platform-native providers (AWS, Google Cloud, Kubernetes) make a token available
 
       let question = MessageParam::user("Hello, Claude");
       let params = MessageCreateParams::builder()
-          .model(Model::ClaudeOpus5_5)
+          .model(Model::ClaudeOpus5_6)
           .max_tokens(1024)
           .messages([question])
           .build();

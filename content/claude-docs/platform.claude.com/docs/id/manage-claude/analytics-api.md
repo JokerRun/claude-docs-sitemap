@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/analytics-api
-fetched_at: 2026-12-17T02:12:45.298633Z
-sha256: e44ac0526b2d90c33a7e10b0d869ac9c090348812cfa0061feb1fa1136bb41c4
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: 13f5a5440d87ddec96e8b99d27d95a1fb8418dbcf6650738a191e17c22ab61f0
 ---
 
 ---
@@ -170,7 +170,7 @@ Untuk perubahan analitik lainnya dengan kunci enkripsi yang dikelola pelanggan, 
 
 Beberapa sesi Cowork berjalan di cloud dalam lingkungan yang dikelola Anthropic, bukan di mesin pengguna. `connectors_used_count` dalam [aktivitas pengguna](https://platform.claude.com/docs/id/api/beta/organization/analytics/users/list) menghitung panggilan konektor yang berhasil yang dilakukan dalam sesi cloud tersebut. Untuk tanggal sebelum 9 November 2026, sebagian besar panggilan tersebut tidak disertakan. Hal ini berlaku untuk `connectors_used_count` di `cowork_metrics` maupun `chat_cowork_unified_metrics.sessions`.
 
-Data untuk tanggal-tanggal sebelumnya tidak dihitung ulang. Jika organisasi Anda menjalankan sesi Cowork di cloud, hitungan ini naik pada 9 November 2026, tanpa adanya perubahan penggunaan. Akibatnya, jangan bandingkan total dari sebelum dan sesudah tanggal tersebut. Hitungan untuk hari terbaru yang tersedia juga dapat lebih rendah hingga data hari berikutnya tiba.
+Data untuk tanggal-tanggal sebelumnya tidak dihitung ulang. Jika organisasi Anda menjalankan sesi Cowork di cloud, hitungan ini naik pada 9 November 2026, tanpa adanya perubahan penggunaan. Akibatnya, jangan bandingkan total dari sebelum dan sesudah tanggal tersebut. Hitungan untuk hari terbaru yang tersedia juga dapat bernilai rendah hingga data hari berikutnya tiba.
 
 Untuk tanggal sebelum 14 Desember 2026, angka-angka berikut tidak menyertakan sebagian besar penggunaan konektor dalam sesi cloud:
 

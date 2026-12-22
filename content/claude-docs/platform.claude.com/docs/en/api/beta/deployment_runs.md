@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/deployment_runs
-fetched_at: 2026-12-19T02:10:55.234426Z
-sha256: aa330fab295ced01e1a1ddc19f5e5fa71781aefa3c3c87f24e5e50c24a110d48
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: 0be2b22520e650bbdfc309f2329126febfd0b9d9d061c4bb15a9e74dfabb2f5e
 ---
 
 ---
@@ -195,6 +195,8 @@ List Deployment Runs
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 
@@ -604,6 +606,8 @@ Get Deployment Run
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 

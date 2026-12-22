@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/preserved-thinking
-fetched_at: 2026-12-20T02:11:22.297106Z
-sha256: 54c1ea13956e574d3e9e2a811e6845cea053ff4c956d8fba9358fe457857924c
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: e1deb10dc6648f61b6c8b4eb2cb3223b44c90b1c519c0677e53352b82fcdd7d8
 ---
 
 ---
@@ -16,7 +16,9 @@ featureMetadata:
     - claude-mythos-5-2
     - claude-fable-5-1
     - claude-mythos-5-1
+    - claude-opus-5-6
     - claude-opus-5-5
+    - claude-sonnet-5-6
     - claude-sonnet-5-5
     - claude-haiku-5-5
   supportedPlatforms:
@@ -108,6 +110,8 @@ Blok pemikiran dari model berikut hanya berfungsi di akun yang menghasilkannya a
 
 * Claude Fable 5.2
 * Claude Mythos 5.2
+* Claude Opus 5.6
+* Claude Sonnet 5.6
 * Claude Sonnet 5.5
 * Claude Haiku 5.5
 
@@ -137,16 +141,18 @@ Dengan agen lain, berikan [Ubah alat atau instruksi tanpa gagal dalam pemeriksaa
 
 Peralihan model bekerja dengan cara yang sama di setiap platform. Dalam tabel berikut, tanda centang berarti model tujuan membaca blok tersebut, dan tanda pisah berarti model tujuan tidak dapat membacanya. Setelah beberapa kali peralihan, baca satu baris untuk setiap model dalam riwayat Anda.
 
-| Dari model Claude | Ke model Claude | Ke model Claude | Ke model Claude | Ke model Claude | Ke model Claude |
-| ----- | ----- | ----- | ----- | ----- | ----- |
-| Dari model Claude | Fable 5.2,<br />Mythos 5.2 | Fable 5.1,<br />Mythos 5.1 | Opus<br />5.5 | Sonnet<br />5.5 | Haiku<br />5.5 |
-| Fable 5.2, Mythos 5.2 | ✅ | — | — | — | — |
-| Fable 5.1, Mythos 5.1 | ✅ | ✅ | — | — | — |
-| Fable 5, Mythos 5 | ✅ | ✅ | — | — | — |
-| Opus 5.5 | ✅ | ✅ | ✅ | — | — |
-| Opus 5 | ✅ | ✅ | ✅ | — | — |
-| Sonnet 5.5 | ✅ | — | ✅ | ✅ | — |
-| Haiku 5.5 | ✅ | — | ✅ | ✅ | ✅ |
+| Dari model Claude | Ke model Claude | Ke model Claude | Ke model Claude | Ke model Claude | Ke model Claude | Ke model Claude | Ke model Claude |
+| ----- | ----- | ----- | ----- | ----- | ----- | ----- | ----- |
+| Dari model Claude | Fable 5.2,<br />Mythos 5.2 | Fable 5.1,<br />Mythos 5.1 | Opus<br />5.6 | Opus<br />5.5 | Sonnet<br />5.6 | Sonnet<br />5.5 | Haiku<br />5.5 |
+| Fable 5.2, Mythos 5.2 | ✅ | — | ✅ | — | — | — | — |
+| Fable 5.1, Mythos 5.1 | ✅ | ✅ | — | — | — | — | — |
+| Fable 5, Mythos 5 | ✅ | ✅ | — | — | — | — | — |
+| Opus 5.6 | — | — | ✅ | — | — | — | — |
+| Opus 5.5 | ✅ | ✅ | ✅ | ✅ | ✅ | — | — |
+| Opus 5 | ✅ | ✅ | ✅ | ✅ | ✅ | — | — |
+| Sonnet 5.6 | — | — | ✅ | — | ✅ | — | — |
+| Sonnet 5.5 | ✅ | — | ✅ | ✅ | ✅ | ✅ | — |
+| Haiku 5.5 | ✅ | — | ✅ | ✅ | ✅ | ✅ | ✅ |
 
 Jika sebuah model tidak memiliki baris atau kolom, gunakan [Model sebelumnya](https://platform.claude.com/docs/id/build-with-claude/preserved-thinking#earlier-models). Untuk memindahkan percakapan antarplatform, lihat [Akun dan platform cloud](https://platform.claude.com/docs/id/build-with-claude/preserved-thinking#account-bound-thinking).
 
@@ -202,8 +208,10 @@ API dapat tidak menyertakan blok pemikiran yang dihasilkan oleh akun lain jika a
 Aturan ini berlaku untuk permintaan ke model berikut:
 
 * Model Claude Fable dan Claude Mythos
+* Claude Opus 5.6
 * Claude Opus 5.5
 * Claude Opus 5
+* Claude Sonnet 5.6
 * Claude Sonnet 5.5
 * Claude Haiku 5.5
 
@@ -222,8 +230,8 @@ Model dengan pemikiran yang dipertahankan tercantum di [Apa yang dilakukan setia
 
 | API | Status | Model |
 | ----- | ----- | ----- |
-| [Messages API](https://platform.claude.com/docs/id/build-with-claude/working-with-messages) | Tersedia | [Claude Fable 5.2](https://platform.claude.com/docs/id/models/fable-5-2/overview), [Claude Mythos 5.2](https://platform.claude.com/docs/id/models/mythos-5-2/overview), [Claude Fable 5.1](https://platform.claude.com/docs/id/models/fable-5-1/overview), [Claude Mythos 5.1](https://platform.claude.com/docs/id/models/mythos-5-1/overview), [Claude Opus 5.5](https://platform.claude.com/docs/id/models/opus-5-5/overview), [Claude Sonnet 5.5](https://platform.claude.com/docs/id/models/sonnet-5-5/overview), [Claude Haiku 5.5](https://platform.claude.com/docs/id/models/haiku-5-5/overview) |
-| [Managed Agents](https://platform.claude.com/docs/id/managed-agents/overview) | Tersedia | Claude Fable 5.2, Claude Mythos 5.2, Claude Fable 5.1, Claude Mythos 5.1, Claude Opus 5.5, Claude Sonnet 5.5, Claude Haiku 5.5 |
+| [Messages API](https://platform.claude.com/docs/id/build-with-claude/working-with-messages) | Tersedia | [Claude Fable 5.2](https://platform.claude.com/docs/id/models/fable-5-2/overview), [Claude Mythos 5.2](https://platform.claude.com/docs/id/models/mythos-5-2/overview), [Claude Fable 5.1](https://platform.claude.com/docs/id/models/fable-5-1/overview), [Claude Mythos 5.1](https://platform.claude.com/docs/id/models/mythos-5-1/overview), [Claude Opus 5.6](https://platform.claude.com/docs/id/models/opus-5-6/overview), [Claude Opus 5.5](https://platform.claude.com/docs/id/models/opus-5-5/overview), [Claude Sonnet 5.6](https://platform.claude.com/docs/id/models/sonnet-5-6/overview), [Claude Sonnet 5.5](https://platform.claude.com/docs/id/models/sonnet-5-5/overview), [Claude Haiku 5.5](https://platform.claude.com/docs/id/models/haiku-5-5/overview) |
+| [Managed Agents](https://platform.claude.com/docs/id/managed-agents/overview) | Tersedia | Claude Fable 5.2, Claude Mythos 5.2, Claude Fable 5.1, Claude Mythos 5.1, Claude Opus 5.6, Claude Opus 5.5, Claude Sonnet 5.6, Claude Sonnet 5.5, Claude Haiku 5.5 |
 
 #### [Amazon Bedrock](https://platform.claude.com/docs/id/build-with-claude/claude-in-amazon-bedrock)
 
@@ -235,20 +243,20 @@ Model dengan pemikiran yang dipertahankan tercantum di [Apa yang dilakukan setia
 
 | API | Status | Model |
 | ----- | ----- | ----- |
-| [Messages API](https://platform.claude.com/docs/id/build-with-claude/working-with-messages) | Tersedia | Claude Fable 5.2, Claude Mythos 5.2, Claude Fable 5.1, Claude Mythos 5.1, Claude Opus 5.5, Claude Sonnet 5.5, Claude Haiku 5.5 |
+| [Messages API](https://platform.claude.com/docs/id/build-with-claude/working-with-messages) | Tersedia | Claude Fable 5.2, Claude Mythos 5.2, Claude Fable 5.1, Claude Mythos 5.1, Claude Opus 5.6, Claude Opus 5.5, Claude Sonnet 5.6, Claude Sonnet 5.5, Claude Haiku 5.5 |
 
 #### [Claude Platform on AWS](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws)
 
 | API | Status | Model |
 | ----- | ----- | ----- |
-| [Messages API](https://platform.claude.com/docs/id/build-with-claude/working-with-messages) | Tersedia | Claude Fable 5.2, Claude Fable 5.1, Claude Opus 5.5, Claude Sonnet 5.5, Claude Haiku 5.5 |
-| [Managed Agents](https://platform.claude.com/docs/id/managed-agents/overview) | Tersedia | Claude Fable 5.2, Claude Fable 5.1, Claude Opus 5.5, Claude Sonnet 5.5, Claude Haiku 5.5 |
+| [Messages API](https://platform.claude.com/docs/id/build-with-claude/working-with-messages) | Tersedia | Claude Fable 5.2, Claude Fable 5.1, Claude Opus 5.6, Claude Opus 5.5, Claude Sonnet 5.6, Claude Sonnet 5.5, Claude Haiku 5.5 |
+| [Managed Agents](https://platform.claude.com/docs/id/managed-agents/overview) | Tersedia | Claude Fable 5.2, Claude Fable 5.1, Claude Opus 5.6, Claude Opus 5.5, Claude Sonnet 5.6, Claude Sonnet 5.5, Claude Haiku 5.5 |
 
 #### [Microsoft Foundry (hosted on Azure)](https://platform.claude.com/docs/id/build-with-claude/claude-in-microsoft-foundry)
 
 | API | Status | Model |
 | ----- | ----- | ----- |
-| [Messages API](https://platform.claude.com/docs/id/build-with-claude/working-with-messages) | Tersedia | Claude Opus 5.5, Claude Sonnet 5.5, Claude Haiku 5.5 |
+| [Messages API](https://platform.claude.com/docs/id/build-with-claude/working-with-messages) | Tersedia | Claude Opus 5.5, Claude Sonnet 5.6, Claude Sonnet 5.5, Claude Haiku 5.5 |
 
 ## Langkah selanjutnya
 

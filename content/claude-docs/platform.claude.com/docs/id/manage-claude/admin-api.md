@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/admin-api
-fetched_at: 2026-12-18T02:11:50.851957Z
-sha256: 80cc2fa7674b368a9436d85a2157ae739a2e7aa46ccf26389b5bee5a1685cf8e
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: a1752cad3eb5ae0432882df095fb22fac909f04ab1d38d621475178950131eb7
 ---
 
 ---
@@ -26,7 +26,7 @@ Jika perusahaan Anda memiliki organisasi Claude Console, Anda dapat menggunakan 
 Organisasi Claude Enterprise (claude.ai) memanggil Admin API dengan kunci Admin API Enterprise yang dibuat di claude.ai. Dari halaman ini, hanya endpoint anggota, undangan, dan [info organisasi](https://platform.claude.com/docs/id/manage-claude/admin-api#accessing-organization-info) yang berlaku untuk mereka. Di luar halaman ini, mereka juga dapat memanggil API dan endpoint berikut:
 
 * [Usage and Cost Analytics API](https://platform.claude.com/docs/id/manage-claude/usage-cost-analytics-api), yang masih dalam tahap beta dan memerlukan kunci dengan scope `read:analytics`.
-* Endpoint khusus Enterprise: grup, pembacaan peran kustom, [Spend Limits API](https://platform.claude.com/docs/id/manage-claude/spend-limits-api), dan [API Plugin](https://platform.claude.com/docs/id/manage-claude/plugins-api).
+* Endpoint khusus Enterprise: grup, pembacaan peran kustom, [pendaftaran Claude Academy](https://platform.claude.com/docs/id/manage-claude/academy-enrollments), [Spend Limits API](https://platform.claude.com/docs/id/manage-claude/spend-limits-api), dan [API Plugin](https://platform.claude.com/docs/id/manage-claude/plugins-api).
 * [Claude Tag API](https://platform.claude.com/docs/id/manage-claude/claude-tag-api), [endpoint tag proyek](https://platform.claude.com/docs/id/manage-claude/project-tags), dan [Claude Code Managed Settings API](https://platform.claude.com/docs/id/api/beta/organization/claude_code/managed_settings), yang khusus Enterprise dan masih dalam tahap beta.
 * [Endpoint allowlist IP](https://platform.claude.com/docs/id/manage-claude/ip-allowlist-api), yang masih dalam tahap beta dan juga tersedia untuk organisasi Claude Console.
 
@@ -278,7 +278,7 @@ Untuk membuat kunci Admin API sesuai jenis organisasi Anda, lihat [Kunci dan tok
 
 ## Cara kerja Admin API
 
-Lakukan autentikasi dengan kredensial apa pun dari [Autentikasi](https://platform.claude.com/docs/id/manage-claude/admin-api#authentication), lalu kelola sumber daya berikut:
+Lakukan autentikasi dengan kredensial apa pun dari [Autentikasi Admin API](https://platform.claude.com/docs/id/manage-claude/admin-api#authentication), lalu kelola sumber daya berikut:
 
 * Anggota organisasi dan perannya
 * Undangan organisasi
@@ -2071,7 +2071,7 @@ Baca “rate limit” (batas laju) yang dikonfigurasi untuk organisasi Anda dan 
 
 ## Compliance API
 
-Ambil data audit dan aktivitas untuk organisasi Anda dengan [Compliance API](https://platform.claude.com/docs/id/manage-claude/compliance-api). Kunci Admin API hanya dapat membaca Activity Feed. Pengecualiannya adalah [API Safety Cases](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/safety-cases-api#get-access): kunci Admin API yang Anda buat saat API tersebut tersedia untuk organisasi Anda juga dapat menjangkaunya. Melalui API tersebut, kunci dapat membaca pesan yang ditandai dan merespons Safety Cases. Untuk akses penuh, lihat [Menyiapkan Compliance API](https://platform.claude.com/docs/id/manage-claude/compliance-api-access).
+Ambil data audit dan aktivitas untuk organisasi Anda dengan [Compliance API](https://platform.claude.com/docs/id/manage-claude/compliance-api). Kunci Admin API Console hanya menjangkau sebagian dari API tersebut. Untuk membandingkan jenis kunci, lihat [Kunci mana yang Anda perlukan?](https://platform.claude.com/docs/id/manage-claude/compliance-api-access#which-key-do-you-need) di halaman penyiapan Compliance API.
 
 ## Webhook organisasi
 
@@ -2079,7 +2079,7 @@ Daftarkan endpoint webhook untuk peristiwa tentang tindakan penegakan pada profi
 
 ## Platform cloud
 
-Di platform cloud berikut, kirim permintaan ke URL dasar platform tersebut. Gunakan kredensial platform tersebut alih-alih kredensial yang dijelaskan di [Autentikasi](https://platform.claude.com/docs/id/manage-claude/admin-api#authentication).
+Di platform cloud berikut, kirim permintaan ke URL dasar platform tersebut. Gunakan kredensial platform tersebut alih-alih kredensial yang dijelaskan di [Autentikasi Admin API](https://platform.claude.com/docs/id/manage-claude/admin-api#authentication).
 
 Di [Claude Platform on AWS](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws), hanya endpoint Admin API berikut yang tersedia:
 
@@ -2112,7 +2112,7 @@ Di [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.c
 
 <AccordionGroup>
   <Accordion title="Izin apa yang diperlukan untuk menggunakan Admin API?">
-    Di organisasi Claude Console, Anda memerlukan peran organisasi admin untuk membuat kunci Admin API Console atau untuk masuk dengan scope `org:admin`. Untuk setiap kredensial yang diterima Admin API dan cara peran berlaku untuk masing-masing kredensial, lihat bagian [Autentikasi](https://platform.claude.com/docs/id/manage-claude/admin-api#authentication). Organisasi Claude Enterprise menggunakan kunci Admin API Enterprise sebagai gantinya. Lihat halaman [Kunci dan token Admin API](https://platform.claude.com/docs/id/manage-claude/admin-api-keys).
+    Di organisasi Claude Console, Anda memerlukan peran organisasi admin untuk membuat kunci Admin API Console atau masuk dengan scope `org:admin`. Untuk setiap kredensial yang diterima Admin API dan cara peran berlaku untuk masing-masing kredensial, lihat bagian [Autentikasi Admin API](https://platform.claude.com/docs/id/manage-claude/admin-api#authentication). Organisasi Claude Enterprise menggunakan kunci Admin API Enterprise sebagai gantinya. Lihat halaman [Kunci dan token Admin API](https://platform.claude.com/docs/id/manage-claude/admin-api-keys).
   </Accordion>
 
   <Accordion title="Bisakah Admin API membuat kunci API?">

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/managed-agents/self-hosted/upgrade
-fetched_at: 2026-12-17T02:12:45.298633Z
-sha256: e186471c4b4d54b4ed47cfbda28b77c45993b426d1f6c219ac1ad1ab82f0f5f0
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: e53f742e6e5c5d9f666969fc701e9e990c2d07dead6551adf66e2babeb8028b1
 ---
 
 ---
@@ -70,7 +70,7 @@ Sebelum jendela pemeliharaan, ekstrak rilis baru dan berikan salinan pengaturan 
        sh "$releases/<archive>/compose/keep-names.sh" && cp .env compose.config.yaml "$releases/<archive>/compose/"
        ```
 
-       Skrip `keep-names.sh` mencatat nama database dan volume Anda di `.env` sehingga stack baru menemukan data Anda. Jika sebuah perintah gagal, perbaiki penyebabnya dan jalankan ulang semuanya sebelum Anda mengedit file baru. Menjalankan ulang akan menimpa file-file tersebut.
+       Skrip `keep-names.sh` mencatat nama database dan volume Anda di `.env` sehingga stack baru menemukan data Anda. Jika sebuah perintah gagal, [selesaikan error tersebut](https://platform.claude.com/docs/id/managed-agents/self-hosted/troubleshooting#prepare-fails) sebelum Anda mengedit file baru.
 
     5. Jika Anda menggunakan identitas agen atau role database terpisah untuk migrasi, ikuti [Deployment yang disesuaikan](https://platform.claude.com/docs/id/managed-agents/self-hosted/upgrade/special-cases#customized-deployments).
 
@@ -145,6 +145,8 @@ Perubahan lainnya bergantung pada penyiapan Anda:
 | Rencana untuk menyimpan skill di bucket dengan `skills.store` | Tunggu sampai Anda yakin akan tetap menggunakan 0.20.0. Setelah server Anda berjalan dengannya, 0.18.0 dan sebelumnya tidak dapat dimulai pada database Anda. |
 | Kubernetes dengan egress gateway yang certificate authority-nya tidak ditandatangani sendiri | Jika alat seperti cert-manager menulis sertifikat tersebut, hapus sertifikat itu dari alat tersebut secara permanen. Setelah langkah 3 dari [Menghentikan pekerjaan yang berjalan](https://platform.claude.com/docs/id/managed-agents/self-hosted/upgrade#run-the-upgrade), [perbarui sertifikat](https://platform.claude.com/docs/id/managed-agents/self-hosted/agent-identity#renew-the-certificate), yang membuat authority yang ditandatangani sendiri. Jika tidak, egress gateway tidak dimulai. |
 | Kubernetes dengan kuota atau kebijakan yang membatasi memori | Izinkan 6 GiB untuk setiap server, atau server tidak dimulai. Untuk mempertahankan batas lama pada memori dan ukuran sesi sebagai gantinya, atur `server.resources.limits.memory` ke `4Gi`. |
+| Cluster Google Kubernetes Engine (GKE) atau chart sandbox yang [masih menggunakan `v1alpha1`](https://platform.claude.com/docs/id/managed-agents/self-hosted/kubernetes#choose-your-path) | [Tahan peningkatan cluster](https://platform.claude.com/docs/id/managed-agents/self-hosted/kubernetes#hold-upgrades), yang dapat merusak sandbox, dan latih langkah-langkah untuk versi GKE Anda. Di 1.36.3-gke.1767000 atau yang lebih baru, Anda menjalankannya di langkah 3 dari [Menjalankan rilis baru](https://platform.claude.com/docs/id/managed-agents/self-hosted/upgrade#start-the-new-release). Di versi yang lebih lama, lihat [kapan harus beralih ke `v1beta1`](https://platform.claude.com/docs/id/managed-agents/self-hosted/kubernetes#move-to-v1beta1). |
+| GKE 1.36.3-gke.1767000 atau yang lebih baru | Gunakan Helm 3 atau Helm 4.1.1 atau yang lebih baru. Chart sandbox dapat menolak Helm 4.0.0 hingga 4.1.0. |
 
 Jika Anda menjalankan 0.18.0 atau rilis yang lebih baru, langsung ke [Menghentikan pekerjaan yang berjalan](https://platform.claude.com/docs/id/managed-agents/self-hosted/upgrade#run-the-upgrade).
 
@@ -180,6 +182,7 @@ Perubahan lainnya bergantung pada penyiapan Anda:
 | Connection pooler atau connection string yang Anda tulis | [Periksa connection string Anda](https://platform.claude.com/docs/id/managed-agents/self-hosted/upgrade/special-cases#database-connections) untuk bentuk yang menghentikan migrasi atau server Anda. |
 | Model gateway, proxy, atau penyedia inferensi yang menolak permintaan compaction | Di bawah `compaction.summary_triggers`, cantumkan setiap ID model dengan jumlah token sebesar 60% dari jendela konteksnya. Jika tidak, sesi panjang gagal. |
 | Kubernetes dengan `egress.gateway.internalCIDRs` | Hapus entri IPv6, yang ditolak oleh chart. Periksa bahwa egress gateway menjangkau Kubernetes API, DNS, dan server Anda tanpa daftar tersebut. |
+| Kubernetes dengan egress gateway | Atur `egress.gateway.resources.limits.memory` ke `1Gi` jika Anda meneruskan `--reuse-values` atau jika file values sandbox Anda memiliki batas yang lebih rendah. Dengan batas yang lebih kecil, egress gateway dapat kehabisan memori dan memutus akses jaringan sandbox Anda. |
 | Docker Compose dengan nama host tanpa titik, seperti `proxy`, di `issuer_url`, kredensial vault, atau URL yang digunakan oleh sesi yang ada | Nama tersebut tidak lagi dapat di-resolve. Pertahankan nama tersebut, karena token dan kredensial bergantung padanya. Di `docker-compose.yml`, petakan ke alamatnya di bawah `extra_hosts` untuk `cma-server`. Lakukan hal yang sama untuk layanan `cma-egress` apa pun. |
 | Docker Compose dengan nama tanpa titik lainnya untuk host di luar | Gunakan nama yang sepenuhnya memenuhi syarat (fully qualified). |
 
@@ -202,14 +205,15 @@ Perubahan lainnya bergantung pada penyiapan Anda:
 | Jika Anda memiliki | Yang harus dilakukan |
 | ----- | ----- |
 | Sesi dengan ratusan megabyte event (10.000 giliran memakan sekitar 140 MB) | Naikkan `limits.max_event_read_bytes` melebihi ukuran tersebut dan tambahkan memori server, atau sesi dapat berakhir secara permanen. |
+| Agen yang menggunakan server MCP | Atur `mcp.max_result_bytes` ke `102400` untuk mempertahankan batas lama 100 KiB pada hasil yang disimpan. Setelah rollback, hasil yang lebih besar dapat mengakhiri sesinya secara permanen. Hapus pengaturan tersebut saat Anda yakin akan tetap menggunakan 0.20.0 dan server Anda memiliki cukup memori untuk hasil hingga 8 MiB. |
+| Agen yang menggunakan “fast mode” (mode cepat) dengan Claude Opus 4.8 atau dengan model apa pun di Amazon Bedrock, Microsoft Foundry, atau model gateway `bedrock-invoke` | Perbarui agen tersebut agar memenuhi [persyaratan untuk mode cepat](https://platform.claude.com/docs/id/managed-agents/self-hosted/inference-provider/feature-support#fast-mode). Jika tidak, agen yang ada berjalan pada kecepatan standar tanpa error, dan Anda tidak dapat menyimpan agen semacam itu atau menimpa model sesi dengan mode cepat. |
 | Proxy, firewall dengan aturan path, atau model gateway | Ikuti [Proxy, firewall, dan model gateway](https://platform.claude.com/docs/id/managed-agents/self-hosted/upgrade/special-cases#proxies) sebelum Anda meningkatkan atau mengubah proxy. Jika tidak, permintaan dapat gagal, dan sesi dapat kehilangan file. |
 | `@` setelah host di `ANTHROPIC_BASE_URL` server Anda, endpoint AWS, atau `base_url` profil kredensial | Tulis sebagai `%40`, atau server Anda tidak dimulai. |
 | `@` setelah host di `issuer_url` | Dapatkan alamat tanpa `@` dari penyedia identitas Anda, atau server Anda tidak dimulai. |
 | `claude-opus-4-6` atau `claude-opus-4-7` melalui model gateway atau Amazon Bedrock | Jika permintaan untuk 128.000 token output ditolak atau dibatasi di sana, atur `max_tokens: 64000` untuk model-model tersebut di bawah `models.settings`. |
-| Google Kubernetes Engine (GKE) | Tahan peningkatan cluster dengan maintenance exclusion, karena GKE 1.36.3-gke.1767000 dan yang lebih baru dapat merusak sandbox. Setelah peningkatan ini, ikuti langkah-langkah GKE di [dokumentasi dalam arsip baru](https://platform.claude.com/docs/id/managed-agents/self-hosted#where-to-start). |
-| Kubernetes dengan `egress.mode: gateway` | Jauhkan DNS tingkat node, seperti NodeLocal DNSCache, dari node sandbox. Sandbox yang dapat menjangkaunya tidak dimulai. |
+| Kubernetes dengan `egress.mode` yang diatur ke `closed` atau `gateway` | [Jalankan sendiri pemeriksaan saat startup](https://platform.claude.com/docs/id/managed-agents/self-hosted/kubernetes#test-an-address) dan tutup rute apa pun yang terbuka. Sandbox tidak dimulai jika dapat menjangkau internet melalui IPv6 atau menjangkau DNS tingkat node, seperti NodeLocal DNSCache. |
 | Kubernetes dengan image yang dimuat sebelumnya di node | Atur `image.pullPolicy` ke `IfNotPresent` di setiap file values sandbox, atau sandbox tidak dimulai. |
-| Docker Compose | Sisakan ruang disk untuk `/workspace` setiap sesi, yang tetap ada hingga 7 hari idle. Untuk mempersingkatnya, atur `CMA_SANDBOX_WORKSPACE_KEEP` di `.env` ke nilai seperti `3d`. |
+| Docker Compose | Sisakan ruang disk untuk `/workspace` setiap sesi, yang biasanya tetap ada selama 7 hari idle. Untuk mempersingkatnya, atur `CMA_SANDBOX_WORKSPACE_KEEP` di `.env` ke nilai seperti `3d`. |
 
 Jika Anda menjalankan 0.16.0, langsung ke [Menghentikan pekerjaan yang berjalan](https://platform.claude.com/docs/id/managed-agents/self-hosted/upgrade#run-the-upgrade).
 
@@ -357,7 +361,9 @@ Rilis baru memigrasikan database lalu memulai server Anda.
        helm upgrade cma-server kubernetes/server/chart --namespace cma-server -f cma-server-values.yaml --wait
        ```
 
-    3. Setelah perintah tersebut berhasil, tingkatkan chart sandbox, yang memulai dispatcher lagi. Untuk setiap environment, jalankan perintah ini dengan nama rilis Helm, namespace, dan file values sandbox-nya:
+    3. Setelah perintah tersebut berhasil, tingkatkan chart sandbox, yang memulai dispatcher lagi.
+
+       Di GKE 1.36.3-gke.1767000 atau yang lebih baru dengan sandbox di API `v1alpha1`, ikuti [langkah-langkah untuk versi GKE Anda](https://platform.claude.com/docs/id/managed-agents/self-hosted/kubernetes#choose-your-path). Di cluster lainnya, jalankan perintah ini untuk setiap environment dengan nama rilis Helm, namespace, dan file values sandbox-nya:
 
        ```bash
        helm upgrade cma kubernetes/chart --namespace cma -f cma-values.yaml --wait

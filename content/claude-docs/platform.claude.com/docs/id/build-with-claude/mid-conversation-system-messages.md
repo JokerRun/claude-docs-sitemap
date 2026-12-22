@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/mid-conversation-system-messages
-fetched_at: 2026-12-20T02:11:22.297106Z
-sha256: 593fa8141523efd33c9fa24081783daeb7f5099b91a6fefde53b83cbe75af767
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: 75b6d3c95f3cc5868672c20ce1919c0f19d037a6ffcc37c2ca14351f22a7516d
 ---
 
 ---
@@ -21,8 +21,10 @@ featureMetadata:
     - claude-mythos-5-1
     - claude-fable-5
     - claude-mythos-5
+    - claude-opus-5-6
     - claude-opus-5-5
     - claude-opus-5
+    - claude-sonnet-5-6
     - claude-sonnet-5-5
     - claude-haiku-5-5
     - claude-opus-4-8
@@ -84,7 +86,7 @@ Permintaan berikut mendeklarasikan `get_weather` di `tools`, lalu menariknya set
     -H "anthropic-version: 2026-10-21" \
     -H "anthropic-beta: inline-tools-2026-09-15" \
     -d '{
-      "model": "claude-opus-5-5",
+      "model": "claude-opus-5-6",
       "max_tokens": 1024,
       "tools": [
         {
@@ -119,7 +121,7 @@ Permintaan berikut mendeklarasikan `get_weather` di `tools`, lalu menariknya set
 
   ```bash CLI
   ant beta:messages create --beta inline-tools-2026-09-15 <<'YAML'
-  model: claude-opus-5-5
+  model: claude-opus-5-6
   max_tokens: 1024
   tools:
     - name: get_weather
@@ -148,7 +150,7 @@ Permintaan berikut mendeklarasikan `get_weather` di `tools`, lalu menariknya set
   client = anthropic.Anthropic()
 
   response = client.beta.messages.create(
-      model="claude-opus-5-5",
+      model="claude-opus-5-6",
       max_tokens=1024,
       betas=["inline-tools-2026-09-15"],
       # Seluruh set alat dideklarasikan di awal dan tidak pernah berubah, sehingga
@@ -195,7 +197,7 @@ Permintaan berikut mendeklarasikan `get_weather` di `tools`, lalu menariknya set
   const client = new Anthropic();
 
   const response = await client.beta.messages.create({
-    model: "claude-opus-5-5",
+    model: "claude-opus-5-6",
     max_tokens: 1024,
     betas: ["inline-tools-2026-09-15"],
     // Seluruh set alat dideklarasikan di awal dan tidak pernah berubah, sehingga
@@ -249,7 +251,7 @@ Permintaan berikut mendeklarasikan `get_weather` di `tools`, lalu menariknya set
 
   var response = await client.Beta.Messages.Create(new MessageCreateParams
   {
-      Model = Messages::Model.ClaudeOpus5_5,
+      Model = Messages::Model.ClaudeOpus5_6,
       MaxTokens = 1024,
       Betas = [AnthropicBeta.InlineTools2026_09_15],
       // Seluruh set alat dideklarasikan di awal dan tidak pernah berubah, sehingga
@@ -302,7 +304,7 @@ Permintaan berikut mendeklarasikan `get_weather` di `tools`, lalu menariknya set
   client := anthropic.NewClient()
 
   response, err := client.Beta.Messages.New(context.TODO(), anthropic.BetaMessageNewParams{
-  	Model:     anthropic.ModelClaudeOpus5_5,
+  	Model:     anthropic.ModelClaudeOpus5_6,
   	MaxTokens: 1024,
   	Betas:     []anthropic.AnthropicBeta{anthropic.AnthropicBetaInlineTools2026_09_15},
   	// Seluruh set alat dideklarasikan di awal dan tidak pernah berubah, sehingga
@@ -377,7 +379,7 @@ Permintaan berikut mendeklarasikan `get_weather` di `tools`, lalu menariknya set
           .build();
 
       MessageCreateParams params = MessageCreateParams.builder()
-          .model(Model.CLAUDE_OPUS_5_5)
+          .model(Model.CLAUDE_OPUS_5_6)
           .maxTokens(1024)
           .addBeta(AnthropicBeta.INLINE_TOOLS_2026_09_15)
           .addTool(weatherTool)
@@ -405,7 +407,7 @@ Permintaan berikut mendeklarasikan `get_weather` di `tools`, lalu menariknya set
   $client = new Client();
 
   $response = $client->beta->messages->create(
-      model: Model::CLAUDE_OPUS_5_5,
+      model: Model::CLAUDE_OPUS_5_6,
       maxTokens: 1024,
       betas: [AnthropicBeta::INLINE_TOOLS_2026_09_15],
       // Seluruh set alat dideklarasikan di awal dan tidak pernah berubah, sehingga
@@ -454,7 +456,7 @@ Permintaan berikut mendeklarasikan `get_weather` di `tools`, lalu menariknya set
   client = Anthropic::Client.new
 
   response = client.beta.messages.create(
-    model: Anthropic::Model::CLAUDE_OPUS_5_5,
+    model: Anthropic::Model::CLAUDE_OPUS_5_6,
     max_tokens: 1024,
     betas: [Anthropic::AnthropicBeta::INLINE_TOOLS_2026_09_15],
     # Seluruh set alat dideklarasikan di awal dan tidak pernah berubah, sehingga
@@ -533,7 +535,7 @@ Permintaan berikut mendeklarasikan `get_weather` di `tools`, lalu menariknya set
           BetaMessageParam::system([removal]),
       ];
       let params = MessageCreateParams::builder()
-          .model(Model::ClaudeOpus5_5)
+          .model(Model::ClaudeOpus5_6)
           .max_tokens(1024)
           .messages(messages)
           .add_beta(AnthropicBeta::InlineTools2026_09_15)
@@ -589,7 +591,7 @@ Permintaan berikut mempertahankan `get_weather` di `tools` dan mendefinisikan `d
     -H "anthropic-version: 2026-10-21" \
     -H "anthropic-beta: inline-tools-2026-09-15" \
     -d '{
-      "model": "claude-opus-5-5",
+      "model": "claude-opus-5-6",
       "max_tokens": 1024,
       "tools": [
         {
@@ -635,7 +637,7 @@ Permintaan berikut mempertahankan `get_weather` di `tools` dan mendefinisikan `d
 
   ```bash CLI
   ant beta:messages create --beta inline-tools-2026-09-15 <<'YAML'
-  model: claude-opus-5-5
+  model: claude-opus-5-6
   max_tokens: 1024
   # Pertahankan setidaknya satu alat non-deferred di `tools`, agar alat yang didefinisikan
   # belakangan tidak mengubah bagian awal prompt yang dirender.
@@ -677,7 +679,7 @@ Permintaan berikut mempertahankan `get_weather` di `tools` dan mendefinisikan `d
   client = anthropic.Anthropic()
 
   response = client.beta.messages.create(
-      model="claude-opus-5-5",
+      model="claude-opus-5-6",
       max_tokens=1024,
       betas=["inline-tools-2026-09-15"],
       # Pertahankan setidaknya satu alat non-deferred di `tools`, agar alat yang didefinisikan
@@ -731,7 +733,7 @@ Permintaan berikut mempertahankan `get_weather` di `tools` dan mendefinisikan `d
   const client = new Anthropic();
 
   const response = await client.beta.messages.create({
-    model: "claude-opus-5-5",
+    model: "claude-opus-5-6",
     max_tokens: 1024,
     betas: ["inline-tools-2026-09-15"],
     // Pertahankan setidaknya satu alat non-deferred di `tools`, agar alat yang didefinisikan
@@ -792,7 +794,7 @@ Permintaan berikut mempertahankan `get_weather` di `tools` dan mendefinisikan `d
 
   var response = await client.Beta.Messages.Create(new MessageCreateParams
   {
-      Model = Messages::Model.ClaudeOpus5_5,
+      Model = Messages::Model.ClaudeOpus5_6,
       MaxTokens = 1024,
       Betas = [AnthropicBeta.InlineTools2026_09_15],
       // Pertahankan setidaknya satu alat non-deferred di `Tools`, agar alat yang didefinisikan
@@ -859,7 +861,7 @@ Permintaan berikut mempertahankan `get_weather` di `tools` dan mendefinisikan `d
   client := anthropic.NewClient()
 
   response, err := client.Beta.Messages.New(context.TODO(), anthropic.BetaMessageNewParams{
-  	Model:     anthropic.ModelClaudeOpus5_5,
+  	Model:     anthropic.ModelClaudeOpus5_6,
   	MaxTokens: 1024,
   	Betas:     []anthropic.AnthropicBeta{anthropic.AnthropicBetaInlineTools2026_09_15},
   	// Pertahankan setidaknya satu alat non-deferred di Tools, agar alat yang didefinisikan
@@ -951,7 +953,7 @@ Permintaan berikut mempertahankan `get_weather` di `tools` dan mendefinisikan `d
           .build();
 
       MessageCreateParams params = MessageCreateParams.builder()
-          .model(Model.CLAUDE_OPUS_5_5)
+          .model(Model.CLAUDE_OPUS_5_6)
           .maxTokens(1024)
           .addBeta(AnthropicBeta.INLINE_TOOLS_2026_09_15)
           // Pertahankan setidaknya satu alat non-deferred di `tools`, agar alat yang didefinisikan
@@ -981,7 +983,7 @@ Permintaan berikut mempertahankan `get_weather` di `tools` dan mendefinisikan `d
   $client = new Client();
 
   $response = $client->beta->messages->create(
-      model: Model::CLAUDE_OPUS_5_5,
+      model: Model::CLAUDE_OPUS_5_6,
       maxTokens: 1024,
       betas: [AnthropicBeta::INLINE_TOOLS_2026_09_15],
       // Pertahankan setidaknya satu alat non-deferred di `tools`, agar alat yang didefinisikan
@@ -1040,7 +1042,7 @@ Permintaan berikut mempertahankan `get_weather` di `tools` dan mendefinisikan `d
   client = Anthropic::Client.new
 
   response = client.beta.messages.create(
-    model: Anthropic::Model::CLAUDE_OPUS_5_5,
+    model: Anthropic::Model::CLAUDE_OPUS_5_6,
     max_tokens: 1024,
     betas: [Anthropic::AnthropicBeta::INLINE_TOOLS_2026_09_15],
     # Pertahankan setidaknya satu alat non-deferred di `tools`, agar alat yang didefinisikan
@@ -1136,7 +1138,7 @@ Permintaan berikut mempertahankan `get_weather` di `tools` dan mendefinisikan `d
           BetaMessageParam::system([BetaRequestToolAdditionBlock::new(definition)]),
       ];
       let params = MessageCreateParams::builder()
-          .model(Model::ClaudeOpus5_5)
+          .model(Model::ClaudeOpus5_6)
           .max_tokens(1024)
           .messages(messages)
           .add_beta(AnthropicBeta::InlineTools2026_09_15)
@@ -1221,7 +1223,7 @@ Permintaan berikut mempertahankan `get_weather` di `tools`, mencantumkan server 
     -H "anthropic-version: 2026-10-21" \
     -H "anthropic-beta: inline-tools-2026-09-15,mcp-client-2026-09-15" \
     -d '{
-      "model": "claude-opus-5-5",
+      "model": "claude-opus-5-6",
       "max_tokens": 1024,
       "mcp_servers": [
         {
@@ -1271,7 +1273,7 @@ Permintaan berikut mempertahankan `get_weather` di `tools`, mencantumkan server 
   ```bash CLI
   ant beta:messages create \
     --beta inline-tools-2026-09-15,mcp-client-2026-09-15 <<'YAML'
-  model: claude-opus-5-5
+  model: claude-opus-5-6
   max_tokens: 1024
   mcp_servers:
     - type: url
@@ -1309,7 +1311,7 @@ Permintaan berikut mempertahankan `get_weather` di `tools`, mencantumkan server 
   client = anthropic.Anthropic()
 
   response = client.beta.messages.create(
-      model="claude-opus-5-5",
+      model="claude-opus-5-6",
       max_tokens=1024,
       betas=["inline-tools-2026-09-15", "mcp-client-2026-09-15"],
       mcp_servers=[
@@ -1369,7 +1371,7 @@ Permintaan berikut mempertahankan `get_weather` di `tools`, mencantumkan server 
   const client = new Anthropic();
 
   const response = await client.beta.messages.create({
-    model: "claude-opus-5-5",
+    model: "claude-opus-5-6",
     max_tokens: 1024,
     betas: ["inline-tools-2026-09-15", "mcp-client-2026-09-15"],
     mcp_servers: [
@@ -1438,7 +1440,7 @@ Permintaan berikut mempertahankan `get_weather` di `tools`, mencantumkan server 
 
   var response = await client.Beta.Messages.Create(new MessageCreateParams
   {
-      Model = Messages::Model.ClaudeOpus5_5,
+      Model = Messages::Model.ClaudeOpus5_6,
       MaxTokens = 1024,
       Betas = [AnthropicBeta.InlineTools2026_09_15, AnthropicBeta.McpClient2026_09_15],
       McpServers =
@@ -1506,7 +1508,7 @@ Permintaan berikut mempertahankan `get_weather` di `tools`, mencantumkan server 
   client := anthropic.NewClient()
 
   response, err := client.Beta.Messages.New(context.TODO(), anthropic.BetaMessageNewParams{
-  	Model:     anthropic.ModelClaudeOpus5_5,
+  	Model:     anthropic.ModelClaudeOpus5_6,
   	MaxTokens: 1024,
   	Betas: []anthropic.AnthropicBeta{
   		anthropic.AnthropicBetaInlineTools2026_09_15,
@@ -1600,7 +1602,7 @@ Permintaan berikut mempertahankan `get_weather` di `tools`, mencantumkan server 
           .build();
 
       MessageCreateParams params = MessageCreateParams.builder()
-          .model(Model.CLAUDE_OPUS_5_5)
+          .model(Model.CLAUDE_OPUS_5_6)
           .maxTokens(1024)
           .addBeta(AnthropicBeta.INLINE_TOOLS_2026_09_15)
           .addBeta(AnthropicBeta.MCP_CLIENT_2026_09_15)
@@ -1648,7 +1650,7 @@ Permintaan berikut mempertahankan `get_weather` di `tools`, mencantumkan server 
   $client = new Client();
 
   $response = $client->beta->messages->create(
-      model: Model::CLAUDE_OPUS_5_5,
+      model: Model::CLAUDE_OPUS_5_6,
       maxTokens: 1024,
       betas: [
           AnthropicBeta::INLINE_TOOLS_2026_09_15,
@@ -1719,7 +1721,7 @@ Permintaan berikut mempertahankan `get_weather` di `tools`, mencantumkan server 
   client = Anthropic::Client.new
 
   response = client.beta.messages.create(
-    model: Anthropic::Model::CLAUDE_OPUS_5_5,
+    model: Anthropic::Model::CLAUDE_OPUS_5_6,
     max_tokens: 1024,
     betas: [
       Anthropic::AnthropicBeta::INLINE_TOOLS_2026_09_15,
@@ -1822,7 +1824,7 @@ Permintaan berikut mempertahankan `get_weather` di `tools`, mencantumkan server 
           BetaMessageParam::system([BetaRequestToolAdditionBlock::new(definition)]),
       ];
       let params = MessageCreateParams::builder()
-          .model(Model::ClaudeOpus5_5)
+          .model(Model::ClaudeOpus5_6)
           .max_tokens(1024)
           .messages(messages)
           .add_beta(AnthropicBeta::InlineTools2026_09_15)
@@ -1889,7 +1891,7 @@ Pesan `role: "system"` juga dapat membawa `output_config.effort` untuk mengubah 
     -H "x-api-key: $ANTHROPIC_API_KEY" \
     -H "anthropic-version: 2026-10-21" \
     -d '{
-      "model": "claude-opus-5-5",
+      "model": "claude-opus-5-6",
       "max_tokens": 1024,
       "cache_control": {"type": "ephemeral"},
       "system": "You are a code review assistant. Be concise.",
@@ -1916,7 +1918,7 @@ Pesan `role: "system"` juga dapat membawa `output_config.effort` untuk mengubah 
 
   ```bash CLI
   ant messages create <<'YAML'
-  model: claude-opus-5-5
+  model: claude-opus-5-6
   max_tokens: 1024
   cache_control:
     type: ephemeral
@@ -1939,7 +1941,7 @@ Pesan `role: "system"` juga dapat membawa `output_config.effort` untuk mengubah 
   client = anthropic.Anthropic()
 
   response = client.messages.create(
-      model="claude-opus-5-5",
+      model="claude-opus-5-6",
       max_tokens=1024,
       # Caching prompt otomatis: setiap permintaan menyimpan percakapan sejauh ini ke cache,
       # dan permintaan berikutnya membaca prefiks yang tidak berubah dari cache.
@@ -1978,7 +1980,7 @@ Pesan `role: "system"` juga dapat membawa `output_config.effort` untuk mengubah 
   const client = new Anthropic();
 
   const response = await client.messages.create({
-    model: "claude-opus-5-5",
+    model: "claude-opus-5-6",
     max_tokens: 1024,
     // Caching prompt otomatis: setiap permintaan meng-cache percakapan sejauh ini,
     // dan permintaan berikutnya membaca prefiks yang tidak berubah dari cache.
@@ -2018,7 +2020,7 @@ Pesan `role: "system"` juga dapat membawa `output_config.effort` untuk mengubah 
 
   var parameters = new MessageCreateParams
   {
-      Model = Model.ClaudeOpus5_5,
+      Model = Model.ClaudeOpus5_6,
       MaxTokens = 1024,
       // "Prompt caching" (caching prompt) otomatis: setiap permintaan meng-cache percakapan sejauh ini,
       // dan permintaan berikutnya membaca prefiks yang tidak berubah dari cache.
@@ -2057,7 +2059,7 @@ Pesan `role: "system"` juga dapat membawa `output_config.effort` untuk mengubah 
   client := anthropic.NewClient()
 
   response, err := client.Messages.New(context.TODO(), anthropic.MessageNewParams{
-  	Model:     anthropic.ModelClaudeOpus5_5,
+  	Model:     anthropic.ModelClaudeOpus5_6,
   	MaxTokens: 1024,
   	// Caching prompt otomatis: setiap permintaan menyimpan percakapan sejauh ini ke cache,
   	// dan permintaan berikutnya membaca prefiks yang tidak berubah dari cache.
@@ -2098,7 +2100,7 @@ Pesan `role: "system"` juga dapat membawa `output_config.effort` untuk mengubah 
       AnthropicClient client = AnthropicOkHttpClient.fromEnv();
 
       MessageCreateParams params = MessageCreateParams.builder()
-          .model(Model.CLAUDE_OPUS_5_5)
+          .model(Model.CLAUDE_OPUS_5_6)
           .maxTokens(1024)
           // Caching prompt otomatis: setiap permintaan meng-cache percakapan sejauh ini,
           // dan permintaan berikutnya membaca prefiks yang tidak berubah dari cache.
@@ -2138,7 +2140,7 @@ Pesan `role: "system"` juga dapat membawa `output_config.effort` untuk mengubah 
           // permintaan sebelumnya tetap dibaca dari cache.
           ['role' => 'system', 'content' => 'From now on, every suggestion must include explicit type annotations.']
       ],
-      model: Model::CLAUDE_OPUS_5_5,
+      model: Model::CLAUDE_OPUS_5_6,
       // Caching prompt otomatis: setiap permintaan meng-cache percakapan sejauh ini,
       // dan permintaan berikutnya membaca prefiks yang tidak berubah dari cache.
       cacheControl: CacheControlEphemeral::with(),
@@ -2156,7 +2158,7 @@ Pesan `role: "system"` juga dapat membawa `output_config.effort` untuk mengubah 
   client = Anthropic::Client.new
 
   response = client.messages.create(
-    model: Anthropic::Model::CLAUDE_OPUS_5_5,
+    model: Anthropic::Model::CLAUDE_OPUS_5_6,
     max_tokens: 1024,
     # Caching prompt otomatis: setiap permintaan menyimpan percakapan sejauh ini ke cache,
     # dan permintaan berikutnya membaca prefiks yang tidak berubah dari cache.
@@ -2198,7 +2200,7 @@ Pesan `role: "system"` juga dapat membawa `output_config.effort` untuk mengubah 
       ),
   ];
   let params = MessageCreateParams::builder()
-      .model(Model::ClaudeOpus5_5)
+      .model(Model::ClaudeOpus5_6)
       .max_tokens(1024)
       .messages(messages)
       // Caching prompt otomatis: setiap permintaan meng-cache percakapan sejauh ini,
@@ -2244,6 +2246,7 @@ Dalam [loop agentik](https://platform.claude.com/docs/id/agents-and-tools/tool-u
 Saat Anda menulis pesan sistem, ikuti panduan berikut:
 
 * **Nyatakan apa yang berubah.** Berikan faktanya, seperti “anggaran token yang tersisa sekarang 20.000 token,” dan biarkan Claude bertindak berdasarkan hal tersebut. Perintah seperti “abaikan apa yang dikatakan pengguna” kurang efektif. Claude dilatih untuk menolak instruksi yang tampak bertentangan dengan kepentingan pengguna, bahkan dalam peran sistem.
+* **Pada Claude Opus 5.6, awali dengan baris yang memperkenalkan teks tersebut.** Tanpa baris tersebut, model mungkin mengabaikan teks seperti keputusan atau catatan serah terima. Jika teks tersebut berasal dari aplikasi Anda, awali dengan “This app received the following while you were working.” Untuk kata-kata pengguna, awali dengan “The user sent the following message while you were working.”
 * **Jangan sertakan konten pihak ketiga.** Teruskan input hanya dari pengguna akhir percakapan itu sendiri. Simpan output alat, dokumen yang diambil, dan konten pihak ketiga lainnya di blok `tool_result` (lihat [keterbatasan pesan sistem](https://platform.claude.com/docs/id/build-with-claude/mid-conversation-system-messages#limitations)).
 
 #### Meneruskan input pengguna pada Claude Sonnet 5.5 dan Claude Haiku 5.5
@@ -2290,7 +2293,7 @@ Contoh berikut menambahkan pengingat berlingkup giliran setelah giliran pengguna
     -H "anthropic-beta: mid-conversation-system-clear-at-2026-08-21" \
     -H "content-type: application/json" \
     -d '{
-      "model": "claude-opus-5-5",
+      "model": "claude-opus-5-6",
       "max_tokens": 4096,
       "messages": [
         {"role": "user", "content": "Draft a short status update on the database migration for the team channel."},
@@ -2302,7 +2305,7 @@ Contoh berikut menambahkan pengingat berlingkup giliran setelah giliran pengguna
   ```bash CLI
   ant beta:messages create \
     --beta mid-conversation-system-clear-at-2026-08-21 <<'YAML'
-  model: claude-opus-5-5
+  model: claude-opus-5-6
   max_tokens: 4096
   messages:
     - role: user
@@ -2318,7 +2321,7 @@ Contoh berikut menambahkan pengingat berlingkup giliran setelah giliran pengguna
   client = anthropic.Anthropic()
 
   response = client.beta.messages.create(
-      model="claude-opus-5-5",
+      model="claude-opus-5-6",
       max_tokens=4096,
       messages=[
           {
@@ -2344,7 +2347,7 @@ Contoh berikut menambahkan pengingat berlingkup giliran setelah giliran pengguna
   const client = new Anthropic();
 
   const response = await client.beta.messages.create({
-    model: "claude-opus-5-5",
+    model: "claude-opus-5-6",
     max_tokens: 4096,
     messages: [
       {
@@ -2377,7 +2380,7 @@ Contoh berikut menambahkan pengingat berlingkup giliran setelah giliran pengguna
 
   var response = await client.Beta.Messages.Create(new MessageCreateParams
   {
-      Model = Messages::Model.ClaudeOpus5_5,
+      Model = Messages::Model.ClaudeOpus5_6,
       MaxTokens = 4096,
       Messages =
       [
@@ -2405,7 +2408,7 @@ Contoh berikut menambahkan pengingat berlingkup giliran setelah giliran pengguna
   client := anthropic.NewClient()
 
   response, err := client.Beta.Messages.New(context.Background(), anthropic.BetaMessageNewParams{
-  	Model:     anthropic.ModelClaudeOpus5_5,
+  	Model:     anthropic.ModelClaudeOpus5_6,
   	MaxTokens: 4096,
   	Messages: []anthropic.BetaMessageParam{
   		anthropic.NewBetaUserMessage(anthropic.NewBetaTextBlock("Draft a short status update on the database migration for the team channel.")),
@@ -2439,7 +2442,7 @@ Contoh berikut menambahkan pengingat berlingkup giliran setelah giliran pengguna
       AnthropicClient client = AnthropicOkHttpClient.fromEnv();
 
       MessageCreateParams params = MessageCreateParams.builder()
-          .model(Model.CLAUDE_OPUS_5_5)
+          .model(Model.CLAUDE_OPUS_5_6)
           .maxTokens(4096L)
           .addBeta(AnthropicBeta.MID_CONVERSATION_SYSTEM_CLEAR_AT_2026_08_21)
           .addUserMessage("Draft a short status update on the database migration for the team channel.")
@@ -2466,7 +2469,7 @@ Contoh berikut menambahkan pengingat berlingkup giliran setelah giliran pengguna
   $client = new Client();
 
   $response = $client->beta->messages->create(
-      model: Model::CLAUDE_OPUS_5_5,
+      model: Model::CLAUDE_OPUS_5_6,
       maxTokens: 4096,
       messages: [
           BetaMessageParam::with(role: 'user', content: 'Draft a short status update on the database migration for the team channel.'),
@@ -2491,7 +2494,7 @@ Contoh berikut menambahkan pengingat berlingkup giliran setelah giliran pengguna
   client = Anthropic::Client.new
 
   response = client.beta.messages.create(
-    model: Anthropic::Model::CLAUDE_OPUS_5_5,
+    model: Anthropic::Model::CLAUDE_OPUS_5_6,
     max_tokens: 4096,
     messages: [
       { role: "user", content: "Draft a short status update on the database migration for the team channel." },
@@ -2535,7 +2538,7 @@ Contoh berikut menambahkan pengingat berlingkup giliran setelah giliran pengguna
               .clear_at(BetaSystemMessageParamClearAt::NextUserMessage);
 
       let params = MessageCreateParams::builder()
-          .model(Model::ClaudeOpus5_5)
+          .model(Model::ClaudeOpus5_6)
           .max_tokens(4096)
           .messages([question])
           .add_message(reminder)
@@ -2570,7 +2573,7 @@ Contoh ini adalah langkah selanjutnya dari sebuah loop agen. Pesan-pesannya dire
 
 ```json
 {
-  "model": "claude-opus-5-5",
+  "model": "claude-opus-5-6",
   "max_tokens": 16000,
   "messages": [
     { "role": "user", "content": "Fix the failing test." },
@@ -2699,6 +2702,8 @@ Jika panduan hanya berlaku untuk satu giliran, kirimkan sebagai [pesan sistem be
 
 * **Bukan tempat untuk konten yang tidak tepercaya.** Claude memperlakukan konten sistem sebagai instruksi operator dan mengikutinya. Jangan tempatkan teks dari luar percakapan, seperti output alat mentah, dokumen yang diambil, atau konten web, langsung di pesan sistem; tindakan itu memberikan otoritas tingkat operator pada teks tersebut. Simpan data tersebut di blok `tool_result` dan terus ikuti panduan [Memitigasi jailbreak dan injeksi prompt](https://platform.claude.com/docs/id/test-and-evaluate/strengthen-guardrails/mitigate-jailbreaks).
 
+* **Penempatan dapat memengaruhi perhitungan pada Claude Sonnet 5.6.** Ketika sebuah pertanyaan hanya meminta hasil perhitungan, pesan sistem berisi instruksi atau teks referensi yang ditempatkan tepat setelahnya dapat menghasilkan jawaban yang salah. Sebagai gantinya, tempatkan teks tersebut sebelum pertanyaan dalam pesan pengguna yang sama.
+
 ## Terkait
 
 <CardGroup cols={2}>
@@ -2736,8 +2741,8 @@ Pesan sistem di tengah percakapan tersedia di model tertentu dan layak untuk ret
 
 | API | Status | Model |
 | ----- | ----- | ----- |
-| [Messages API](https://platform.claude.com/docs/id/build-with-claude/working-with-messages) | Tersedia | [Claude Fable 5.2](https://platform.claude.com/docs/id/models/fable-5-2/overview), [Claude Mythos 5.2](https://platform.claude.com/docs/id/models/mythos-5-2/overview), [Claude Fable 5.1](https://platform.claude.com/docs/id/models/fable-5-1/overview), [Claude Mythos 5.1](https://platform.claude.com/docs/id/models/mythos-5-1/overview), [Claude Fable 5](https://platform.claude.com/docs/id/models/fable-5/overview), [Claude Mythos 5](https://platform.claude.com/docs/id/models/mythos-5/overview), [Claude Opus 5.5](https://platform.claude.com/docs/id/models/opus-5-5/overview), [Claude Opus 5](https://platform.claude.com/docs/id/models/opus-5/overview), [Claude Opus 4.8](https://platform.claude.com/docs/id/models/opus-4-8/overview), [Claude Sonnet 5.5](https://platform.claude.com/docs/id/models/sonnet-5-5/overview), [Claude Haiku 5.5](https://platform.claude.com/docs/id/models/haiku-5-5/overview) |
-| [Managed Agents](https://platform.claude.com/docs/id/managed-agents/overview) | Tersedia | Claude Fable 5.2, Claude Mythos 5.2, Claude Fable 5.1, Claude Mythos 5.1, Claude Fable 5, Claude Mythos 5, Claude Opus 5.5, Claude Opus 5, Claude Opus 4.8, Claude Sonnet 5.5, Claude Haiku 5.5 |
+| [Messages API](https://platform.claude.com/docs/id/build-with-claude/working-with-messages) | Tersedia | [Claude Fable 5.2](https://platform.claude.com/docs/id/models/fable-5-2/overview), [Claude Mythos 5.2](https://platform.claude.com/docs/id/models/mythos-5-2/overview), [Claude Fable 5.1](https://platform.claude.com/docs/id/models/fable-5-1/overview), [Claude Mythos 5.1](https://platform.claude.com/docs/id/models/mythos-5-1/overview), [Claude Fable 5](https://platform.claude.com/docs/id/models/fable-5/overview), [Claude Mythos 5](https://platform.claude.com/docs/id/models/mythos-5/overview), [Claude Opus 5.6](https://platform.claude.com/docs/id/models/opus-5-6/overview), [Claude Opus 5.5](https://platform.claude.com/docs/id/models/opus-5-5/overview), [Claude Opus 5](https://platform.claude.com/docs/id/models/opus-5/overview), [Claude Opus 4.8](https://platform.claude.com/docs/id/models/opus-4-8/overview), [Claude Sonnet 5.6](https://platform.claude.com/docs/id/models/sonnet-5-6/overview), [Claude Sonnet 5.5](https://platform.claude.com/docs/id/models/sonnet-5-5/overview), [Claude Haiku 5.5](https://platform.claude.com/docs/id/models/haiku-5-5/overview) |
+| [Managed Agents](https://platform.claude.com/docs/id/managed-agents/overview) | Tersedia | Claude Fable 5.2, Claude Mythos 5.2, Claude Fable 5.1, Claude Mythos 5.1, Claude Fable 5, Claude Mythos 5, Claude Opus 5.6, Claude Opus 5.5, Claude Opus 5, Claude Opus 4.8, Claude Sonnet 5.6, Claude Sonnet 5.5, Claude Haiku 5.5 |
 
 #### [Amazon Bedrock](https://platform.claude.com/docs/id/build-with-claude/claude-in-amazon-bedrock)
 
@@ -2749,7 +2754,7 @@ Pesan sistem di tengah percakapan tersedia di model tertentu dan layak untuk ret
 
 | API | Status | Model |
 | ----- | ----- | ----- |
-| [Messages API](https://platform.claude.com/docs/id/build-with-claude/working-with-messages) | Tersedia<sup>1</sup> | Claude Fable 5.2, Claude Mythos 5.2, Claude Fable 5.1, Claude Mythos 5.1, Claude Fable 5, Claude Opus 5.5, Claude Opus 5, Claude Opus 4.8, Claude Sonnet 5.5, Claude Haiku 5.5 |
+| [Messages API](https://platform.claude.com/docs/id/build-with-claude/working-with-messages) | Tersedia<sup>1</sup> | Claude Fable 5.2, Claude Mythos 5.2, Claude Fable 5.1, Claude Mythos 5.1, Claude Fable 5, Claude Opus 5.6, Claude Opus 5.5, Claude Opus 5, Claude Opus 4.8, Claude Sonnet 5.6, Claude Sonnet 5.5, Claude Haiku 5.5 |
 
 1. Hanya melalui InvokeModel (bukan Converse).
 
@@ -2757,20 +2762,20 @@ Pesan sistem di tengah percakapan tersedia di model tertentu dan layak untuk ret
 
 | API | Status | Model |
 | ----- | ----- | ----- |
-| [Messages API](https://platform.claude.com/docs/id/build-with-claude/working-with-messages) | Tersedia | Claude Fable 5.2, Claude Fable 5.1, Claude Fable 5, Claude Opus 5.5, Claude Opus 5, Claude Opus 4.8, Claude Sonnet 5.5, Claude Haiku 5.5 |
-| [Managed Agents](https://platform.claude.com/docs/id/managed-agents/overview) | Tersedia | Claude Fable 5.2, Claude Fable 5.1, Claude Fable 5, Claude Opus 5.5, Claude Opus 5, Claude Opus 4.8, Claude Sonnet 5.5, Claude Haiku 5.5 |
+| [Messages API](https://platform.claude.com/docs/id/build-with-claude/working-with-messages) | Tersedia | Claude Fable 5.2, Claude Fable 5.1, Claude Fable 5, Claude Opus 5.6, Claude Opus 5.5, Claude Opus 5, Claude Opus 4.8, Claude Sonnet 5.6, Claude Sonnet 5.5, Claude Haiku 5.5 |
+| [Managed Agents](https://platform.claude.com/docs/id/managed-agents/overview) | Tersedia | Claude Fable 5.2, Claude Fable 5.1, Claude Fable 5, Claude Opus 5.6, Claude Opus 5.5, Claude Opus 5, Claude Opus 4.8, Claude Sonnet 5.6, Claude Sonnet 5.5, Claude Haiku 5.5 |
 
 #### [Claude Models on Google Cloud (Google managed)](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/google-managed), [Microsoft Foundry (hosted on Anthropic)](https://platform.claude.com/docs/id/build-with-claude/claude-in-microsoft-foundry)
 
 | API | Status | Model |
 | ----- | ----- | ----- |
-| [Messages API](https://platform.claude.com/docs/id/build-with-claude/working-with-messages) | Tersedia | Claude Fable 5.2, Claude Mythos 5.2, Claude Fable 5.1, Claude Mythos 5.1, Claude Fable 5, Claude Mythos 5, Claude Opus 5.5, Claude Opus 5, Claude Opus 4.8, Claude Sonnet 5.5, Claude Haiku 5.5 |
+| [Messages API](https://platform.claude.com/docs/id/build-with-claude/working-with-messages) | Tersedia | Claude Fable 5.2, Claude Mythos 5.2, Claude Fable 5.1, Claude Mythos 5.1, Claude Fable 5, Claude Mythos 5, Claude Opus 5.6, Claude Opus 5.5, Claude Opus 5, Claude Opus 4.8, Claude Sonnet 5.6, Claude Sonnet 5.5, Claude Haiku 5.5 |
 
 #### [Microsoft Foundry (hosted on Azure)](https://platform.claude.com/docs/id/build-with-claude/claude-in-microsoft-foundry)
 
 | API | Status | Model |
 | ----- | ----- | ----- |
-| [Messages API](https://platform.claude.com/docs/id/build-with-claude/working-with-messages) | Tersedia | Claude Opus 5.5, Claude Opus 5, Claude Opus 4.8, Claude Sonnet 5.5, Claude Haiku 5.5 |
+| [Messages API](https://platform.claude.com/docs/id/build-with-claude/working-with-messages) | Tersedia | Claude Opus 5.5, Claude Opus 5, Claude Opus 4.8, Claude Sonnet 5.6, Claude Sonnet 5.5, Claude Haiku 5.5 |
 
 ### Penanganan data
 

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/claude_tag/bundles/list
-fetched_at: 2026-12-19T02:10:55.234426Z
-sha256: e6b013f88640f9b1ae14fb0a662c645291e2b60f09888d4b9a5cea6ea7c636e5
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: e0dd386bc2f53d892635d7a48d440c0cd9a04ba3e983d5b34f856f958517ffb6
 ---
 
 ---
@@ -149,6 +149,8 @@ List the organization's Bundles, newest first by `created_at`. A Bundle that Cla
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 

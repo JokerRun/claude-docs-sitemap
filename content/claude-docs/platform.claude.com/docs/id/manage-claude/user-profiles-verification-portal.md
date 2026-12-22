@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/user-profiles-verification-portal
-fetched_at: 2026-12-19T02:10:55.234426Z
-sha256: 569baa9c6c4d44472ee5abfb12f031e44e7d34010cb1acbbd9c293b6e31ca098
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: 9243c81c111d5767b8903145e241432c3eea5b1711b5761bd4c5899fbf39a25f
 ---
 
 ---
@@ -229,7 +229,10 @@ Jika Anda mengirimkan ID profil pengguna ke Claude Models on Google Cloud (Googl
 Tautkan setiap akun atau proyek yang mengirimkan permintaan dengan ID profil pengguna. Pisahkan penggunaan Anda sendiri di akun atau proyek terpisah, yang tidak perlu Anda tautkan.
 
 <Warning>
-  Anda tidak dapat membatalkan sendiri penautan akun atau proyek. Penautan juga dapat mengakhiri akses yang telah diberikan Anthropic kepadanya, seperti pengecualian retensi data.
+  Anda tidak dapat membatalkan sendiri penautan akun atau proyek, dan penautan dapat mengubah aksesnya:
+
+  * Penautan dapat mengakhiri akses yang telah diberikan Anthropic kepadanya, seperti pengecualian retensi data.
+  * Di Claude Models on Google Cloud (Google managed), penautan dapat memberikan ZDR kepada setiap pelanggan akhir di proyek tersebut setelah perusahaan Anda menyetujui ketentuan ZDR: lihat [Kecualikan proyek Google Cloud dari ZDR](https://platform.claude.com/docs/id/manage-claude/user-profiles/check-eligibility#keep-zdr-off-a-google-cloud-project).
 </Warning>
 
 Tautkan hanya ke organisasi yang membuat profil pengguna Anda. Jika akun atau proyek tersebut sudah memiliki aksesnya sendiri, tanyakan kepada tim akun Anthropic Anda sebelum Anda menautkannya. Jika Anda menginginkan [Enterprise Frontier Safeguards](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/overview) atau ZDR untuk akun AWS, selalu mulai penautannya dari AWS, dan tanyakan caranya kepada tim akun Anda.
@@ -238,7 +241,9 @@ Menautkan akun atau proyek terdiri dari langkah-langkah berikut:
 
 <Steps>
   <Step title="Mulai penautan">
-    Minta admin atau pemilik organisasi tempat Anda membuat profil pengguna untuk membuka **Linked accounts** di Verification Portal milik Anthropic di `portal.anthropic.com`. Jika organisasi tersebut menggunakan Claude Platform on AWS, mereka membuka portal dari halaman [Program](https://platform.claude.com/settings/programs) di Claude Console. Kemudian, mereka mulai menautkan akun atau proyek tersebut.
+    Minta admin atau pemilik organisasi tempat Anda membuat profil pengguna untuk membuka **Linked accounts** di Verification Portal milik Anthropic di `portal.anthropic.com`. Kemudian, mereka mulai menautkan akun atau proyek tersebut.
+
+    Jika organisasi tersebut menggunakan Claude Platform on AWS, mereka membuka portal dari Claude Console sebagai gantinya. Mereka [masuk dari AWS](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws#signing-in) dengan peran **Admin** dan mengklik **Buka Portal Verifikasi** di halaman [Hibah atau Program](https://platform.claude.com/settings/grants).
   </Step>
 
   <Step title="Ikuti instruksi portal">

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/multilingual-support
-fetched_at: 2026-12-20T02:11:22.297106Z
-sha256: 54c061c7c21bff36d2c6a5c7efc2d4ffa13973e7b55e3d9b4fa9276004463422
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: 3089788e31c9ab32c3f6a518e3a824dc4fc400623d1d634b43d6384fc2d23de9
 ---
 
 ---
@@ -19,8 +19,10 @@ featureMetadata:
     - claude-fable-5
     - claude-mythos-5
     - claude-mythos-preview
+    - claude-opus-5-6
     - claude-opus-5-5
     - claude-opus-5
+    - claude-sonnet-5-6
     - claude-sonnet-5-5
     - claude-sonnet-5
     - claude-haiku-5-5
@@ -50,23 +52,23 @@ Claude mampu bekerja dalam banyak bahasa di luar yang diuji dalam tabel berikut.
 
 Tabel berikut menunjukkan skor zero-shot untuk model Claude pada [Global-MMLU](https://arxiv.org/abs/2412.03304), yang memperluas set pengujian [“Massive Multitask Language Understanding” (Pemahaman Bahasa Multitugas Masif), atau MMLU](https://en.wikipedia.org/wiki/MMLU) ke 42 bahasa. Setiap skor merupakan persentase dari skor bahasa Inggris model yang sama:
 
-| Bahasa | Claude Fable 5.2 | Claude Opus 5.5 | Claude Sonnet 5.5 | Claude Haiku 5.5 |
+| Bahasa | Claude Fable 5.2 | Claude Opus 5.6 | Claude Sonnet 5.6 | Claude Haiku 5.5 |
 | ----- | ----- | ----- | ----- | ----- |
 | Inggris | 100% | 100% | 100% | 100% |
-| Spanyol | 99,8% | 99,3% | 99,0% | 98,1% |
-| Portugis (Brasil) | 99,4% | 99,2% | 98,7% | 98,1% |
-| Italia | 99,5% | 99,2% | 98,4% | 97,7% |
-| Prancis | 99,6% | 99,3% | 98,7% | 97,7% |
-| Indonesia | 99,4% | 99,1% | 98,6% | 97,1% |
-| Jerman | 99,5% | 99,1% | 98,5% | 97,4% |
-| Arab | 99,6% | 99,3% | 98,3% | 96,6% |
-| Tionghoa (Sederhana) | 99,6% | 99,3% | 98,5% | 97,7% |
-| Korea | 99,6% | 99,1% | 98,3% | 97,0% |
-| Jepang | 99,5% | 99,2% | 98,4% | 97,4% |
-| Hindi | 99,4% | 99,2% | 98,5% | 96,6% |
-| Bengali | 99,2% | 98,6% | 97,2% | 95,4% |
-| Swahili | 99,2% | 98,3% | 96,9% | 94,0% |
-| Yoruba | 98,5% | 96,3% | 93,6% | 87,0% |
+| Spanyol | 99,8% | 99,6% | 99,2% | 98,1% |
+| Portugis (Brasil) | 99,4% | 99,3% | 99,1% | 98,1% |
+| Italia | 99,5% | 99,3% | 99,0% | 97,7% |
+| Prancis | 99,6% | 99,2% | 99,0% | 97,7% |
+| Indonesia | 99,4% | 99,2% | 98,6% | 97,1% |
+| Jerman | 99,5% | 99,1% | 98,8% | 97,4% |
+| Arab | 99,6% | 99,2% | 98,7% | 96,6% |
+| Tionghoa (Sederhana) | 99,6% | 99,2% | 98,9% | 97,7% |
+| Korea | 99,6% | 99,0% | 98,5% | 97,0% |
+| Jepang | 99,5% | 99,0% | 98,7% | 97,4% |
+| Hindi | 99,4% | 99,2% | 98,8% | 96,6% |
+| Bengali | 99,2% | 98,8% | 98,0% | 95,4% |
+| Swahili | 99,2% | 98,4% | 97,7% | 94,0% |
+| Yoruba | 98,5% | 97,2% | 95,0% | 87,0% |
 
 Semua skor menggunakan [“adaptive thinking” (pemikiran adaptif)](https://platform.claude.com/docs/id/build-with-claude/thinking) pada [tingkat effort](https://platform.claude.com/docs/id/build-with-claude/effort) `max`. Skor tidak mencakup pertanyaan yang diblokir oleh “safety classifier” (pengklasifikasi keamanan) atau yang tidak terjawab. Untuk setiap skor dalam tabel, paling banyak 1,7 persen pertanyaan dikecualikan.
 
@@ -87,7 +89,7 @@ Claude menyimpulkan bahasa respons dari percakapan, tetapi untuk aplikasi produk
     -H "x-api-key: $ANTHROPIC_API_KEY" \
     -H "anthropic-version: 2026-10-21" \
     -d '{
-      "model": "claude-opus-5-5",
+      "model": "claude-opus-5-6",
       "max_tokens": 1024,
       "system": "Always respond in French, regardless of the language the user writes in.",
       "messages": [
@@ -98,7 +100,7 @@ Claude menyimpulkan bahasa respons dari percakapan, tetapi untuk aplikasi produk
 
   ```bash CLI
   ant messages create \
-    --model claude-opus-5-5 \
+    --model claude-opus-5-6 \
     --max-tokens 1024 \
     --system "Always respond in French, regardless of the language the user writes in." \
     --message '{role: user, content: "How do I reset my password?"}'
@@ -108,7 +110,7 @@ Claude menyimpulkan bahasa respons dari percakapan, tetapi untuk aplikasi produk
   client = anthropic.Anthropic()
 
   message = client.messages.create(
-      model="claude-opus-5-5",
+      model="claude-opus-5-6",
       max_tokens=1024,
       system="Always respond in French, regardless of the language the user writes in.",
       messages=[{"role": "user", "content": "How do I reset my password?"}],
@@ -121,7 +123,7 @@ Claude menyimpulkan bahasa respons dari percakapan, tetapi untuk aplikasi produk
   const client = new Anthropic();
 
   const message = await client.messages.create({
-    model: "claude-opus-5-5",
+    model: "claude-opus-5-6",
     max_tokens: 1024,
     system: "Always respond in French, regardless of the language the user writes in.",
     messages: [{ role: "user", content: "How do I reset my password?" }]
@@ -135,7 +137,7 @@ Claude menyimpulkan bahasa respons dari percakapan, tetapi untuk aplikasi produk
 
   var parameters = new MessageCreateParams
   {
-      Model = Model.ClaudeOpus5_5,
+      Model = Model.ClaudeOpus5_6,
       MaxTokens = 1024,
       System = "Always respond in French, regardless of the language the user writes in.",
       Messages = [new UserMessageParam { Content = "How do I reset my password?" }]
@@ -149,7 +151,7 @@ Claude menyimpulkan bahasa respons dari percakapan, tetapi untuk aplikasi produk
   client := anthropic.NewClient()
 
   message, err := client.Messages.New(context.TODO(), anthropic.MessageNewParams{
-  	Model:     anthropic.ModelClaudeOpus5_5,
+  	Model:     anthropic.ModelClaudeOpus5_6,
   	MaxTokens: 1024,
   	System: []anthropic.TextBlockParam{
   		{Text: "Always respond in French, regardless of the language the user writes in."},
@@ -168,7 +170,7 @@ Claude menyimpulkan bahasa respons dari percakapan, tetapi untuk aplikasi produk
   AnthropicClient client = AnthropicOkHttpClient.fromEnv();
 
   MessageCreateParams params = MessageCreateParams.builder()
-      .model(Model.CLAUDE_OPUS_5_5)
+      .model(Model.CLAUDE_OPUS_5_6)
       .maxTokens(1024)
       .system("Always respond in French, regardless of the language the user writes in.")
       .addUserMessage("How do I reset my password?")
@@ -186,7 +188,7 @@ Claude menyimpulkan bahasa respons dari percakapan, tetapi untuk aplikasi produk
       messages: [
           ['role' => 'user', 'content' => 'How do I reset my password?']
       ],
-      model: Model::CLAUDE_OPUS_5_5,
+      model: Model::CLAUDE_OPUS_5_6,
       system: 'Always respond in French, regardless of the language the user writes in.',
   );
 
@@ -197,7 +199,7 @@ Claude menyimpulkan bahasa respons dari percakapan, tetapi untuk aplikasi produk
   client = Anthropic::Client.new
 
   message = client.messages.create(
-    model: Anthropic::Model::CLAUDE_OPUS_5_5,
+    model: Anthropic::Model::CLAUDE_OPUS_5_6,
     max_tokens: 1024,
     system: "Always respond in French, regardless of the language the user writes in.",
     messages: [
@@ -213,7 +215,7 @@ Claude menyimpulkan bahasa respons dari percakapan, tetapi untuk aplikasi produk
 
   let question = MessageParam::user("How do I reset my password?");
   let params = MessageCreateParams::builder()
-      .model(Model::ClaudeOpus5_5)
+      .model(Model::ClaudeOpus5_6)
       .max_tokens(1024)
       .messages([question])
       .system("Always respond in French, regardless of the language the user writes in.")

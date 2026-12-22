@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/deployments/unpause
-fetched_at: 2026-12-19T02:10:55.234426Z
-sha256: 3c4cde59d60288565310fd0093d5ddb400a7096bbe252298a6bf4b110d4a2016
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: 06b006803a2dea144af9c75cb0ec5215efef98e68ba4fc4ce68e99aa8b649b70
 ---
 
 ---
@@ -143,6 +143,8 @@ Unpause Deployment
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 

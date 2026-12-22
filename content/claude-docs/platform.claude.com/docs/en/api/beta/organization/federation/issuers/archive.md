@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/federation/issuers/archive
-fetched_at: 2026-12-19T02:10:55.234426Z
-sha256: 90ba9e2f155ae75f546bd9755bb90c0e46d061283a88ca3d424d71b3a189c9de
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: b356b054d71e636de92460576f9a32efd5d5c212c728bed7833bd3ae8c5c0b18
 ---
 
 ---
@@ -150,6 +150,8 @@ issuer cannot be changed), or recreate them against another issuer.
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 

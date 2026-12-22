@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/managed-agents/self-hosted/differences
-fetched_at: 2026-12-17T02:12:45.298633Z
-sha256: d7dd583c3da0a533a1baf0a9b22188378043c5252ba00b18ca88f08eb9ffb63c
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: 10fd9fca52568d384d7b07e2a288043da52bdeeff69bbcc3f1916fa99704de58
 ---
 
 ---
@@ -63,6 +63,10 @@ Check the code that sends events and monitors sessions for these differences:
 * **An agent can be paused:** While an [agent is paused](https://platform.claude.com/docs/en/managed-agents/self-hosted/pause-an-agent), the `status` (csharp, go: `Status`) of its open sessions is an object instead of a string. New sessions, messages, and tool confirmations return a `400` error.
 * **List requests can time out under load:** Your server holds the request for up to 60 seconds and then returns a `529` error. Retry after the time in the `retry-after-ms` header. To reduce the load, request smaller pages or send fewer requests at once.
 * **Forwarded session metadata can’t change:** If your server forwards metadata keys to get [short-lived gateway tokens](https://platform.claude.com/docs/en/managed-agents/self-hosted/configuration-reference#short-lived-gateway-tokens), set those keys when you create the session. An update that adds, changes, or removes one returns a `400` error.
+
+### Session budgets
+
+[Session budgets](https://platform.claude.com/docs/en/managed-agents/budgets) use your server’s prices, which default to Anthropic’s list prices as of your release. To count running time or to use a budget with your own model ID, [set your own prices](https://platform.claude.com/docs/en/managed-agents/self-hosted/configuration-reference#prices).
 
 ### Messages and tool results
 

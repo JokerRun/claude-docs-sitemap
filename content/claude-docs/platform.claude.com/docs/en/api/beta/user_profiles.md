@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/user_profiles
-fetched_at: 2026-12-21T02:13:29.159046Z
-sha256: 9881e8a8cd11ed3c227025e2e4bc72c5f04a13f9ae93e348a411cc3c017540e6
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: 3b7dba18577f827847baf7175e4f009ed450ea49cfec74f2f8f165fce7bd2531
 ---
 
 ---
@@ -143,6 +143,8 @@ See the [User profiles guide](https://platform.claude.com/docs/en/manage-claude/
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 
@@ -786,6 +788,8 @@ See the [User profiles guide](https://platform.claude.com/docs/en/manage-claude/
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"thinking-display-titles-2026-12-01"`
+
   - `"user-profiles-billing-2026-10-01"`
 
 - `"anthropic-workspace-id": optional string`
@@ -1262,6 +1266,8 @@ See the [User profiles guide](https://platform.claude.com/docs/en/manage-claude/
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 
@@ -1742,6 +1748,8 @@ See the [User profiles guide](https://platform.claude.com/docs/en/manage-claude/
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 
@@ -2335,6 +2343,8 @@ Stop sending the profile's ID first. See the [User profiles guide](https://platf
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"thinking-display-titles-2026-12-01"`
+
   - `"user-profiles-billing-2026-10-01"`
 
 - `"anthropic-workspace-id": optional string`
@@ -2515,6 +2525,8 @@ On the Claude API, create an action URL instead. See [Send an end customer a lin
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 
@@ -3636,6 +3648,8 @@ See [Send an end customer a link to the Verification Portal](https://platform.cl
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"thinking-display-titles-2026-12-01"`
+
   - `"user-profiles-billing-2026-10-01"`
 
 - `"anthropic-workspace-id": optional string`
@@ -3847,6 +3861,8 @@ List the versions of the eligibility list that `policy` names, newest first. To 
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 
@@ -4072,6 +4088,8 @@ Read one version of an eligibility list. Only platforms that Anthropic has appro
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"thinking-display-titles-2026-12-01"`
+
   - `"user-profiles-billing-2026-10-01"`
 
 - `"anthropic-workspace-id": optional string`
@@ -4290,6 +4308,8 @@ Download the file of one version of an eligibility list. Compare the copy's leng
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"thinking-display-titles-2026-12-01"`
+
   - `"user-profiles-billing-2026-10-01"`
 
 - `"anthropic-workspace-id": optional string`
@@ -4460,6 +4480,8 @@ Get the profile's encryption keys and storage buckets for Claude on Google Cloud
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 
@@ -5026,6 +5048,8 @@ Turn a control on or off, or change the key or bucket set for a region. Controls
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 

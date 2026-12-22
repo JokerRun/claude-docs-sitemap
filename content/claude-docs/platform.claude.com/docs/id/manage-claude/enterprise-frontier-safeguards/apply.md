@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/apply
-fetched_at: 2026-12-18T02:11:50.851957Z
-sha256: cbe3afcbdb7a780efc5c06a1c6c67038ffbee128d05eaf14f4f45479df769c4e
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: d947e19a2088c2e6d3b53869ddf9134b95209340fae765317ffd0f4a37ecdd70
 ---
 
 ---
@@ -161,7 +161,7 @@ Untuk mengirimkan permohonan, ikuti langkah-langkah berikut:
 
 <Where cloud="aws gcp" label="Claude Platform on AWS or Claude Models on Google Cloud (Anthropic managed)">
 
-1. Di halaman [Program](https://platform.claude.com/settings/programs) pada Console, klik **Buka Portal Verifikasi**. Anda hanya dapat masuk ke portal dari Console.
+1. Di halaman [Hibah atau Program](https://platform.claude.com/settings/grants) pada Console, klik **Buka Portal Verifikasi**. Anda hanya dapat masuk ke portal dari Console.
 2. Masuk dan klik **Terapkan** pada kartu **Enterprise Frontier Safeguards**.
 3. Klik **Mulai pendaftaran** dan ikuti petunjuknya.
 

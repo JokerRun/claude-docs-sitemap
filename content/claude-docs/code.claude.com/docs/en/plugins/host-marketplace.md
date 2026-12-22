@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/plugins/host-marketplace
-fetched_at: 2026-12-18T02:11:50.851957Z
-sha256: c603b8153c331a9a0780c54b69ba01e7cc7a3de943bf39a08c825fef6faa22bb
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: 92692b15d1a6da2ee10f237a648070e7022bfccd4235b3cfd09944f95c5fd82c
 ---
 
 ---
@@ -175,7 +175,7 @@ Rolling a plugin out to a company involves you as the marketplace owner, an admi
 | An administrator | Registers the marketplace and turns its plugins on for everyone with `extraKnownMarketplaces` and `enabledPlugins` in managed settings, and sets `autoUpdate` there | [Require a marketplace and its plugins](https://code.claude.com/docs/en/plugins/org.md#require-a-marketplace-and-its-plugins) and [Set update policy](https://code.claude.com/docs/en/plugins/org.md#set-update-policy) |
 | Each person | Needs read access to a private git repository, with credentials already stored on their machine. Without an administrator, they also run the add and install commands | [Add a private marketplace](https://code.claude.com/docs/en/plugins/install.md#add-a-private-marketplace) |
 
-For people who have no git-host account, these sections each cover one way to reach them:
+For users who have no git-host account, these sections each cover one way to reach them:
 
 * **Entry sources that need no git account**: [Serve users who have no git-host account](#serve-users-who-have-no-git-host-account)
 * **A pre-populated plugins directory**: [Seed containers and CI](https://code.claude.com/docs/en/plugins/org.md#seed-containers-and-ci), which also serves users who have no git-host account

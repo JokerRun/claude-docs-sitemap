@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/claude_tag/bundles/update
-fetched_at: 2026-12-19T02:10:55.234426Z
-sha256: e6b5cf094a004461bba40349ba1a430a2f8d1ad1ac25ddc2e76dc16af780af5d
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: 65a6b592f98ab7208c66eb3e2af8805343f007ede57f06701622987d61e06658
 ---
 
 ---
@@ -143,6 +143,8 @@ Change a Bundle's instructions. The update is partial: a field left out is uncha
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 

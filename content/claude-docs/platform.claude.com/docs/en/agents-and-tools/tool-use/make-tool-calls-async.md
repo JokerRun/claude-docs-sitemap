@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/agents-and-tools/tool-use/make-tool-calls-async
-fetched_at: 2026-12-18T02:11:50.851957Z
-sha256: 1753725e22d9e0c48b86480f237f2b1d048dbafe1de24940b9824fe51aed084e
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: c7587294fea67308cb25f8673bbc2e8944e50793b96c531bd8e8790f8c9fe447
 ---
 
 ---
@@ -236,7 +236,7 @@ The following request is request 3 and contains the whole conversation. Your loo
       -H "anthropic-version: 2026-10-21" \
       -H "content-type: application/json" \
       -d '{
-        "model": "claude-opus-5-5",
+        "model": "claude-opus-5-6",
         "max_tokens": 1024,
         "tools": [
           {
@@ -282,7 +282,7 @@ The following request is request 3 and contains the whole conversation. Your loo
 
   ```bash CLI
   ant messages create <<'YAML'
-  model: claude-opus-5-5
+  model: claude-opus-5-6
   max_tokens: 1024
   tools:
     - name: run_tests
@@ -335,7 +335,7 @@ The following request is request 3 and contains the whole conversation. Your loo
   client = anthropic.Anthropic()
 
   response = client.messages.create(
-      model="claude-opus-5-5",
+      model="claude-opus-5-6",
       max_tokens=1024,
       tools=[
           {
@@ -412,7 +412,7 @@ The following request is request 3 and contains the whole conversation. Your loo
   const client = new Anthropic();
 
   const response = await client.messages.create({
-    model: "claude-opus-5-5",
+    model: "claude-opus-5-6",
     max_tokens: 1024,
     tools: [
       {
@@ -481,7 +481,7 @@ The following request is request 3 and contains the whole conversation. Your loo
   var response = await client.Messages.Create(
       new MessageCreateParams
       {
-          Model = Model.ClaudeOpus5_5,
+          Model = Model.ClaudeOpus5_6,
           MaxTokens = 1024,
           Tools =
           [
@@ -575,7 +575,7 @@ The following request is request 3 and contains the whole conversation. Your loo
   client := anthropic.NewClient()
 
   response, err := client.Messages.New(context.Background(), anthropic.MessageNewParams{
-  	Model:     anthropic.ModelClaudeOpus5_5,
+  	Model:     anthropic.ModelClaudeOpus5_6,
   	MaxTokens: 1024,
   	Tools: []anthropic.ToolUnionParam{
   		{OfTool: &anthropic.ToolParam{
@@ -650,7 +650,7 @@ The following request is request 3 and contains the whole conversation. Your loo
       AnthropicClient client = AnthropicOkHttpClient.fromEnv();
 
       Message response = client.messages().create(MessageCreateParams.builder()
-          .model(Model.CLAUDE_OPUS_5_5)
+          .model(Model.CLAUDE_OPUS_5_6)
           .maxTokens(1024)
           .addTool(Tool.builder()
               .name("run_tests")
@@ -717,7 +717,7 @@ The following request is request 3 and contains the whole conversation. Your loo
   $client = new Client();
 
   $response = $client->messages->create(
-      model: Model::CLAUDE_OPUS_5_5,
+      model: Model::CLAUDE_OPUS_5_6,
       maxTokens: 1024,
       tools: [
           Tool::with(
@@ -779,7 +779,7 @@ The following request is request 3 and contains the whole conversation. Your loo
   client = Anthropic::Client.new
 
   response = client.messages.create(
-    model: Anthropic::Model::CLAUDE_OPUS_5_5,
+    model: Anthropic::Model::CLAUDE_OPUS_5_6,
     max_tokens: 1024,
     tools: [
       {
@@ -887,7 +887,7 @@ The following request is request 3 and contains the whole conversation. Your loo
           MessageParam::user(late_results),
       ];
       let params = MessageCreateParams::builder()
-          .model(Model::ClaudeOpus5_5)
+          .model(Model::ClaudeOpus5_6)
           .max_tokens(1024)
           .messages(messages)
           .tools(tools)

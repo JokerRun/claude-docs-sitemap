@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/cli-sdks-libraries/sdks/typescript
-fetched_at: 2026-12-15T02:16:10.680746Z
-sha256: 4de7f75294d0a914923b4ab7f0d1fb4ef4b5787a22713cece2f149d3fc2e6676
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: c304e4296449718b3ed71b0e3fbc85b7b7ca2879ff61644551d83089a708ffad
 ---
 
 ---
@@ -52,7 +52,7 @@ const client = new Anthropic({
 const message = await client.messages.create({
   max_tokens: 1024,
   messages: [{ role: "user", content: "Hello, Claude" }],
-  model: "claude-opus-5-5"
+  model: "claude-opus-5-6"
 });
 
 for (const block of message.content) {
@@ -76,7 +76,7 @@ const client = new Anthropic({
 const params: Anthropic.MessageCreateParams = {
   max_tokens: 1024,
   messages: [{ role: "user", content: "Hello, Claude" }],
-  model: "claude-opus-5-5"
+  model: "claude-opus-5-6"
 };
 const message: Anthropic.Message = await client.messages.create(params);
 ```
@@ -91,7 +91,7 @@ Anda dapat melihat penggunaan yang tepat untuk permintaan tertentu melalui prope
 const message = await client.messages.create({
   max_tokens: 1024,
   messages: [{ role: "user", content: "Hello, Claude" }],
-  model: "claude-opus-5-5"
+  model: "claude-opus-5-6"
 });
 console.log(message.usage);
 // { input_tokens: 25, output_tokens: 13 }
@@ -107,7 +107,7 @@ const client = new Anthropic();
 const stream = await client.messages.create({
   max_tokens: 1024,
   messages: [{ role: "user", content: "Hello, Claude" }],
-  model: "claude-opus-5-5",
+  model: "claude-opus-5-6",
   stream: true
 });
 for await (const messageStreamEvent of stream) {
@@ -126,7 +126,7 @@ const anthropic = new Anthropic();
 
 const stream = anthropic.messages
   .stream({
-    model: "claude-opus-5-5",
+    model: "claude-opus-5-6",
     max_tokens: 1024,
     messages: [
       {
@@ -171,7 +171,7 @@ const weatherTool = betaZodTool({
 });
 
 const finalMessage = await anthropic.beta.messages.toolRunner({
-  model: "claude-opus-5-5",
+  model: "claude-opus-5-6",
   max_tokens: 1000,
   messages: [{ role: "user", content: "What is the weather in San Francisco?" }],
   tools: [weatherTool]
@@ -247,7 +247,7 @@ await mcpClient.connect(transport);
 // Gunakan prompt MCP
 const { messages } = await mcpClient.getPrompt({ name: "my-prompt" });
 const response = await anthropic.beta.messages.create({
-  model: "claude-opus-5-5",
+  model: "claude-opus-5-6",
   max_tokens: 1024,
   messages: mcpMessages(messages)
 });
@@ -256,7 +256,7 @@ console.log(response.content);
 // Gunakan alat MCP dengan toolRunner
 const { tools } = await mcpClient.listTools();
 const finalMessage = await anthropic.beta.messages.toolRunner({
-  model: "claude-opus-5-5",
+  model: "claude-opus-5-6",
   max_tokens: 1024,
   messages: [{ role: "user", content: "Use the available tools" }],
   tools: mcpTools(tools, mcpClient)
@@ -266,7 +266,7 @@ console.log(finalMessage.content);
 // Gunakan resource MCP sebagai konten
 const resource = await mcpClient.readResource({ uri: "file:///path/to/doc.txt" });
 await anthropic.beta.messages.create({
-  model: "claude-opus-5-5",
+  model: "claude-opus-5-6",
   max_tokens: 1024,
   messages: [
     {
@@ -302,7 +302,7 @@ const batch = await client.messages.batches.create({
     {
       custom_id: "my-first-request",
       params: {
-        model: "claude-opus-5-5",
+        model: "claude-opus-5-6",
         max_tokens: 1024,
         messages: [{ role: "user", content: "Hello, world" }]
       }
@@ -310,7 +310,7 @@ const batch = await client.messages.batches.create({
     {
       custom_id: "my-second-request",
       params: {
-        model: "claude-opus-5-5",
+        model: "claude-opus-5-6",
         max_tokens: 1024,
         messages: [{ role: "user", content: "Hi again, friend" }]
       }
@@ -393,7 +393,7 @@ Sebagian besar metode, seperti `client.messages.create()`, mengembalikan objek d
 const message = await client.messages.create({
   max_tokens: 1024,
   messages: [{ role: "user", content: "Hello, Claude" }],
-  model: "claude-opus-5-5"
+  model: "claude-opus-5-6"
 });
 console.log(message._request_id); // req_018EeWyXxfu5pfWkrYcMdjWG
 ```
@@ -419,7 +419,7 @@ await client.messages.create(
   {
     max_tokens: 1024,
     messages: [{ role: "user", content: "Hello, Claude" }],
-    model: "claude-opus-5-5"
+    model: "claude-opus-5-6"
   },
   { maxRetries: 5 }
 );
@@ -440,7 +440,7 @@ await client.messages.create(
   {
     max_tokens: 1024,
     messages: [{ role: "user", content: "Hello, Claude" }],
-    model: "claude-opus-5-5"
+    model: "claude-opus-5-6"
   },
   { timeout: 120 * 1000 }
 );
@@ -527,7 +527,7 @@ const message = await client.messages.create(
   {
     max_tokens: 1024,
     messages: [{ role: "user", content: "Hello, Claude" }],
-    model: "claude-opus-5-5"
+    model: "claude-opus-5-6"
   },
   { headers: { "anthropic-version": "My-Custom-Value" } }
 );
@@ -549,7 +549,7 @@ const response = await client.messages
   .create({
     max_tokens: 1024,
     messages: [{ role: "user", content: "Hello, Claude" }],
-    model: "claude-opus-5-5"
+    model: "claude-opus-5-6"
   })
   .asResponse();
 console.log(response.headers.get("X-My-Header"));
@@ -559,7 +559,7 @@ const { data: message, response: raw } = await client.messages
   .create({
     max_tokens: 1024,
     messages: [{ role: "user", content: "Hello, Claude" }],
-    model: "claude-opus-5-5"
+    model: "claude-opus-5-6"
   })
   .withResponse();
 console.log(raw.headers.get("X-My-Header"));
@@ -761,7 +761,7 @@ Misalnya, untuk mengaktifkan [pengeditan konteks](https://platform.claude.com/do
 ```typescript
 const client = new Anthropic();
 const response = await client.beta.messages.create({
-  model: "claude-opus-5-5",
+  model: "claude-opus-5-6",
   max_tokens: 1024,
   messages: [{ role: "user", content: "Hello, Claude" }],
   betas: ["context-management-2025-06-27"]

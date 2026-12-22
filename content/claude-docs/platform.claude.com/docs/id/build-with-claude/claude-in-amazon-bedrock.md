@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/claude-in-amazon-bedrock
-fetched_at: 2026-12-19T02:10:55.234426Z
-sha256: 1224efc20218d0ab5d78b81cd57163d46e1e05fa2e03b826d118bc8eb66c4838
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: aed67b8502b0684416c131c2ff7e1751ac1a0372780bf31168e8f478a3c42f63
 ---
 
 ---
@@ -142,8 +142,8 @@ Kebijakan ini memblokir penggunaan token jangka panjang, bukan pembuatannya. Unt
     <Tabs>
       <Tab title="Gradle">
         ```kotlin
-        implementation("com.anthropic:anthropic-java:3.25.0")
-        implementation("com.anthropic:anthropic-java-bedrock:3.25.0")
+        implementation("com.anthropic:anthropic-java:3.26.0")
+        implementation("com.anthropic:anthropic-java-bedrock:3.26.0")
         ```
       </Tab>
 
@@ -152,12 +152,12 @@ Kebijakan ini memblokir penggunaan token jangka panjang, bukan pembuatannya. Unt
         <dependency>
             <groupId>com.anthropic</groupId>
             <artifactId>anthropic-java</artifactId>
-            <version>3.25.0</version>
+            <version>3.26.0</version>
         </dependency>
         <dependency>
             <groupId>com.anthropic</groupId>
             <artifactId>anthropic-java-bedrock</artifactId>
-            <version>3.25.0</version>
+            <version>3.26.0</version>
         </dependency>
         ```
       </Tab>

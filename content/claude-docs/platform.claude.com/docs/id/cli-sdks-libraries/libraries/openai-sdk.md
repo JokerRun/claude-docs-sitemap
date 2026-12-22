@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/cli-sdks-libraries/libraries/openai-sdk
-fetched_at: 2026-12-20T02:11:22.297106Z
-sha256: 54d80be5f9476a68c835b0f4a3ea3e437e2a646713f2d4e17b9793206334b442
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: f521bd4c4a329d558e7d36787547408576e27c02fac1e7648f0ad01667e3d82e
 ---
 
 ---
@@ -19,8 +19,10 @@ featureMetadata:
     - claude-fable-5
     - claude-mythos-5
     - claude-mythos-preview
+    - claude-opus-5-6
     - claude-opus-5-5
     - claude-opus-5
+    - claude-sonnet-5-6
     - claude-sonnet-5-5
     - claude-sonnet-5
     - claude-haiku-5-5
@@ -75,7 +77,7 @@ Untuk menggunakan fitur kompatibilitas OpenAI SDK, Anda perlu:
   )
 
   response = client.chat.completions.create(
-      model="claude-opus-5-5",  # Claude model name
+      model="claude-opus-5-6",  # Claude model name
       messages=[
           {"role": "system", "content": "You are a helpful assistant."},
           {"role": "user", "content": "Who are you?"},
@@ -98,7 +100,7 @@ Untuk menggunakan fitur kompatibilitas OpenAI SDK, Anda perlu:
       { role: "system", content: "You are a helpful assistant." },
       { role: "user", content: "Who are you?" }
     ],
-    model: "claude-opus-5-5" // Claude model name
+    model: "claude-opus-5-6" // Claude model name
   });
 
   console.log(response.choices[0].message.content);
@@ -110,7 +112,7 @@ Untuk menggunakan fitur kompatibilitas OpenAI SDK, Anda perlu:
   using OpenAI.Chat;
 
   ChatClient chatClient = new(
-      model: "claude-opus-5-5", // Claude model name
+      model: "claude-opus-5-6", // Claude model name
       credential: new ApiKeyCredential(
           Environment.GetEnvironmentVariable("ANTHROPIC_API_KEY")), // Your Developer API key
       options: new OpenAIClientOptions()
@@ -144,7 +146,7 @@ Untuk menggunakan fitur kompatibilitas OpenAI SDK, Anda perlu:
   	)
 
   	response, err := client.Chat.Completions.New(context.Background(), openai.ChatCompletionNewParams{
-  		Model: "claude-opus-5-5", // Claude model name
+  		Model: "claude-opus-5-6", // Claude model name
   		Messages: []openai.ChatCompletionMessageParamUnion{
   			openai.SystemMessage("You are a helpful assistant."),
   			openai.UserMessage("Who are you?"),
@@ -171,7 +173,7 @@ Untuk menggunakan fitur kompatibilitas OpenAI SDK, Anda perlu:
           .build();
 
       ChatCompletionCreateParams params = ChatCompletionCreateParams.builder()
-          .model("claude-opus-5-5") // Claude model name
+          .model("claude-opus-5-6") // Claude model name
           .addSystemMessage("You are a helpful assistant.")
           .addUserMessage("Who are you?")
           .build();
@@ -194,7 +196,7 @@ Untuk menggunakan fitur kompatibilitas OpenAI SDK, Anda perlu:
   )
 
   response = openai.chat.completions.create(
-    model: "claude-opus-5-5", # Claude model name
+    model: "claude-opus-5-6", # Claude model name
     messages: [
       {role: "system", content: "You are a helpful assistant."},
       {role: "user", content: "Who are you?"}
@@ -212,8 +214,10 @@ Untuk menggunakan fitur kompatibilitas OpenAI SDK, Anda perlu:
 Berikut adalah perbedaan paling substansial dibandingkan menggunakan OpenAI:
 
 * Responses API (`POST /v1/responses`) tidak didukung. Gunakan Chat Completions (`POST /v1/chat/completions`).
-* Parameter `strict` untuk function calling diabaikan, yang berarti JSON penggunaan alat tidak dijamin mengikuti skema yang diberikan. Untuk kesesuaian skema yang terjamin, gunakan [Claude API native dengan output terstruktur](https://platform.claude.com/docs/id/build-with-claude/structured-outputs).
+* Parameter `strict` untuk function calling diabaikan, yang berarti JSON penggunaan alat tidak dijamin mengikuti skema yang diberikan. Untuk penegakan skema, gunakan [Claude API native dengan output terstruktur](https://platform.claude.com/docs/id/build-with-claude/structured-outputs).
 * `response_format` hanya menerima `json_schema` dengan `strict: true`. Permintaan yang menetapkan `json_object` atau `text` mengembalikan error 400.
+* Pada [model yang lebih baru dari Claude 5.5](https://platform.claude.com/docs/id/build-with-claude/structured-outputs/later-models), permintaan dengan `response_format` berakhir dengan `finish_reason: "length"` jika [output tidak pernah cocok dengan skema](https://platform.claude.com/docs/id/build-with-claude/structured-outputs/output-that-never-matches). Respons yang mencapai batas token berakhir dengan nilai yang sama. JSON dapat terpotong atau tidak ada, jadi buang JSON tersebut dan kirim ulang permintaan dengan `max_tokens` atau `max_completion_tokens` yang lebih tinggi. Jika permintaan berakhir dengan cara yang sama, berhentilah mengirim ulang dan periksa apakah prompt dan skema Anda meminta kunci dan nilai yang sama.
+* Pada model yang lebih baru dari Claude 5.5, skema `response_format` tidak boleh memiliki [kata kunci yang bukan bagian dari JSON Schema](https://platform.claude.com/docs/id/build-with-claude/structured-outputs/later-models#schema-keywords), seperti `x-order` kustom. Permintaan seperti itu mengembalikan error 400. `nullable` adalah pengecualiannya: lapisan ini menerimanya pada string, angka, boolean, array, dan enum. Lapisan ini mengembalikan error 400 untuk `nullable` pada objek, di samping `anyOf`, `allOf`, atau `$ref`, dan di dalam `allOf`.
 * Pada model Claude 4.7 dan yang lebih baru serta Claude Mythos Preview, `temperature` di bawah 1 atau `top_p` selain `0.99` mengembalikan error 400. Hilangkan kedua field tersebut.
 * Pada [beberapa model](https://platform.claude.com/docs/id/agents-and-tools/tool-use/define-tools#forcing-tool-use), `tool_choice` yang memaksa pemanggilan alat (`"required"` atau fungsi bernama) mengembalikan error 400. Gunakan `"auto"` sebagai gantinya.
 * `reasoning_effort` diabaikan. Untuk cara kerja pemikiran melalui lapisan kompatibilitas, lihat [Dukungan pemikiran](https://platform.claude.com/docs/id/cli-sdks-libraries/libraries/openai-sdk#thinking-support).

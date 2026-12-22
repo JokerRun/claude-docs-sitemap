@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/managed-agents/vaults
-fetched_at: 2026-12-20T02:11:22.297106Z
-sha256: a8b3a4d895fd8dddf21a13d47ce33d304b2b4402105231cbe373588ec9ae119f
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: a64ad1e95092e36afff651e882a74473e90c3305c82e58e1995202d8a56cfdcf
 ---
 
 ---
@@ -26,8 +26,10 @@ featureMetadata:
     - claude-fable-5
     - claude-mythos-5
     - claude-mythos-preview
+    - claude-opus-5-6
     - claude-opus-5-5
     - claude-opus-5
+    - claude-sonnet-5-6
     - claude-sonnet-5-5
     - claude-sonnet-5
     - claude-haiku-5-5

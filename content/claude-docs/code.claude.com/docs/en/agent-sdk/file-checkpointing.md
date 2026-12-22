@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/agent-sdk/file-checkpointing
-fetched_at: 2026-12-16T02:11:42.247658Z
-sha256: 3dee7ab62aece6c5a4c2662da2726b6c6abde1e574b261c626deced92c90c716
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: 2de2e8143b5f013ee31f015934ffc4ff9fca82b8344c844bb47db1cb548d8ca5
 ---
 
 ---
@@ -162,7 +162,7 @@ The lead example under [Implement checkpointing](#implement-checkpointing) also 
 
 **2. Capture checkpoint UUID and session ID**
 
-With the `replay-user-messages` option set, the user message for each prompt that starts a turn has a UUID that serves as a checkpoint. User messages that carry tool results have a UUID too, but it isn't a checkpoint.
+With the `replay-user-messages` option set, each [replayed prompt](https://code.claude.com/docs/en/agent-sdk/typescript.md#sdkusermessagereplay) that your app sends to start a turn has a UUID that serves as a checkpoint. User messages that carry tool results have a UUID too, but it isn't a checkpoint.
 
 For most use cases, capture the first user message UUID (`message.uuid`); rewinding to it restores the tracked files to their original state. To store multiple checkpoints and rewind to intermediate states, see [Multiple restore points](#multiple-restore-points).
 

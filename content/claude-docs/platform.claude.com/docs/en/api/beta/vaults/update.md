@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/vaults/update
-fetched_at: 2026-12-19T02:10:55.234426Z
-sha256: 4a959346b8537fc1d08e5145b35a27010c0941e40eb52711c9325bb06ce6ddcf
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: 0bc333b3a8a634555bc2c237aaf5bc0c320a833f8b0a1ab82fa4a742d7a48c8f
 ---
 
 ---
@@ -143,6 +143,8 @@ Update a Vault
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 

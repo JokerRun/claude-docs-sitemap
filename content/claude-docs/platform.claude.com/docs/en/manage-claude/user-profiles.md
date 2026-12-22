@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/manage-claude/user-profiles
-fetched_at: 2026-12-18T02:11:50.851957Z
-sha256: a424d67db2ad95a91c7ac81a7926a0b9fc0e2219f4b4d927f5af8505057ca60c
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: 9fda620b1873be4d40aa72d10135903182d5f25d93a45ebc910ed0e5dd3de5e3
 ---
 
 ---
@@ -23,8 +23,9 @@ To set up user profiles, you need to do the following:
 
 1. [Create a user profile for each end customer](https://platform.claude.com/docs/en/manage-claude/user-profiles/attribute-requests), and send the user profile’s ID on every request you make for them.
 2. [Check that your end customers’ requests carry a user profile ID](https://platform.claude.com/docs/en/manage-claude/user-profiles/attribute-requests#check-your-traffic).
+3. If you offer your end customers zero data retention (ZDR) in [promptable offerings](https://platform.claude.com/docs/en/manage-claude/user-profiles/promptable-offerings) on [certain models](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention#model-specific-data-retention-requirements), accept terms that cover their traffic. Then, check which end customers are eligible and split your traffic into workspaces. You can start this step before you finish the others. See [Offer zero data retention to your end customers](https://platform.claude.com/docs/en/manage-claude/user-profiles/offer-zero-data-retention).
 
-If you use Claude through a cloud platform, start with [Use user profiles on a cloud platform](https://platform.claude.com/docs/en/manage-claude/user-profiles/platforms).
+If you use Claude through a cloud platform, start with [Use user profiles on a cloud platform](https://platform.claude.com/docs/en/manage-claude/user-profiles/platforms). If you plan to offer ZDR, first ask your account team whether you can.
 
 ## Choose your path
 
@@ -32,6 +33,7 @@ If you use Claude through a cloud platform, start with [Use user profiles on a c
 * [Create user profiles and attribute requests](https://platform.claude.com/docs/en/manage-claude/user-profiles/attribute-requests): if you write the code that creates user profiles and sends a user profile’s ID on each request.
 * [Check which end customers are eligible](https://platform.claude.com/docs/en/manage-claude/user-profiles/check-eligibility): if you offer zero data retention (ZDR) to your end customers and have to check which ones are eligible.
 * [Let end customers apply for zero data retention](https://platform.claude.com/docs/en/manage-claude/user-profiles/end-customer-applications): if Anthropic told you that your end customers apply to Anthropic for ZDR, so you don’t check them yourself.
+* [Offer zero data retention to your end customers](https://platform.claude.com/docs/en/manage-claude/user-profiles/offer-zero-data-retention): if you offer ZDR to your end customers and have to accept terms that cover their traffic.
 * [Use user profiles on a cloud platform](https://platform.claude.com/docs/en/manage-claude/user-profiles/platforms): if you use Claude through a cloud platform.
 * [Manage user profiles](https://platform.claude.com/docs/en/manage-claude/user-profiles/manage-profiles): if an end customer’s details change or Anthropic restricts or bans one of your user profiles.
 * [Send an end customer a link to the Verification Portal](https://platform.claude.com/docs/en/manage-claude/user-profiles-verification-portal): if an end customer wants to use an Anthropic program, such as the Cyber Verification Program, through your platform.

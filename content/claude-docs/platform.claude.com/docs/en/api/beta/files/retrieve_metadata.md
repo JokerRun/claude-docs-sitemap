@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/files/retrieve_metadata
-fetched_at: 2026-12-19T02:10:55.234426Z
-sha256: d379630eeb620072862ef09326f7d87b7da3c5ad313e454df668d26bdb093c43
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: 1592cb39e5d8845c7714c3dc1834e20e497b99f2407aeebaa5966a4f5aa5284c
 ---
 
 ---
@@ -143,6 +143,8 @@ Get File Metadata
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 

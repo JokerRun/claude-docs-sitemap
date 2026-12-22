@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-use-with-prompt-caching
-fetched_at: 2026-12-21T02:13:29.159046Z
-sha256: f92ae17341040639087be503a6230d7e58276528482922297975b07920babbd7
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: 189c97070131d2bafde0ffb660564f31080cfd599ca27b882d641118e437f6b5
 ---
 
 ---
@@ -58,6 +58,8 @@ Deferred tools are not included in the system-prompt prefix. When the model disc
 You can start a conversation with a small set of always-loaded tools (cached), let the model discover additional tools as needed, and keep the same cache hit across every turn.
 
 `defer_loading` also acts independently of grammar construction for [strict mode](https://platform.claude.com/docs/en/agents-and-tools/tool-use/strict-tool-use). The grammar builds from the full list of tools regardless of which tools are deferred, so prompt caching and grammar caching are both preserved when tools load dynamically.
+
+What this section says about the grammar describes Claude 5.5 and earlier models. For later models, see [When a call doesn’t match](https://platform.claude.com/docs/en/agents-and-tools/tool-use/strict-tool-use#when-a-call-does-not-match) in Strict tool use.
 
 ## What invalidates your cache
 

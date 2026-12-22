@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/bedrock/agents/create
-fetched_at: 2026-12-19T02:10:55.234426Z
-sha256: 1b1fd6ad6b5e4497129a8c8170bfac2b5c02523d4f8093cd497b1121e4f9fa40
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: 6d265d2e3ab70d114f6c7054b1f4a8c15f6609a5307fc574fdd97cbb3feee0cf
 ---
 
 ---
@@ -137,6 +137,8 @@ Create Agent
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 
@@ -1085,6 +1087,14 @@ Create Agent
       The model that will power your agent.
 
       See [models](https://docs.anthropic.com/en/docs/models-overview) for additional details and options.
+
+      - `"claude-opus-5-6"`
+
+        Powerful intelligence for coding, knowledge work, and long-running agents
+
+      - `"claude-sonnet-5-6"`
+
+        Efficient model for coding and agents
 
       - `"claude-fable-5-2"`
 

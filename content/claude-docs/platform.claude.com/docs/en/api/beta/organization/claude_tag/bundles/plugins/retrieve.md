@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/claude_tag/bundles/plugins/retrieve
-fetched_at: 2026-12-19T02:10:55.234426Z
-sha256: d5caa05b19f8e1384261202fc7f7d96bbfd4b48f31bc786b531ca482245e158f
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: 653bf2e8c62231275a3760960d7daeef554bb4345238cb03b92f8f6795a99ccb
 ---
 
 ---
@@ -143,6 +143,8 @@ Get the identifiers of the Plugins a Bundle holds.
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 

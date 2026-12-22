@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/message-threads
-fetched_at: 2026-12-20T02:11:22.297106Z
-sha256: 6518bd4a5ba837ee56e30f65f3f597371f077fefdf485453251e8a0f1dc896ab
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: 2143f9e23f37eeb84b7e13a96ca4d8643cdc4748bd85b79b9648338441f3002d
 ---
 
 ---
@@ -23,8 +23,10 @@ featureMetadata:
     - claude-fable-5
     - claude-mythos-5
     - claude-mythos-preview
+    - claude-opus-5-6
     - claude-opus-5-5
     - claude-opus-5
+    - claude-sonnet-5-6
     - claude-sonnet-5-5
     - claude-sonnet-5
     - claude-haiku-5-5
@@ -81,7 +83,7 @@ Contoh ini memiliki dua giliran. Helper membuat thread pada giliran pertama dan 
 
   # Buat helper. Panggilan ini tidak mengirim permintaan apa pun.
   thread = client.beta.messages.thread(
-      model="claude-opus-5-5",
+      model="claude-opus-5-6",
       max_tokens=1024,
       cache_control={"type": "ephemeral"},
       system="You are a support agent for Acme. Keep replies short.",
@@ -105,7 +107,7 @@ Contoh ini memiliki dua giliran. Helper membuat thread pada giliran pertama dan 
 
   // Buat helper. Panggilan ini tidak mengirim permintaan.
   const thread = client.beta.messages.thread({
-    model: "claude-opus-5-5",
+    model: "claude-opus-5-6",
     max_tokens: 1024,
     cache_control: { type: "ephemeral" },
     system: "You are a support agent for Acme. Keep replies short."
@@ -136,7 +138,7 @@ Contoh ini memiliki dua giliran. Helper membuat thread pada giliran pertama dan 
   var thread = client.Beta.Messages.Thread(
       new ThreadCreateParams
       {
-          Model = Messages::Model.ClaudeOpus5_5,
+          Model = Messages::Model.ClaudeOpus5_6,
           MaxTokens = 1024,
           Messages = [],
           CacheControl = new(),
@@ -169,7 +171,7 @@ Contoh ini memiliki dua giliran. Helper membuat thread pada giliran pertama dan 
 
   // Buat helper. Panggilan ini tidak mengirim permintaan.
   thread := client.Beta.Messages.NewThread(anthropic.BetaMessageThreadCreateParams{
-  	Model:        anthropic.ModelClaudeOpus5_5,
+  	Model:        anthropic.ModelClaudeOpus5_6,
   	MaxTokens:    1024,
   	CacheControl: anthropic.NewBetaCacheControlEphemeralParam(),
   	System: []anthropic.BetaTextBlockParam{
@@ -210,7 +212,7 @@ Contoh ini memiliki dua giliran. Helper membuat thread pada giliran pertama dan 
   // Buat helper. Panggilan ini tidak mengirim permintaan apa pun.
   var thread = client.beta().messages().thread(
       ThreadCreateParams.builder()
-          .model(Model.CLAUDE_OPUS_5_5)
+          .model(Model.CLAUDE_OPUS_5_6)
           .maxTokens(1024)
           .cacheControl(BetaCacheControlEphemeral.builder().build())
           .system("You are a support agent for Acme. Keep replies short.")
@@ -234,7 +236,7 @@ Contoh ini memiliki dua giliran. Helper membuat thread pada giliran pertama dan 
   // Buat helper. Panggilan ini tidak mengirim permintaan apa pun.
   $thread = $client->beta->messages->thread(
       maxTokens: 1024,
-      model: Model::CLAUDE_OPUS_5_5,
+      model: Model::CLAUDE_OPUS_5_6,
       cacheControl: new BetaCacheControlEphemeral(),
       system: 'You are a support agent for Acme. Keep replies short.',
   );
@@ -257,7 +259,7 @@ Contoh ini memiliki dua giliran. Helper membuat thread pada giliran pertama dan 
 
   # Buat helper. Panggilan ini tidak mengirim permintaan apa pun.
   thread = client.beta.messages.thread(
-    model: Anthropic::Model::CLAUDE_OPUS_5_5,
+    model: Anthropic::Model::CLAUDE_OPUS_5_6,
     max_tokens: 1024,
     cache_control: {type: "ephemeral"},
     system_: "You are a support agent for Acme. Keep replies short."
@@ -296,7 +298,7 @@ Contoh ini membuat thread pada giliran pertama dan melanjutkannya pada giliran k
     -H "anthropic-beta: message-threads-2026-08-12" \
     -H "content-type: application/json" \
     -d '{
-      "model": "claude-opus-5-5",
+      "model": "claude-opus-5-6",
       "max_tokens": 1024,
       "cache_control": {"type": "ephemeral"},
       "system": "You are a support agent for Acme. Keep replies short.",
@@ -312,7 +314,7 @@ Contoh ini membuat thread pada giliran pertama dan melanjutkannya pada giliran k
     -H "anthropic-beta: message-threads-2026-08-12" \
     -H "content-type: application/json" \
     -d '{
-      "model": "claude-opus-5-5",
+      "model": "claude-opus-5-6",
       "max_tokens": 1024,
       "cache_control": {"type": "ephemeral"},
       "messages": [{"role": "user", "content": "How long does standard shipping usually take?"}],
@@ -323,7 +325,7 @@ Contoh ini membuat thread pada giliran pertama dan melanjutkannya pada giliran k
   ```bash CLI
   # Giliran 1: kirim seluruh percakapan dan buat thread
   ant beta:messages create --beta message-threads-2026-08-12 <<'YAML'
-  model: claude-opus-5-5
+  model: claude-opus-5-6
   max_tokens: 1024
   cache_control:
     type: ephemeral
@@ -338,7 +340,7 @@ Contoh ini membuat thread pada giliran pertama dan melanjutkannya pada giliran k
   # Giliran 2: kirim hanya pesan baru. Atur message_id ke id respons giliran 1.
   # Jangan sertakan system dan tools: thread sudah menyimpannya.
   ant beta:messages create --beta message-threads-2026-08-12 <<YAML
-  model: claude-opus-5-5
+  model: claude-opus-5-6
   max_tokens: 1024
   cache_control:
     type: ephemeral
@@ -356,7 +358,7 @@ Contoh ini membuat thread pada giliran pertama dan melanjutkannya pada giliran k
 
   # Giliran 1: kirim seluruh percakapan dan buat thread
   first = client.beta.messages.create(
-      model="claude-opus-5-5",
+      model="claude-opus-5-6",
       max_tokens=1024,
       cache_control={"type": "ephemeral"},
       system="You are a support agent for Acme. Keep replies short.",
@@ -368,7 +370,7 @@ Contoh ini membuat thread pada giliran pertama dan melanjutkannya pada giliran k
   # Giliran 2: kirim hanya pesan baru dan id respons giliran 1.
   # Jangan sertakan system dan tools: thread sudah menyimpannya.
   second = client.beta.messages.create(
-      model="claude-opus-5-5",
+      model="claude-opus-5-6",
       max_tokens=1024,
       cache_control={"type": "ephemeral"},
       messages=[
@@ -388,7 +390,7 @@ Contoh ini membuat thread pada giliran pertama dan melanjutkannya pada giliran k
 
   // Giliran 1: kirim seluruh percakapan dan buat thread
   const first = await client.beta.messages.create({
-    model: "claude-opus-5-5",
+    model: "claude-opus-5-6",
     max_tokens: 1024,
     cache_control: { type: "ephemeral" },
     system: "You are a support agent for Acme. Keep replies short.",
@@ -400,7 +402,7 @@ Contoh ini membuat thread pada giliran pertama dan melanjutkannya pada giliran k
   // Giliran 2: kirim hanya pesan baru dan id respons giliran 1.
   // Jangan sertakan system dan tools: thread sudah menyimpannya.
   const second = await client.beta.messages.create({
-    model: "claude-opus-5-5",
+    model: "claude-opus-5-6",
     max_tokens: 1024,
     cache_control: { type: "ephemeral" },
     messages: [{ role: "user", content: "How long does standard shipping usually take?" }],
@@ -422,7 +424,7 @@ Contoh ini membuat thread pada giliran pertama dan melanjutkannya pada giliran k
   var first = await client.Beta.Messages.Create(
       new()
       {
-          Model = Messages::Model.ClaudeOpus5_5,
+          Model = Messages::Model.ClaudeOpus5_6,
           MaxTokens = 1024,
           CacheControl = new(),
           System = "You are a support agent for Acme. Keep replies short.",
@@ -440,7 +442,7 @@ Contoh ini membuat thread pada giliran pertama dan melanjutkannya pada giliran k
   var second = await client.Beta.Messages.Create(
       new()
       {
-          Model = Messages::Model.ClaudeOpus5_5,
+          Model = Messages::Model.ClaudeOpus5_6,
           MaxTokens = 1024,
           CacheControl = new(),
           Messages =
@@ -468,7 +470,7 @@ Contoh ini membuat thread pada giliran pertama dan melanjutkannya pada giliran k
   // Giliran 1: kirim seluruh percakapan dan buat thread
   threadCreate := anthropic.NewBetaThreadCreateParams()
   first, err := client.Beta.Messages.New(ctx, anthropic.BetaMessageNewParams{
-  	Model:        anthropic.ModelClaudeOpus5_5,
+  	Model:        anthropic.ModelClaudeOpus5_6,
   	MaxTokens:    1024,
   	CacheControl: anthropic.NewBetaCacheControlEphemeralParam(),
   	System: []anthropic.BetaTextBlockParam{
@@ -487,7 +489,7 @@ Contoh ini membuat thread pada giliran pertama dan melanjutkannya pada giliran k
   // Giliran 2: kirim hanya pesan baru dan id respons giliran 1.
   // Jangan sertakan System dan Tools: thread sudah menyimpannya.
   second, err := client.Beta.Messages.New(ctx, anthropic.BetaMessageNewParams{
-  	Model:        anthropic.ModelClaudeOpus5_5,
+  	Model:        anthropic.ModelClaudeOpus5_6,
   	MaxTokens:    1024,
   	CacheControl: anthropic.NewBetaCacheControlEphemeralParam(),
   	Messages: []anthropic.BetaMessageParam{
@@ -513,7 +515,7 @@ Contoh ini membuat thread pada giliran pertama dan melanjutkannya pada giliran k
   // Giliran 1: kirim seluruh percakapan dan buat thread
   var first = client.beta().messages().create(
       MessageCreateParams.builder()
-          .model(Model.CLAUDE_OPUS_5_5)
+          .model(Model.CLAUDE_OPUS_5_6)
           .maxTokens(1024)
           .cacheControl(BetaCacheControlEphemeral.builder().build())
           .system("You are a support agent for Acme. Keep replies short.")
@@ -527,7 +529,7 @@ Contoh ini membuat thread pada giliran pertama dan melanjutkannya pada giliran k
   // Jangan sertakan system dan tools: thread sudah menyimpannya.
   var second = client.beta().messages().create(
       MessageCreateParams.builder()
-          .model(Model.CLAUDE_OPUS_5_5)
+          .model(Model.CLAUDE_OPUS_5_6)
           .maxTokens(1024)
           .cacheControl(BetaCacheControlEphemeral.builder().build())
           .addUserMessage("How long does standard shipping usually take?")
@@ -546,7 +548,7 @@ Contoh ini membuat thread pada giliran pertama dan melanjutkannya pada giliran k
 
   // Giliran 1: kirim seluruh percakapan dan buat thread
   $first = $client->beta->messages->create(
-      model: Model::CLAUDE_OPUS_5_5,
+      model: Model::CLAUDE_OPUS_5_6,
       maxTokens: 1024,
       cacheControl: new BetaCacheControlEphemeral(),
       system: 'You are a support agent for Acme. Keep replies short.',
@@ -560,7 +562,7 @@ Contoh ini membuat thread pada giliran pertama dan melanjutkannya pada giliran k
   // Giliran 2: kirim hanya pesan baru dan id respons giliran 1.
   // Jangan sertakan system dan tools: thread sudah menyimpannya.
   $second = $client->beta->messages->create(
-      model: Model::CLAUDE_OPUS_5_5,
+      model: Model::CLAUDE_OPUS_5_6,
       maxTokens: 1024,
       cacheControl: new BetaCacheControlEphemeral(),
       messages: [
@@ -582,7 +584,7 @@ Contoh ini membuat thread pada giliran pertama dan melanjutkannya pada giliran k
 
   # Giliran 1: kirim seluruh percakapan dan buat thread
   first = client.beta.messages.create(
-    model: Anthropic::Model::CLAUDE_OPUS_5_5,
+    model: Anthropic::Model::CLAUDE_OPUS_5_6,
     max_tokens: 1024,
     cache_control: {type: "ephemeral"},
     system_: "You are a support agent for Acme. Keep replies short.",
@@ -594,7 +596,7 @@ Contoh ini membuat thread pada giliran pertama dan melanjutkannya pada giliran k
   # Giliran 2: kirim hanya pesan baru dan id respons giliran 1.
   # Jangan sertakan system_ dan tools: thread sudah menyimpannya.
   second = client.beta.messages.create(
-    model: Anthropic::Model::CLAUDE_OPUS_5_5,
+    model: Anthropic::Model::CLAUDE_OPUS_5_6,
     max_tokens: 1024,
     cache_control: {type: "ephemeral"},
     messages: [{role: "user", content: "How long does standard shipping usually take?"}],
@@ -613,7 +615,7 @@ Contoh ini membuat thread pada giliran pertama dan melanjutkannya pada giliran k
   // Giliran 1: kirim seluruh percakapan dan buat thread
   let greeting = BetaMessageParam::user("Hi! I have a question about an order.");
   let params = MessageCreateParams::builder()
-      .model(Model::ClaudeOpus5_5)
+      .model(Model::ClaudeOpus5_6)
       .max_tokens(1024)
       .messages([greeting])
       .cache_control(BetaCacheControl::ephemeral())
@@ -627,7 +629,7 @@ Contoh ini membuat thread pada giliran pertama dan melanjutkannya pada giliran k
   // Jangan sertakan system dan tools: thread sudah menyimpannya.
   let question = BetaMessageParam::user("How long does standard shipping usually take?");
   let params = MessageCreateParams::builder()
-      .model(Model::ClaudeOpus5_5)
+      .model(Model::ClaudeOpus5_6)
       .max_tokens(1024)
       .messages([question])
       .cache_control(BetaCacheControl::ephemeral())
@@ -700,6 +702,7 @@ Permintaan continue mengembalikan error 404 dengan `error.details.error_code` di
 
 * Thread telah kedaluwarsa.
 * API melayani giliran sebelumnya tetapi tidak menyimpannya. Misalnya, API tidak menyimpan respons yang berakhir dengan pemanggilan alat yang terpotong oleh `max_tokens`.
+* Pada [model yang lebih baru dari Claude 5.5](https://platform.claude.com/docs/id/build-with-claude/structured-outputs/later-models), respons sebelumnya berhenti dengan [`schema_enforcement_failed`](https://platform.claude.com/docs/id/build-with-claude/structured-outputs/output-that-never-matches) dan API tidak menyimpannya. Lihat [Setelah output yang tidak pernah cocok](https://platform.claude.com/docs/id/build-with-claude/message-threads#after-output-that-never-matches).
 * Respons sebelumnya ditulis oleh model fallback. Lihat [Menggunakan fallback dengan thread](https://platform.claude.com/docs/id/build-with-claude/message-threads#fallbacks).
 * Respons sebelumnya masih dalam proses pembuatan.
 * Permintaan berasal dari organisasi atau workspace yang berbeda.
@@ -710,10 +713,10 @@ Permintaan continue mengembalikan error 404 dengan `error.details.error_code` di
 Untuk memulihkan, ikuti langkah-langkah berikut:
 
 1. Jika pesan-pesan sebelumnya dalam salinan percakapan Anda sendiri membawa breakpoint `cache_control`, hapus breakpoint tersebut (lihat [Caching prompt pada thread](https://platform.claude.com/docs/id/build-with-claude/message-threads#prompt-caching)).
-2. Kirim seluruh percakapan dari salinan Anda dalam permintaan create baru, dengan `system` dan `tools`.
+2. Kirim seluruh percakapan dari salinan Anda dalam permintaan create baru, dengan `system` dan `tools`. Jangan sertakan respons yang berhenti dengan `schema_enforcement_failed`.
 3. Lanjutkan dari `id` respons yang baru.
 
-Helper thread SDK mengirimkan permintaan create ini satu kali dengan sendirinya. Saat melakukannya, helper tidak menyertakan breakpoint `cache_control` dari giliran sebelumnya.
+Helper thread SDK mengirimkan permintaan create ini satu kali dengan sendirinya. Saat melakukannya, helper tidak menyertakan breakpoint `cache_control` dari giliran sebelumnya. Setelah `schema_enforcement_failed`, permintaan ini dapat menyertakan respons tersebut, jadi lihat [Setelah output yang tidak pernah cocok](https://platform.claude.com/docs/id/build-with-claude/message-threads#after-output-that-never-matches) terlebih dahulu.
 
 Jika model fallback yang menulis respons sebelumnya, lihat [Menggunakan fallback dengan thread](https://platform.claude.com/docs/id/build-with-claude/message-threads#fallbacks).
 
@@ -730,6 +733,12 @@ Jika permintaan continue masih mengembalikan error 404 tepat setelah Anda memuta
 Ketika respons memiliki `stop_reason: "refusal"`, jangan lanjutkan thread. API mungkin sudah menyimpan giliran yang ditolak, dan permintaan continue tidak dapat menghapusnya. Mulai thread baru dengan permintaan create yang menghilangkan atau merumuskan ulang giliran yang menyebabkan penolakan. Lihat [Penolakan dan fallback](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback). Helper thread SDK melakukan ini untuk Anda: helper tidak menyimpan giliran yang ditolak, dan giliran berikutnya memulai thread baru.
 
 Jika respons berisi blok `compaction`, ringkasan tersebut ditolak dan API tidak menyimpan apa pun, sehingga bagian ini tidak berlaku. Lihat [Ketika thread tidak mendapatkan ringkasan](https://platform.claude.com/docs/id/build-with-claude/compaction-threshold#when-a-thread-gets-no-summary).
+
+### Setelah output yang tidak pernah cocok
+
+Pada model yang lebih baru dari Claude 5.5, respons dapat berhenti dengan [`schema_enforcement_failed`](https://platform.claude.com/docs/id/build-with-claude/structured-outputs/output-that-never-matches). Stream yang telah mengirimkan sebagian pemanggilan alat ketat justru berakhir dengan event `error`. Dalam kedua kasus, jangan jalankan pemanggilan alat dari respons tersebut dan jangan lanjutkan thread. Lakukan hal yang sama setelah stream terputus dengan alat ketat atau format output JSON. API dapat menyimpan respons dengan alasan berhenti ini. Dalam hal itu, permintaan continue berhasil dan mempertahankan output yang tidak cocok.
+
+Mulai thread baru dengan permintaan create yang tidak menyertakan respons tersebut dan diakhiri dengan pesan terakhir Anda. Helper thread SDK dapat menyimpan respons tersebut. Jika params-nya diakhiri dengan pesan `assistant` tersebut, hapus pesan itu dari `messages` sebelum Anda membuat thread baru. Lihat [Metode helper lainnya](https://platform.claude.com/docs/id/build-with-claude/message-threads#sdk-helper-more).
 
 ### Menggunakan fallback dengan thread
 
@@ -748,7 +757,11 @@ Thread mempertahankan satu model, sehingga API tidak menyimpan giliran yang ditu
 
 4. Kembali ke langkah 1 dengan respons dari permintaan tersebut. Ketika respons tidak memiliki entri `fallback_message`, lanjutkan thread baru dari `id`-nya.
 
+Langkah-langkah ini tidak berlaku ketika respons dari model yang lebih baru dari Claude 5.5 berhenti dengan `schema_enforcement_failed`. Lihat [Setelah output yang tidak pernah cocok](https://platform.claude.com/docs/id/build-with-claude/message-threads#after-output-that-never-matches).
+
 [Perutean persisten](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback#sticky-routing) dimulai setelah sebuah permintaan beralih ke fallback (permintaan create, atau permintaan tanpa `thread`). Selama sekitar satu jam, fitur ini mungkin mengirim permintaan create berikutnya yang menyertakan `fallbacks` dan ditujukan untuk percakapan yang sama langsung ke model fallback, tanpa mencoba model yang Anda minta. API tidak menyimpan satu pun dari giliran tersebut, dan setiap giliran yang dijawab memulai ulang hitungan satu jam tersebut. Permintaan continue tidak pernah memulai perutean ini dan tidak pernah menggunakannya. Perutean persisten tidak berlaku jika organisasi atau workspace Anda menggunakan zero data retention atau kunci enkripsi yang dikelola pelanggan.
+
+Jika API tidak dapat membangun ulang percakapan suatu thread untuk model fallback, API akan melewati model tersebut tanpa error. Misalnya, API mungkin melewati Claude Opus 5.5 pada thread Claude Opus 5.6 atau Claude Sonnet 5.5 pada thread Claude Sonnet 5.6. Jika model yang Anda minta menolak dan tidak ada model fallback yang tersisa, Anda akan menerima penolakan tersebut. Untuk beralih ke model yang dilewati, kirimkan percakapan lengkap tanpa thread.
 
 ## Memadatkan percakapan
 
@@ -774,7 +787,7 @@ Yang dilakukan helper untuk Anda:
 Yang Anda tangani sendiri:
 
 * **Fallback.** Selama API terus menjawab dari model fallback, helper mengirimkan seluruh percakapan dalam permintaan create baru pada setiap giliran karena API tidak menyimpan satu pun dari giliran tersebut. Helper kembali ke permintaan continue setelah respons dari model yang Anda minta. Untuk memindahkan percakapan ke model fallback, mulai thread baru dari params dengan `model` tersebut dan tanpa `fallbacks`, seperti dalam [Menggunakan fallback dengan thread](https://platform.claude.com/docs/id/build-with-claude/message-threads#fallbacks).
-* **Stream yang terputus.** Jika stream berakhir di tengah respons, helper menyimpan blok yang sudah selesai dan teks apa pun yang sudah diterima, dan giliran berikutnya mengirim seluruh percakapan dalam permintaan create baru. Helper tidak mencoba ulang dengan sendirinya: untuk mengirim ulang giliran yang terputus, panggil `send()` (go, csharp: `Send()`; ruby: `send_message()`) tanpa pesan. Jika bagian yang disimpan berakhir dengan pemanggilan alat, jawab pemanggilan tersebut dalam pesan Anda berikutnya. Jika Anda berhenti membaca stream setelah stream menampilkan `stop_reason: "refusal"`, helper memperlakukan giliran tersebut sebagai penolakan.
+* **Stream yang terputus.** Jika stream berakhir di tengah respons, helper menyimpan blok yang sudah selesai dan teks apa pun yang sudah diterima, dan giliran berikutnya mengirim seluruh percakapan dalam permintaan create baru. Helper tidak mencoba ulang dengan sendirinya: untuk mengirim ulang giliran yang terputus, panggil `send()` (go, csharp: `Send()`; ruby: `send_message()`) tanpa pesan. Jika bagian yang disimpan berakhir dengan pemanggilan alat, jawab pemanggilan tersebut dalam pesan Anda berikutnya. Dengan alat ketat atau format output JSON pada model yang lebih baru dari Claude 5.5, jangan jalankan pemanggilan tersebut. Sebagai gantinya, ikuti [Setelah output yang tidak pernah cocok](https://platform.claude.com/docs/id/build-with-claude/message-threads#after-output-that-never-matches). Jika Anda berhenti membaca stream setelah stream menampilkan `stop_reason: "refusal"`, helper memperlakukan giliran tersebut sebagai penolakan.
 * **Compaction pada ambang token.** Setelah respons dengan `stop_reason: "compaction"`, giliran berikutnya dari helper mendapatkan error 404. Helper kemudian memutar ulang seluruh percakapan, termasuk blok tersebut, dalam permintaan create baru, atau berhenti menggunakan `thread` (lihat **Error lainnya**). Pemutaran ulang memiliki pesan sebelum blok tersebut, sehingga API mungkin tidak menyimpannya. Jika tidak disimpan, helper memutar ulang pada setiap giliran atau berhenti menggunakan `thread`. Untuk hanya mengirim ringkasan, mulai thread baru dari params, dengan `messages` diatur ke pesan `assistant` yang hanya berisi blok tersebut. Periksa terlebih dahulu bahwa `content` dari blok tersebut bukan `null`. Jika `stop_reason` adalah `"refusal"`, helper menarik kembali pesan yang Anda berikan pada panggilan itu, jadi sertakan pesan tersebut dalam permintaan Anda berikutnya. Lihat [Thread pesan di Compaction pada ambang batas token](https://platform.claude.com/docs/id/build-with-claude/compaction-threshold#message-threads).
 * **Error lainnya.** Error `thread_fingerprint_mismatch` dan `thread_unsupported_request` diteruskan ke kode Anda. Untuk melanjutkan tanpa `thread` setelah error `thread_unsupported_request`, buat helper dengan `unsupported_request_behavior` (typescript, java, php: `unsupportedRequestBehavior`; go, csharp: `UnsupportedRequestBehavior`) diatur ke `continue_unthreaded` (ruby: `:continue_unthreaded`; java: `CONTINUE_UNTHREADED`; csharp: `ContinueUnthreaded`; go: `BetaMessageThreadUnsupportedRequestBehaviorContinueUnthreaded`). Dengan pengaturan tersebut, helper juga berhenti menggunakan `thread` ketika permintaan continue pertama setelah pemutaran ulang kembali mengembalikan `thread_not_found`. API mungkin tidak dapat menyimpan percakapan tersebut. Tanpa pengaturan tersebut, helper memutar ulang pada setiap giliran. Tool runner yang membuat thread-nya sendiri menggunakan pengaturan tersebut secara default.
 * **Alat asinkron.** Pemutaran ulang oleh helper mengirim ulang dua jenis blok sebagaimana Anda mengirimkannya: blok `tool_result` dengan `status: "running"` dan blok berikutnya untuk pemanggilan tersebut. Panggilan ke helper dapat gagal sebelum respons dimulai, misalnya, dengan error API. Helper kemudian membuang pesan yang Anda berikan pada panggilan itu, jadi kirimkan pesan tersebut lagi.

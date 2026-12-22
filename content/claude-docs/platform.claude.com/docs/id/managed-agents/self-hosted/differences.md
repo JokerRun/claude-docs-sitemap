@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/managed-agents/self-hosted/differences
-fetched_at: 2026-12-17T02:12:45.298633Z
-sha256: 769bcfb3df76cb5c69dc7686de6620e5ff61e2ae404b1675071accfa70ceda7d
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: 57296eb1ad388751331c914c7d6d6a69fb66731a3d064d2afea143a9fa91d644
 ---
 
 ---
@@ -63,6 +63,10 @@ Periksa kode yang mengirim event dan memantau sesi terhadap perbedaan-perbedaan 
 * **Agen dapat dijeda:** Selama [agen dijeda](https://platform.claude.com/docs/id/managed-agents/self-hosted/pause-an-agent), `status` (csharp, go: `Status`) dari sesi-sesinya yang masih terbuka berupa objek, bukan string. Sesi baru, pesan, dan konfirmasi alat mengembalikan error `400`.
 * **Permintaan daftar dapat mengalami timeout di bawah beban:** Server Anda menahan permintaan hingga 60 detik lalu mengembalikan error `529`. Coba lagi setelah waktu yang tertera di header `retry-after-ms`. Untuk mengurangi beban, minta halaman yang lebih kecil atau kirim lebih sedikit permintaan sekaligus.
 * **Metadata sesi yang diteruskan tidak dapat diubah:** Jika server Anda meneruskan kunci metadata untuk mendapatkan [token gateway berumur pendek](https://platform.claude.com/docs/id/managed-agents/self-hosted/configuration-reference#short-lived-gateway-tokens), atur kunci-kunci tersebut saat Anda membuat sesi. Pembaruan yang menambah, mengubah, atau menghapus salah satunya mengembalikan error `400`.
+
+### Anggaran sesi
+
+[“Session budgets” (anggaran sesi)](https://platform.claude.com/docs/id/managed-agents/budgets) menggunakan harga server Anda, yang secara default mengikuti daftar harga Anthropic pada saat rilis Anda. Untuk menghitung waktu berjalan atau menggunakan anggaran dengan ID model Anda sendiri, [tetapkan harga Anda sendiri](https://platform.claude.com/docs/id/managed-agents/self-hosted/configuration-reference#prices).
 
 ### Pesan dan hasil alat
 

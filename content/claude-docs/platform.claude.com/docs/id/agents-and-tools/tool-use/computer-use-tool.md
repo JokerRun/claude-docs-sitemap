@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/agents-and-tools/tool-use/computer-use-tool
-fetched_at: 2026-12-20T02:11:22.297106Z
-sha256: 6f6e0c6902d533042f1084408887c434cdc3cd04fa7ee23de45ec9296670180d
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: 5c7b0c5b6e76f2db25134811e86195cad83b26f06191555462f03f9a7278d282
 ---
 
 ---
@@ -21,8 +21,10 @@ featureMetadata:
     - claude-mythos-5-1
     - claude-fable-5
     - claude-mythos-5
+    - claude-opus-5-6
     - claude-opus-5-5
     - claude-opus-5
+    - claude-sonnet-5-6
     - claude-sonnet-5-5
     - claude-sonnet-5
     - claude-haiku-5-5
@@ -90,7 +92,7 @@ Tambahkan toolset penggunaan komputer ke array `tools` dari permintaan [Messages
     -H "x-api-key: $ANTHROPIC_API_KEY" \
     -H "anthropic-version: 2026-10-21" \
     -d '{
-      "model": "claude-opus-5-5",
+      "model": "claude-opus-5-6",
       "max_tokens": 1024,
       "tools": [
         {
@@ -116,7 +118,7 @@ Tambahkan toolset penggunaan komputer ke array `tools` dari permintaan [Messages
 
   ```bash CLI
   ant messages create <<'YAML'
-  model: claude-opus-5-5
+  model: claude-opus-5-6
   max_tokens: 1024
   tools:
     - type: computer_toolset_20260801
@@ -134,7 +136,7 @@ Tambahkan toolset penggunaan komputer ke array `tools` dari permintaan [Messages
   client = anthropic.Anthropic()
 
   response = client.messages.create(
-      model="claude-opus-5-5",
+      model="claude-opus-5-6",
       max_tokens=1024,
       tools=[
           {"type": "computer_toolset_20260801"},
@@ -150,7 +152,7 @@ Tambahkan toolset penggunaan komputer ke array `tools` dari permintaan [Messages
   const client = new Anthropic();
 
   const response = await client.messages.create({
-    model: "claude-opus-5-5",
+    model: "claude-opus-5-6",
     max_tokens: 1024,
     tools: [
       {
@@ -176,7 +178,7 @@ Tambahkan toolset penggunaan komputer ke array `tools` dari permintaan [Messages
 
   var parameters = new MessageCreateParams
   {
-      Model = Model.ClaudeOpus5_5,
+      Model = Model.ClaudeOpus5_6,
       MaxTokens = 1024,
       Tools =
       [
@@ -195,7 +197,7 @@ Tambahkan toolset penggunaan komputer ke array `tools` dari permintaan [Messages
   client := anthropic.NewClient()
 
   response, err := client.Messages.New(context.TODO(), anthropic.MessageNewParams{
-  	Model:     anthropic.ModelClaudeOpus5_5,
+  	Model:     anthropic.ModelClaudeOpus5_6,
   	MaxTokens: 1024,
   	Tools: []anthropic.ToolUnionParam{
   		{OfComputerToolset20260801: &anthropic.ComputerToolset20260801Param{}},
@@ -222,7 +224,7 @@ Tambahkan toolset penggunaan komputer ke array `tools` dari permintaan [Messages
       AnthropicClient client = AnthropicOkHttpClient.fromEnv();
 
       MessageCreateParams params = MessageCreateParams.builder()
-          .model(Model.CLAUDE_OPUS_5_5)
+          .model(Model.CLAUDE_OPUS_5_6)
           .maxTokens(1024L)
           .addTool(ComputerToolset20260801.builder().build())
           .addTool(ToolTextEditor20250728.builder().build())
@@ -243,7 +245,7 @@ Tambahkan toolset penggunaan komputer ke array `tools` dari permintaan [Messages
       messages: [
           ['role' => 'user', 'content' => 'Save a picture of a cat to my desktop.'],
       ],
-      model: Model::CLAUDE_OPUS_5_5,
+      model: Model::CLAUDE_OPUS_5_6,
       tools: [
           ['type' => 'computer_toolset_20260801'],
           [
@@ -264,7 +266,7 @@ Tambahkan toolset penggunaan komputer ke array `tools` dari permintaan [Messages
   client = Anthropic::Client.new
 
   response = client.messages.create(
-    model: Anthropic::Model::CLAUDE_OPUS_5_5,
+    model: Anthropic::Model::CLAUDE_OPUS_5_6,
     max_tokens: 1024,
     tools: [
       { type: "computer_toolset_20260801" },
@@ -290,7 +292,7 @@ Tambahkan toolset penggunaan komputer ke array `tools` dari permintaan [Messages
 
   let question = MessageParam::user("Save a picture of a cat to my desktop.");
   let params = MessageCreateParams::builder()
-      .model(Model::ClaudeOpus5_5)
+      .model(Model::ClaudeOpus5_6)
       .max_tokens(1024)
       .messages([question])
       .add_tool(ComputerToolset20260801::new())
@@ -309,7 +311,7 @@ Ketika Claude bertindak pada desktop, respons memiliki `stop_reason` bernilai `t
   "id": "msg_01UZ3bXcQH8mTqNhVfL9eK2p",
   "type": "message",
   "role": "assistant",
-  "model": "claude-opus-5-5",
+  "model": "claude-opus-5-6",
   "content": [
     {
       "type": "text",
@@ -2315,7 +2317,7 @@ Jika klik meleset dari targetnya, penyebabnya biasanya salah satu dari berikut:
 
 ## Migrasi dari `computer_20251124`
 
-Integrasi `computer_20251124` atau `computer_20250124` berfungsi tanpa perubahan pada model yang tercantum untuk versinya di bawah [Versi alat sebelumnya](https://platform.claude.com/docs/id/agents-and-tools/tool-use/computer-use-tool#earlier-tool-versions). Tingkatkan integrasi tersebut sebelum Anda berpindah ke model, seperti Claude Opus 5.5 di Claude API, yang menerima toolset `computer_toolset_20260801` tetapi tidak menerima versi Anda.
+Integrasi `computer_20251124` atau `computer_20250124` berfungsi tanpa perubahan pada model yang tercantum untuk versinya di bawah [Versi alat sebelumnya](https://platform.claude.com/docs/id/agents-and-tools/tool-use/computer-use-tool#earlier-tool-versions). Tingkatkan integrasi tersebut sebelum Anda berpindah ke model, seperti Claude Opus 5.6, yang menerima toolset `computer_toolset_20260801` tetapi tidak menerima versi Anda.
 
 Untuk melakukan peningkatan dari salah satu versi, terapkan perubahan berikut secara bersamaan:
 
@@ -2470,7 +2472,7 @@ Alat penggunaan komputer tersedia atau dalam versi beta di model tertentu dan la
 
 | API | Status | Model |
 | ----- | ----- | ----- |
-| [Messages API](https://platform.claude.com/docs/id/build-with-claude/working-with-messages) | Tersedia | [Claude Fable 5.2](https://platform.claude.com/docs/id/models/fable-5-2/overview), [Claude Mythos 5.2](https://platform.claude.com/docs/id/models/mythos-5-2/overview), [Claude Fable 5.1](https://platform.claude.com/docs/id/models/fable-5-1/overview), [Claude Mythos 5.1](https://platform.claude.com/docs/id/models/mythos-5-1/overview), [Claude Fable 5](https://platform.claude.com/docs/id/models/fable-5/overview), [Claude Mythos 5](https://platform.claude.com/docs/id/models/mythos-5/overview), [Claude Opus 5.5](https://platform.claude.com/docs/id/models/opus-5-5/overview), [Claude Opus 5](https://platform.claude.com/docs/id/models/opus-5/overview), [Claude Opus 4.8](https://platform.claude.com/docs/id/models/opus-4-8/overview), [Claude Sonnet 5.5](https://platform.claude.com/docs/id/models/sonnet-5-5/overview), [Claude Sonnet 5](https://platform.claude.com/docs/id/models/sonnet-5/overview), [Claude Haiku 5.5](https://platform.claude.com/docs/id/models/haiku-5-5/overview) |
+| [Messages API](https://platform.claude.com/docs/id/build-with-claude/working-with-messages) | Tersedia | [Claude Fable 5.2](https://platform.claude.com/docs/id/models/fable-5-2/overview), [Claude Mythos 5.2](https://platform.claude.com/docs/id/models/mythos-5-2/overview), [Claude Fable 5.1](https://platform.claude.com/docs/id/models/fable-5-1/overview), [Claude Mythos 5.1](https://platform.claude.com/docs/id/models/mythos-5-1/overview), [Claude Fable 5](https://platform.claude.com/docs/id/models/fable-5/overview), [Claude Mythos 5](https://platform.claude.com/docs/id/models/mythos-5/overview), [Claude Opus 5.6](https://platform.claude.com/docs/id/models/opus-5-6/overview), [Claude Opus 5.5](https://platform.claude.com/docs/id/models/opus-5-5/overview), [Claude Opus 5](https://platform.claude.com/docs/id/models/opus-5/overview), [Claude Opus 4.8](https://platform.claude.com/docs/id/models/opus-4-8/overview), [Claude Sonnet 5.6](https://platform.claude.com/docs/id/models/sonnet-5-6/overview), [Claude Sonnet 5.5](https://platform.claude.com/docs/id/models/sonnet-5-5/overview), [Claude Sonnet 5](https://platform.claude.com/docs/id/models/sonnet-5/overview), [Claude Haiku 5.5](https://platform.claude.com/docs/id/models/haiku-5-5/overview) |
 | [Messages API](https://platform.claude.com/docs/id/build-with-claude/working-with-messages) | Beta | [Claude Opus 4.7](https://platform.claude.com/docs/id/models/opus-4-7/overview), [Claude Opus 4.6](https://platform.claude.com/docs/id/models/opus-4-6/overview), [Claude Opus 4.5](https://platform.claude.com/docs/id/models/opus-4-5/overview), [Claude Sonnet 4.6](https://platform.claude.com/docs/id/models/sonnet-4-6/overview), [Claude Haiku 4.5](https://platform.claude.com/docs/id/models/haiku-4-5/overview) |
 
 #### [Amazon Bedrock](https://platform.claude.com/docs/id/build-with-claude/claude-in-amazon-bedrock)
@@ -2484,21 +2486,21 @@ Alat penggunaan komputer tersedia atau dalam versi beta di model tertentu dan la
 
 | API | Status | Model |
 | ----- | ----- | ----- |
-| [Messages API](https://platform.claude.com/docs/id/build-with-claude/working-with-messages) | Tersedia | Claude Fable 5.2, Claude Mythos 5.2, Claude Fable 5.1, Claude Mythos 5.1, Claude Fable 5, Claude Opus 5.5, Claude Opus 5, Claude Opus 4.8, Claude Sonnet 5.5, Claude Sonnet 5, Claude Haiku 5.5 |
+| [Messages API](https://platform.claude.com/docs/id/build-with-claude/working-with-messages) | Tersedia | Claude Fable 5.2, Claude Mythos 5.2, Claude Fable 5.1, Claude Mythos 5.1, Claude Fable 5, Claude Opus 5.6, Claude Opus 5.5, Claude Opus 5, Claude Opus 4.8, Claude Sonnet 5.6, Claude Sonnet 5.5, Claude Sonnet 5, Claude Haiku 5.5 |
 | [Messages API](https://platform.claude.com/docs/id/build-with-claude/working-with-messages) | Beta | Claude Opus 4.7, Claude Opus 4.6, Claude Opus 4.5, Claude Sonnet 4.6, Claude Haiku 4.5 |
 
 #### [Claude Platform on AWS](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws)
 
 | API | Status | Model |
 | ----- | ----- | ----- |
-| [Messages API](https://platform.claude.com/docs/id/build-with-claude/working-with-messages) | Tersedia | Claude Fable 5.2, Claude Fable 5.1, Claude Fable 5, Claude Opus 5.5, Claude Opus 5, Claude Opus 4.8, Claude Sonnet 5.5, Claude Sonnet 5, Claude Haiku 5.5 |
+| [Messages API](https://platform.claude.com/docs/id/build-with-claude/working-with-messages) | Tersedia | Claude Fable 5.2, Claude Fable 5.1, Claude Fable 5, Claude Opus 5.6, Claude Opus 5.5, Claude Opus 5, Claude Opus 4.8, Claude Sonnet 5.6, Claude Sonnet 5.5, Claude Sonnet 5, Claude Haiku 5.5 |
 | [Messages API](https://platform.claude.com/docs/id/build-with-claude/working-with-messages) | Beta | Claude Opus 4.7, Claude Opus 4.6, Claude Opus 4.5, Claude Sonnet 4.6, Claude Haiku 4.5 |
 
 #### [Microsoft Foundry (hosted on Azure)](https://platform.claude.com/docs/id/build-with-claude/claude-in-microsoft-foundry)
 
 | API | Status | Model |
 | ----- | ----- | ----- |
-| [Messages API](https://platform.claude.com/docs/id/build-with-claude/working-with-messages) | Tersedia | Claude Opus 5.5, Claude Opus 5, Claude Opus 4.8, Claude Sonnet 5.5, Claude Sonnet 5, Claude Haiku 5.5 |
+| [Messages API](https://platform.claude.com/docs/id/build-with-claude/working-with-messages) | Tersedia | Claude Opus 5.5, Claude Opus 5, Claude Opus 4.8, Claude Sonnet 5.6, Claude Sonnet 5.5, Claude Sonnet 5, Claude Haiku 5.5 |
 | [Messages API](https://platform.claude.com/docs/id/build-with-claude/working-with-messages) | Beta | Claude Haiku 4.5 |
 
 ### Header beta yang diperlukan

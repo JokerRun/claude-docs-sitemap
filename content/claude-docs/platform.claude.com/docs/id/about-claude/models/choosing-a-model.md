@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/about-claude/models/choosing-a-model
-fetched_at: 2026-12-19T02:10:55.234426Z
-sha256: f035ae6f954cdea7489ac9125eae75b6acd0f087cc3df630a89edca8355e98b9
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: 2cd3a7f8930665014af0f25ef128852f307cca867e5c2ba1b5784c42ec87dd9b
 ---
 
 ---
@@ -47,8 +47,8 @@ Pendekatan ini memungkinkan iterasi yang cepat dan biaya pengembangan yang lebih
 
 Untuk tugas kompleks di mana kecerdasan paling penting, mulailah dengan model yang sangat mumpuni, lalu optimalkan untuk efisiensi:
 
-1. Implementasikan dengan Claude Opus 5.5.
-2. Optimalkan prompt Anda dengan panduan di [Menulis prompt untuk Claude Opus 5.5](https://platform.claude.com/docs/id/build-with-claude/prompt-engineering/prompting-claude-opus-5-5).
+1. Implementasikan dengan Claude Opus 5.6.
+2. Optimalkan prompt Anda dengan panduan di [Menulis prompt untuk Claude Opus 5.6](https://platform.claude.com/docs/id/build-with-claude/prompt-engineering/prompting-claude-opus-5-6).
 3. Evaluasi apakah kinerjanya memenuhi kebutuhan Anda.
 4. Seiring Anda menyempurnakan alur kerja, cobalah tingkat [effort](https://platform.claude.com/docs/id/build-with-claude/effort) yang lebih rendah atau model yang lebih efisien.
 5. Jika eval Anda pada effort `xhigh` atau `max` masih kurang memadai untuk penalaran yang menuntut atau pekerjaan agentik jangka panjang, beralihlah ke [Claude Fable 5.2](https://platform.claude.com/docs/id/models/fable-5-2/overview).
@@ -63,23 +63,23 @@ Pendekatan ini paling cocok untuk:
 
 Model-model berikut cocok untuk pendekatan ini:
 
-* **Claude Opus 5.5** (`claude-opus-5-5`) dibangun untuk coding agentik dan pekerjaan pengetahuan yang berjalan lama.
+* **Claude Opus 5.6** (`claude-opus-5-6`) dibangun untuk coding agentik dan pekerjaan pengetahuan yang berjalan lama.
 * **Claude Fable 5.2** (`claude-fable-5-2`) adalah model Anthropic paling mumpuni yang terbuka untuk semua pelanggan. Model ini dibangun untuk penalaran yang menuntut dan pekerjaan agentik jangka panjang.
 * **Claude Mythos 5.2** (`claude-mythos-5-2`) memiliki kemampuan yang sama dengan Claude Fable 5.2. Model ini hanya tersedia bagi organisasi yang telah diverifikasi melalui program verifikasi Anthropic, seperti [Cyber Verification Program](https://support.claude.com/en/articles/14604842).
 
 Ketiga model tersebut memiliki [adaptive thinking](https://platform.claude.com/docs/id/build-with-claude/thinking) (pemikiran adaptif) yang selalu aktif. Untuk jendela konteks, batas output, dan harganya, lihat tabel [Semua model](https://platform.claude.com/docs/id/models/overview#all-models).
 
-Sebelum Anda memindahkan kode yang sudah ada ke salah satu model ini, periksa [Panduan migrasi](https://platform.claude.com/docs/id/about-claude/models/migration-guide) untuk perubahan yang merusak kompatibilitasnya.
+Sebelum Anda memindahkan kode yang sudah ada ke salah satu model ini, periksa [Panduan migrasi](https://platform.claude.com/docs/id/about-claude/models/migration-guide) untuk perubahan yang merusak kompatibilitasnya. Jika organisasi Anda memiliki perjanjian “zero data retention” (retensi data nol), atau ZDR, periksa [persyaratan retensi data](https://platform.claude.com/docs/id/manage-claude/api-and-data-retention#model-specific-data-retention-requirements) model tersebut sebelum Anda menggunakannya.
 
 ## Matriks pemilihan model
 
-Sebagian besar beban kerja dimulai dengan Claude Opus 5.5.
+Sebagian besar beban kerja dimulai dengan Claude Opus 5.6.
 
 | Ketika Anda membutuhkan... | Pertimbangkan untuk memulai dengan... | Contoh kasus penggunaan |
 | ----- | ----- | ----- |
 | Kemampuan tertinggi yang tersedia | Claude Fable 5.2 | Sesi agen yang berjalan berjam-jam, riset mendalam multilangkah, analisis yang dituntaskan hingga menjadi dokumen, spreadsheet, atau deck yang selesai |
-| Coding agentik yang kompleks dan pekerjaan enterprise | Claude Opus 5.5 | Agen coding otonom yang berjalan berjam-jam, refactoring skala besar, rekayasa sistem yang kompleks, alur kerja yang banyak melibatkan visi, penggunaan komputer |
-| Kecepatan dan kemampuan untuk beban kerja coding, agen, dan enterprise dengan cakupan yang jelas | Claude Sonnet 5.5 | Perbaikan bug, pembuatan kode yang terarah, analisis data, pembuatan konten, pemahaman visual, penggunaan alat agentik |
+| Coding agentik yang kompleks dan pekerjaan enterprise | Claude Opus 5.6 | Agen coding otonom yang berjalan berjam-jam, refactoring skala besar, rekayasa sistem yang kompleks, alur kerja yang banyak melibatkan visi, penggunaan komputer |
+| Kecepatan dan kemampuan untuk beban kerja coding, agen, dan enterprise dengan cakupan yang jelas | Claude Sonnet 5.6 | Perbaikan bug, pembuatan kode yang terarah, analisis data, pembuatan konten, pemahaman visual, penggunaan alat agentik |
 | Latensi dan harga terendah | Claude Haiku 5.5 | Aplikasi real-time, pemrosesan cerdas bervolume tinggi, deployment yang sensitif terhadap biaya yang membutuhkan penalaran kuat, tugas subagen |
 
 ***
@@ -115,12 +115,12 @@ Strategi multimodel memasangkan model berbiaya lebih rendah dengan model frontie
     Model Fable terbaru: perubahan yang merusak kompatibilitas, dukungan fitur, dan harga
   </Card>
 
-  <Card title="Yang baru di Claude Opus 5.5" icon="sparkle" href="https://platform.claude.com/docs/id/models/opus-5-5/whats-new-opus-5-5">
-    Model Opus terbaru: perubahan yang merusak kompatibilitas, fitur baru, dan perbedaan perilaku
+  <Card title="Yang baru di Claude Opus 5.6" icon="sparkle" href="https://platform.claude.com/docs/id/models/opus-5-6/whats-new-opus-5-6">
+    Model Opus terbaru: perubahan yang merusak kompatibilitas, perbedaan perilaku, dan dukungan fitur
   </Card>
 
-  <Card title="Yang baru di Claude Sonnet 5.5" icon="sparkle" href="https://platform.claude.com/docs/id/models/sonnet-5-5/whats-new-sonnet-5-5">
-    Model Sonnet terbaru: perubahan yang merusak kompatibilitas, fitur baru, dan perbedaan perilaku
+  <Card title="Yang baru di Claude Sonnet 5.6" icon="sparkle" href="https://platform.claude.com/docs/id/models/sonnet-5-6/whats-new-sonnet-5-6">
+    Model Sonnet terbaru: perubahan yang merusak kompatibilitas, perbedaan perilaku, dan dukungan fitur
   </Card>
 
   <Card title="Yang baru di Claude Haiku 5.5" icon="sparkle" href="https://platform.claude.com/docs/id/models/haiku-5-5/whats-new-haiku-5-5">

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/workspaces/service_accounts
-fetched_at: 2026-12-19T02:10:55.234426Z
-sha256: 93871e8f7aa3855b846594535643e93b38d2300af481e5c6d43377351e09726e
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: 300d6277005f05ccc5cccb29f5967744e379fa007d890b6a20e38bed307ed425
 ---
 
 ---
@@ -166,6 +166,8 @@ omitted from the results.
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 
@@ -381,6 +383,8 @@ accounts cannot be added and are rejected.
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 
@@ -623,6 +627,8 @@ account returns 404.
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"thinking-display-titles-2026-12-01"`
+
   - `"user-profiles-billing-2026-10-01"`
 
 ### Returns
@@ -830,6 +836,8 @@ rejected.
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 
@@ -1065,6 +1073,8 @@ membership. Archived workspaces return 400.
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 

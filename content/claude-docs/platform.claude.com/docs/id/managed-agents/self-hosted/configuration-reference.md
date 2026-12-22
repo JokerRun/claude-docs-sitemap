@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/managed-agents/self-hosted/configuration-reference
-fetched_at: 2026-12-17T02:12:45.298633Z
-sha256: 4316052ac44426b09c23525a31f4f75f2311d428ad3a59b55afd5882c463614f
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: 885ccc7dcc5611f2f1854a016692349959cdff88e8bf8bf2d03fc34ad7f578f1
 ---
 
 ---
@@ -69,15 +69,16 @@ Setiap pengaturan memiliki kunci di [file pengaturan](https://platform.claude.co
 * **Daftar:** Daftar adalah daftar YAML di dalam file, dan string yang dipisahkan koma di dalam variabel.
 * **Durasi:** Durasi adalah angka dengan satuan, seperti `30s`, `5m`, atau `1h`.
 * **Bilangan bulat:** Bilangan bulat adalah digit biasa, tanpa tanda, nol di depan, atau garis bawah.
+* **Teks:** Di dalam file, beri tanda kutip pada teks yang terlihat seperti angka atau boolean, seperti `"0123"`. Jika tidak, server mungkin tidak akan dimulai, atau Helm mungkin mengubah nilainya tanpa pesan kesalahan.
 
-Saat startup, server mencatat di log pengaturan yang Anda tetapkan dan sebagian besar default, masing-masing beserta asal nilainya, seperti `server.addr=0.0.0.0:8400 (file)`. Server mencatat `***` sebagai pengganti rahasia, kecuali kunci API server yang dibuatnya sendiri.
+Saat startup, server mencatat di log pengaturan yang Anda tetapkan dan sebagian besar default, masing-masing beserta asal nilainya, seperti `server.addr=0.0.0.0:8400 (file)`. Server mencatat `***` sebagai pengganti rahasia.
 
 ## Server dan logging
 
 | Pengaturan<br />Variabel lingkungan | Default | Deskripsi |
 | ----- | ----- | ----- |
 | `server.addr`<br />`CMA_SERVER__ADDR` | `127.0.0.1:8400` | Alamat tempat server mendengarkan. |
-| `server.api_key`<br />`CMA_SERVER__API_KEY` | Tidak ada | [Kunci API server](https://platform.claude.com/docs/id/managed-agents/self-hosted#the-three-credentials). Wajib dengan `store.backend: postgres`, kecuali `auth.refuse_server_api_key` bernilai `true`. Dengan `memory`, server membuat kunci jika Anda tidak menetapkannya, dan mencatatnya di log saat startup. |
+| `server.api_key`<br />`CMA_SERVER__API_KEY` | Tidak ada | [Kunci API server](https://platform.claude.com/docs/id/managed-agents/self-hosted#the-three-credentials). Wajib dengan `store.backend: postgres`, kecuali `auth.refuse_server_api_key` bernilai `true`. Dengan `memory`, jika Anda tidak menetapkan kunci, server membuatnya, menyimpannya di sebuah file, dan mencatat path file tersebut di log. |
 | `server.id_marker`<br />`CMA_SERVER__ID_MARKER` | `local` | Apa yang mengikuti prefiks di setiap ID yang dibuat server. `local` menghasilkan `sesn_local_01…`, dan `none` menghasilkan `sesn_01…`, seperti pada layanan yang di-host. |
 | `server.shutdown_delay`<br />`CMA_SERVER__SHUTDOWN_DELAY` | `0s` | Berapa lama server tetap melayani setelah sinyal berhenti, sementara probe kesiapannya menjawab `not_ready`. Maksimumnya adalah `5m`. |
 | `server.max_connections`<br />`CMA_SERVER__MAX_CONNECTIONS` | `0` | Jumlah koneksi terbanyak yang dibuka server sekaligus pada `server.addr`. `0` berarti tanpa batas. Saat mencapai batas, koneksi baru menunggu hingga koneksi lain ditutup atau kliennya menyerah. Event stream, poll worker, dan probe kesehatan semuanya dihitung. Di Kubernetes, kubelet me-restart pod yang probe-nya menunggu terlalu lama. |
@@ -94,15 +95,27 @@ Setiap pengaturan dalam tabel ini kecuali `store.backend` hanya berlaku dengan `
 | Pengaturan<br />Variabel lingkungan | Default | Deskripsi |
 | ----- | ----- | ----- |
 | `store.backend`<br />`CMA_STORE__BACKEND` | `memory` | Tempat server menyimpan datanya. Nilainya adalah `memory`, yang terhapus saat restart, dan `postgres`. |
-| `store.database_url`<br />`CMA_STORE__DATABASE_URL` | Tidak ada | String koneksi PostgreSQL. Wajib dengan `postgres`. |
+| `store.database_url`<br />`CMA_STORE__DATABASE_URL` | Tidak ada | String koneksi PostgreSQL. Wajib dengan `postgres`. Jika Anda menulisnya sendiri, ikuti [aturan string koneksi](https://platform.claude.com/docs/id/managed-agents/self-hosted/upgrade/special-cases#database-connections). |
 | `store.control_database_url`<br />`CMA_STORE__CONTROL_DATABASE_URL` | Nilai dari `store.database_url` | String koneksi untuk koneksi pemeliharaan milik server sendiri, seperti heartbeat-nya. |
 | `store.listen_database_url`<br />`CMA_STORE__LISTEN_DATABASE_URL` | Nilai dari `store.database_url` | String koneksi untuk satu koneksi tempat server mendengarkan notifikasi. Connection pooler dalam mode transaksi tidak dapat membawa koneksi tersebut. |
 | `store.migrate_database_url`<br />`CMA_STORE__MIGRATE_DATABASE_URL` | Nilai dari `store.database_url` | String koneksi yang digunakan perintah `migrate` server. Connection pooler dalam mode transaksi tidak dapat membawa koneksi tersebut. |
+| `store.migrate_grant_to`<br />`CMA_STORE__MIGRATE_GRANT_TO` | Tidak ada | Peran database yang digunakan server Anda jika peran lain menjalankan `migrate`. Setiap migrasi memberikan hak akses yang diperlukan kepada peran server Anda. Di Kubernetes, tetapkan `migrate.grantTo` milik chart sebagai gantinya. |
 | `store.pool_max_conns`<br />`CMA_STORE__POOL_MAX_CONNS` | `24` | Jumlah koneksi database terbanyak yang dibuka pool satu server. Minimumnya adalah `4`. |
 | `store.event_poll_interval`<br />`CMA_STORE__EVENT_POLL_INTERVAL` | `25ms` | Seberapa sering setiap server meminta event terbaru kepada database untuk sesi yang sedang di-streaming oleh kliennya. Event yang dicatat oleh server lain menunggu paling lama sekitar selama durasi ini untuk mencapai stream. |
 | `store.credentials_encryption_key`<br />`CMA_STORE__CREDENTIALS_ENCRYPTION_KEY`<br />Hanya lingkungan | Tidak ada | Kunci yang mengenkripsi kredensial tersimpan di database, sebagai 32 byte acak dalam base64. Instalasi Docker Compose dan Kubernetes menetapkannya. Server tidak akan dimulai tanpanya, kecuali `store.allow_unencrypted_credentials` bernilai `true`. |
-| `store.allow_unencrypted_credentials`<br />`CMA_STORE__ALLOW_UNENCRYPTED_CREDENTIALS` | `false` | Apakah server dapat dimulai tanpa `store.credentials_encryption_key`. Tanpa kunci tersebut, server menyimpan kredensial di database dalam teks biasa. `true` tidak berpengaruh jika `git.allowed_hostnames` mencantumkan sebuah host, atau jika Anda menginstal dengan Docker Compose atau Helm chart server. |
+| `store.allow_unencrypted_credentials`<br />`CMA_STORE__ALLOW_UNENCRYPTED_CREDENTIALS` | `false` | Apakah server dapat dimulai tanpa `store.credentials_encryption_key`. Tanpa kunci tersebut, server menyimpan kredensial di database dalam teks biasa. Beberapa deployment [selalu memerlukan kunci tersebut](https://platform.claude.com/docs/id/managed-agents/self-hosted/configuration-reference#encryption-key). |
 | `store.credentials_encryption_keys_retiring`<br />`CMA_STORE__CREDENTIALS_ENCRYPTION_KEYS_RETIRING`<br />Hanya lingkungan | Tidak ada | Kunci enkripsi sebelumnya yang masih dapat digunakan server untuk mendekripsi selama rotasi kunci. Pengaturan ini memerlukan `store.credentials_encryption_key`. |
+
+### Kunci enkripsi
+
+Jika Anda kehilangan atau menimpa satu-satunya salinan kunci enkripsi Anda, Anda kehilangan kredensial yang dienkripsinya. Bahkan dengan `store.allow_unencrypted_credentials`, Anda memerlukan kunci dalam kasus berikut:
+
+* Database pernah memiliki kunci.
+* Anda menggunakan Docker Compose.
+* Anda menetapkan `git.allowed_hostnames`.
+* Anda menyimpan [kredensial OAuth](https://platform.claude.com/docs/id/managed-agents/self-hosted/mcp-servers#oauth) tanpa pengelola rahasia.
+
+Di Kubernetes, Secret yang menyimpan kunci-kunci server Anda harus memiliki entri `CMA_STORE__CREDENTIALS_ENCRYPTION_KEY`, bahkan entri yang kosong.
 
 ## Penyedia inferensi
 
@@ -111,9 +124,39 @@ Untuk menyiapkan penyedia, lihat [Penyedia inferensi](https://platform.claude.co
 | Pengaturan<br />Variabel lingkungan | Default | Deskripsi |
 | ----- | ----- | ----- |
 | `inference.provider`<br />`CMA_INFERENCE__PROVIDER` | `anthropic` | Tempat server mengirim panggilan model. Nilainya adalah `anthropic`, `bedrock`, `vertex`, `foundry`, dan `gateway`. |
-| `inference.headers`<br />Hanya file | Tidak ada | Header permintaan yang ditambahkan server ke setiap panggilan model, sebagai map dari nama header ke nilai. Beri tanda kutip pada setiap nilai. Server menolak untuk dimulai pada nilai tanpa tanda kutip yang tidak dibaca YAML sebagai teks, seperti `true` atau `0042`. Dengan `gateway`, nilai juga dapat berupa `{ from: request_id }` atau `{ from: session_id }`. |
-| `inference.model_fallback`<br />`CMA_INFERENCE__MODEL_FALLBACK` | `true` | Hanya `anthropic`. Apakah panggilan model meminta [fallback sisi server](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback#server-side-fallback). Panggilan tersebut membawa field `fallbacks` dan header `anthropic-beta: server-side-fallback-2026-07-01`. Proxy yang Anda sebutkan di `ANTHROPIC_BASE_URL` mungkin menolak field atau header tersebut. Jika proxy menjawab dengan `400` atau `422`, server mengirim panggilan tersebut lagi tanpa keduanya. |
+| `inference.headers`<br />Hanya file | Tidak ada | Header permintaan yang ditambahkan server ke setiap panggilan model, sebagai map dari nama header ke nilai. Beri tanda kutip pada setiap nilai tetap. Server menolak untuk dimulai pada nilai tanpa tanda kutip yang tidak dibaca YAML sebagai teks, seperti `true` atau `0042`. Nilai juga dapat [mengidentifikasi panggilan atau sesinya](https://platform.claude.com/docs/id/managed-agents/self-hosted/configuration-reference#request-headers). |
+| `inference.model_fallback`<br />`CMA_INFERENCE__MODEL_FALLBACK` | `true` | Hanya `anthropic`. Apakah panggilan model meminta [fallback sisi server](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback/server-side-fallback). Panggilan tersebut membawa field `fallbacks` dan header `anthropic-beta: server-side-fallback-2026-07-01`. Proxy yang Anda sebutkan di `ANTHROPIC_BASE_URL` mungkin menolak field atau header tersebut. Jika proxy menjawab dengan `400` atau `422`, server mengirim panggilan tersebut lagi tanpa keduanya. |
 | `inference.metadata.user_id`<br />`CMA_INFERENCE__METADATA__USER_ID` | Tidak ada | Hanya `anthropic` dan `foundry`, atau `gateway` dengan `format: anthropic-messages`. Satu pengidentifikasi yang dikirim server sebagai `metadata.user_id` bersama setiap panggilan model. Log startup mencetaknya. Tanpa pengaturan ini, server mengirim label `cma-server`. Anda tidak dapat menonaktifkan `metadata.user_id`. Jika penyedia atau proxy menolaknya, setiap panggilan model akan gagal. Lihat [Apa yang keluar dari jaringan Anda](https://platform.claude.com/docs/id/managed-agents/self-hosted-data-and-access#what-leaves-your-network). |
+
+### Header permintaan
+
+Untuk mengukur penggunaan berdasarkan agen atau orang, tulis nilai di `inference.headers` sebagai `{ from: <source> }`. Sumbernya mencakup yang berikut:
+
+| Sumber | Nilai |
+| ----- | ----- |
+| `request_id` | ID panggilan model |
+| `session_id` | ID sesi |
+| `agent_id` | ID agen sesi, bahkan pada panggilan subagen |
+| `environment_id` | ID environment sesi |
+| `creator_subject` | Subjek single sign-on dari pembuat sesi (`server` untuk kunci API server) |
+| `creator_issuer` | `issuer_url` dari penyedia identitas pembuat (`cma` untuk kunci API server) |
+
+Kedua sumber pembuat ditujukan untuk pengukuran di gateway model Anda sendiri, bukan untuk memberikan akses. Server menghilangkannya dari panggilan ke hostname milik penyedia inferensi itu sendiri. Subjek dapat berupa alamat email, jadi minta gateway model Anda menghapus kedua header tersebut sebelum meneruskan panggilan.
+
+### Thinking sebelumnya
+
+Server dapat mengirim kembali thinking sebelumnya dari suatu model bersama setiap panggilan sehingga model [mempertahankan penalarannya](https://platform.claude.com/docs/id/build-with-claude/preserved-thinking/prefix-checks#outcomes).
+
+| Pengaturan<br />Variabel lingkungan | Default | Deskripsi |
+| ----- | ----- | ----- |
+| `inference.thinking_binding`<br />`CMA_INFERENCE__THINKING_BINDING` | `true` (`false` dengan `gateway`) | Hanya `anthropic` dan `bedrock`, atau `gateway` dengan `format: anthropic-messages`. Apakah server mengirim field `thinking.block_binding` dan beta `thinking-binding-controls-2026-08-01`. |
+
+Jika pengaturan ini nonaktif atau tidak tersedia, [model yang menghilangkan teks thinking secara default](https://platform.claude.com/docs/id/build-with-claude/thinking/reference/configuration#display-defaults-by-model) kehilangan penalaran sebelumnya tanpa pesan kesalahan.
+
+Ubah default dalam kasus berikut:
+
+* **Gateway model Anda [meneruskan field dan beta tersebut](https://platform.claude.com/docs/id/managed-agents/self-hosted/inference-provider#model-gateway):** Aktifkan pengaturan untuk penyedia `gateway`.
+* **Giliran gagal karena penyedia atau gateway model Anda menolak field atau beta tersebut:** Nonaktifkan pengaturan. Beberapa penolakan tidak menggagalkan giliran, karena server mengirim ulang panggilan tanpa field dan beta tersebut.
 
 ### Penyedia cloud
 
@@ -121,7 +164,7 @@ Untuk menyiapkan penyedia, lihat [Penyedia inferensi](https://platform.claude.co
 | ----- | ----- | ----- |
 | `inference.region`<br />`CMA_INFERENCE__REGION` | Tidak ada | Hanya `bedrock` dan `vertex`. AWS Region, atau lokasi di Google Cloud’s Agent Platform. Wajib dengan `vertex`. Tanpanya, `bedrock` menggunakan Region yang ditemukan oleh rantai default AWS SDK. |
 | `inference.project_id`<br />`CMA_INFERENCE__PROJECT_ID` | Tidak ada | Hanya `vertex`. Proyek Google Cloud tempat panggilan dilakukan. Wajib kecuali kredensial Google menyebutkan sebuah proyek. |
-| `inference.api`<br />`CMA_INFERENCE__API` | `invoke_model` | Hanya `bedrock`. API Amazon Bedrock yang membawa panggilan, `invoke_model` atau `messages`. `messages` adalah endpoint yang dijelaskan di [Claude in Amazon Bedrock (`bedrock-mantle`)](https://platform.claude.com/docs/id/build-with-claude/claude-in-amazon-bedrock). Dengannya, peran AWS server memerlukan `bedrock-mantle:CreateInference` sebagai pengganti `bedrock:InvokeModel` dan `bedrock:InvokeModelWithResponseStream`. |
+| `inference.api`<br />`CMA_INFERENCE__API` | `invoke_model` | Hanya `bedrock`. API Amazon Bedrock yang membawa panggilan, `invoke_model` atau `messages`. `messages` adalah endpoint yang dijelaskan di [Claude di Amazon Bedrock (`bedrock-mantle`)](https://platform.claude.com/docs/id/build-with-claude/claude-in-amazon-bedrock). Dengannya, peran AWS server memerlukan `bedrock-mantle:CreateInference` sebagai pengganti `bedrock:InvokeModel` dan `bedrock:InvokeModelWithResponseStream`. |
 | `inference.list_models`<br />`CMA_INFERENCE__LIST_MODELS` | `true` | Hanya `bedrock`. Apakah server membaca daftar model Claude dari Amazon Bedrock. Dengan daftar tersebut, agen dapat menggunakan model yang dirilis setelah rilis server Anda. |
 | `inference.model_id_prefix`<br />`CMA_INFERENCE__MODEL_ID_PREFIX` | `us.anthropic.` | Hanya `bedrock`. Teks yang ditempatkan server sebelum setiap ID model. Dengan `inference.api: messages`, defaultnya adalah `anthropic.`. |
 | `inference.model_id_overrides`<br />Hanya file | Tidak ada | Hanya `bedrock`, `vertex`, dan `foundry`. Map dari ID model ke ID persis yang diharapkan penyedia. Dengan `foundry`, ID tersebut adalah nama deployment. |
@@ -130,7 +173,7 @@ Untuk menyiapkan penyedia, lihat [Penyedia inferensi](https://platform.claude.co
 
 ### Gateway model
 
-Pengaturan ini hanya berlaku dengan `inference.provider: gateway`. Lihat [Gateway model](https://platform.claude.com/docs/id/managed-agents/self-hosted/inference-provider#model-gateway).
+Pengaturan ini hanya berlaku dengan `inference.provider: gateway`. Lihat [Model gateway](https://platform.claude.com/docs/id/managed-agents/self-hosted/inference-provider#model-gateway).
 
 | Pengaturan<br />Variabel lingkungan | Default | Deskripsi |
 | ----- | ----- | ----- |
@@ -160,6 +203,11 @@ Pengaturan ini hanya berlaku dengan `inference.credentials.supplier: oauth_excha
 | `inference.credentials.assertion.forward_metadata`<br />`CMA_INFERENCE__CREDENTIALS__ASSERTION__FORWARD_METADATA` | Tidak ada | Kunci metadata sesi yang nilainya dikirim server ke callback. Nilai tersebut tiba sebagai `session.metadata` di body permintaan. Nilainya adalah apa pun yang ditulis pemanggil API, jadi periksa nilai tersebut terhadap catatan Anda sendiri. |
 | `inference.credentials.exchange.token_url`<br />`CMA_INFERENCE__CREDENTIALS__EXCHANGE__TOKEN_URL` | Tidak ada | Wajib untuk pertukaran. Endpoint token OAuth tempat server menukar assertion dengan token. |
 | `inference.credentials.exchange.grant_type`<br />`CMA_INFERENCE__CREDENTIALS__EXCHANGE__GRANT_TYPE` | Tidak ada | Wajib untuk pertukaran. `grant_type` yang dikirim server, seperti `urn:ietf:params:oauth:grant-type:jwt-bearer`. |
+| `inference.credentials.exchange.client_id`<br />`CMA_INFERENCE__CREDENTIALS__EXCHANGE__CLIENT_ID` | Tidak ada | Wajib dengan `exchange.auth`. ID klien OAuth milik server. |
+| `inference.credentials.exchange.scope`<br />`CMA_INFERENCE__CREDENTIALS__EXCHANGE__SCOPE` | Tidak ada | Cakupan yang diminta server, dipisahkan dengan spasi. |
+| `inference.credentials.exchange.params`<br />Hanya file | Tidak ada | Hingga 16 parameter permintaan tambahan, sebagai map dari nama parameter ke nilai. |
+| `inference.credentials.exchange.auth.type`<br />`CMA_INFERENCE__CREDENTIALS__EXCHANGE__AUTH__TYPE` | Tidak ada | Cara server mengautentikasi ke endpoint token. Untuk client secret, gunakan `client_secret_basic` atau `client_secret_post`. |
+| `inference.credentials.exchange.auth.secret_file`<br />`CMA_INFERENCE__CREDENTIALS__EXCHANGE__AUTH__SECRET_FILE` | Tidak ada | Wajib dengan `client_secret_basic` atau `client_secret_post`. Path file yang menyimpan client secret. |
 | `inference.credentials.exchange.encoding`<br />`CMA_INFERENCE__CREDENTIALS__EXCHANGE__ENCODING` | `form` | Cara server mengenkode permintaan pertukaran, `form` atau `multipart`. |
 | `inference.credentials.exchange.expiry`<br />`CMA_INFERENCE__CREDENTIALS__EXCHANGE__EXPIRY` | `expires_in` | Tempat server membaca masa berlaku token. `expires_in` berarti yang lebih awal antara `expires_in` dari respons dan klaim `exp` token. `jwt_exp` berarti hanya klaim `exp`. |
 | `inference.credentials.exchange.headers`<br />Hanya file | Tidak ada | Header permintaan tambahan untuk endpoint token, sebagai map dari nama header ke nilai. Beri tanda kutip pada setiap nilai, seperti untuk `inference.headers`. |
@@ -182,7 +230,7 @@ Setiap entri `auth.issuers` menerima field berikut:
 | ----- | ----- | ----- |
 | `name` | Tidak ada | Wajib. Label untuk penerbit di baris log. Server juga mencatatnya sebagai bagian dari pembuat setiap resource. |
 | `issuer_url` | Tidak ada | Wajib. URL penerbit, persis seperti di klaim `iss` pada token-tokennya. Server mengambil kunci penandatanganan dari host ini dan dari host `jwks_uri` yang disebutkan dalam dokumen discovery penerbit. Jika jaringan Anda membatasi koneksi keluar, izinkan kedua host tersebut. |
-| `audiences` | Tidak ada | Wajib. Nilai yang dapat dibawa oleh klaim `aud` token. Jika aplikasi meneruskan token yang sudah mereka miliki, cantumkan ID klien setiap aplikasi. |
+| `audiences` | Tidak ada | Wajib. Nilai yang dapat dibawa oleh klaim `aud` token. Untuk menerima token yang sudah dimiliki sebuah aplikasi, cantumkan ID kliennya. Lakukan ini hanya jika token-tokennya tidak dikirim ke tempat lain, karena server menerimanya dari siapa pun yang memegangnya. |
 | `roles` | Tidak ada | Daftar pasangan `group` dan `role`. Grup cocok secara persis, atau sebagai pola dengan `*` mewakili rangkaian karakter apa pun dan `?` mewakili satu karakter. Peran adalah `admin`, `developer`, atau `user`. Peran tertinggi yang cocok yang berlaku. Tetapkan `roles`, `default_role`, atau keduanya. |
 | `default_role` | Tidak ada | Peran pemanggil yang grupnya tidak cocok dengan entri `roles` mana pun. Tetapkan hanya jika setiap orang yang dapat memperoleh token untuk audience ini seharusnya memiliki akses. |
 | `subject_claim` | `sub` | Klaim yang mengidentifikasi pemanggil. Nama yang diawali dengan `/` adalah JSON Pointer ke dalam klaim bersarang. |
@@ -259,7 +307,7 @@ Untuk mengizinkan server MCP, lihat [Server MCP untuk Claude Managed Agents yang
 
 | Pengaturan<br />Variabel lingkungan | Default | Deskripsi |
 | ----- | ----- | ----- |
-| `mcp.allowed_hostnames`<br />`CMA_MCP__ALLOWED_HOSTNAMES` | Tidak ada | Hostname persis server MCP yang dapat dihubungi server. Tanpanya, server tidak terhubung ke mana pun. |
+| `mcp.allowed_hostnames`<br />`CMA_MCP__ALLOWED_HOSTNAMES` | Tidak ada | Hostname persis server MCP yang dapat dihubungi server. Tanpanya, server tidak terhubung ke server MCP mana pun. Cantumkan host tanpa port, yang mengizinkan setiap port, atau sebagai satu entri `host:port` untuk setiap port. Server tidak akan dimulai jika Anda mencantumkan sebuah host dengan kedua cara tersebut. |
 | `mcp.private_hostnames`<br />Hanya file | Tidak ada | Hostname dari `mcp.allowed_hostnames` yang dapat di-resolve ke alamat privat. |
 | `mcp.max_result_bytes`<br />`CMA_MCP__MAX_RESULT_BYTES` | `8388608` (8 MiB) | Jumlah byte terbanyak dari satu hasil alat MCP yang disimpan sesi. Server membuang sisanya. Minimumnya adalah `1024`. Bahkan dengan nilai yang lebih tinggi, server menolak respons yang lebih dari 8 MiB. |
 
@@ -351,13 +399,50 @@ Untuk menyiapkan penyimpanan file, lihat [Files API untuk Claude Managed Agents 
 | Pengaturan<br />Variabel lingkungan | Default | Deskripsi |
 | ----- | ----- | ----- |
 | `limits.max_active_sessions`<br />`CMA_LIMITS__MAX_ACTIVE_SESSIONS` | `64` | Hanya `store.backend: memory`. Jumlah sesi terbanyak yang menjalankan giliran sekaligus. `0` berarti tanpa batas. |
-| `limits.max_live_subagent_threads`<br />`CMA_LIMITS__MAX_LIVE_SUBAGENT_THREADS` | `25` | Jumlah thread subagen terbanyak yang dapat dimiliki satu sesi sekaligus. Sebuah thread dihitung hingga diarsipkan atau dihentikan, sehingga thread yang menganggur tetap dihitung. Saat mencapai batas, agen tidak dapat memulai subagen lain. Minimumnya adalah `1`, dan maksimumnya adalah `4000`. |
+| `limits.max_live_subagent_threads`<br />`CMA_LIMITS__MAX_LIVE_SUBAGENT_THREADS` | `25` | Jumlah thread subagen terbanyak yang dapat dimiliki satu sesi sekaligus. Sebuah thread dihitung hingga diarsipkan atau dihentikan, sehingga thread yang idle tetap dihitung. Saat mencapai batas, agen tidak dapat memulai subagen lain. Minimumnya adalah `1`, dan maksimumnya adalah `4000`. |
+| `limits.max_streams_per_session`<br />`CMA_LIMITS__MAX_STREAMS_PER_SESSION` | `64` | Jumlah event stream terbanyak yang dapat dibuka klien sekaligus di setiap server untuk satu sesi beserta thread-nya. Saat mencapai batas, membuka stream lain mengembalikan kesalahan `429`. `0` berarti tanpa batas. |
 | `scheduler.max_concurrent_turns`<br />`CMA_SCHEDULER__MAX_CONCURRENT_TURNS` | `128` | Hanya `store.backend: postgres`. Jumlah giliran terbanyak yang dijalankan satu server sekaligus. Minimumnya adalah `1`. Server menyediakan slot tambahan khusus untuk giliran subagen. Jumlahnya seperempat dari nilai ini, dan setidaknya `4`. Dengan default, satu server dapat menjalankan 128 giliran ditambah 32 giliran subagen. Agen alur kerja memiliki batas terpisah dengan ukuran yang sama seperti pengaturan ini. |
 | `scheduler.claim_poll_interval`<br />`CMA_SCHEDULER__CLAIM_POLL_INTERVAL` | `1s` | Hanya `store.backend: postgres`. Seberapa sering server dengan slot giliran kosong mencari pekerjaan yang menunggu di database. Minimumnya adalah `50ms`. |
 | `scheduler.sandbox_claim`<br />`CMA_SCHEDULER__SANDBOX_CLAIM` | `immediate` | Kapan worker dapat memulai sandbox sesi. `immediate` berarti segera setelah sesi dibuat, sehingga panggilan alat pertama menunggu paling singkat. `tool_call` berarti pada panggilan alat pertama sesi yang memerlukan sandbox, sehingga sesi yang tidak melakukan panggilan semacam itu tidak menggunakan sandbox. |
+| `limits.event_stream_idle_timeout`<br />`CMA_LIMITS__EVENT_STREAM_IDLE_TIMEOUT` | `10m` | Berapa lama event stream klien dapat berlangsung tanpa event sebelum server menutupnya. Nilainya harus lebih besar dari nol. |
 | `limits.model_call_timeout`<br />`CMA_LIMITS__MODEL_CALL_TIMEOUT` | `20m` | Berapa lama satu panggilan model dapat berjalan, termasuk percobaan ulang, sebelum server membatalkannya. |
 | `limits.stream_idle_timeout`<br />`CMA_LIMITS__STREAM_IDLE_TIMEOUT` | `5m` | Berapa lama respons panggilan model dapat tidak mengirimkan apa pun sebelum server menghentikan percobaan tersebut. |
 | `limits.mcp_call_timeout`<br />`CMA_LIMITS__MCP_CALL_TIMEOUT` | `4m` | Berapa lama satu panggilan alat MCP dapat berjalan sebelum server menghentikannya. |
+
+### Ukuran sesi
+
+Dua batas dapat mengakhiri sesi yang sangat panjang atau besar secara permanen. Jika Anda mengubah salah satunya dari default, gunakan setidaknya 1 MiB.
+
+| Pengaturan<br />Variabel lingkungan | Default | Deskripsi |
+| ----- | ----- | ----- |
+| `limits.max_event_read_bytes`<br />`CMA_LIMITS__MAX_EVENT_READ_BYTES` | `0` (berdasarkan memori) | Jumlah byte terbanyak dari event satu thread yang dibaca server ke dalam memori. Jika sebuah giliran membaca thread yang lebih besar, sesi akan berakhir. |
+| `limits.max_model_request_bytes`<br />`CMA_LIMITS__MAX_MODEL_REQUEST_BYTES` | `67108864` (64 MiB) | Jumlah byte pesan terbanyak yang dapat dimuat satu panggilan model. Jika membuang gambar dan PDF lalu merangkum tidak membuat pesan muat, sesi akan berakhir. Naikkan batas ini hanya untuk gateway model yang menerima panggilan yang lebih besar. |
+
+Secara default, `limits.max_event_read_bytes` bergantung pada batas memori container. Baris `event read limit` di log startup menunjukkan nilai yang berlaku.
+
+Menaikkan pengaturan saja dapat membuat server kehabisan memori. Untuk sesi yang lebih panjang, naikkan batas memori sebagai gantinya. Batas memori 6 GiB memberikan batas baca 1 GiB, dan 10 GiB memberikan 2 GiB.
+
+<Tabs>
+  <Tab title="Docker Compose">
+    Secara default, container `cma-server` tidak memiliki batas memori, sehingga batas bacanya adalah 512 MiB. Untuk menaikkan batas baca:
+
+    1. Di `docker-compose.yml`, berikan layanan `cma-server` batas memori 6 GiB atau lebih.
+
+    2. Tunggu hingga sesi menjadi idle dan [sandbox-nya berhenti](https://platform.claude.com/docs/id/managed-agents/self-hosted/sandbox-files#how-long-files-last), agar Anda tidak mengganggu sesi atau kehilangan memori yang belum disimpan.
+
+    3. Di terminal tanpa variabel `ANTHROPIC_`, `CMA_`, `SSL_CERT_`, atau proxy yang ditetapkan, jalankan perintah berikut. Gunakan nilai `COMPOSE_FILE` atau opsi `-f` yang sama yang digunakan untuk memulai stack:
+
+       ```bash
+       docker compose up -d --force-recreate cma-server
+       ```
+
+    4. Periksa bahwa `docker compose ps cma-server` menampilkan `healthy`.
+  </Tab>
+
+  <Tab title="Kubernetes">
+    Naikkan `server.resources.limits.memory` milik chart dari default 6 GiB. Jika Anda menetapkan `server.goMemLimit`, naikkan juga. Kemudian, [terapkan perubahan](https://platform.claude.com/docs/id/managed-agents/self-hosted/configuration-reference#apply-a-change-to-the-settings-file).
+  </Tab>
+</Tabs>
 
 ## Model dan compaction
 
@@ -381,7 +466,26 @@ Setiap entri `models.settings` mengubah model di katalog atau menambahkan model 
 | `effort_default` | Tingkat effort sesi yang agennya tidak menyebutkan tingkat apa pun. Harus salah satu dari `effort_levels`. Wajib dengan `effort_supported: true` pada model tanpa default bawaan. |
 | `thinking` | Mode thinking yang diminta server, `enabled` atau `adaptive`. |
 | `thinking_budget` | Anggaran thinking, dalam token, yang dikirim server dengan `thinking: enabled`. |
-| `max_tokens` | Nilai `max_tokens` dari setiap panggilan model. |
+| `max_tokens` | Nilai `max_tokens` dari setiap panggilan model, yang tidak boleh melebihi batas output model. Untuk model yang Anda tambahkan, defaultnya adalah `64000`, kecuali ID-nya adalah ID model yang dikenal diikuti tanda hubung dan teks lain. |
+
+### Harga
+
+Server menggunakan harga ini untuk menghitung biaya sesi untuk [anggaran sesi](https://platform.claude.com/docs/id/managed-agents/budgets). Di file pengaturan, beri tanda kutip pada setiap harga.
+
+| Pengaturan<br />Variabel lingkungan | Default | Deskripsi |
+| ----- | ----- | ----- |
+| `pricing.models`<br />Hanya file | Harga daftar Anthropic pada saat rilis server Anda | Map dari ID model ke harga `input` dan `output`-nya, dalam dolar AS per satu juta token. Model yang Anda hilangkan mempertahankan default-nya. |
+| `pricing.session_runtime_per_hour`<br />`CMA_PRICING__SESSION_RUNTIME_PER_HOUR` | `"0"` | Harga dalam dolar AS per jam selama sesi berjalan. |
+
+Anda tidak dapat memberikan anggaran kepada sesi jika salah satu modelnya tidak memiliki harga. Jika ID yang Anda tambahkan atau petakan tidak diawali dengan ID model yang dikenal, berikan harga untuknya:
+
+```yaml
+pricing:
+  models:
+    acme-sonnet:
+      input: "3"
+      output: "15"
+```
 
 ## Konsol di server Anda
 

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/models/retrieve
-fetched_at: 2026-12-19T02:10:55.234426Z
-sha256: df5644df750d6e57190837577bd3de61fb8ddd052a9bde239f71b948a42a6eda
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: 1ae861fe1ce625e505407ec796d477dfd04f2d66085bd9393067739394320db4
 ---
 
 ---
@@ -145,6 +145,8 @@ The Models API response can be used to determine information about a specific mo
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 

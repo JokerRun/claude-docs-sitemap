@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/platforms-customer-bucket-set-up
-fetched_at: 2026-12-18T02:11:50.851957Z
-sha256: ffa5a5f9904b034bfffacb749a72c4f9fcb1a97d4a1e9e10b6e562598e9c582d
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: 7fbc8852aee40c449252f6f5ab4ec6ef45ecbdb77a8f883541915f4bedfa9990
 ---
 
 ---
@@ -19,7 +19,7 @@ You need:
 
 * **Platform:** Claude Platform. For other platforms, start from [EFS availability](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/platforms#availability).
 * **Approved user profile:** You [onboarded the customer](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/platforms-onboard), and Anthropic approved their user profile.
-* **Setup:** [Anthropic’s setup](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/platforms-set-up#anthropic-setup), including customer-managed keys if you register a customer’s key.
+* **Access:** You [checked your organization’s access](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/platforms-set-up#anthropic-setup) to EFS and, if you register a customer’s key, to customer-managed keys.
 * **Role:** Organization Admin.
 * **Bucket details:** From your customer, a new bucket name, its region, and their <Where bucket="s3" label="Amazon S3">AWS account ID</Where> <Where bucket="gcs" label="Google Cloud Storage">Google Cloud project number and project ID</Where>.
 
@@ -383,7 +383,7 @@ Follow **Add key** under **Encryption keys** on the [Data retention](https://pla
 
 ## 4. Create the linked workspace
 
-[What EFS changes and the rule on protected health information](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/platforms-set-up#set-up-key-and-bucket) apply here too. Keep three more things in mind:
+Before you create the workspace, read [what EFS changes and the rule against protected health information](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/platforms-set-up#set-up-key-and-bucket). One change is that [Access Transparency](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/platforms-workspace-rules#when-it-turns-on) turns on permanently for the workspace. Keep three more things in mind:
 
 * You can’t change or remove the workspace’s customer. Never reuse the workspace and its user profile for another customer, or the new customer’s safety data goes to the first customer’s bucket and key.
 * The bucket <Where bucket="s3" label="Amazon S3">[is tied to your Anthropic organization](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/external-storage?cloud=claude#before-you-begin)</Where> <Where bucket="gcs" label="Google Cloud Storage">[is tied to your organization](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/external-storage?cloud=claude\&bucket=gcs#gcs-use-your-bucket-in-a-workspace)</Where> from its first successful attach.

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/structured-outputs/troubleshooting
-fetched_at: 2026-12-20T02:11:22.297106Z
-sha256: e989eb36f2679ce5bf83b10ce45e849dd978ea7886a1f1c9f748ab03d2a45e7b
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: 750e1e81a6429e6d6cc0a16ece2e22a702acd354134a5c9b5fdf70456511e497
 ---
 
 ---
@@ -22,8 +22,10 @@ featureMetadata:
     - claude-fable-5
     - claude-mythos-5
     - claude-mythos-preview
+    - claude-opus-5-6
     - claude-opus-5-5
     - claude-opus-5
+    - claude-sonnet-5-6
     - claude-sonnet-5-5
     - claude-sonnet-5
     - claude-haiku-5-5
@@ -51,6 +53,16 @@ Coba lagi dengan nilai `max_tokens` (java, php: `maxTokens`; csharp, go: `MaxTok
 
 Respons yang mencapai batas memiliki `stop_reason: "max_tokens"`. Output-nya mungkin tidak lengkap dan tidak cocok dengan skema Anda.
 
+Pada model yang lebih baru dari Claude 5.5, respons dapat berhenti sebelum mencapai batas. Lihat [Penghentian dini](https://platform.claude.com/docs/id/build-with-claude/structured-outputs/later-models#early-stops) di Output terstruktur pada model yang lebih baru.
+
+## Alasan berhenti adalah `schema_enforcement_failed`
+
+Buang respons tersebut, dan jangan jalankan pemanggilan alatnya. Hanya model yang lebih baru dari Claude 5.5 yang mengembalikan alasan berhenti ini. Untuk langkah lengkapnya, lihat [Menangani output yang tidak pernah cocok dengan skema](https://platform.claude.com/docs/id/build-with-claude/structured-outputs/output-that-never-matches).
+
+## Permintaan mengembalikan kesalahan 429 atau 529 sebelum Claude berjalan
+
+Coba lagi nanti. Model yang lebih baru dari Claude 5.5 dapat mengembalikan kesalahan ini saat API mengompilasi skema output JSON. Untuk penyebabnya, lihat [Kompilasi skema](https://platform.claude.com/docs/id/build-with-claude/structured-outputs/later-models#schema-compilation) di Output terstruktur pada model yang lebih baru.
+
 ## Claude menolak permintaan
 
 Jika sebuah properti meminta pemikiran model atau penalaran langkah demi langkah, mintalah penjelasan singkat sebagai gantinya. Properti seperti itu dapat menyebabkan penolakan `reasoning_extraction`. Untuk detailnya, lihat [Simpan penalaran di blok thinking](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback#keep-reasoning-in-thinking-blocks) di Penolakan dan fallback.
@@ -62,6 +74,8 @@ Claude mempertahankan properti keamanan dan kebermanfaatannya dengan output ters
 * Output mungkin tidak cocok dengan skema Anda, karena pesan penolakan lebih diutamakan daripada batasan skema.
 
 ## Nilai enum memiliki kapitalisasi yang berbeda
+
+Bagian ini menjelaskan Claude 5.5 dan model sebelumnya. Pada model yang lebih baru, nilai [cocok persis dengan skema Anda](https://platform.claude.com/docs/id/build-with-claude/structured-outputs/later-models#responses).
 
 Bandingkan nilai enum tanpa membedakan huruf besar-kecil, dan hindari nilai enum yang hanya berbeda dalam kapitalisasi.
 
@@ -82,11 +96,11 @@ Cantumkan kunci objek tersebut, atau gunakan array jika Anda tidak mengetahuinya
 
 ## API menolak skema dengan kesalahan 400
 
-Hapus [fitur yang tidak didukung](https://platform.claude.com/docs/id/build-with-claude/structured-outputs/schema-rules#unsupported-features) dari skema Anda. Sebagian besar helper SDK dapat [mentransformasi skema](https://platform.claude.com/docs/id/build-with-claude/structured-outputs/sdk-helpers#how-sdk-transformation-works) yang menggunakan batasan yang tidak didukung.
+Hapus [fitur yang tidak didukung](https://platform.claude.com/docs/id/build-with-claude/structured-outputs/schema-rules#unsupported-features) dari skema Anda. Pada model yang lebih baru dari Claude 5.5, hapus juga [kata kunci yang disebutkan oleh kesalahan](https://platform.claude.com/docs/id/build-with-claude/structured-outputs/later-models#schema-keywords). Sebagian besar helper SDK dapat [mentransformasi skema](https://platform.claude.com/docs/id/build-with-claude/structured-outputs/sdk-helpers#how-sdk-transformation-works) yang menggunakan batasan yang tidak didukung.
 
 ## Skema terlalu kompleks
 
-Jika permintaan mencapai [batas kompleksitas](https://platform.claude.com/docs/id/build-with-claude/structured-outputs/schema-rules#schema-complexity-limits) atau mengembalikan `Schema is too complex for compilation.`, coba strategi berikut secara berurutan:
+Jika permintaan mencapai [batas kompleksitas](https://platform.claude.com/docs/id/build-with-claude/structured-outputs/schema-rules#schema-complexity-limits) atau mengembalikan `Schema is too complex for compilation.`, coba strategi berikut secara berurutan (saran tentang parameter opsional menjelaskan Claude 5.5 dan model sebelumnya):
 
 1. **Tandai hanya alat penting sebagai ketat.** Jika Anda memiliki banyak alat, khususkan penggunaan alat ketat untuk alat yang pelanggaran skemanya menimbulkan masalah nyata, dan andalkan kepatuhan alami Claude untuk alat yang lebih sederhana.
 2. **Kurangi parameter opsional.** Jadikan parameter `required` jika memungkinkan. Setiap parameter opsional kira-kira menggandakan sebagian ruang state grammar. Jika sebuah parameter selalu memiliki nilai default yang wajar, pertimbangkan untuk menjadikannya wajib dan meminta Claude memberikan nilai default tersebut secara eksplisit.

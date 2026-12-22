@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/context-editing
-fetched_at: 2026-12-20T02:11:22.297106Z
-sha256: 35ae6c002655115b6c3b55109d97d83e1d1f7f04ef081cbb43a70e0a3c07fa57
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: 0bf700217d2541efe734862a0a336ff6024e511f0255705798d04155f5a297e4
 ---
 
 ---
@@ -23,8 +23,10 @@ featureMetadata:
     - claude-fable-5
     - claude-mythos-5
     - claude-mythos-preview
+    - claude-opus-5-6
     - claude-opus-5-5
     - claude-opus-5
+    - claude-sonnet-5-6
     - claude-sonnet-5-5
     - claude-sonnet-5
     - claude-haiku-5-5
@@ -124,7 +126,7 @@ Salah satu cara untuk mengaktifkan pembersihan hasil alat adalah dengan hanya me
     -H "content-type: application/json" \
     -H "anthropic-beta: context-management-2025-06-27" \
     -d '{
-      "model": "claude-opus-5-5",
+      "model": "claude-opus-5-6",
       "max_tokens": 4096,
       "messages": [
         {
@@ -148,7 +150,7 @@ Salah satu cara untuk mengaktifkan pembersihan hasil alat adalah dengan hanya me
 
   ```bash CLI
   ant beta:messages create --beta context-management-2025-06-27 <<'YAML'
-  model: claude-opus-5-5
+  model: claude-opus-5-6
   max_tokens: 4096
   messages:
     - role: user
@@ -164,7 +166,7 @@ Salah satu cara untuk mengaktifkan pembersihan hasil alat adalah dengan hanya me
 
   ```python Python
   response = client.beta.messages.create(
-      model="claude-opus-5-5",
+      model="claude-opus-5-6",
       max_tokens=4096,
       messages=[{"role": "user", "content": "Search for recent developments in AI"}],
       tools=[{"type": "web_search_20250305", "name": "web_search"}],
@@ -179,7 +181,7 @@ Salah satu cara untuk mengaktifkan pembersihan hasil alat adalah dengan hanya me
   });
 
   const response = await anthropic.beta.messages.create({
-    model: "claude-opus-5-5",
+    model: "claude-opus-5-6",
     max_tokens: 4096,
     messages: [
       {
@@ -210,7 +212,7 @@ Salah satu cara untuk mengaktifkan pembersihan hasil alat adalah dengan hanya me
 
   var parameters = new MessageCreateParams
   {
-      Model = Messages::Model.ClaudeOpus5_5,
+      Model = Messages::Model.ClaudeOpus5_6,
       MaxTokens = 4096,
       Messages = [new BetaUserMessageParam { Content = "Search for recent developments in AI" }],
       Tools = [
@@ -231,7 +233,7 @@ Salah satu cara untuk mengaktifkan pembersihan hasil alat adalah dengan hanya me
   client := anthropic.NewClient()
 
   response, err := client.Beta.Messages.New(context.TODO(), anthropic.BetaMessageNewParams{
-  	Model:     anthropic.ModelClaudeOpus5_5,
+  	Model:     anthropic.ModelClaudeOpus5_6,
   	MaxTokens: 4096,
   	Messages: []anthropic.BetaMessageParam{
   		anthropic.NewBetaUserMessage(anthropic.NewBetaTextBlock("Search for recent developments in AI")),
@@ -264,7 +266,7 @@ Salah satu cara untuk mengaktifkan pembersihan hasil alat adalah dengan hanya me
       AnthropicClient client = AnthropicOkHttpClient.fromEnv();
 
       MessageCreateParams params = MessageCreateParams.builder()
-          .model(Model.CLAUDE_OPUS_5_5)
+          .model(Model.CLAUDE_OPUS_5_6)
           .maxTokens(4096L)
           .addUserMessage("Search for recent developments in AI")
           .addTool(BetaWebSearchTool20250305.builder().build())
@@ -287,7 +289,7 @@ Salah satu cara untuk mengaktifkan pembersihan hasil alat adalah dengan hanya me
       messages: [
           ['role' => 'user', 'content' => 'Search for recent developments in AI']
       ],
-      model: Model::CLAUDE_OPUS_5_5,
+      model: Model::CLAUDE_OPUS_5_6,
       betas: ['context-management-2025-06-27'],
       tools: [
           ['type' => 'web_search_20250305', 'name' => 'web_search']
@@ -306,7 +308,7 @@ Salah satu cara untuk mengaktifkan pembersihan hasil alat adalah dengan hanya me
   client = Anthropic::Client.new
 
   response = client.beta.messages.create(
-    model: Anthropic::Model::CLAUDE_OPUS_5_5,
+    model: Anthropic::Model::CLAUDE_OPUS_5_6,
     max_tokens: 4096,
     messages: [
       { role: "user", content: "Search for recent developments in AI" }
@@ -346,7 +348,7 @@ Salah satu cara untuk mengaktifkan pembersihan hasil alat adalah dengan hanya me
       let edit = BetaClearToolUses20250919Edit::new();
       let question = BetaMessageParam::user("Search for recent developments in AI");
       let params = MessageCreateParams::builder()
-          .model(Model::ClaudeOpus5_5)
+          .model(Model::ClaudeOpus5_6)
           .max_tokens(4096)
           .messages([question])
           .add_tool(BetaWebSearchTool20250305::new())
@@ -371,7 +373,7 @@ Anda dapat menyesuaikan perilaku pembersihan hasil alat dengan parameter tambaha
     -H "content-type: application/json" \
     -H "anthropic-beta: context-management-2025-06-27" \
     -d '{
-      "model": "claude-opus-5-5",
+      "model": "claude-opus-5-6",
       "max_tokens": 4096,
       "messages": [
         {
@@ -416,7 +418,7 @@ Anda dapat menyesuaikan perilaku pembersihan hasil alat dengan parameter tambaha
 
   ```bash CLI
   ant beta:messages create --beta context-management-2025-06-27 <<'YAML'
-  model: claude-opus-5-5
+  model: claude-opus-5-6
   max_tokens: 4096
   messages:
     - role: user
@@ -447,7 +449,7 @@ Anda dapat menyesuaikan perilaku pembersihan hasil alat dengan parameter tambaha
 
   ```python Python
   response = client.beta.messages.create(
-      model="claude-opus-5-5",
+      model="claude-opus-5-6",
       max_tokens=4096,
       messages=[
           {
@@ -488,7 +490,7 @@ Anda dapat menyesuaikan perilaku pembersihan hasil alat dengan parameter tambaha
   });
 
   const response = await anthropic.beta.messages.create({
-    model: "claude-opus-5-5",
+    model: "claude-opus-5-6",
     max_tokens: 4096,
     messages: [
       {
@@ -546,7 +548,7 @@ Anda dapat menyesuaikan perilaku pembersihan hasil alat dengan parameter tambaha
 
   var parameters = new MessageCreateParams
   {
-      Model = Messages::Model.ClaudeOpus5_5,
+      Model = Messages::Model.ClaudeOpus5_6,
       MaxTokens = 4096,
       Messages = [
           new BetaUserMessageParam { Content = "Create a simple command line calculator app using Python" }
@@ -578,7 +580,7 @@ Anda dapat menyesuaikan perilaku pembersihan hasil alat dengan parameter tambaha
   client := anthropic.NewClient()
 
   response, err := client.Beta.Messages.New(context.TODO(), anthropic.BetaMessageNewParams{
-  	Model:     anthropic.ModelClaudeOpus5_5,
+  	Model:     anthropic.ModelClaudeOpus5_6,
   	MaxTokens: 4096,
   	Messages: []anthropic.BetaMessageParam{
   		anthropic.NewBetaUserMessage(anthropic.NewBetaTextBlock("Create a simple command line calculator app using Python")),
@@ -631,7 +633,7 @@ Anda dapat menyesuaikan perilaku pembersihan hasil alat dengan parameter tambaha
       AnthropicClient client = AnthropicOkHttpClient.fromEnv();
 
       MessageCreateParams params = MessageCreateParams.builder()
-          .model(Model.CLAUDE_OPUS_5_5)
+          .model(Model.CLAUDE_OPUS_5_6)
           .maxTokens(4096L)
           .addUserMessage("Create a simple command line calculator app using Python")
           .addTool(BetaToolTextEditor20250728.builder()
@@ -673,7 +675,7 @@ Anda dapat menyesuaikan perilaku pembersihan hasil alat dengan parameter tambaha
               'content' => 'Create a simple command line calculator app using Python'
           ]
       ],
-      model: Model::CLAUDE_OPUS_5_5,
+      model: Model::CLAUDE_OPUS_5_6,
       betas: ['context-management-2025-06-27'],
       tools: [
           [
@@ -716,7 +718,7 @@ Anda dapat menyesuaikan perilaku pembersihan hasil alat dengan parameter tambaha
   client = Anthropic::Client.new
 
   response = client.beta.messages.create(
-    model: Anthropic::Model::CLAUDE_OPUS_5_5,
+    model: Anthropic::Model::CLAUDE_OPUS_5_6,
     max_tokens: 4096,
     messages: [
       {
@@ -795,7 +797,7 @@ Anda dapat menyesuaikan perilaku pembersihan hasil alat dengan parameter tambaha
       let question =
           BetaMessageParam::user("Create a simple command line calculator app using Python");
       let params = MessageCreateParams::builder()
-          .model(Model::ClaudeOpus5_5)
+          .model(Model::ClaudeOpus5_6)
           .max_tokens(4096)
           .messages([question])
           .add_tool(BetaToolTextEditor20250728::new().max_characters(10_000))
@@ -821,7 +823,7 @@ Gunakan pembersihan blok pemikiran untuk mengelola konteks dan caching prompt da
     -H "content-type: application/json" \
     -H "anthropic-beta: context-management-2025-06-27" \
     -d '{
-      "model": "claude-opus-5-5",
+      "model": "claude-opus-5-6",
       "max_tokens": 16000,
       "messages": [{"role": "user", "content": "Hello"}],
       "context_management": {
@@ -840,7 +842,7 @@ Gunakan pembersihan blok pemikiran untuk mengelola konteks dan caching prompt da
 
   ```bash CLI
   ant beta:messages create --beta context-management-2025-06-27 <<'YAML'
-  model: claude-opus-5-5
+  model: claude-opus-5-6
   max_tokens: 16000
   messages:
     - role: user
@@ -856,7 +858,7 @@ Gunakan pembersihan blok pemikiran untuk mengelola konteks dan caching prompt da
 
   ```python Python
   response = client.beta.messages.create(
-      model="claude-opus-5-5",
+      model="claude-opus-5-6",
       max_tokens=16000,
       messages=[{"role": "user", "content": "Hello"}],
       betas=["context-management-2025-06-27"],
@@ -877,7 +879,7 @@ Gunakan pembersihan blok pemikiran untuk mengelola konteks dan caching prompt da
   });
 
   const response = await anthropic.beta.messages.create({
-    model: "claude-opus-5-5",
+    model: "claude-opus-5-6",
     max_tokens: 16000,
     messages: [{ role: "user", content: "Hello" }],
     betas: ["context-management-2025-06-27"],
@@ -905,7 +907,7 @@ Gunakan pembersihan blok pemikiran untuk mengelola konteks dan caching prompt da
 
   var parameters = new MessageCreateParams
   {
-      Model = Messages::Model.ClaudeOpus5_5,
+      Model = Messages::Model.ClaudeOpus5_6,
       MaxTokens = 16000,
       Messages = [new BetaUserMessageParam { Content = "Hello" }],
       Betas = [AnthropicBeta.ContextManagement2025_06_27],
@@ -928,7 +930,7 @@ Gunakan pembersihan blok pemikiran untuk mengelola konteks dan caching prompt da
   client := anthropic.NewClient()
 
   response, err := client.Beta.Messages.New(context.TODO(), anthropic.BetaMessageNewParams{
-  	Model:     anthropic.ModelClaudeOpus5_5,
+  	Model:     anthropic.ModelClaudeOpus5_6,
   	MaxTokens: 16000,
   	Messages: []anthropic.BetaMessageParam{
   		anthropic.NewBetaUserMessage(anthropic.NewBetaTextBlock("Hello")),
@@ -962,7 +964,7 @@ Gunakan pembersihan blok pemikiran untuk mengelola konteks dan caching prompt da
       AnthropicClient client = AnthropicOkHttpClient.fromEnv();
 
       MessageCreateParams params = MessageCreateParams.builder()
-          .model(Model.CLAUDE_OPUS_5_5)
+          .model(Model.CLAUDE_OPUS_5_6)
           .maxTokens(16000L)
           .addUserMessage("Hello")
           .addBeta(AnthropicBeta.CONTEXT_MANAGEMENT_2025_06_27)
@@ -988,7 +990,7 @@ Gunakan pembersihan blok pemikiran untuk mengelola konteks dan caching prompt da
       messages: [
           ['role' => 'user', 'content' => 'Hello']
       ],
-      model: Model::CLAUDE_OPUS_5_5,
+      model: Model::CLAUDE_OPUS_5_6,
       betas: ['context-management-2025-06-27'],
       contextManagement: [
           'edits' => [
@@ -1010,7 +1012,7 @@ Gunakan pembersihan blok pemikiran untuk mengelola konteks dan caching prompt da
   client = Anthropic::Client.new
 
   response = client.beta.messages.create(
-    model: Anthropic::Model::CLAUDE_OPUS_5_5,
+    model: Anthropic::Model::CLAUDE_OPUS_5_6,
     max_tokens: 16000,
     messages: [{ role: "user", content: "Hello" }],
     betas: ["context-management-2025-06-27"],
@@ -1051,7 +1053,7 @@ Gunakan pembersihan blok pemikiran untuk mengelola konteks dan caching prompt da
       let edit = BetaClearThinking20251015Edit::new().keep(BetaThinkingTurns::new(2));
       let question = BetaMessageParam::user("Hello");
       let params = MessageCreateParams::builder()
-          .model(Model::ClaudeOpus5_5)
+          .model(Model::ClaudeOpus5_6)
           .max_tokens(16_000)
           .messages([question])
           .add_beta(AnthropicBeta::ContextManagement2025_06_27)
@@ -1087,7 +1089,7 @@ Simpan blok pemikiran dari 3 giliran asisten terakhir, termasuk giliran yang sed
     -H "content-type: application/json" \
     -H "anthropic-beta: context-management-2025-06-27" \
     -d '{
-      "model": "claude-opus-5-5",
+      "model": "claude-opus-5-6",
       "max_tokens": 16000,
       "messages": [{"role": "user", "content": "Hello"}],
       "context_management": {
@@ -1106,7 +1108,7 @@ Simpan blok pemikiran dari 3 giliran asisten terakhir, termasuk giliran yang sed
 
   ```bash CLI
   ant beta:messages create --beta context-management-2025-06-27 <<'YAML'
-  model: claude-opus-5-5
+  model: claude-opus-5-6
   max_tokens: 16000
   messages:
     - role: user
@@ -1122,7 +1124,7 @@ Simpan blok pemikiran dari 3 giliran asisten terakhir, termasuk giliran yang sed
 
   ```python Python
   response = client.beta.messages.create(
-      model="claude-opus-5-5",
+      model="claude-opus-5-6",
       max_tokens=16000,
       messages=[{"role": "user", "content": "Hello"}],
       betas=["context-management-2025-06-27"],
@@ -1143,7 +1145,7 @@ Simpan blok pemikiran dari 3 giliran asisten terakhir, termasuk giliran yang sed
   });
 
   const response = await anthropic.beta.messages.create({
-    model: "claude-opus-5-5",
+    model: "claude-opus-5-6",
     max_tokens: 16000,
     messages: [{ role: "user", content: "Hello" }],
     betas: ["context-management-2025-06-27"],
@@ -1171,7 +1173,7 @@ Simpan blok pemikiran dari 3 giliran asisten terakhir, termasuk giliran yang sed
 
   var parameters = new MessageCreateParams
   {
-      Model = Messages::Model.ClaudeOpus5_5,
+      Model = Messages::Model.ClaudeOpus5_6,
       MaxTokens = 16000,
       Messages = [new BetaUserMessageParam { Content = "Hello" }],
       Betas = [AnthropicBeta.ContextManagement2025_06_27],
@@ -1194,7 +1196,7 @@ Simpan blok pemikiran dari 3 giliran asisten terakhir, termasuk giliran yang sed
   client := anthropic.NewClient()
 
   response, err := client.Beta.Messages.New(context.TODO(), anthropic.BetaMessageNewParams{
-  	Model:     anthropic.ModelClaudeOpus5_5,
+  	Model:     anthropic.ModelClaudeOpus5_6,
   	MaxTokens: 16000,
   	Messages: []anthropic.BetaMessageParam{
   		anthropic.NewBetaUserMessage(anthropic.NewBetaTextBlock("Hello")),
@@ -1222,7 +1224,7 @@ Simpan blok pemikiran dari 3 giliran asisten terakhir, termasuk giliran yang sed
   AnthropicClient client = AnthropicOkHttpClient.fromEnv();
 
   MessageCreateParams params = MessageCreateParams.builder()
-      .model(Model.CLAUDE_OPUS_5_5)
+      .model(Model.CLAUDE_OPUS_5_6)
       .maxTokens(16000L)
       .addUserMessage("Hello")
       .addBeta(AnthropicBeta.CONTEXT_MANAGEMENT_2025_06_27)
@@ -1247,7 +1249,7 @@ Simpan blok pemikiran dari 3 giliran asisten terakhir, termasuk giliran yang sed
       messages: [
           ['role' => 'user', 'content' => 'Hello']
       ],
-      model: Model::CLAUDE_OPUS_5_5,
+      model: Model::CLAUDE_OPUS_5_6,
       betas: ['context-management-2025-06-27'],
       contextManagement: [
           'edits' => [
@@ -1269,7 +1271,7 @@ Simpan blok pemikiran dari 3 giliran asisten terakhir, termasuk giliran yang sed
   client = Anthropic::Client.new
 
   response = client.beta.messages.create(
-    model: Anthropic::Model::CLAUDE_OPUS_5_5,
+    model: Anthropic::Model::CLAUDE_OPUS_5_6,
     max_tokens: 16000,
     messages: [{ role: "user", content: "Hello" }],
     betas: ["context-management-2025-06-27"],
@@ -1310,7 +1312,7 @@ Simpan blok pemikiran dari 3 giliran asisten terakhir, termasuk giliran yang sed
       let edit = BetaClearThinking20251015Edit::new().keep(BetaThinkingTurns::new(3));
       let question = BetaMessageParam::user("Hello");
       let params = MessageCreateParams::builder()
-          .model(Model::ClaudeOpus5_5)
+          .model(Model::ClaudeOpus5_6)
           .max_tokens(16_000)
           .messages([question])
           .add_beta(AnthropicBeta::ContextManagement2025_06_27)
@@ -1332,7 +1334,7 @@ Simpan semua blok pemikiran (memaksimalkan cache hit):
     -H "content-type: application/json" \
     -H "anthropic-beta: context-management-2025-06-27" \
     -d '{
-      "model": "claude-opus-5-5",
+      "model": "claude-opus-5-6",
       "max_tokens": 16000,
       "messages": [{"role": "user", "content": "Hello"}],
       "context_management": {
@@ -1348,7 +1350,7 @@ Simpan semua blok pemikiran (memaksimalkan cache hit):
 
   ```bash CLI
   ant beta:messages create --beta context-management-2025-06-27 <<'YAML'
-  model: claude-opus-5-5
+  model: claude-opus-5-6
   max_tokens: 16000
   messages:
     - role: user
@@ -1362,7 +1364,7 @@ Simpan semua blok pemikiran (memaksimalkan cache hit):
 
   ```python Python
   response = client.beta.messages.create(
-      model="claude-opus-5-5",
+      model="claude-opus-5-6",
       max_tokens=16000,
       messages=[{"role": "user", "content": "Hello"}],
       betas=["context-management-2025-06-27"],
@@ -1383,7 +1385,7 @@ Simpan semua blok pemikiran (memaksimalkan cache hit):
   });
 
   const response = await anthropic.beta.messages.create({
-    model: "claude-opus-5-5",
+    model: "claude-opus-5-6",
     max_tokens: 16000,
     messages: [{ role: "user", content: "Hello" }],
     betas: ["context-management-2025-06-27"],
@@ -1408,7 +1410,7 @@ Simpan semua blok pemikiran (memaksimalkan cache hit):
 
   var parameters = new MessageCreateParams
   {
-      Model = Messages::Model.ClaudeOpus5_5,
+      Model = Messages::Model.ClaudeOpus5_6,
       MaxTokens = 16000,
       Messages = [new BetaUserMessageParam { Content = "Hello" }],
       Betas = [AnthropicBeta.ContextManagement2025_06_27],
@@ -1431,7 +1433,7 @@ Simpan semua blok pemikiran (memaksimalkan cache hit):
   client := anthropic.NewClient()
 
   response, err := client.Beta.Messages.New(context.TODO(), anthropic.BetaMessageNewParams{
-  	Model:     anthropic.ModelClaudeOpus5_5,
+  	Model:     anthropic.ModelClaudeOpus5_6,
   	MaxTokens: 16000,
   	Messages: []anthropic.BetaMessageParam{
   		anthropic.NewBetaUserMessage(anthropic.NewBetaTextBlock("Hello")),
@@ -1457,7 +1459,7 @@ Simpan semua blok pemikiran (memaksimalkan cache hit):
   AnthropicClient client = AnthropicOkHttpClient.fromEnv();
 
   MessageCreateParams params = MessageCreateParams.builder()
-      .model(Model.CLAUDE_OPUS_5_5)
+      .model(Model.CLAUDE_OPUS_5_6)
       .maxTokens(16000L)
       .addUserMessage("Hello")
       .addBeta(AnthropicBeta.CONTEXT_MANAGEMENT_2025_06_27)
@@ -1480,7 +1482,7 @@ Simpan semua blok pemikiran (memaksimalkan cache hit):
       messages: [
           ['role' => 'user', 'content' => 'Hello']
       ],
-      model: Model::CLAUDE_OPUS_5_5,
+      model: Model::CLAUDE_OPUS_5_6,
       betas: ['context-management-2025-06-27'],
       contextManagement: [
           'edits' => [
@@ -1499,7 +1501,7 @@ Simpan semua blok pemikiran (memaksimalkan cache hit):
   client = Anthropic::Client.new
 
   response = client.beta.messages.create(
-    model: Anthropic::Model::CLAUDE_OPUS_5_5,
+    model: Anthropic::Model::CLAUDE_OPUS_5_6,
     max_tokens: 16000,
     messages: [{ role: "user", content: "Hello" }],
     betas: ["context-management-2025-06-27"],
@@ -1537,7 +1539,7 @@ Simpan semua blok pemikiran (memaksimalkan cache hit):
       let edit = BetaClearThinking20251015Edit::new().keep(BetaClearThinking20251015EditKeep::All);
       let question = BetaMessageParam::user("Hello");
       let params = MessageCreateParams::builder()
-          .model(Model::ClaudeOpus5_5)
+          .model(Model::ClaudeOpus5_6)
           .max_tokens(16_000)
           .messages([question])
           .add_beta(AnthropicBeta::ContextManagement2025_06_27)
@@ -1565,7 +1567,7 @@ Anda dapat menggunakan pembersihan blok pemikiran dan pembersihan hasil alat sec
     -H "content-type: application/json" \
     -H "anthropic-beta: context-management-2025-06-27" \
     -d '{
-      "model": "claude-opus-5-5",
+      "model": "claude-opus-5-6",
       "max_tokens": 16000,
       "messages": [
         {
@@ -1607,7 +1609,7 @@ Anda dapat menggunakan pembersihan blok pemikiran dan pembersihan hasil alat sec
 
   ```bash CLI
   ant beta:messages create --beta context-management-2025-06-27 <<'YAML'
-  model: claude-opus-5-5
+  model: claude-opus-5-6
   max_tokens: 16000
   messages:
     - role: user
@@ -1636,7 +1638,7 @@ Anda dapat menggunakan pembersihan blok pemikiran dan pembersihan hasil alat sec
   client = anthropic.Anthropic()
 
   response = client.beta.messages.create(
-      model="claude-opus-5-5",
+      model="claude-opus-5-6",
       max_tokens=16000,
       messages=[
           {
@@ -1676,7 +1678,7 @@ Anda dapat menggunakan pembersihan blok pemikiran dan pembersihan hasil alat sec
   });
 
   const response = await anthropic.beta.messages.create({
-    model: "claude-opus-5-5",
+    model: "claude-opus-5-6",
     max_tokens: 16000,
     messages: [
       {
@@ -1730,7 +1732,7 @@ Anda dapat menggunakan pembersihan blok pemikiran dan pembersihan hasil alat sec
 
   var parameters = new MessageCreateParams
   {
-      Model = Messages::Model.ClaudeOpus5_5,
+      Model = Messages::Model.ClaudeOpus5_6,
       MaxTokens = 16000,
       Messages = [
           new BetaUserMessageParam { Content = "Search for the latest developments in quantum error correction and summarize the key breakthroughs." }
@@ -1763,7 +1765,7 @@ Anda dapat menggunakan pembersihan blok pemikiran dan pembersihan hasil alat sec
   client := anthropic.NewClient()
 
   response, err := client.Beta.Messages.New(context.TODO(), anthropic.BetaMessageNewParams{
-  	Model:     anthropic.ModelClaudeOpus5_5,
+  	Model:     anthropic.ModelClaudeOpus5_6,
   	MaxTokens: 16000,
   	Messages: []anthropic.BetaMessageParam{
   		anthropic.NewBetaUserMessage(anthropic.NewBetaTextBlock("Search for the latest developments in quantum error correction and summarize the key breakthroughs.")),
@@ -1818,7 +1820,7 @@ Anda dapat menggunakan pembersihan blok pemikiran dan pembersihan hasil alat sec
       AnthropicClient client = AnthropicOkHttpClient.fromEnv();
 
       MessageCreateParams params = MessageCreateParams.builder()
-          .model(Model.CLAUDE_OPUS_5_5)
+          .model(Model.CLAUDE_OPUS_5_6)
           .maxTokens(16000L)
           .addUserMessage("Search for the latest developments in quantum error correction and summarize the key breakthroughs.")
           .addTool(BetaWebSearchTool20250305.builder()
@@ -1858,7 +1860,7 @@ Anda dapat menggunakan pembersihan blok pemikiran dan pembersihan hasil alat sec
               'content' => 'Search for the latest developments in quantum error correction and summarize the key breakthroughs.'
           ]
       ],
-      model: Model::CLAUDE_OPUS_5_5,
+      model: Model::CLAUDE_OPUS_5_6,
       betas: ['context-management-2025-06-27'],
       tools: [
           [
@@ -1898,7 +1900,7 @@ Anda dapat menggunakan pembersihan blok pemikiran dan pembersihan hasil alat sec
   client = Anthropic::Client.new
 
   response = client.beta.messages.create(
-    model: Anthropic::Model::CLAUDE_OPUS_5_5,
+    model: Anthropic::Model::CLAUDE_OPUS_5_6,
     max_tokens: 16000,
     messages: [
       {
@@ -1974,7 +1976,7 @@ Anda dapat menggunakan pembersihan blok pemikiran dan pembersihan hasil alat sec
            breakthroughs.",
       );
       let params = MessageCreateParams::builder()
-          .model(Model::ClaudeOpus5_5)
+          .model(Model::ClaudeOpus5_6)
           .max_tokens(16_000)
           .messages([question])
           .add_tool(BetaWebSearchTool20250305::new().max_uses(5))
@@ -2066,7 +2068,7 @@ Endpoint [penghitungan token](https://platform.claude.com/docs/id/build-with-cla
     -H "content-type: application/json" \
     -H "anthropic-beta: context-management-2025-06-27" \
     -d '{
-      "model": "claude-opus-5-5",
+      "model": "claude-opus-5-6",
       "messages": [
         {
           "role": "user",
@@ -2093,7 +2095,7 @@ Endpoint [penghitungan token](https://platform.claude.com/docs/id/build-with-cla
 
   ```bash CLI
   ant beta:messages count-tokens --beta context-management-2025-06-27 <<'YAML'
-  model: claude-opus-5-5
+  model: claude-opus-5-6
   messages:
     - role: user
       content: Continue our conversation...
@@ -2111,7 +2113,7 @@ Endpoint [penghitungan token](https://platform.claude.com/docs/id/build-with-cla
 
   ```python Python
   response = client.beta.messages.count_tokens(
-      model="claude-opus-5-5",
+      model="claude-opus-5-6",
       messages=[{"role": "user", "content": "Continue our conversation..."}],
       betas=["context-management-2025-06-27"],
       context_management={
@@ -2138,7 +2140,7 @@ Endpoint [penghitungan token](https://platform.claude.com/docs/id/build-with-cla
   });
 
   const response = await anthropic.beta.messages.countTokens({
-    model: "claude-opus-5-5",
+    model: "claude-opus-5-6",
     messages: [
       {
         role: "user",
@@ -2182,7 +2184,7 @@ Endpoint [penghitungan token](https://platform.claude.com/docs/id/build-with-cla
 
   var parameters = new MessageCountTokensParams
   {
-      Model = Messages::Model.ClaudeOpus5_5,
+      Model = Messages::Model.ClaudeOpus5_6,
       Messages = [new BetaUserMessageParam { Content = "Continue our conversation..." }],
       Betas = [AnthropicBeta.ContextManagement2025_06_27],
       ContextManagement = new BetaContextManagementConfig
@@ -2208,7 +2210,7 @@ Endpoint [penghitungan token](https://platform.claude.com/docs/id/build-with-cla
   client := anthropic.NewClient()
 
   response, err := client.Beta.Messages.CountTokens(context.TODO(), anthropic.BetaMessageCountTokensParams{
-  	Model: anthropic.ModelClaudeOpus5_5,
+  	Model: anthropic.ModelClaudeOpus5_6,
   	Messages: []anthropic.BetaMessageParam{
   		anthropic.NewBetaUserMessage(anthropic.NewBetaTextBlock("Continue our conversation...")),
   	},
@@ -2252,7 +2254,7 @@ Endpoint [penghitungan token](https://platform.claude.com/docs/id/build-with-cla
       AnthropicClient client = AnthropicOkHttpClient.fromEnv();
 
       MessageCountTokensParams params = MessageCountTokensParams.builder()
-          .model(Model.CLAUDE_OPUS_5_5)
+          .model(Model.CLAUDE_OPUS_5_6)
           .addUserMessage("Continue our conversation...")
           .addBeta(AnthropicBeta.CONTEXT_MANAGEMENT_2025_06_27)
           .contextManagement(BetaContextManagementConfig.builder()
@@ -2282,7 +2284,7 @@ Endpoint [penghitungan token](https://platform.claude.com/docs/id/build-with-cla
       messages: [
           ['role' => 'user', 'content' => 'Continue our conversation...']
       ],
-      model: Model::CLAUDE_OPUS_5_5,
+      model: Model::CLAUDE_OPUS_5_6,
       betas: ['context-management-2025-06-27'],
       contextManagement: [
           'edits' => [
@@ -2310,7 +2312,7 @@ Endpoint [penghitungan token](https://platform.claude.com/docs/id/build-with-cla
   client = Anthropic::Client.new
 
   response = client.beta.messages.count_tokens(
-    model: Anthropic::Model::CLAUDE_OPUS_5_5,
+    model: Anthropic::Model::CLAUDE_OPUS_5_6,
     messages: [
       { role: "user", content: "Continue our conversation..." }
     ],
@@ -2360,7 +2362,7 @@ Endpoint [penghitungan token](https://platform.claude.com/docs/id/build-with-cla
           .trigger(BetaInputTokensTrigger::new(30_000))
           .keep(BetaToolUsesKeep::new(5));
       let params = MessageCountTokensParams::builder()
-          .model(Model::ClaudeOpus5_5)
+          .model(Model::ClaudeOpus5_6)
           .messages([BetaMessageParam::user("Continue our conversation...")])
           .add_beta(AnthropicBeta::ContextManagement2025_06_27)
           .context_management(BetaContextManagementConfig::new().add_edit(edit))
@@ -2404,7 +2406,7 @@ Untuk menggunakan kedua fitur, aktifkan keduanya dalam permintaan yang sama:
     -H "content-type: application/json" \
     -H "anthropic-beta: context-management-2025-06-27" \
     -d '{
-      "model": "claude-opus-5-5",
+      "model": "claude-opus-5-6",
       "max_tokens": 4096,
       "messages": [
         {
@@ -2428,7 +2430,7 @@ Untuk menggunakan kedua fitur, aktifkan keduanya dalam permintaan yang sama:
 
   ```bash CLI
   ant beta:messages create --beta context-management-2025-06-27 <<'YAML'
-  model: claude-opus-5-5
+  model: claude-opus-5-6
   max_tokens: 4096
   messages:
     - role: user
@@ -2444,7 +2446,7 @@ Untuk menggunakan kedua fitur, aktifkan keduanya dalam permintaan yang sama:
 
   ```python Python
   response = client.beta.messages.create(
-      model="claude-opus-5-5",
+      model="claude-opus-5-6",
       max_tokens=4096,
       messages=[{"role": "user", "content": "Hello"}],
       tools=[{"type": "memory_20250818", "name": "memory"}],
@@ -2459,7 +2461,7 @@ Untuk menggunakan kedua fitur, aktifkan keduanya dalam permintaan yang sama:
   });
 
   const response = await anthropic.beta.messages.create({
-    model: "claude-opus-5-5",
+    model: "claude-opus-5-6",
     max_tokens: 4096,
     messages: [{ role: "user", content: "Hello" }],
     tools: [
@@ -2485,7 +2487,7 @@ Untuk menggunakan kedua fitur, aktifkan keduanya dalam permintaan yang sama:
 
   var parameters = new MessageCreateParams
   {
-      Model = Messages::Model.ClaudeOpus5_5,
+      Model = Messages::Model.ClaudeOpus5_6,
       MaxTokens = 4096,
       Messages = [new BetaUserMessageParam { Content = "Hello" }],
       Tools = [
@@ -2506,7 +2508,7 @@ Untuk menggunakan kedua fitur, aktifkan keduanya dalam permintaan yang sama:
   client := anthropic.NewClient()
 
   response, err := client.Beta.Messages.New(context.TODO(), anthropic.BetaMessageNewParams{
-  	Model:     anthropic.ModelClaudeOpus5_5,
+  	Model:     anthropic.ModelClaudeOpus5_6,
   	MaxTokens: 4096,
   	Messages: []anthropic.BetaMessageParam{
   		anthropic.NewBetaUserMessage(anthropic.NewBetaTextBlock("Hello")),
@@ -2537,7 +2539,7 @@ Untuk menggunakan kedua fitur, aktifkan keduanya dalam permintaan yang sama:
       AnthropicClient client = AnthropicOkHttpClient.fromEnv();
 
       MessageCreateParams params = MessageCreateParams.builder()
-          .model(Model.CLAUDE_OPUS_5_5)
+          .model(Model.CLAUDE_OPUS_5_6)
           .maxTokens(4096L)
           .addUserMessage("Hello")
           .addTool(BetaMemoryTool20250818.builder().build())
@@ -2560,7 +2562,7 @@ Untuk menggunakan kedua fitur, aktifkan keduanya dalam permintaan yang sama:
       messages: [
           ['role' => 'user', 'content' => 'Hello']
       ],
-      model: Model::CLAUDE_OPUS_5_5,
+      model: Model::CLAUDE_OPUS_5_6,
       betas: ['context-management-2025-06-27'],
       tools: [
           [
@@ -2582,7 +2584,7 @@ Untuk menggunakan kedua fitur, aktifkan keduanya dalam permintaan yang sama:
   client = Anthropic::Client.new
 
   response = client.beta.messages.create(
-    model: Anthropic::Model::CLAUDE_OPUS_5_5,
+    model: Anthropic::Model::CLAUDE_OPUS_5_6,
     max_tokens: 4096,
     messages: [{ role: "user", content: "Hello" }],
     tools: [
@@ -2623,7 +2625,7 @@ Untuk menggunakan kedua fitur, aktifkan keduanya dalam permintaan yang sama:
       let edit = BetaClearToolUses20250919Edit::new();
       let question = BetaMessageParam::user("Hello");
       let params = MessageCreateParams::builder()
-          .model(Model::ClaudeOpus5_5)
+          .model(Model::ClaudeOpus5_6)
           .max_tokens(4096)
           .messages([question])
           .add_tool(BetaMemoryTool20250818::new())
@@ -2637,6 +2639,8 @@ Untuk menggunakan kedua fitur, aktifkan keduanya dalam permintaan yang sama:
 </CodeGroup>
 
 Alat memori [menginstruksikan Claude untuk menyimpan kemajuannya](https://platform.claude.com/docs/id/agents-and-tools/tool-use/memory-tool#prompting-guidance) selama bekerja. Saat konteks mendekati ambang batas pembersihan, API juga memperingatkan Claude untuk menyimpan informasi penting sebelum informasi tersebut dibersihkan.
+
+Pada Claude Opus 5.6 dan Claude Sonnet 5.6, API tidak mengirimkan peringatan ini, jadi uji apakah Claude menyimpan apa yang dibutuhkannya tepat waktu. Jika Claude kehilangan sesuatu yang dibutuhkannya dari hasil sebuah alat, cantumkan alat tersebut dalam [opsi konfigurasi](https://platform.claude.com/docs/id/build-with-claude/context-editing#configuration-options-for-tool-result-clearing) `exclude_tools` (java, php: `excludeTools`; csharp, go: `ExcludeTools`). Hasilnya kemudian tidak akan pernah dihapus, tetapi akan terus menggunakan ruang konteks.
 
 ## Kompaksi sisi klien (SDK)
 
@@ -2689,7 +2693,7 @@ Tambahkan `compaction_control` ke panggilan `tool_runner` Anda untuk mengaktifka
     const client = new Anthropic();
 
     const runner = client.beta.messages.toolRunner({
-      model: "claude-opus-5-5",
+      model: "claude-opus-5-6",
       max_tokens: 1024,
       tools: [readFile],
       messages: [{ role: "user", content: "What's in config.json?" }],
@@ -2731,7 +2735,7 @@ Tambahkan `compaction_control` ke panggilan `tool_runner` Anda untuk mengaktifka
     client = Anthropic::Client.new
 
     runner = client.beta.messages.tool_runner(
-      model: "claude-opus-5-5",
+      model: "claude-opus-5-6",
       max_tokens: 1024,
       tools: [ReadFile.new],
       messages: [{ role: "user", content: "What's in config.json?" }],
@@ -2825,7 +2829,7 @@ Ambang batas menentukan kapan kompaksi terjadi. Ambang batas yang lebih rendah b
     const client = new Anthropic();
 
     const runner = client.beta.messages.toolRunner({
-      model: "claude-opus-5-5",
+      model: "claude-opus-5-6",
       max_tokens: 1024,
       tools: [readFile],
       messages: [{ role: "user", content: "What's in config.json?" }],
@@ -2868,7 +2872,7 @@ Ambang batas menentukan kapan kompaksi terjadi. Ambang batas yang lebih rendah b
     client = Anthropic::Client.new
 
     runner = client.beta.messages.tool_runner(
-      model: "claude-opus-5-5",
+      model: "claude-opus-5-6",
       max_tokens: 1024,
       tools: [ReadFile.new],
       messages: [{ role: "user", content: "What's in config.json?" }],
@@ -2915,7 +2919,7 @@ Anda dapat menggunakan model yang lebih cepat atau lebih murah untuk menghasilka
     const client = new Anthropic();
 
     const runner = client.beta.messages.toolRunner({
-      model: "claude-opus-5-5",
+      model: "claude-opus-5-6",
       max_tokens: 1024,
       tools: [readFile],
       messages: [{ role: "user", content: "What's in config.json?" }],
@@ -2961,7 +2965,7 @@ Anda dapat menggunakan model yang lebih cepat atau lebih murah untuk menghasilka
     client = Anthropic::Client.new
 
     runner = client.beta.messages.tool_runner(
-      model: "claude-opus-5-5",
+      model: "claude-opus-5-6",
       max_tokens: 1024,
       tools: [ReadFile.new],
       messages: [{ role: "user", content: "What's in config.json?" }],
@@ -3011,7 +3015,7 @@ Anda dapat menyediakan prompt kustom untuk kebutuhan spesifik domain. Prompt And
     const client = new Anthropic();
 
     const runner = client.beta.messages.toolRunner({
-      model: "claude-opus-5-5",
+      model: "claude-opus-5-6",
       max_tokens: 1024,
       tools: [readFile],
       messages: [{ role: "user", content: "What's in config.json?" }],
@@ -3062,7 +3066,7 @@ Anda dapat menyediakan prompt kustom untuk kebutuhan spesifik domain. Prompt And
     client = Anthropic::Client.new
 
     runner = client.beta.messages.tool_runner(
-      model: "claude-opus-5-5",
+      model: "claude-opus-5-6",
       max_tokens: 1024,
       tools: [ReadFile.new],
       messages: [{ role: "user", content: "What's in config.json?" }],
@@ -3242,7 +3246,7 @@ Memahami kapan kompaksi dipicu membantu Anda menyetel ambang batas dan memverifi
     client = Anthropic::Client.new
 
     runner = client.beta.messages.tool_runner(
-      model: "claude-opus-5-5",
+      model: "claude-opus-5-6",
       max_tokens: 1024,
       tools: [ReadFile.new],
       messages: [{ role: "user", content: "What's in config.json?" }],

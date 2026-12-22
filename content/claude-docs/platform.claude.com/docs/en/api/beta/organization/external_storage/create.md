@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/external_storage/create
-fetched_at: 2026-12-19T02:10:55.234426Z
-sha256: 2309c22f74d2bfa0199cd4691d4c2c2ca41d3126d2719875dcc41b4caa1d4b9d
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: a52c970ee1b95cc071353e08528814be9350ab8a02075726e93993dcd9c31377
 ---
 
 ---
@@ -138,6 +138,8 @@ as `pending_configuration` and verified when activated.
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/compliance-api-access
-fetched_at: 2026-12-19T02:10:55.234426Z
-sha256: dc9cb80b7ea06cfb7181615403d8ac16efd7be5d292b845c45650bf7c8b2ffe1
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: e5aa0870e27d61c3a31985ab330bb2abd3c852a6ca9ffd5013351687e4087792
 ---
 
 ---
@@ -19,16 +19,21 @@ description: Aktifkan Compliance API untuk organisasi Anda, lalu buat Compliance
   **Peran yang diperlukan:** admin organisasi (Claude Console), atau pemilik utama atau pemilik organisasi (claude.ai), atau pemilik organisasi induk (admin.claude.com).
 </Check>
 
-Compliance API menggunakan dua jenis kunci, dan kunci mana yang Anda buat bergantung pada produk Claude yang digunakan organisasi Anda. Pemilik utama dan pemilik organisasi membuat Compliance Access Key di claude.ai; kunci ini membuka akses ke seluruh Compliance API, kecuali sebagian dari [API Safety Cases](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/safety-cases-api#get-access). Kunci baru mencakup satu organisasi, kecuali jika dibuat di admin.claude.com. Admin organisasi membuat kunci Admin API di Claude Console; kunci ini hanya membuka akses ke [Activity Feed](https://platform.claude.com/docs/id/manage-claude/compliance-activity-feed). Pengecualiannya adalah API Safety Cases: kunci Admin API yang Anda buat saat API tersebut tersedia untuk organisasi Anda juga dapat menjangkaunya. Melalui API tersebut, kunci dapat membaca pesan yang ditandai dan merespons Safety Cases.
+Compliance API menggunakan dua jenis kunci, dan kunci mana yang Anda buat bergantung pada produk Claude yang digunakan organisasi Anda:
+
+* **Compliance Access Key:** Pemilik utama dan pemilik organisasi membuat kunci ini di claude.ai. Kunci baru mencakup satu organisasi, kecuali jika Anda membuatnya di admin.claude.com.
+* **Kunci Admin API Console:** Admin organisasi membuat kunci ini di Claude Console.
 
 ## Kunci mana yang Anda perlukan?
 
 | Jenis kunci | Dibuat di | Digunakan untuk | Berfungsi dengan Compliance API? |
 | ----- | ----- | ----- | ----- |
 | **Compliance Access Key** (`sk-ant-api01-...`) | Halaman [pengaturan API](https://claude.ai/admin-settings/api-access) di claude.ai (**API** di bawah **Pengaturan organisasi**) | Activity Feed, chat, file, proyek, sesi (di aplikasi seperti Cowork dan Claude Code), pengguna, metadata organisasi, dan pengaturan organisasi | Ya (semua endpoint kecuali sebagian dari API Safety Cases) |
-| **Kunci Admin API** (`sk-ant-admin01-...`) | Halaman [Kunci admin](https://platform.claude.com/keys/admin-keys) di Claude Console | [Admin API](https://platform.claude.com/docs/id/manage-claude/admin-api) dan Activity Feed Compliance API | Activity Feed dan [API Safety Cases](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/safety-cases-api#get-access), untuk kunci yang dibuat saat API tersebut tersedia |
+| **Kunci Admin API Console** (`sk-ant-admin01-...`) | Halaman [Kunci admin](https://platform.claude.com/keys/admin-keys) di Claude Console | [Admin API](https://platform.claude.com/docs/id/manage-claude/admin-api) dan Activity Feed Compliance API | [Activity Feed](https://platform.claude.com/docs/id/manage-claude/compliance-activity-feed) dan Safety Cases.<br />Untuk Safety Cases, buat kunci saat [API Safety Cases](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/safety-cases-api#get-access) tersedia. |
 | **Kunci Analytics API** | Halaman [pengaturan API](https://claude.ai/admin-settings/api-access) di claude.ai (**API** di bawah **Pengaturan organisasi**) | Claude Enterprise Analytics API (lihat [API Analitik](https://platform.claude.com/docs/id/manage-claude/analytics-api)) | Tidak |
 | **Kunci Claude API** (`sk-ant-api03-...`) | Halaman [Kunci API](https://platform.claude.com/keys/api-keys) di Claude Console | Memanggil model Claude melalui [Claude API](https://platform.claude.com/docs/id/api/overview) | Tidak |
+
+Untuk [membaca pesan yang ditandai](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/safety-cases-api#read-a-message), gunakan token akses OAuth alih-alih kunci.
 
 Tenant Claude Enterprise memiliki satu **organisasi induk** (“parent organization”) yang memusatkan identitas, SSO, dan SCIM untuk setiap organisasi beban kerja di bawahnya. Organisasi beban kerja ini adalah **organisasi tertaut** (“linked organizations”) milik induk tersebut.
 
@@ -48,7 +53,7 @@ Penyiapan dimulai dengan mengaktifkan Compliance API. Langkah selanjutnya bergan
 Menerima ketentuan Enterprise Frontier Safeguards (EFS) dan Enterprise Data Controls akan mengaktifkan Compliance API untuk organisasi Anda.
 
 <Warning>
-  Compliance Access Key dengan `read:compliance_user_data` dapat membaca setiap chat, file, proyek, dan transkrip sesi di setiap organisasi yang dicakup kunci tersebut, termasuk konten yang belum pernah dilihat oleh pemilik utama. Kunci dengan `delete:compliance_user_data` dapat menghapus chat, file, proyek, dan artefak kode secara permanen. Perlakukan Compliance Access Key seperti kredensial database produksi: simpan di pengelola rahasia, jangan pernah di kontrol sumber atau konfigurasi forwarder SIEM. Perlakukan kunci Admin API dengan cara yang sama: kunci yang Anda buat saat [API Safety Cases](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/safety-cases-api#get-access) tersedia untuk organisasi Anda dapat membaca prompt dan respons dari pesan yang ditandai.
+  Compliance Access Key dengan `read:compliance_user_data` dapat membaca setiap chat, file, proyek, dan transkrip sesi di setiap organisasi yang dicakup kunci tersebut, termasuk konten yang belum pernah dilihat oleh pemilik utama. Kunci dengan `delete:compliance_user_data` dapat menghapus chat, file, proyek, dan artefak kode secara permanen. Perlakukan Compliance Access Key seperti kredensial database produksi: simpan di pengelola rahasia, jangan pernah di kontrol sumber atau konfigurasi forwarder SIEM. Perlakukan kunci Admin API Console dengan cara yang sama.
 </Warning>
 
 <Steps>
@@ -135,7 +140,14 @@ export ANTHROPIC_ADMIN_KEY=sk-ant-admin01-...
 
 Nama variabel yang berbeda mencegah kunci Admin API menimpa Compliance Access Key jika Anda menyediakan keduanya. Contoh cURL dalam panduan ini membaca kunci dari `$ANTHROPIC_COMPLIANCE_ACCESS_KEY`; ganti dengan `$ANTHROPIC_ADMIN_KEY` saat memanggil [Activity Feed](https://platform.claude.com/docs/id/manage-claude/compliance-activity-feed) dengan kunci Admin API.
 
-Kunci Admin API membawa scope `read:compliance_activities` hanya jika Compliance API telah diaktifkan untuk organisasi pada saat kunci dibuat; lihat [Menyiapkan Compliance API](https://platform.claude.com/docs/id/manage-claude/compliance-api-access#set-up-the-compliance-api). Kunci ini tidak dapat diberi scope Compliance API lainnya, sehingga panggilan ke endpoint apa pun selain Activity Feed mengembalikan [403 Forbidden](https://platform.claude.com/docs/id/manage-claude/compliance-errors#403-forbidden). Pengecualiannya adalah [API Safety Cases](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/safety-cases-api#get-access): kunci yang Anda buat saat API tersebut tersedia juga membawa tiga scope API tersebut. Kunci yang Anda buat sebelumnya tidak pernah memperolehnya, jadi untuk menjangkau API tersebut, buat kunci baru.
+Kunci Admin API Console mendapatkan scope Compliance API-nya saat Anda membuatnya dan tidak pernah memperoleh scope tambahan:
+
+| Yang dapat dijangkau kunci | Kapan Anda harus membuat kunci |
+| ----- | ----- |
+| Activity Feed, dengan `read:compliance_activities` | Saat [Compliance API aktif](https://platform.claude.com/docs/id/manage-claude/compliance-api-access#set-up-the-compliance-api) untuk organisasi |
+| Safety Cases dan Safety Notices | Saat [API Safety Cases](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/safety-cases-api#get-access) tersedia untuk organisasi |
+
+Endpoint yang memerlukan scope lain mana pun mengembalikan [403 Forbidden](https://platform.claude.com/docs/id/manage-claude/compliance-errors#403-forbidden).
 
 Untuk peran kunci yang sama dalam mengelola organisasi Claude Console Anda, lihat [Admin API](https://platform.claude.com/docs/id/manage-claude/admin-api).
 
@@ -149,7 +161,7 @@ Untuk memastikan bahwa Compliance API aktif, buka halaman [Kepatuhan](https://pl
 
 ### Selama Compliance API organisasi induk nonaktif
 
-Hanya endpoint Compliance API berikut yang berfungsi, dan hanya dengan kunci yang dibatasi untuk organisasi Anda:
+Hanya endpoint Compliance API berikut yang berfungsi, dan hanya dengan kredensial yang dibatasi untuk organisasi Anda:
 
 | Fitur | Endpoint |
 | ----- | ----- |
@@ -170,8 +182,13 @@ Pencatatan aktivitas dimulai untuk setiap organisasi tertaut. Kunci untuk organi
 
 Untuk memeriksa scope pada kunci yang sudah Anda miliki, gunakan salah satu sinyal berikut.
 
-* **Prefiks kunci.** `sk-ant-admin01-` adalah kunci Admin API Console. Dari scope Compliance API, kunci ini hanya membawa `read:compliance_activities`, dan hanya jika Compliance API telah diaktifkan untuk organisasi saat kunci dibuat. Pengecualiannya adalah kunci yang dibuat saat API Safety Cases tersedia, yang juga membawa scope API tersebut. `sk-ant-api01-` adalah [kunci Admin API Enterprise](https://platform.claude.com/docs/id/manage-claude/admin-api-keys#create-a-key-for-a-claude-enterprise-organization), dengan scope yang Anda pilih saat membuatnya. Kunci yang hanya memiliki scope Compliance API juga disebut Compliance Access Key.
+* **Prefiks kunci.** Prefiks menunjukkan jenis kunci:
+
+  * `sk-ant-admin01-` adalah kunci Admin API Console. Scope-nya bergantung pada [kapan Anda membuat kunci Admin API tersebut](https://platform.claude.com/docs/id/manage-claude/compliance-api-access#create-an-admin-api-key).
+  * `sk-ant-api01-` adalah [kunci Admin API Enterprise](https://platform.claude.com/docs/id/manage-claude/admin-api-keys#create-a-key-for-a-claude-enterprise-organization), dengan scope yang Anda pilih saat membuatnya. Kunci yang hanya memiliki scope Compliance API juga disebut Compliance Access Key.
+
 * **UI pengaturan.** Untuk Compliance Access Key, buka bagian **Kunci** di halaman [pengaturan API](https://claude.ai/admin-settings/api-access) di claude.ai (**API** di bawah **Pengaturan organisasi**). Kolom **Cakupan** mencantumkan scope setiap kunci. Kunci Admin API Console, yang tercantum di halaman [Kunci admin](https://platform.claude.com/keys/admin-keys) (`platform.claude.com/keys/admin-keys`) di Claude Console, tidak memiliki cakupan yang dapat dipilih.
+
 * **Respons error.** Panggilan yang melebihi cakupan kunci akan mengembalikan 403 dengan pesan dalam format `Missing required scopes. Got: [<scopes the key carries>] Needed one of: [<scopes the endpoint accepts>]` (`Needed: [...]` pada endpoint penghapusan). Lihat [Menangani error Compliance API](https://platform.claude.com/docs/id/manage-claude/compliance-errors#403-forbidden) untuk katalog error lengkap.
 
 ```json
@@ -191,9 +208,15 @@ Penghapusan kunci berlaku pada permintaan berikutnya: tidak ada masa tenggang. C
 
 Untuk merotasi kunci tanpa gangguan layanan:
 
-1. Buat kunci baru dengan scope yang sama. Untuk mengganti kunci yang juga membaca organisasi lain, lihat [Kunci di bawah Centralized Management](https://platform.claude.com/docs/id/manage-claude/admin-api-keys#keys-under-centralized-management). Kunci Admin API baru juga mendapatkan scope API Safety Cases selama API tersebut tersedia untuk organisasi Anda.
+1. Buat kunci baru dengan scope yang sama.
+
+   * Untuk mengganti kunci yang juga membaca organisasi lain, lihat [Kunci di bawah Centralized Management](https://platform.claude.com/docs/id/manage-claude/admin-api-keys#keys-under-centralized-management).
+   * Kunci Admin API Console juga mendapatkan scope untuk Safety Cases jika Anda membuatnya saat API Safety Cases tersedia.
+
 2. Perbarui integrasi Anda untuk menggunakan kunci baru.
+
 3. Verifikasi bahwa integrasi berhasil dengan kunci baru.
+
 4. Hapus kunci lama.
 
 Kursor paginasi yang disimpan sebelum rotasi tetap valid: kursor dicakup ke organisasi, bukan ke kunci.

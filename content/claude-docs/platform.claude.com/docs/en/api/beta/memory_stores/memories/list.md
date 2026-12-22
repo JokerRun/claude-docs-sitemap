@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/memory_stores/memories/list
-fetched_at: 2026-12-19T02:10:55.234426Z
-sha256: 74578fceb0bac30337febb7fb409bae6722c0bc11f7f7e63797aa3b0cdfbfd3e
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: a6e805baa515e8531cc19e49b2a8139209f80a06ac6359d075d480696234ed47
 ---
 
 ---
@@ -187,6 +187,8 @@ List Memories
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 

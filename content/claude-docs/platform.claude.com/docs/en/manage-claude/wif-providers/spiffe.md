@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/manage-claude/wif-providers/spiffe
-fetched_at: 2026-12-17T02:12:45.298633Z
-sha256: 9f61d5da1c74510cf9dcead9fea5cd69d5e0f7e80664a4ec0dc7bae2f7992658
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: 1f035f982320535e84623a07f9bdb77d01157ce05190a4561f19782131bd51c2
 ---
 
 ---
@@ -210,7 +210,7 @@ The SDK can get the JWT-SVID in two ways:
         -H "anthropic-version: 2026-10-21" \
         -H "content-type: application/json" \
         -d '{
-          "model": "claude-opus-5-5",
+          "model": "claude-opus-5-6",
           "max_tokens": 1024,
           "messages": [{"role": "user", "content": "Hello, Claude"}]
         }'
@@ -223,7 +223,7 @@ The SDK can get the JWT-SVID in two ways:
       # For a rule enabled for all workspaces or more than one, set ANTHROPIC_PROFILE
       # to a federation profile that sets workspace_id.
       ant messages create \
-        --model claude-opus-5-5 \
+        --model claude-opus-5-6 \
         --max-tokens 1024 \
         --message '{role: user, content: "Hello, Claude"}'
       ```
@@ -237,7 +237,7 @@ The SDK can get the JWT-SVID in two ways:
       client = anthropic.Anthropic()
 
       message = client.messages.create(
-          model="claude-opus-5-5",
+          model="claude-opus-5-6",
           max_tokens=1024,
           messages=[{"role": "user", "content": "Hello, Claude"}],
       )
@@ -253,7 +253,7 @@ The SDK can get the JWT-SVID in two ways:
       const client = new Anthropic();
 
       const message = await client.messages.create({
-        model: "claude-opus-5-5",
+        model: "claude-opus-5-6",
         max_tokens: 1024,
         messages: [{ role: "user", content: "Hello, Claude" }]
       });
@@ -272,7 +272,7 @@ The SDK can get the JWT-SVID in two ways:
 
       var message = await client.Messages.Create(new()
       {
-          Model = Model.ClaudeOpus5_5,
+          Model = Model.ClaudeOpus5_6,
           MaxTokens = 1024,
           Messages = [new UserMessageParam { Content = "Hello, Claude" }],
       });
@@ -292,7 +292,7 @@ The SDK can get the JWT-SVID in two ways:
       client := anthropic.NewClient()
 
       message, err := client.Messages.New(context.TODO(), anthropic.MessageNewParams{
-      	Model:     anthropic.ModelClaudeOpus5_5,
+      	Model:     anthropic.ModelClaudeOpus5_6,
       	MaxTokens: 1024,
       	Messages: []anthropic.MessageParam{
       		anthropic.NewUserMessage(anthropic.NewTextBlock("Hello, Claude")),
@@ -316,7 +316,7 @@ The SDK can get the JWT-SVID in two ways:
       AnthropicClient client = AnthropicOkHttpClient.fromEnv();
 
       var message = client.messages().create(MessageCreateParams.builder()
-          .model(Model.CLAUDE_OPUS_5_5)
+          .model(Model.CLAUDE_OPUS_5_6)
           .maxTokens(1024)
           .addUserMessage("Hello, Claude")
           .build());
@@ -333,7 +333,7 @@ The SDK can get the JWT-SVID in two ways:
       $client = new Client();
 
       $message = $client->messages->create(
-          model: 'claude-opus-5-5',
+          model: 'claude-opus-5-6',
           maxTokens: 1024,
           messages: [['role' => 'user', 'content' => 'Hello, Claude']],
       );
@@ -350,7 +350,7 @@ The SDK can get the JWT-SVID in two ways:
       client = Anthropic::Client.new
 
       message = client.messages.create(
-        model: "claude-opus-5-5",
+        model: "claude-opus-5-6",
         max_tokens: 1024,
         messages: [{role: "user", content: "Hello, Claude"}]
       )
@@ -364,7 +364,7 @@ The SDK can get the JWT-SVID in two ways:
       let client = anthropic::Client::from_env()?;
 
       let question = MessageParam::user("Hello, Claude");
-      let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024);
+      let params = MessageCreateParams::new(Model::ClaudeOpus5_6, [question], 1024);
       let message = client.messages().create(params).await?;
       println!("{}", message.text());
       ```
@@ -403,7 +403,7 @@ The SDK can get the JWT-SVID in two ways:
       )
 
       message = client.messages.create(
-          model="claude-opus-5-5",
+          model="claude-opus-5-6",
           max_tokens=1024,
           messages=[{"role": "user", "content": "Hello, Claude"}],
       )
@@ -449,7 +449,7 @@ The SDK can get the JWT-SVID in two ways:
       	)
 
       	message, err := client.Messages.New(ctx, anthropic.MessageNewParams{
-      		Model:     anthropic.ModelClaudeOpus5_5,
+      		Model:     anthropic.ModelClaudeOpus5_6,
       		MaxTokens: 1024,
       		Messages: []anthropic.MessageParam{
       			anthropic.NewUserMessage(anthropic.NewTextBlock("Hello, Claude")),

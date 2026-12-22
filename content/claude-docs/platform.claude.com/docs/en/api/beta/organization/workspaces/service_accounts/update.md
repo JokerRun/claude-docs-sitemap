@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/workspaces/service_accounts/update
-fetched_at: 2026-12-19T02:10:55.234426Z
-sha256: 3969adb12fe6d6aa5365b8dac6584ec5e72842c9309618778cf821637974bdda
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: d6a2e5dbc0b29d17a4d55e8a2075e11095d090ddb04129c61fa59beca78dd1de
 ---
 
 ---
@@ -156,6 +156,8 @@ rejected.
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 

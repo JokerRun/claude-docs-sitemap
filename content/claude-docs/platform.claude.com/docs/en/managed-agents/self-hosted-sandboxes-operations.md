@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/managed-agents/self-hosted-sandboxes-operations
-fetched_at: 2026-12-18T02:11:50.851957Z
-sha256: 8a3de0369c0ab5521c99a35b0202f18a706b4d3b38a3ba943bf88bb0da531e75
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: b95d410e029ac4e50027a97bd6fad6461cefcf0ae535077961f9d7dd5409d2f6
 ---
 
 ---
@@ -26,8 +26,10 @@ featureMetadata:
     - claude-fable-5
     - claude-mythos-5
     - claude-mythos-preview
+    - claude-opus-5-6
     - claude-opus-5-5
     - claude-opus-5
+    - claude-sonnet-5-6
     - claude-sonnet-5-5
     - claude-sonnet-5
     - claude-haiku-5-5

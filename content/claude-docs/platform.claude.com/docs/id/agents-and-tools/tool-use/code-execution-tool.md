@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/agents-and-tools/tool-use/code-execution-tool
-fetched_at: 2026-12-20T02:11:22.297106Z
-sha256: e73ab35be51221663b28d4525ed710db14f0745c14a9381ae3301ccd62e6e63f
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: a1e76672dcfd1002b2886ee122e0aeda9d7c85c82eae74a318f68fa7726b7433
 ---
 
 ---
@@ -22,8 +22,10 @@ featureMetadata:
     - claude-fable-5
     - claude-mythos-5
     - claude-mythos-preview
+    - claude-opus-5-6
     - claude-opus-5-5
     - claude-opus-5
+    - claude-sonnet-5-6
     - claude-sonnet-5-5
     - claude-sonnet-5
     - claude-haiku-5-5
@@ -85,7 +87,7 @@ Berikut contoh yang meminta Claude melakukan perhitungan:
     -H "anthropic-version: 2026-10-21" \
     -H "content-type: application/json" \
     -d '{
-      "model": "claude-opus-5-5",
+      "model": "claude-opus-5-6",
       "max_tokens": 4096,
       "messages": [
         {
@@ -104,7 +106,7 @@ Berikut contoh yang meminta Claude melakukan perhitungan:
 
   ```bash CLI
   ant messages create \
-    --model claude-opus-5-5 \
+    --model claude-opus-5-6 \
     --max-tokens 4096 \
     --message '{
       role: user,
@@ -118,7 +120,7 @@ Berikut contoh yang meminta Claude melakukan perhitungan:
   client = anthropic.Anthropic()
 
   response = client.messages.create(
-      model="claude-opus-5-5",
+      model="claude-opus-5-6",
       max_tokens=4096,
       messages=[
           {
@@ -136,7 +138,7 @@ Berikut contoh yang meminta Claude melakukan perhitungan:
   const client = new Anthropic();
 
   const response = await client.messages.create({
-    model: "claude-opus-5-5",
+    model: "claude-opus-5-6",
     max_tokens: 4096,
     messages: [
       {
@@ -156,7 +158,7 @@ Berikut contoh yang meminta Claude melakukan perhitungan:
 
   var message = await client.Messages.Create(new()
   {
-      Model = Model.ClaudeOpus5_5,
+      Model = Model.ClaudeOpus5_6,
       MaxTokens = 4096,
       Messages = [new UserMessageParam { Content = "Use the code execution tool to calculate the mean and standard deviation of [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]" }],
       Tools = [new CodeExecutionTool20250825()]
@@ -169,7 +171,7 @@ Berikut contoh yang meminta Claude melakukan perhitungan:
   client := anthropic.NewClient()
 
   response, err := client.Messages.New(context.Background(), anthropic.MessageNewParams{
-  	Model:     anthropic.ModelClaudeOpus5_5,
+  	Model:     anthropic.ModelClaudeOpus5_6,
   	MaxTokens: 4096,
   	Messages: []anthropic.MessageParam{
   		anthropic.NewUserMessage(anthropic.NewTextBlock("Use the code execution tool to calculate the mean and standard deviation of [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]")),
@@ -188,7 +190,7 @@ Berikut contoh yang meminta Claude melakukan perhitungan:
   AnthropicClient client = AnthropicOkHttpClient.fromEnv();
 
   MessageCreateParams params = MessageCreateParams.builder()
-      .model(Model.CLAUDE_OPUS_5_5)
+      .model(Model.CLAUDE_OPUS_5_6)
       .maxTokens(4096L)
       .addUserMessage("Use the code execution tool to calculate the mean and standard deviation of [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]")
       .addTool(CodeExecutionTool20250825.builder().build())
@@ -209,7 +211,7 @@ Berikut contoh yang meminta Claude melakukan perhitungan:
               'content' => 'Use the code execution tool to calculate the mean and standard deviation of [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]',
           ],
       ],
-      model: Model::CLAUDE_OPUS_5_5,
+      model: Model::CLAUDE_OPUS_5_6,
       tools: [new CodeExecutionTool20250825()],
   );
 
@@ -220,7 +222,7 @@ Berikut contoh yang meminta Claude melakukan perhitungan:
   client = Anthropic::Client.new
 
   message = client.messages.create(
-    model: Anthropic::Model::CLAUDE_OPUS_5_5,
+    model: Anthropic::Model::CLAUDE_OPUS_5_6,
     max_tokens: 4096,
     messages: [
       {
@@ -241,7 +243,7 @@ Berikut contoh yang meminta Claude melakukan perhitungan:
       [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]";
   let question = MessageParam::user(prompt);
   let params = MessageCreateParams::builder()
-      .model(Model::ClaudeOpus5_5)
+      .model(Model::ClaudeOpus5_6)
       .max_tokens(4096)
       .messages([question])
       .add_tool(CodeExecutionTool20250825::new())
@@ -328,7 +330,7 @@ Lingkungan Python dapat memproses berbagai tipe file yang diunggah melalui Files
     -H "anthropic-version: 2026-10-21" \
     -H "content-type: application/json" \
     -d '{
-      "model": "claude-opus-5-5",
+      "model": "claude-opus-5-6",
       "max_tokens": 4096,
       "messages": [{
         "role": "user",
@@ -350,7 +352,7 @@ Lingkungan Python dapat memproses berbagai tipe file yang diunggah melalui Files
 
   # Lalu gunakan file tersebut dengan eksekusi kode: FILE_ID adalah ID dari respons unggahan
   ant messages create <<YAML
-  model: claude-opus-5-5
+  model: claude-opus-5-6
   max_tokens: 4096
   messages:
     - role: user
@@ -373,7 +375,7 @@ Lingkungan Python dapat memproses berbagai tipe file yang diunggah melalui Files
 
   # Gunakan file_id dengan eksekusi kode
   response = client.messages.create(
-      model="claude-opus-5-5",
+      model="claude-opus-5-6",
       max_tokens=4096,
       messages=[
           {
@@ -402,7 +404,7 @@ Lingkungan Python dapat memproses berbagai tipe file yang diunggah melalui Files
 
   // Gunakan file_id dengan eksekusi kode
   const response = await client.messages.create({
-    model: "claude-opus-5-5",
+    model: "claude-opus-5-6",
     max_tokens: 4096,
     messages: [
       {
@@ -436,7 +438,7 @@ Lingkungan Python dapat memproses berbagai tipe file yang diunggah melalui Files
   // Gunakan file_id dengan eksekusi kode
   var parameters = new MessageCreateParams
   {
-      Model = Model.ClaudeOpus5_5,
+      Model = Model.ClaudeOpus5_6,
       MaxTokens = 4096,
       Messages = [
           new UserMessageParam
@@ -474,7 +476,7 @@ Lingkungan Python dapat memproses berbagai tipe file yang diunggah melalui Files
 
   // Gunakan file_id dengan eksekusi kode
   response, err := client.Messages.New(ctx, anthropic.MessageNewParams{
-  	Model:     anthropic.ModelClaudeOpus5_5,
+  	Model:     anthropic.ModelClaudeOpus5_6,
   	MaxTokens: 4096,
   	Messages: []anthropic.MessageParam{
   		anthropic.NewUserMessage(
@@ -506,7 +508,7 @@ Lingkungan Python dapat memproses berbagai tipe file yang diunggah melalui Files
   // Gunakan file_id dengan eksekusi kode
   Message response = client.messages().create(
       MessageCreateParams.builder()
-          .model(Model.CLAUDE_OPUS_5_5)
+          .model(Model.CLAUDE_OPUS_5_6)
           .maxTokens(4096L)
           .addUserMessageOfContentBlockParams(List.of(
               ContentBlockParam.ofText(TextBlockParam.builder()
@@ -533,7 +535,7 @@ Lingkungan Python dapat memproses berbagai tipe file yang diunggah melalui Files
 
   // Gunakan file_id dengan eksekusi kode
   $response = $client->messages->create(
-      model: Model::CLAUDE_OPUS_5_5,
+      model: Model::CLAUDE_OPUS_5_6,
       maxTokens: 4096,
       messages: [
           [
@@ -560,7 +562,7 @@ Lingkungan Python dapat memproses berbagai tipe file yang diunggah melalui Files
 
   # Gunakan file_id dengan eksekusi kode
   response = client.messages.create(
-    model: Anthropic::Model::CLAUDE_OPUS_5_5,
+    model: Anthropic::Model::CLAUDE_OPUS_5_6,
     max_tokens: 4096,
     messages: [
       {
@@ -592,7 +594,7 @@ Lingkungan Python dapat memproses berbagai tipe file yang diunggah melalui Files
       ContentBlockParam::container_upload(file.id),
   ]);
   let params = MessageCreateParams::builder()
-      .model(Model::ClaudeOpus5_5)
+      .model(Model::ClaudeOpus5_6)
       .max_tokens(4096)
       .messages([question])
       .add_tool(CodeExecutionTool20250825::new())
@@ -620,7 +622,7 @@ Ketika Claude menyimpan file ke direktori output-nya selama eksekusi kode (lihat
 
   # Minta eksekusi kode yang membuat file
   response = client.messages.create(
-      model="claude-opus-5-5",
+      model="claude-opus-5-6",
       max_tokens=4096,
       messages=[
           {
@@ -659,7 +661,7 @@ Ketika Claude menyimpan file ke direktori output-nya selama eksekusi kode (lihat
 
   // Minta eksekusi kode yang membuat file
   const response = await client.messages.create({
-    model: "claude-opus-5-5",
+    model: "claude-opus-5-6",
     max_tokens: 4096,
     messages: [
       {
@@ -698,7 +700,7 @@ Ketika Claude menyimpan file ke direktori output-nya selama eksekusi kode (lihat
 
   var parameters = new MessageCreateParams
   {
-      Model = Model.ClaudeOpus5_5,
+      Model = Model.ClaudeOpus5_6,
       MaxTokens = 4096,
       Messages = [new UserMessageParam { Content = "Create a matplotlib visualization and save it as output.png" }],
       Tools = [new CodeExecutionTool20250825()]
@@ -737,7 +739,7 @@ Ketika Claude menyimpan file ke direktori output-nya selama eksekusi kode (lihat
   	ctx := context.Background()
 
   	response, err := client.Messages.New(ctx, anthropic.MessageNewParams{
-  		Model:     anthropic.ModelClaudeOpus5_5,
+  		Model:     anthropic.ModelClaudeOpus5_6,
   		MaxTokens: 4096,
   		Messages: []anthropic.MessageParam{
   			anthropic.NewUserMessage(anthropic.NewTextBlock("Create a matplotlib visualization and save it as output.png")),
@@ -801,7 +803,7 @@ Ketika Claude menyimpan file ke direktori output-nya selama eksekusi kode (lihat
       AnthropicClient client = AnthropicOkHttpClient.fromEnv();
 
       MessageCreateParams params = MessageCreateParams.builder()
-          .model(Model.CLAUDE_OPUS_5_5)
+          .model(Model.CLAUDE_OPUS_5_6)
           .maxTokens(4096L)
           .addUserMessage("Create a matplotlib visualization and save it as output.png")
           .addTool(CodeExecutionTool20250825.builder().build())
@@ -853,7 +855,7 @@ Ketika Claude menyimpan file ke direktori output-nya selama eksekusi kode (lihat
               'content' => 'Create a matplotlib visualization and save it as output.png',
           ],
       ],
-      model: Model::CLAUDE_OPUS_5_5,
+      model: Model::CLAUDE_OPUS_5_6,
       tools: [new CodeExecutionTool20250825()],
   );
 
@@ -894,7 +896,7 @@ Ketika Claude menyimpan file ke direktori output-nya selama eksekusi kode (lihat
   client = Anthropic::Client.new
 
   response = client.messages.create(
-    model: Anthropic::Model::CLAUDE_OPUS_5_5,
+    model: Anthropic::Model::CLAUDE_OPUS_5_6,
     max_tokens: 4096,
     messages: [
       {
@@ -946,7 +948,7 @@ Ketika Claude menyimpan file ke direktori output-nya selama eksekusi kode (lihat
   let question =
       MessageParam::user("Create a matplotlib visualization and save it as output.png");
   let params = MessageCreateParams::builder()
-      .model(Model::ClaudeOpus5_5)
+      .model(Model::ClaudeOpus5_6)
       .max_tokens(4096)
       .messages([question])
       .add_tool(CodeExecutionTool20250825::new())
@@ -1233,7 +1235,7 @@ Container kedaluwarsa 30 hari setelah pembuatan. Setelah sekitar 5 menit tidak a
     -H "anthropic-version: 2026-10-21" \
     -H "content-type: application/json" \
     -d '{
-      "model": "claude-opus-5-5",
+      "model": "claude-opus-5-6",
       "max_tokens": 4096,
       "messages": [{
         "role": "user",
@@ -1253,7 +1255,7 @@ Container kedaluwarsa 30 hari setelah pembuatan. Setelah sekitar 5 menit tidak a
     -H "content-type: application/json" \
     -d '{
       "container": "'"$CONTAINER_ID"'",
-      "model": "claude-opus-5-5",
+      "model": "claude-opus-5-6",
       "max_tokens": 4096,
       "messages": [{
         "role": "user",
@@ -1269,7 +1271,7 @@ Container kedaluwarsa 30 hari setelah pembuatan. Setelah sekitar 5 menit tidak a
   ```bash CLI
   # Permintaan pertama: Buat file berisi angka acak
   ant messages create \
-    --model claude-opus-5-5 \
+    --model claude-opus-5-6 \
     --max-tokens 4096 \
     --message '{role: user, content: Write a file with a random number and save it to "/tmp/number.txt"}' \
     --tool '{type: code_execution_20250825, name: code_execution}'
@@ -1278,7 +1280,7 @@ Container kedaluwarsa 30 hari setelah pembuatan. Setelah sekitar 5 menit tidak a
   # CONTAINER_ID adalah container.id dari respons pertama
   ant messages create \
     --container "$CONTAINER_ID" \
-    --model claude-opus-5-5 \
+    --model claude-opus-5-6 \
     --max-tokens 4096 \
     --message '{role: user, content: Read the number from "/tmp/number.txt" and calculate its square}' \
     --tool '{type: code_execution_20250825, name: code_execution}'
@@ -1289,7 +1291,7 @@ Container kedaluwarsa 30 hari setelah pembuatan. Setelah sekitar 5 menit tidak a
 
   # Permintaan pertama: buat file berisi angka acak di kontainer baru
   response1 = client.messages.create(
-      model="claude-opus-5-5",
+      model="claude-opus-5-6",
       max_tokens=4096,
       messages=[
           {
@@ -1303,7 +1305,7 @@ Container kedaluwarsa 30 hari setelah pembuatan. Setelah sekitar 5 menit tidak a
   # Permintaan kedua: kirim kembali ID kontainer agar Claude menggunakan ulang kontainer yang sama
   response2 = client.messages.create(
       container=response1.container.id,
-      model="claude-opus-5-5",
+      model="claude-opus-5-6",
       max_tokens=4096,
       messages=[
           {
@@ -1322,7 +1324,7 @@ Container kedaluwarsa 30 hari setelah pembuatan. Setelah sekitar 5 menit tidak a
 
   // Permintaan pertama: Claude membuat file di dalam container eksekusi kode yang baru
   const response1 = await client.messages.create({
-    model: "claude-opus-5-5",
+    model: "claude-opus-5-6",
     max_tokens: 4096,
     messages: [
       {
@@ -1341,7 +1343,7 @@ Container kedaluwarsa 30 hari setelah pembuatan. Setelah sekitar 5 menit tidak a
   // Permintaan kedua: kirim kembali ID container agar container yang sama digunakan ulang
   const response2 = await client.messages.create({
     container: response1.container.id,
-    model: "claude-opus-5-5",
+    model: "claude-opus-5-6",
     max_tokens: 4096,
     messages: [
       { role: "user", content: "Read the number from /tmp/number.txt and calculate its square" }
@@ -1358,7 +1360,7 @@ Container kedaluwarsa 30 hari setelah pembuatan. Setelah sekitar 5 menit tidak a
   // Permintaan pertama: Claude membuat file di dalam container eksekusi kode yang baru
   var response1 = await client.Messages.Create(new()
   {
-      Model = Model.ClaudeOpus5_5,
+      Model = Model.ClaudeOpus5_6,
       MaxTokens = 4096,
       Messages = [new UserMessageParam { Content = "Write a file with a random number and save it to '/tmp/number.txt'" }],
       Tools = [new CodeExecutionTool20250825()]
@@ -1368,7 +1370,7 @@ Container kedaluwarsa 30 hari setelah pembuatan. Setelah sekitar 5 menit tidak a
   var response2 = await client.Messages.Create(new()
   {
       Container = response1.Container!.ID,
-      Model = Model.ClaudeOpus5_5,
+      Model = Model.ClaudeOpus5_6,
       MaxTokens = 4096,
       Messages = [new UserMessageParam { Content = "Read the number from '/tmp/number.txt' and calculate its square" }],
       Tools = [new CodeExecutionTool20250825()]
@@ -1387,7 +1389,7 @@ Container kedaluwarsa 30 hari setelah pembuatan. Setelah sekitar 5 menit tidak a
 
   // Permintaan pertama: buat file berisi angka acak di container baru
   response1, err := client.Messages.New(ctx, anthropic.MessageNewParams{
-  	Model:     anthropic.ModelClaudeOpus5_5,
+  	Model:     anthropic.ModelClaudeOpus5_6,
   	MaxTokens: 4096,
   	Messages: []anthropic.MessageParam{
   		anthropic.NewUserMessage(anthropic.NewTextBlock("Write a file with a random number and save it to '/tmp/number.txt'")),
@@ -1403,7 +1405,7 @@ Container kedaluwarsa 30 hari setelah pembuatan. Setelah sekitar 5 menit tidak a
   	Container: anthropic.MessageCreateParamsContainerUnion{
   		OfString: anthropic.String(response1.Container.ID),
   	},
-  	Model:     anthropic.ModelClaudeOpus5_5,
+  	Model:     anthropic.ModelClaudeOpus5_6,
   	MaxTokens: 4096,
   	Messages: []anthropic.MessageParam{
   		anthropic.NewUserMessage(anthropic.NewTextBlock("Read the number from '/tmp/number.txt' and calculate its square")),
@@ -1422,7 +1424,7 @@ Container kedaluwarsa 30 hari setelah pembuatan. Setelah sekitar 5 menit tidak a
 
   // Permintaan pertama: buat file berisi angka acak di container baru
   MessageCreateParams params1 = MessageCreateParams.builder()
-      .model(Model.CLAUDE_OPUS_5_5)
+      .model(Model.CLAUDE_OPUS_5_6)
       .maxTokens(4096L)
       .addUserMessage("Write a file with a random number and save it to '/tmp/number.txt'")
       .addTool(CodeExecutionTool20250825.builder().build())
@@ -1433,7 +1435,7 @@ Container kedaluwarsa 30 hari setelah pembuatan. Setelah sekitar 5 menit tidak a
   // Permintaan kedua: kirim kembali ID container agar container yang sama digunakan ulang
   MessageCreateParams params2 = MessageCreateParams.builder()
       .container(response1.container().orElseThrow().id())
-      .model(Model.CLAUDE_OPUS_5_5)
+      .model(Model.CLAUDE_OPUS_5_6)
       .maxTokens(4096L)
       .addUserMessage("Read the number from '/tmp/number.txt' and calculate its square")
       .addTool(CodeExecutionTool20250825.builder().build())
@@ -1455,7 +1457,7 @@ Container kedaluwarsa 30 hari setelah pembuatan. Setelah sekitar 5 menit tidak a
               'content' => "Write a file with a random number and save it to '/tmp/number.txt'",
           ],
       ],
-      model: Model::CLAUDE_OPUS_5_5,
+      model: Model::CLAUDE_OPUS_5_6,
       tools: [new CodeExecutionTool20250825()],
   );
 
@@ -1469,7 +1471,7 @@ Container kedaluwarsa 30 hari setelah pembuatan. Setelah sekitar 5 menit tidak a
               'content' => "Read the number from '/tmp/number.txt' and calculate its square",
           ],
       ],
-      model: Model::CLAUDE_OPUS_5_5,
+      model: Model::CLAUDE_OPUS_5_6,
       tools: [new CodeExecutionTool20250825()],
   );
 
@@ -1481,7 +1483,7 @@ Container kedaluwarsa 30 hari setelah pembuatan. Setelah sekitar 5 menit tidak a
 
   # Permintaan pertama: Claude membuat file di dalam container eksekusi kode yang baru
   response1 = client.messages.create(
-    model: Anthropic::Model::CLAUDE_OPUS_5_5,
+    model: Anthropic::Model::CLAUDE_OPUS_5_6,
     max_tokens: 4096,
     messages: [
       {
@@ -1495,7 +1497,7 @@ Container kedaluwarsa 30 hari setelah pembuatan. Setelah sekitar 5 menit tidak a
   # Permintaan kedua: kirim kembali ID container agar Claude menggunakan ulang container yang sama
   response2 = client.messages.create(
     container: response1.container.id,
-    model: Anthropic::Model::CLAUDE_OPUS_5_5,
+    model: Anthropic::Model::CLAUDE_OPUS_5_6,
     max_tokens: 4096,
     messages: [
       {
@@ -1518,7 +1520,7 @@ Container kedaluwarsa 30 hari setelah pembuatan. Setelah sekitar 5 menit tidak a
       let question =
           MessageParam::user("Write a file with a random number and save it to '/tmp/number.txt'");
       let params = MessageCreateParams::builder()
-          .model(Model::ClaudeOpus5_5)
+          .model(Model::ClaudeOpus5_6)
           .max_tokens(4096)
           .messages([question])
           .add_tool(CodeExecutionTool20250825::new())
@@ -1532,7 +1534,7 @@ Container kedaluwarsa 30 hari setelah pembuatan. Setelah sekitar 5 menit tidak a
       let question =
           MessageParam::user("Read the number from '/tmp/number.txt' and calculate its square");
       let params = MessageCreateParams::builder()
-          .model(Model::ClaudeOpus5_5)
+          .model(Model::ClaudeOpus5_6)
           .max_tokens(4096)
           .messages([question])
           .container(container.id)

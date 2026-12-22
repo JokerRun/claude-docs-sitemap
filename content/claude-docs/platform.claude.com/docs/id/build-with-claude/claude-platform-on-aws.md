@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws
-fetched_at: 2026-12-19T02:10:55.234426Z
-sha256: 7d2d7278b1bb24dbd19256f7db898ef015bcffde3b6225ed23d018e46306ab2a
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: 36df01e56ede92482d7576ef6ed5c2c91d92a15008cc1f3d79f955a8a3247c4f
 ---
 
 ---
@@ -26,6 +26,8 @@ Anthropic menggunakan infrastruktur AWS untuk memproses permintaan API Anda, men
 ### Retensi data
 
 Claude Platform on AWS mengikuti kebijakan retensi data yang sama dengan Claude API pihak pertama. “Zero Data Retention” (Retensi Data Nol), atau ZDR, tersedia berdasarkan permintaan. Hubungi perwakilan akun Anthropic Anda untuk mengaktifkannya bagi organisasi Anda.
+
+Pengaturan ZDR mungkin tidak berlaku untuk setiap model. [Covered Models](https://platform.claude.com/docs/id/manage-claude/api-and-data-retention#model-specific-data-retention-requirements), termasuk Claude Opus 5.6, memerlukan retensi data selama 30 hari kecuali organisasi Anda memenuhi syarat untuk menggunakannya di bawah ZDR. Tanyakan kepada perwakilan akun Anda apakah Anda memenuhi syarat. Jika Anda tidak memenuhi syarat, jalankan beban kerja yang memerlukan ZDR pada model tanpa persyaratan ini, atau lihat [cara lain untuk menggunakan Covered Model](https://platform.claude.com/docs/id/manage-claude/api-and-data-retention#model-specific-data-retention-requirements).
 
 ## Claude Platform on AWS dibandingkan Amazon Bedrock
 
@@ -322,8 +324,8 @@ Klien memerlukan region untuk menandatangani permintaan dengan SigV4 dan untuk m
     <Tabs>
       <Tab title="Gradle">
         ```kotlin
-        implementation("com.anthropic:anthropic-java:3.25.0")
-        implementation("com.anthropic:anthropic-java-aws:3.25.0")
+        implementation("com.anthropic:anthropic-java:3.26.0")
+        implementation("com.anthropic:anthropic-java-aws:3.26.0")
         ```
       </Tab>
 
@@ -332,12 +334,12 @@ Klien memerlukan region untuk menandatangani permintaan dengan SigV4 dan untuk m
         <dependency>
             <groupId>com.anthropic</groupId>
             <artifactId>anthropic-java</artifactId>
-            <version>3.25.0</version>
+            <version>3.26.0</version>
         </dependency>
         <dependency>
             <groupId>com.anthropic</groupId>
             <artifactId>anthropic-java-aws</artifactId>
-            <version>3.25.0</version>
+            <version>3.26.0</version>
         </dependency>
         ```
       </Tab>
@@ -377,12 +379,14 @@ Model berikut tersedia di Claude Platform on AWS:
 | Claude Fable 5.2 | `claude-fable-5-2` |
 | Claude Fable 5.1 | `claude-fable-5-1` |
 | Claude Fable 5 | `claude-fable-5` |
+| Claude Opus 5.6 | `claude-opus-5-6` |
 | Claude Opus 5.5 | `claude-opus-5-5` |
 | Claude Opus 5 | `claude-opus-5` |
 | Claude Opus 4.8 | `claude-opus-4-8` |
 | Claude Opus 4.7 | `claude-opus-4-7` |
 | Claude Opus 4.6 | `claude-opus-4-6` |
 | Claude Opus 4.5 ([deprecated](https://platform.claude.com/docs/id/about-claude/model-deprecations)) | `claude-opus-4-5` |
+| Claude Sonnet 5.6 | `claude-sonnet-5-6` |
 | Claude Sonnet 5.5 | `claude-sonnet-5-5` |
 | Claude Sonnet 5 | `claude-sonnet-5` |
 | Claude Sonnet 4.6 | `claude-sonnet-4-6` |
@@ -405,7 +409,7 @@ Biarkan Claude Code memigrasikan kode Anda ke model yang lebih baru
 
 Claude Platform on AWS menggunakan endpoint API yang sama dengan Claude API pihak pertama. Perbedaannya adalah base URL, metode autentikasi, dan header `anthropic-workspace-id`, yang mengidentifikasi [workspace](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws#workspaces) yang menjadi target permintaan. Header ini wajib pada permintaan inferensi dan resource, seperti panggilan ke Messages API, Models API, Files API, dan endpoint Claude Managed Agents. Permintaan ke [Admin API](https://platform.claude.com/docs/id/manage-claude/admin-api) tidak memerlukannya.
 
-Sebelum menjalankan contoh-contoh ini, selesaikan langkah-langkah di [Sebelum melakukan panggilan API](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws#before-making-api-calls).
+Sebelum menjalankan contoh-contoh ini, selesaikan langkah-langkah di [Sebelum melakukan panggilan API](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws#before-making-api-calls). Jika Anda memiliki pengaturan Zero Data Retention (ZDR), [periksa apakah pengaturan tersebut berlaku untuk Claude Opus 5.6](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws#data-retention) sebelum Anda memanggil model tersebut.
 
 <CodeGroup>
   ```bash cURL
@@ -419,7 +423,7 @@ Sebelum menjalankan contoh-contoh ini, selesaikan langkah-langkah di [Sebelum me
     -H "anthropic-version: 2026-10-21" \
     -H "anthropic-workspace-id: $ANTHROPIC_AWS_WORKSPACE_ID" \
     -d '{
-      "model": "claude-opus-5-5",
+      "model": "claude-opus-5-6",
       "max_tokens": 1024,
       "messages": [
         {"role": "user", "content": "Hello!"}
@@ -436,7 +440,7 @@ Sebelum menjalankan contoh-contoh ini, selesaikan langkah-langkah di [Sebelum me
   ant messages create \
     --base-url https://aws-external-anthropic.us-west-2.api.aws \
     --workspace-id "$ANTHROPIC_AWS_WORKSPACE_ID" \
-    --model claude-opus-5-5 \
+    --model claude-opus-5-6 \
     --max-tokens 1024 \
     --message '{role: user, content: "Hello!"}'
   ```
@@ -447,7 +451,7 @@ Sebelum menjalankan contoh-contoh ini, selesaikan langkah-langkah di [Sebelum me
   client = AnthropicAWS()
 
   message = client.messages.create(
-      model="claude-opus-5-5",
+      model="claude-opus-5-6",
       max_tokens=1024,
       messages=[{"role": "user", "content": "Hello!"}],
   )
@@ -460,7 +464,7 @@ Sebelum menjalankan contoh-contoh ini, selesaikan langkah-langkah di [Sebelum me
   const client = new AnthropicAws();
 
   const message = await client.messages.create({
-    model: "claude-opus-5-5",
+    model: "claude-opus-5-6",
     max_tokens: 1024,
     messages: [{ role: "user", content: "Hello!" }]
   });
@@ -476,7 +480,7 @@ Sebelum menjalankan contoh-contoh ini, selesaikan langkah-langkah di [Sebelum me
 
   var message = await client.Messages.Create(new()
   {
-      Model = Model.ClaudeOpus5_5,
+      Model = Model.ClaudeOpus5_6,
       MaxTokens = 1024,
       Messages = [new UserMessageParam { Content = "Hello!" }]
   });
@@ -491,7 +495,7 @@ Sebelum menjalankan contoh-contoh ini, selesaikan langkah-langkah di [Sebelum me
   }
 
   message, err := client.Messages.New(context.Background(), anthropic.MessageNewParams{
-  	Model:     anthropic.ModelClaudeOpus5_5,
+  	Model:     anthropic.ModelClaudeOpus5_6,
   	MaxTokens: 1024,
   	Messages: []anthropic.MessageParam{
   		anthropic.NewUserMessage(anthropic.NewTextBlock("Hello!")),
@@ -519,7 +523,7 @@ Sebelum menjalankan contoh-contoh ini, selesaikan langkah-langkah di [Sebelum me
 
       Message message = client.messages().create(
           MessageCreateParams.builder()
-              .model(Model.CLAUDE_OPUS_5_5)
+              .model(Model.CLAUDE_OPUS_5_6)
               .maxTokens(1024)
               .addUserMessage("Hello!")
               .build()
@@ -536,7 +540,7 @@ Sebelum menjalankan contoh-contoh ini, selesaikan langkah-langkah di [Sebelum me
   $client = new Client();
 
   $message = $client->messages->create(
-      model: Model::CLAUDE_OPUS_5_5,
+      model: Model::CLAUDE_OPUS_5_6,
       maxTokens: 1024,
       messages: [['role' => 'user', 'content' => 'Hello!']],
   );
@@ -550,7 +554,7 @@ Sebelum menjalankan contoh-contoh ini, selesaikan langkah-langkah di [Sebelum me
   client = Anthropic::AWSClient.new
 
   message = client.messages.create(
-    model: Anthropic::Model::CLAUDE_OPUS_5_5,
+    model: Anthropic::Model::CLAUDE_OPUS_5_6,
     max_tokens: 1024,
     messages: [{ role: "user", content: "Hello!" }]
   )
@@ -567,7 +571,7 @@ Sebelum menjalankan contoh-contoh ini, selesaikan langkah-langkah di [Sebelum me
   let client = aws::Client::from_env()?;
 
   let question = MessageParam::user("Hello!");
-  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024);
+  let params = MessageCreateParams::new(Model::ClaudeOpus5_6, [question], 1024);
   let message = client.messages().create(params).await?;
   println!("{message:#?}");
   ```
@@ -695,7 +699,7 @@ Atur geografi inferensi untuk setiap permintaan dengan parameter `inference_geo`
     -H "anthropic-version: 2026-10-21" \
     -H "anthropic-workspace-id: $ANTHROPIC_AWS_WORKSPACE_ID" \
     -d '{
-      "model": "claude-opus-5-5",
+      "model": "claude-opus-5-6",
       "max_tokens": 1024,
       "inference_geo": "us",
       "messages": [
@@ -713,7 +717,7 @@ Atur geografi inferensi untuk setiap permintaan dengan parameter `inference_geo`
   ant messages create \
     --base-url https://aws-external-anthropic.us-west-2.api.aws \
     --workspace-id "$ANTHROPIC_AWS_WORKSPACE_ID" \
-    --model claude-opus-5-5 \
+    --model claude-opus-5-6 \
     --max-tokens 1024 \
     --inference-geo us \
     --message '{role: user, content: "Hello!"}'
@@ -724,7 +728,7 @@ Atur geografi inferensi untuk setiap permintaan dengan parameter `inference_geo`
 
   client = AnthropicAWS()
   message = client.messages.create(
-      model="claude-opus-5-5",
+      model="claude-opus-5-6",
       max_tokens=1024,
       inference_geo="us",
       messages=[{"role": "user", "content": "Hello!"}],
@@ -736,7 +740,7 @@ Atur geografi inferensi untuk setiap permintaan dengan parameter `inference_geo`
   import AnthropicAws from "@anthropic-ai/aws-sdk";
   const client = new AnthropicAws();
   const message = await client.messages.create({
-    model: "claude-opus-5-5",
+    model: "claude-opus-5-6",
     max_tokens: 1024,
     inference_geo: "us",
     messages: [{ role: "user", content: "Hello!" }]
@@ -753,7 +757,7 @@ Atur geografi inferensi untuk setiap permintaan dengan parameter `inference_geo`
 
   var message = await client.Messages.Create(new()
   {
-      Model = Model.ClaudeOpus5_5,
+      Model = Model.ClaudeOpus5_6,
       MaxTokens = 1024,
       InferenceGeo = "us",
       Messages = [new UserMessageParam { Content = "Hello!" }]
@@ -769,7 +773,7 @@ Atur geografi inferensi untuk setiap permintaan dengan parameter `inference_geo`
   }
 
   message, err := client.Messages.New(context.Background(), anthropic.MessageNewParams{
-  	Model:        anthropic.ModelClaudeOpus5_5,
+  	Model:        anthropic.ModelClaudeOpus5_6,
   	MaxTokens:    1024,
   	InferenceGeo: anthropic.String("us"),
   	Messages: []anthropic.MessageParam{
@@ -798,7 +802,7 @@ Atur geografi inferensi untuk setiap permintaan dengan parameter `inference_geo`
 
       Message message = client.messages().create(
           MessageCreateParams.builder()
-              .model(Model.CLAUDE_OPUS_5_5)
+              .model(Model.CLAUDE_OPUS_5_6)
               .maxTokens(1024)
               .inferenceGeo("us")
               .addUserMessage("Hello!")
@@ -816,7 +820,7 @@ Atur geografi inferensi untuk setiap permintaan dengan parameter `inference_geo`
   $client = new Client();
 
   $message = $client->messages->create(
-      model: Model::CLAUDE_OPUS_5_5,
+      model: Model::CLAUDE_OPUS_5_6,
       maxTokens: 1024,
       inferenceGeo: 'us',
       messages: [['role' => 'user', 'content' => 'Hello!']],
@@ -831,7 +835,7 @@ Atur geografi inferensi untuk setiap permintaan dengan parameter `inference_geo`
   client = Anthropic::AWSClient.new
 
   message = client.messages.create(
-    model: Anthropic::Model::CLAUDE_OPUS_5_5,
+    model: Anthropic::Model::CLAUDE_OPUS_5_6,
     max_tokens: 1024,
     inference_geo: "us",
     messages: [{ role: "user", content: "Hello!" }]
@@ -850,7 +854,7 @@ Atur geografi inferensi untuk setiap permintaan dengan parameter `inference_geo`
 
   let question = MessageParam::user("Hello!");
   let params =
-      MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024).inference_geo("us");
+      MessageCreateParams::new(Model::ClaudeOpus5_6, [question], 1024).inference_geo("us");
   let message = client.messages().create(params).await?;
   println!("{message:#?}");
   ```
@@ -1033,7 +1037,7 @@ Setiap respons menyertakan dua ID permintaan di header respons:
     -H "anthropic-version: 2026-10-21" \
     -H "anthropic-workspace-id: $ANTHROPIC_AWS_WORKSPACE_ID" \
     -d '{
-      "model": "claude-opus-5-5",
+      "model": "claude-opus-5-6",
       "max_tokens": 1024,
       "messages": [
         {"role": "user", "content": "Hello!"}
@@ -1052,7 +1056,7 @@ Setiap respons menyertakan dua ID permintaan di header respons:
   ant --debug messages create \
     --base-url https://aws-external-anthropic.us-west-2.api.aws \
     --workspace-id "$ANTHROPIC_AWS_WORKSPACE_ID" \
-    --model claude-opus-5-5 \
+    --model claude-opus-5-6 \
     --max-tokens 1024 \
     --message '{role: user, content: "Hello!"}'
   ```
@@ -1063,7 +1067,7 @@ Setiap respons menyertakan dua ID permintaan di header respons:
   client = AnthropicAWS()
 
   response = client.messages.with_raw_response.create(
-      model="claude-opus-5-5",
+      model="claude-opus-5-6",
       max_tokens=1024,
       messages=[{"role": "user", "content": "Hello!"}],
   )
@@ -1082,7 +1086,7 @@ Setiap respons menyertakan dua ID permintaan di header respons:
 
   const { data: message, response } = await client.messages
     .create({
-      model: "claude-opus-5-5",
+      model: "claude-opus-5-6",
       max_tokens: 1024,
       messages: [{ role: "user", content: "Hello!" }]
     })
@@ -1102,7 +1106,7 @@ Setiap respons menyertakan dua ID permintaan di header respons:
 
   using var response = await client.WithRawResponse.Messages.Create(new()
   {
-      Model = Model.ClaudeOpus5_5,
+      Model = Model.ClaudeOpus5_6,
       MaxTokens = 1024,
       Messages = [new UserMessageParam { Content = "Hello!" }]
   });
@@ -1122,7 +1126,7 @@ Setiap respons menyertakan dua ID permintaan di header respons:
   message, err := client.Messages.New(
   	context.Background(),
   	anthropic.MessageNewParams{
-  		Model:     anthropic.ModelClaudeOpus5_5,
+  		Model:     anthropic.ModelClaudeOpus5_6,
   		MaxTokens: 1024,
   		Messages: []anthropic.MessageParam{
   			anthropic.NewUserMessage(anthropic.NewTextBlock("Hello!")),
@@ -1155,7 +1159,7 @@ Setiap respons menyertakan dua ID permintaan di header respons:
 
       HttpResponseFor<Message> response = client.messages().withRawResponse().create(
           MessageCreateParams.builder()
-              .model(Model.CLAUDE_OPUS_5_5)
+              .model(Model.CLAUDE_OPUS_5_6)
               .maxTokens(1024)
               .addUserMessage("Hello!")
               .build()
@@ -1174,7 +1178,7 @@ Setiap respons menyertakan dua ID permintaan di header respons:
   $client = new Client();
 
   $response = $client->messages->raw->create([
-      'model' => Model::CLAUDE_OPUS_5_5,
+      'model' => Model::CLAUDE_OPUS_5_6,
       'maxTokens' => 1024,
       'messages' => [['role' => 'user', 'content' => 'Hello!']],
   ]);
@@ -1202,7 +1206,7 @@ Setiap respons menyertakan dua ID permintaan di header respons:
   end
 
   message = client.messages.create(
-    model: Anthropic::Model::CLAUDE_OPUS_5_5,
+    model: Anthropic::Model::CLAUDE_OPUS_5_6,
     max_tokens: 1024,
     messages: [{ role: "user", content: "Hello!" }],
     request_options: { middleware: [read_request_ids] }
@@ -1222,7 +1226,7 @@ Setiap respons menyertakan dua ID permintaan di header respons:
   let client = aws::Client::from_env()?;
 
   let question = MessageParam::user("Hello!");
-  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024);
+  let params = MessageCreateParams::new(Model::ClaudeOpus5_6, [question], 1024);
   let response = client.messages().create(params).with_response().await?;
 
   let headers = response.headers();
@@ -1284,13 +1288,15 @@ Jika Anda menggunakan Claude di Amazon Bedrock, format body permintaan sudah ber
 Sebelum permintaan pertama Anda, [aktifkan outbound web identity federation](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws#enable-outbound-web-identity-federation) satu kali untuk setiap akun AWS yang belum pernah menggunakan Claude Platform on AWS. Tanpa langkah ini, setiap permintaan gagal dengan error federasi. Bedrock tidak memerlukan langkah ini.
 
 <Warning>
-  **Zero Data Retention (ZDR) bersifat opt-in di Claude Platform on AWS.** Sebelum memigrasikan beban kerja produksi yang bergantung pada jaminan retensi data, konfirmasikan bahwa ZDR diaktifkan untuk organisasi Anda.
+  **Zero Data Retention (ZDR) bersifat opt-in di Claude Platform on AWS.** Sebelum memigrasikan beban kerja produksi yang bergantung pada jaminan retensi data, konfirmasikan bahwa ZDR diaktifkan untuk organisasi Anda dan [berlaku untuk model yang Anda gunakan](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws#data-retention).
 </Warning>
 
 Kedua platform menangani data Anda secara berbeda:
 
 * **Bedrock:** AWS adalah pemroses data dan Anthropic tidak menyimpan input atau output inferensi. Program ZDR Anthropic tidak berlaku di sana.
 * **Claude Platform on AWS:** Anthropic memproses data inferensi sebagai pemroses data independen. ZDR mengikuti kebijakan Claude API pihak pertama: tersedia atas permintaan melalui perwakilan akun Anthropic Anda.
+
+Persyaratan retensi data untuk Covered Models berlaku di kedua platform. Untuk mempelajari lokasi masing-masing platform menyimpan data tersebut, lihat [Persyaratan retensi data khusus model](https://platform.claude.com/docs/id/manage-claude/api-and-data-retention#model-specific-data-retention-requirements).
 
 ### Pertimbangan komersial
 

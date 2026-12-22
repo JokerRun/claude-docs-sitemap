@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/manage-claude/usage-cost-api
-fetched_at: 2026-12-17T02:12:45.298633Z
-sha256: 475f5b1ad26a91b987515513146a3a234a0bb6da78dd56414a00fcc8976719cb
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: cc79de5c3baf3f80560cd411031af4847c08f8b12aa17e8e1a458bbe4ce8af8d
 ---
 
 ---
@@ -145,7 +145,7 @@ bucket_width=1d" \
 curl "https://api.anthropic.com/v1/organizations/usage_report/messages?\
 starting_at=2025-01-15T00:00:00Z&\
 ending_at=2025-01-15T23:59:59Z&\
-models[]=claude-opus-5-5&\
+models[]=claude-opus-5-6&\
 service_tiers[]=batch&\
 context_window[]=0-200k&\
 bucket_width=1h" \

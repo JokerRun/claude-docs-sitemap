@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/federation/rules
-fetched_at: 2026-12-19T02:10:55.234426Z
-sha256: b237471b3b084afb23d7da086243427c5e8ba3a3baeaf70002909e8328a4e6a9
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: 5d807eb2a063c0ec9e6e3349b8fc0d4f25a1d80e04b585b0ad5604d783fc3643
 ---
 
 ---
@@ -155,6 +155,8 @@ manage rules whose `oauth_scope` is `workspace:developer` or
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 
@@ -607,6 +609,8 @@ unless `include_archived=true`.
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"thinking-display-titles-2026-12-01"`
+
   - `"user-profiles-billing-2026-10-01"`
 
 ### Returns
@@ -925,6 +929,8 @@ Retrieve a federation rule by its ID (`fdrl_...`).
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 
@@ -1262,6 +1268,8 @@ Console session.
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 
@@ -1681,6 +1689,8 @@ other scopes require a Console session.
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 
@@ -2241,6 +2251,8 @@ other scopes require a Console session.
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"thinking-display-titles-2026-12-01"`
+
   - `"user-profiles-billing-2026-10-01"`
 
 #### Body parameters
@@ -2468,6 +2480,8 @@ rules with `applies_to_all_workspaces` or a legacy single
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"thinking-display-titles-2026-12-01"`
+
   - `"user-profiles-billing-2026-10-01"`
 
 #### Returns
@@ -2674,6 +2688,8 @@ Console session.
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 

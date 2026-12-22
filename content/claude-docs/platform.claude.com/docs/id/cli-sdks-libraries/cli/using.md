@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/cli-sdks-libraries/cli/using
-fetched_at: 2026-12-15T02:16:10.680746Z
-sha256: f82125855b7455d019396a72dfc1d6419621f202bcee3a1988cc71a242be7bd9
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: 7e85de65b5e9c8a65d7c2cc9af3e9868ee24b84f346e670fc3b13b885e3db9c1
 ---
 
 ---
@@ -27,7 +27,7 @@ Sumber daya dalam beta (termasuk agen, sesi, deployment, dan lingkungan) berada 
 
 ```bash
 ant models list
-ant messages create --model claude-opus-5-5 --max-tokens 1024 ...
+ant messages create --model claude-opus-5-6 --max-tokens 1024 ...
 ant beta:agents retrieve --agent-id agent_01...
 ant beta:sessions:events list --session-id session_01...
 ```
@@ -56,12 +56,12 @@ ant beta:sessions:events list --session-id session_01...
 Perintah yang membuat atau memodifikasi sumber daya secara default menggunakan `auto`. Perintah list dan retrieve secara default menggunakan [penjelajah interaktif](https://platform.claude.com/docs/id/cli-sdks-libraries/cli/using#interactive-explorer) saat menulis ke terminal, dan JSON dengan indentasi saat di-pipe. Timpa salah satu default tersebut dengan `--format`:
 
 ```bash
-ant models retrieve --model-id claude-opus-5-5 --format yaml
+ant models retrieve --model-id claude-opus-5-6 --format yaml
 ```
 
 ```yaml Output
 type: model
-id: claude-opus-5-5
+id: claude-opus-5-6
 ...
 ```
 
@@ -84,9 +84,9 @@ ant beta:agents list --transform "{id,name,model}" --format jsonl
 ```
 
 ```jsonl Output
-{"id": "agent_011CYm1BLqPX...", "name": "Docs CLI Test Agent", "model": "claude-opus-5-5"}
-{"id": "agent_011CYkVwfaEt...", "name": "Coffee Making Assistant", "model": "claude-opus-5-5"}
-{"id": "agent_011CYixHhtUP...", "name": "Coding Assistant", "model": "claude-opus-5-5"}
+{"id": "agent_011CYm1BLqPX...", "name": "Docs CLI Test Agent", "model": "claude-opus-5-6"}
+{"id": "agent_011CYkVwfaEt...", "name": "Coffee Making Assistant", "model": "claude-opus-5-6"}
+{"id": "agent_011CYixHhtUP...", "name": "Coding Assistant", "model": "claude-opus-5-6"}
 ```
 
 Apa yang terjadi ketika ekspresi tidak cocok dengan apa pun bergantung pada objek yang menjadi sasarannya:
@@ -101,7 +101,7 @@ Untuk menangkap satu field sebagai string tanpa tanda kutip (misalnya, ID dari s
 ```bash
 AGENT_ID=$(ant beta:agents create \
   --name "My Agent" \
-  --model '{id: claude-opus-5-5}' \
+  --model '{id: claude-opus-5-6}' \
   --transform id --raw-output)
 ```
 
@@ -129,7 +129,7 @@ Flag yang dapat diulang membangun array. Setiap `--tool` atau `--event` menambah
 ```bash
 ant beta:agents create \
   --name "Research Agent" \
-  --model '{id: claude-opus-5-5}' \
+  --model '{id: claude-opus-5-6}' \
   --tool '{type: agent_toolset_20260401}' \
   --tool '{type: custom, name: search_docs, description: Search the documentation, input_schema: {type: object, properties: {query: {type: string}}}}'
 ```
@@ -141,7 +141,7 @@ Untuk menyediakan body permintaan lengkap, teruskan dokumen JSON atau YAML melal
 ```bash
 ant beta:agents create <<'YAML'
 name: Research Agent
-model: claude-opus-5-5
+model: claude-opus-5-6
 system: |
   You are a research assistant. Cite sources for every claim.
 tools:
@@ -169,7 +169,7 @@ Untuk menyisipkan isi file ke dalam field bernilai string di dalam dokumen stdin
 
 ```bash
 ant beta:agents create \
-  --name "Researcher" --model '{id: claude-opus-5-5}' <<'YAML'
+  --name "Researcher" --model '{id: claude-opus-5-6}' <<'YAML'
 system: "@./prompts/researcher.txt"
 YAML
 ```
@@ -178,7 +178,7 @@ Nilai flag terstruktur bekerja dengan cara yang sama. Untuk mengirim PDF ke Mess
 
 ```bash
 ant messages create \
-  --model claude-opus-5-5 \
+  --model claude-opus-5-6 \
   --max-tokens 1024 \
   --message '{role: user, content: [
     {type: document, source: {type: base64, media_type: application/pdf, data: "@./scan.pdf"}},

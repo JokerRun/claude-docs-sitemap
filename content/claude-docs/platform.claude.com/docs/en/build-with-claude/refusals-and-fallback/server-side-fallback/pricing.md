@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/server-side-fallback/pricing
-fetched_at: 2026-12-21T02:13:29.159046Z
-sha256: ecee02dc76ade0b736e56152f7bbbc64689902762b007b47896b7ee4c9b2e66b
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: c80fe098a9d6e56622061fba30898ad9b6af5da7899d96e07ad68bfc6346ce0e
 ---
 
 ---
@@ -18,8 +18,10 @@ featureMetadata:
     - claude-fable-5-1
     - claude-mythos-5-1
     - claude-fable-5
+    - claude-opus-5-6
     - claude-opus-5-5
     - claude-opus-5
+    - claude-sonnet-5-6
     - claude-sonnet-5-5
   supportedPlatforms:
     Claude API: beta

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/deployments/pause
-fetched_at: 2026-12-19T02:10:55.234426Z
-sha256: 807553f5c4d0a165202e1aa96e4a529a5d0c002f9a7281bfd1cabbb04b8c9bc9
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: b9286ea7ed2dd59ba067e7ea7283bb51d4a3f3ebb95256ac931abe5fac2d764a
 ---
 
 ---
@@ -143,6 +143,8 @@ Pause Deployment
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/api/rate-limits
-fetched_at: 2026-12-19T02:10:55.234426Z
-sha256: f4e81b81429b42d1342a380fe8b40004c08485c6e99a9cd16adf9bbef66d63b4
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: 10f93cd8604f43e719e73a58aaef233f5487e64f0e9e75b7842767f6e99be63f
 ---
 
 ---
@@ -140,10 +140,10 @@ Setiap baris dalam tabel-tabel berikut memiliki batas RPM, ITPM, dan OTPM tersen
     | ----- | ----- | ----- | ----- |
     | Claude Fable 5.2 | 4.000 | 500.000 | 100.000 |
     | Claude Fable 5.1 dan Claude Fable 5<sup>1</sup> | 4.000 | 500.000 | 100.000 |
-    | Claude Opus 5.5 | 4.000 | 2.000.000 | 400.000 |
+    | Claude Opus 5.6 dan Claude Opus 5.5 | 4.000 | 2.000.000 | 400.000 |
     | Claude Opus 5 | 1.000 | 2.000.000 | 400.000 |
     | Claude Opus 4.x<sup>2</sup> | 1.000 | 2.000.000 | 400.000 |
-    | Claude Sonnet 5.5 | 4.000 | 2.000.000 | 400.000 |
+    | Claude Sonnet 5.6 dan Claude Sonnet 5.5 | 4.000 | 2.000.000 | 400.000 |
     | Claude Sonnet 5 | 1.000 | 2.000.000 | 400.000 |
     | Claude Sonnet 4.6 | 1.000 | 2.000.000 | 400.000 |
     | Claude Haiku 5.5 | 4.000 | 2.000.000 | 400.000 |
@@ -155,10 +155,10 @@ Setiap baris dalam tabel-tabel berikut memiliki batas RPM, ITPM, dan OTPM tersen
     | ----- | ----- | ----- | ----- |
     | Claude Fable 5.2 | 10.000 | 1.500.000 | 300.000 |
     | Claude Fable 5.1 dan Claude Fable 5<sup>1</sup> | 10.000 | 1.500.000 | 300.000 |
-    | Claude Opus 5.5 | 10.000 | 5.000.000 | 1.000.000 |
+    | Claude Opus 5.6 dan Claude Opus 5.5 | 10.000 | 5.000.000 | 1.000.000 |
     | Claude Opus 5 | 5.000 | 5.000.000 | 1.000.000 |
     | Claude Opus 4.x<sup>2</sup> | 5.000 | 5.000.000 | 1.000.000 |
-    | Claude Sonnet 5.5 | 10.000 | 5.000.000 | 1.000.000 |
+    | Claude Sonnet 5.6 dan Claude Sonnet 5.5 | 10.000 | 5.000.000 | 1.000.000 |
     | Claude Sonnet 5 | 5.000 | 5.000.000 | 1.000.000 |
     | Claude Sonnet 4.6 | 5.000 | 5.000.000 | 1.000.000 |
     | Claude Haiku 5.5 | 10.000 | 5.000.000 | 1.000.000 |
@@ -170,10 +170,10 @@ Setiap baris dalam tabel-tabel berikut memiliki batas RPM, ITPM, dan OTPM tersen
     | ----- | ----- | ----- | ----- |
     | Claude Fable 5.2 | 13.000 | 4.000.000 | 800.000 |
     | Claude Fable 5.1 dan Claude Fable 5<sup>1</sup> | 13.000 | 4.000.000 | 800.000 |
-    | Claude Opus 5.5 | 13.000 | 10.000.000 | 2.000.000 |
+    | Claude Opus 5.6 dan Claude Opus 5.5 | 13.000 | 10.000.000 | 2.000.000 |
     | Claude Opus 5 | 10.000 | 10.000.000 | 2.000.000 |
     | Claude Opus 4.x<sup>2</sup> | 10.000 | 10.000.000 | 2.000.000 |
-    | Claude Sonnet 5.5 | 13.000 | 10.000.000 | 2.000.000 |
+    | Claude Sonnet 5.6 dan Claude Sonnet 5.5 | 13.000 | 10.000.000 | 2.000.000 |
     | Claude Sonnet 5 | 10.000 | 10.000.000 | 2.000.000 |
     | Claude Sonnet 4.6 | 10.000 | 10.000.000 | 2.000.000 |
     | Claude Haiku 5.5 | 13.000 | 10.000.000 | 2.000.000 |
@@ -256,9 +256,11 @@ Permintaan [Files API](https://platform.claude.com/docs/id/build-with-claude/fil
 
 ### Batas laju mode cepat
 
-Permintaan [mode cepat](https://platform.claude.com/docs/id/build-with-claude/fast-mode) (`speed: "fast"`) memiliki batas lajunya sendiri, terpisah dari batas laju standar. Batas ini berlaku pada Claude Fable 5.2, Claude Mythos 5.2, Claude Opus 5.5, dan Claude Opus 5. Mode cepat berada dalam pratinjau riset untuk Claude Opus 5. Ketika Anda melampaui batas laju mode cepat, API mengembalikan error 429 dengan header `retry-after`.
+Permintaan [mode cepat](https://platform.claude.com/docs/id/build-with-claude/fast-mode) (`speed: "fast"`) memiliki batas lajunya sendiri, terpisah dari batas laju standar. Batas ini berlaku pada setiap [model dengan mode cepat](https://platform.claude.com/docs/id/build-with-claude/fast-mode#feature-availability). Mode cepat berada dalam pratinjau riset untuk Claude Opus 5. Ketika Anda melampaui batas laju mode cepat, API mengembalikan error 429 dengan header `retry-after`.
 
 Claude Fable 5.2, Claude Mythos 5.2, dan Claude Opus 5.5 memiliki batas laju mode cepat default. Batas default tersebut berlaku di tingkat Start, Build, dan Scale. Anda tidak perlu meminta akses mode cepat untuk model-model ini. Organisasi di tingkat Evaluation dapat menggunakan mode cepat dengan model-model ini setelah mereka berpindah ke tingkat Start, Build, atau Scale.
+
+Claude Opus 5.6 dan Claude Opus 5.5 berbagi satu batas laju mode cepat di [platform tempat keduanya memiliki mode cepat](https://platform.claude.com/docs/id/build-with-claude/fast-mode#feature-availability).
 
 Untuk melihat batas Anda, buka halaman [Batas laju](https://platform.claude.com/spending/rate-limits) di Claude Console. Untuk melacak penggunaan Anda terhadap batas tersebut, baca [header respons `anthropic-fast-*`](https://platform.claude.com/docs/id/build-with-claude/fast-mode#rate-limits).
 

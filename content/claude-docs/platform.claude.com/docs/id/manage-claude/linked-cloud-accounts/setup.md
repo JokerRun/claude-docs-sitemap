@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/linked-cloud-accounts/setup
-fetched_at: 2026-12-19T02:10:55.234426Z
-sha256: 2add1d471810099879e12a459494c4c69aaacf9b68c31cccab853791c6703950
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: 13a8b2f3ebe43b23f70cafe8d6bbd065d6ea184fbcf3048513bc6cbfd6a487db
 ---
 
 ---
@@ -16,7 +16,7 @@ Anda bekerja di Verification Portal, dan admin akun cloud menjalankan penyiapan 
 Jangan menautkan dengan langkah-langkah ini dalam dua kasus berikut:
 
 * Jika pelanggan Anda sendiri menggunakan Claude melalui produk Anda di Claude di Microsoft Foundry, jangan menautkan langganan Azure sendiri. Sebagai gantinya, tim akun Anthropic Anda yang menautkan organisasi Foundry Anda. Untuk informasi tentang apa yang perlu dikirimkan kepada mereka, lihat [Jika Anda menggunakan Microsoft Foundry](https://platform.claude.com/docs/id/manage-claude/user-profiles/platforms#microsoft-foundry) di Menggunakan profil pengguna di platform cloud.
-* Untuk mendapatkan Enterprise Frontier Safeguards (EFS) atau zero data retention (ZDR) di Amazon Bedrock, mulailah penautan dari AWS. Untuk EFS, ikuti [Enterprise Frontier Safeguards di Amazon Bedrock](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/setup-amazon-bedrock). Untuk ZDR, tanyakan kepada tim akun Anda cara memulainya.
+* Untuk mendapatkan Enterprise Frontier Safeguards (EFS) atau zero data retention (ZDR) di Amazon Bedrock, mulailah penautan dari AWS. Untuk EFS, ikuti [Enterprise Frontier Safeguards di Amazon Bedrock](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/setup-amazon-bedrock). Untuk ZDR bagi pelanggan akhir Anda, ikuti [Menyiapkan ZDR untuk pelanggan akhir Anda](https://platform.claude.com/docs/id/manage-claude/user-profiles/offer-zero-data-retention?cloud=aws_bedrock#set-up-zdr). Untuk ZDR bagi penggunaan perusahaan Anda sendiri, tanyakan kepada tim akun Anda cara memulainya.
 
 ## Sebelum Anda memulai
 
@@ -44,7 +44,7 @@ Jika Anda menawarkan EFS kepada pelanggan Anda, jangan buka portal dari organisa
   Periksa organisasi mana yang sedang Anda masuki, karena Anda tidak dapat memindahkan akun ke organisasi lain sendiri.
 </Warning>
 
-Masuk ke [Verification Portal](https://portal.anthropic.com). Jika Anda masuk ke Claude Console melalui AWS atau Google Cloud, klik **Buka Portal Verifikasi** di halaman [Program](https://platform.claude.com/settings/programs) Console sebagai gantinya. Jika perusahaan Anda tidak memiliki organisasi Anthropic, buat akun gratis di portal, lalu pilih **Perusahaan atau organisasi**.
+Masuk ke [Verification Portal](https://portal.anthropic.com). Jika Anda masuk ke Claude Console melalui AWS atau Google Cloud, klik **Buka Portal Verifikasi** di halaman [Hibah atau Program](https://platform.claude.com/settings/grants) Console sebagai gantinya. Jika perusahaan Anda tidak memiliki organisasi Anthropic, buat akun gratis di portal, lalu pilih **Perusahaan atau organisasi**.
 
 Nama organisasi saat ini ada di bagian bawah bilah sisi portal, dan Anda dapat mengkliknya untuk memilih organisasi lain. Organisasi mana yang digunakan untuk menautkan bergantung pada alasan Anda menautkan:
 

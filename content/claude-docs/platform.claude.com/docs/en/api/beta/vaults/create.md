@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/vaults/create
-fetched_at: 2026-12-19T02:10:55.234426Z
-sha256: d1bbfbded730320443020b856fcc0e60f4ba515cf292e27c7ef8d3b3343e7838
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: b1c2bb5364a9c20be7efb168af8a5edb7b568fb61f020a814139bf230e99a8ec
 ---
 
 ---
@@ -137,6 +137,8 @@ Create a Vault
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 

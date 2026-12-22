@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/auto-mode-config
-fetched_at: 2026-12-18T02:11:50.851957Z
-sha256: f519070f9a87b0690a593a25fbc358c0239feef2a581df1b0fa9b77f80ac6d3a
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: 4f0a31c3ae4bcc50d030eb706ba29cca47398848418ff4bd90808ef9ca02c90b
 ---
 
 ---
@@ -114,7 +114,7 @@ For most organizations, `autoMode.environment` is the only field you need to set
 * **Trust slots**: name what the classifier treats as inside your boundary. The slots are Trusted repo, Source control, Trusted internal domains, Trusted cloud buckets, Key internal services, and Internal package registry. The repo and source-control entries default to the working repository and its configured remotes. Every other trust slot defaults to `None configured`, so nothing else is trusted until you add it. A repository's visibility scopes only confidential material: a private repository is an acceptable destination for confidential material, but making a repository private never clears secrets or personal or entrusted data into it, and the classifier treats content ported, repointed, or first read from outside the working repository as not that repository's own work.
 * **Sensitivity slots**: name what the protective rules treat as high-risk. The slots are Sensitive data locations & audiences, Sensitive remote targets, and Protected IaC scopes. By default, a host or namespace counts as a sensitive remote target when `prod` or `production` is a whole word in its name. For example, `prod-db` counts and `webprod01` doesn't.
 
-To add your own entries alongside the defaults, include the literal string `"$defaults"` in the array. The default entries are spliced in at that position, so your custom entries can go before or after them.
+To add your own entries alongside the defaults, include the literal string `"$defaults"` anywhere in the array.
 
 The following example keeps the default entries and adds an organization's repos, buckets, domains, and services.
 
@@ -282,6 +282,13 @@ The following example keeps the defaults in all four lists and adds organization
 > Include `"$defaults"` in every list you set, so you don't lose any [built-in rules](#inspect-the-defaults-and-your-effective-config) it holds.
 
 Each section is evaluated independently, so setting `environment` alone leaves the default `allow`, `soft_deny`, and `hard_deny` lists intact.
+
+### Claude can read your deny rules
+
+In auto mode, Claude can read deny rules from your settings so that it can avoid blocked actions. Claude can quote a rule in its replies, so keep secrets out of rule text. The rules that Claude can read include:
+
+* `autoMode.hard_deny` and `autoMode.soft_deny` entries in user and [managed settings](https://code.claude.com/docs/en/server-managed-settings.md)
+* [`permissions.deny`](https://code.claude.com/docs/en/permissions#permission-rule-syntax) entries in user, project, and managed settings
 
 ## Edit rules from `/permissions`
 

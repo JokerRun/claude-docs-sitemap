@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/tunnels/reveal_token
-fetched_at: 2026-12-19T02:10:55.234426Z
-sha256: faf27a43451db435550cc00a064feb788538fa2f2a7944d0e8105db7f759bb29
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: 67f63b4488b0667270fac997eb03d9e585f74ccefc6105e1d82c346504947f8e
 ---
 
 ---
@@ -145,6 +145,8 @@ Reveals a tunnel's connector token. The value is fetched live on each call; Anth
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 

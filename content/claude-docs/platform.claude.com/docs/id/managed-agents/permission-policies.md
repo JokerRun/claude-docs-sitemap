@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/managed-agents/permission-policies
-fetched_at: 2026-12-20T02:11:22.297106Z
-sha256: 41e9f419c591668a7e2f8149dfb3aee4d370761d7ce5c9f0e5c1ac03651e9903
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: 7de563894de9e2e4a45142cf9a31aeaa742de62f88ce6a300f1d7f6064d92770
 ---
 
 ---
@@ -26,8 +26,10 @@ featureMetadata:
     - claude-fable-5
     - claude-mythos-5
     - claude-mythos-preview
+    - claude-opus-5-6
     - claude-opus-5-5
     - claude-opus-5
+    - claude-sonnet-5-6
     - claude-sonnet-5-5
     - claude-sonnet-5
     - claude-haiku-5-5
@@ -81,7 +83,7 @@ Saat membuat agen, Anda dapat menerapkan kebijakan ke setiap alat dalam `agent_t
     -H "content-type: application/json" \
     -d '{
       "name": "Coding Assistant",
-      "model": "claude-opus-5-5",
+      "model": "claude-opus-5-6",
       "tools": [
         {
           "type": "agent_toolset_20260401",
@@ -102,7 +104,7 @@ Saat membuat agen, Anda dapat menerapkan kebijakan ke setiap alat dalam `agent_t
       ```markdown
       ---
       name: Coding Assistant
-      model: claude-opus-5-5
+      model: claude-opus-5-6
       tools:
         - type: agent_toolset_20260401
           default_config:
@@ -116,7 +118,7 @@ Saat membuat agen, Anda dapat menerapkan kebijakan ke setiap alat dalam `agent_t
   ```python Python
   agent = client.beta.agents.create(
       name="Coding Assistant",
-      model="claude-opus-5-5",
+      model="claude-opus-5-6",
       tools=[
           {
               "type": "agent_toolset_20260401",
@@ -131,7 +133,7 @@ Saat membuat agen, Anda dapat menerapkan kebijakan ke setiap alat dalam `agent_t
   ```typescript TypeScript
   const agent = await client.beta.agents.create({
     name: "Coding Assistant",
-    model: "claude-opus-5-5",
+    model: "claude-opus-5-6",
     tools: [
       {
         type: "agent_toolset_20260401",
@@ -149,7 +151,7 @@ Saat membuat agen, Anda dapat menerapkan kebijakan ke setiap alat dalam `agent_t
   var agent = await client.Beta.Agents.Create(new()
   {
       Name = "Coding Assistant",
-      Model = BetaManagedAgentsModel.ClaudeOpus5_5,
+      Model = BetaManagedAgentsModel.ClaudeOpus5_6,
       Tools =
       [
           new BetaManagedAgentsAgentToolset20260401Params
@@ -167,7 +169,7 @@ Saat membuat agen, Anda dapat menerapkan kebijakan ke setiap alat dalam `agent_t
   agent, err := client.Beta.Agents.New(ctx, anthropic.BetaAgentNewParams{
   	Name: "Coding Assistant",
   	Model: anthropic.BetaManagedAgentsModelConfigParams{
-  		ID: anthropic.BetaManagedAgentsModelClaudeOpus5_5,
+  		ID: anthropic.BetaManagedAgentsModelClaudeOpus5_6,
   	},
   	Tools: []anthropic.BetaAgentNewParamsToolUnion{{
   		OfAgentToolset20260401: &anthropic.BetaManagedAgentsAgentToolset20260401Params{
@@ -190,7 +192,7 @@ Saat membuat agen, Anda dapat menerapkan kebijakan ke setiap alat dalam `agent_t
   var agent = client.beta().agents().create(
       AgentCreateParams.builder()
           .name("Coding Assistant")
-          .model(BetaManagedAgentsModel.CLAUDE_OPUS_5_5)
+          .model(BetaManagedAgentsModel.CLAUDE_OPUS_5_6)
           .addTool(
               BetaManagedAgentsAgentToolset20260401Params.builder()
                   .defaultConfig(
@@ -211,7 +213,7 @@ Saat membuat agen, Anda dapat menerapkan kebijakan ke setiap alat dalam `agent_t
 
   $agent = $client->beta->agents->create(
       name: 'Coding Assistant',
-      model: 'claude-opus-5-5',
+      model: 'claude-opus-5-6',
       tools: [
           BetaManagedAgentsAgentToolset20260401Params::with(
               defaultConfig: BetaManagedAgentsAgentToolsetDefaultConfigParams::with(
@@ -225,7 +227,7 @@ Saat membuat agen, Anda dapat menerapkan kebijakan ke setiap alat dalam `agent_t
   ```ruby Ruby
   agent = client.beta.agents.create(
     name: "Coding Assistant",
-    model: "claude-opus-5-5",
+    model: "claude-opus-5-6",
     tools: [
       {
         type: "agent_toolset_20260401",
@@ -255,7 +257,7 @@ Saat membuat agen, Anda dapat menerapkan kebijakan ke setiap alat dalam `agent_t
           .permission_policy(BetaManagedAgentsPermissionPolicy::always_ask());
       let params = AgentCreateParams::builder()
           .name("Coding Assistant")
-          .model(BetaManagedAgentsModel::ClaudeOpus5_5)
+          .model(BetaManagedAgentsModel::ClaudeOpus5_6)
           .add_tool(BetaManagedAgentsAgentToolset20260401Params::new().default_config(defaults))
           .build();
       let agent = client.beta().agents().create(params).await?;
@@ -266,7 +268,7 @@ Saat membuat agen, Anda dapat menerapkan kebijakan ke setiap alat dalam `agent_t
   ```hcl Terraform
   resource "anthropic_beta_agent" "coding_assistant" {
     name  = "Coding Assistant"
-    model = { id = "claude-opus-5-5" }
+    model = { id = "claude-opus-5-6" }
     tools = [
       {
         agent_toolset_20260401 = {
@@ -301,7 +303,7 @@ Contoh ini menghubungkan server MCP GitHub dan mengizinkan alat-alatnya berjalan
     -H "content-type: application/json" \
     -d '{
       "name": "Dev Assistant",
-      "model": "claude-opus-5-5",
+      "model": "claude-opus-5-6",
       "mcp_servers": [
         {"type": "url", "name": "github", "url": "https://mcp.example.com/github"}
       ],
@@ -327,7 +329,7 @@ Contoh ini menghubungkan server MCP GitHub dan mengizinkan alat-alatnya berjalan
       ```markdown
       ---
       name: Dev Assistant
-      model: claude-opus-5-5
+      model: claude-opus-5-6
       mcp_servers:
         - type: url
           name: github
@@ -347,7 +349,7 @@ Contoh ini menghubungkan server MCP GitHub dan mengizinkan alat-alatnya berjalan
   ```python Python
   agent = client.beta.agents.create(
       name="Dev Assistant",
-      model="claude-opus-5-5",
+      model="claude-opus-5-6",
       mcp_servers=[
           {"type": "url", "name": "github", "url": "https://mcp.example.com/github"},
       ],
@@ -367,7 +369,7 @@ Contoh ini menghubungkan server MCP GitHub dan mengizinkan alat-alatnya berjalan
   ```typescript TypeScript
   const agent = await client.beta.agents.create({
     name: "Dev Assistant",
-    model: "claude-opus-5-5",
+    model: "claude-opus-5-6",
     mcp_servers: [{ type: "url", name: "github", url: "https://mcp.example.com/github" }],
     tools: [
       { type: "agent_toolset_20260401" },
@@ -388,7 +390,7 @@ Contoh ini menghubungkan server MCP GitHub dan mengizinkan alat-alatnya berjalan
   var agent = await client.Beta.Agents.Create(new()
   {
       Name = "Dev Assistant",
-      Model = BetaManagedAgentsModel.ClaudeOpus5_5,
+      Model = BetaManagedAgentsModel.ClaudeOpus5_6,
       McpServers =
       [
           new()
@@ -416,7 +418,7 @@ Contoh ini menghubungkan server MCP GitHub dan mengizinkan alat-alatnya berjalan
   agent, err := client.Beta.Agents.New(ctx, anthropic.BetaAgentNewParams{
   	Name: "Dev Assistant",
   	Model: anthropic.BetaManagedAgentsModelConfigParams{
-  		ID: anthropic.BetaManagedAgentsModelClaudeOpus5_5,
+  		ID: anthropic.BetaManagedAgentsModelClaudeOpus5_6,
   	},
   	MCPServers: []anthropic.BetaManagedAgentsURLMCPServerParams{{
   		Name: "github",
@@ -449,7 +451,7 @@ Contoh ini menghubungkan server MCP GitHub dan mengizinkan alat-alatnya berjalan
   var agent = client.beta().agents().create(
       AgentCreateParams.builder()
           .name("Dev Assistant")
-          .model(BetaManagedAgentsModel.CLAUDE_OPUS_5_5)
+          .model(BetaManagedAgentsModel.CLAUDE_OPUS_5_6)
           .addMcpServer(
               BetaManagedAgentsUrlMcpServerParams.builder()
                   .name("github")
@@ -480,7 +482,7 @@ Contoh ini menghubungkan server MCP GitHub dan mengizinkan alat-alatnya berjalan
 
   $agent = $client->beta->agents->create(
       name: 'Dev Assistant',
-      model: 'claude-opus-5-5',
+      model: 'claude-opus-5-6',
       mcpServers: [
           BetaManagedAgentsURLMCPServerParams::with(
               name: 'github',
@@ -502,7 +504,7 @@ Contoh ini menghubungkan server MCP GitHub dan mengizinkan alat-alatnya berjalan
   ```ruby Ruby
   agent = client.beta.agents.create(
     name: "Dev Assistant",
-    model: "claude-opus-5-5",
+    model: "claude-opus-5-6",
     mcp_servers: [
       {type: "url", name: "github", url: "https://mcp.example.com/github"}
     ],
@@ -543,7 +545,7 @@ Contoh ini menghubungkan server MCP GitHub dan mengizinkan alat-alatnya berjalan
 
       let params = AgentCreateParams::builder()
           .name("Dev Assistant")
-          .model(BetaManagedAgentsModel::ClaudeOpus5_5)
+          .model(BetaManagedAgentsModel::ClaudeOpus5_6)
           .add_mcp_server(server)
           .add_tool(BetaManagedAgentsAgentToolset20260401Params::new())
           .add_tool(BetaManagedAgentsMcpToolsetParams::new("github").default_config(defaults))
@@ -556,7 +558,7 @@ Contoh ini menghubungkan server MCP GitHub dan mengizinkan alat-alatnya berjalan
   ```hcl Terraform
   resource "anthropic_beta_agent" "dev_assistant" {
     name  = "Dev Assistant"
-    model = { id = "claude-opus-5-5" }
+    model = { id = "claude-opus-5-6" }
     mcp_servers = [
       { url = { name = "github", url = "https://mcp.example.com/github" } },
     ]
@@ -588,7 +590,7 @@ Gunakan array `configs` (csharp, go: `Configs`) untuk mengganti default untuk al
     -H "content-type: application/json" \
     -d '{
       "name": "Coding Assistant",
-      "model": "claude-opus-5-5",
+      "model": "claude-opus-5-6",
       "tools": [
         {
           "type": "agent_toolset_20260401",
@@ -615,7 +617,7 @@ Gunakan array `configs` (csharp, go: `Configs`) untuk mengganti default untuk al
       ```markdown
       ---
       name: Coding Assistant
-      model: claude-opus-5-5
+      model: claude-opus-5-6
       tools:
         - type: agent_toolset_20260401
           default_config:
@@ -788,7 +790,7 @@ Gunakan array `configs` (csharp, go: `Configs`) untuk mengganti default untuk al
   ```hcl Terraform
   resource "anthropic_beta_agent" "bash_review_assistant" {
     name  = "Coding Assistant"
-    model = { id = "claude-opus-5-5" }
+    model = { id = "claude-opus-5-6" }
     tools = [
       {
         agent_toolset_20260401 = {
@@ -828,7 +830,7 @@ Contoh berikut menetapkan `auto` sebagai default untuk toolset agen dan untuk to
     -H "content-type: application/json" \
     -d '{
       "name": "Ops Agent",
-      "model": "claude-opus-5-5",
+      "model": "claude-opus-5-6",
       "mcp_servers": [
         {"type": "url", "name": "github", "url": "https://mcp.example.com/github"}
       ],
@@ -862,7 +864,7 @@ Contoh berikut menetapkan `auto` sebagai default untuk toolset agen dan untuk to
       ```markdown
       ---
       name: Ops Agent
-      model: claude-opus-5-5
+      model: claude-opus-5-6
       mcp_servers:
         - type: url
           name: github
@@ -889,7 +891,7 @@ Contoh berikut menetapkan `auto` sebagai default untuk toolset agen dan untuk to
   ```python Python
   agent = client.beta.agents.create(
       name="Ops Agent",
-      model="claude-opus-5-5",
+      model="claude-opus-5-6",
       mcp_servers=[
           {"type": "url", "name": "github", "url": "https://mcp.example.com/github"},
       ],
@@ -917,7 +919,7 @@ Contoh berikut menetapkan `auto` sebagai default untuk toolset agen dan untuk to
   ```typescript TypeScript
   const agent = await client.beta.agents.create({
     name: "Ops Agent",
-    model: "claude-opus-5-5",
+    model: "claude-opus-5-6",
     mcp_servers: [{ type: "url", name: "github", url: "https://mcp.example.com/github" }],
     tools: [
       {
@@ -944,7 +946,7 @@ Contoh berikut menetapkan `auto` sebagai default untuk toolset agen dan untuk to
   var agent = await client.Beta.Agents.Create(new()
   {
       Name = "Ops Agent",
-      Model = BetaManagedAgentsModel.ClaudeOpus5_5,
+      Model = BetaManagedAgentsModel.ClaudeOpus5_6,
       McpServers =
       [
           new()
@@ -985,7 +987,7 @@ Contoh berikut menetapkan `auto` sebagai default untuk toolset agen dan untuk to
   agent, err := client.Beta.Agents.New(ctx, anthropic.BetaAgentNewParams{
   	Name: "Ops Agent",
   	Model: anthropic.BetaManagedAgentsModelConfigParams{
-  		ID: anthropic.BetaManagedAgentsModelClaudeOpus5_5,
+  		ID: anthropic.BetaManagedAgentsModelClaudeOpus5_6,
   	},
   	MCPServers: []anthropic.BetaManagedAgentsURLMCPServerParams{{
   		Name: "github",
@@ -1031,7 +1033,7 @@ Contoh berikut menetapkan `auto` sebagai default untuk toolset agen dan untuk to
   var agent = client.beta().agents().create(
       AgentCreateParams.builder()
           .name("Ops Agent")
-          .model(BetaManagedAgentsModel.CLAUDE_OPUS_5_5)
+          .model(BetaManagedAgentsModel.CLAUDE_OPUS_5_6)
           .addMcpServer(
               BetaManagedAgentsUrlMcpServerParams.builder()
                   .name("github")
@@ -1078,7 +1080,7 @@ Contoh berikut menetapkan `auto` sebagai default untuk toolset agen dan untuk to
 
   $agent = $client->beta->agents->create(
       name: 'Ops Agent',
-      model: 'claude-opus-5-5',
+      model: 'claude-opus-5-6',
       mcpServers: [
           BetaManagedAgentsURLMCPServerParams::with(
               name: 'github',
@@ -1109,7 +1111,7 @@ Contoh berikut menetapkan `auto` sebagai default untuk toolset agen dan untuk to
   ```ruby Ruby
   agent = client.beta.agents.create(
     name: "Ops Agent",
-    model: "claude-opus-5-5",
+    model: "claude-opus-5-6",
     mcp_servers: [
       {type: "url", name: "github", url: "https://mcp.example.com/github"}
     ],
@@ -1169,7 +1171,7 @@ Contoh berikut menetapkan `auto` sebagai default untuk toolset agen dan untuk to
 
       let params = AgentCreateParams::builder()
           .name("Ops Agent")
-          .model(BetaManagedAgentsModel::ClaudeOpus5_5)
+          .model(BetaManagedAgentsModel::ClaudeOpus5_6)
           .add_mcp_server(server)
           .add_tool(toolset)
           .add_tool(mcp_toolset)
@@ -1182,7 +1184,7 @@ Contoh berikut menetapkan `auto` sebagai default untuk toolset agen dan untuk to
   ```hcl Terraform
   resource "anthropic_beta_agent" "ops_agent" {
     name  = "Ops Agent"
-    model = { id = "claude-opus-5-5" }
+    model = { id = "claude-opus-5-6" }
     mcp_servers = [
       { url = { name = "github", url = "https://mcp.example.com/github" } },
     ]
@@ -1607,7 +1609,7 @@ Contoh berikut menetapkan `auto` pada alat yang menambahkan catatan ke tiket duk
     -H "content-type: application/json" \
     -d '{
       "name": "Support Agent",
-      "model": "claude-opus-5-5",
+      "model": "claude-opus-5-6",
       "tools": [
         {
           "type": "custom",
@@ -1636,7 +1638,7 @@ Contoh berikut menetapkan `auto` pada alat yang menambahkan catatan ke tiket duk
       ```markdown
       ---
       name: Support Agent
-      model: claude-opus-5-5
+      model: claude-opus-5-6
       tools:
         - type: custom
           name: add_ticket_note
@@ -1663,7 +1665,7 @@ Contoh berikut menetapkan `auto` pada alat yang menambahkan catatan ke tiket duk
   ```python Python
   agent = client.beta.agents.create(
       name="Support Agent",
-      model="claude-opus-5-5",
+      model="claude-opus-5-6",
       tools=[
           {
               "type": "custom",
@@ -1686,7 +1688,7 @@ Contoh berikut menetapkan `auto` pada alat yang menambahkan catatan ke tiket duk
   ```typescript TypeScript
   const agent = await client.beta.agents.create({
     name: "Support Agent",
-    model: "claude-opus-5-5",
+    model: "claude-opus-5-6",
     tools: [
       {
         type: "custom",
@@ -1714,7 +1716,7 @@ Contoh berikut menetapkan `auto` pada alat yang menambahkan catatan ke tiket duk
   var agent = await client.Beta.Agents.Create(new()
   {
       Name = "Support Agent",
-      Model = BetaManagedAgentsModel.ClaudeOpus5_5,
+      Model = BetaManagedAgentsModel.ClaudeOpus5_6,
       Tools =
       [
           new BetaManagedAgentsCustomToolParams
@@ -1744,7 +1746,7 @@ Contoh berikut menetapkan `auto` pada alat yang menambahkan catatan ke tiket duk
   agent, err := client.Beta.Agents.New(ctx, anthropic.BetaAgentNewParams{
   	Name: "Support Agent",
   	Model: anthropic.BetaManagedAgentsModelConfigParams{
-  		ID: anthropic.BetaManagedAgentsModelClaudeOpus5_5,
+  		ID: anthropic.BetaManagedAgentsModelClaudeOpus5_6,
   	},
   	Tools: []anthropic.BetaAgentNewParamsToolUnion{{
   		OfCustom: &anthropic.BetaManagedAgentsCustomToolParams{
@@ -1784,7 +1786,7 @@ Contoh berikut menetapkan `auto` pada alat yang menambahkan catatan ke tiket duk
       var agent = client.beta().agents().create(
           AgentCreateParams.builder()
               .name("Support Agent")
-              .model(BetaManagedAgentsModel.CLAUDE_OPUS_5_5)
+              .model(BetaManagedAgentsModel.CLAUDE_OPUS_5_6)
               .addTool(
                   BetaManagedAgentsCustomToolParams.builder()
                       .name("add_ticket_note")
@@ -1823,7 +1825,7 @@ Contoh berikut menetapkan `auto` pada alat yang menambahkan catatan ke tiket duk
 
   $agent = $client->beta->agents->create(
       name: 'Support Agent',
-      model: BetaManagedAgentsModel::CLAUDE_OPUS_5_5,
+      model: BetaManagedAgentsModel::CLAUDE_OPUS_5_6,
       tools: [
           BetaManagedAgentsCustomToolParams::with(
               name: 'add_ticket_note',
@@ -1844,7 +1846,7 @@ Contoh berikut menetapkan `auto` pada alat yang menambahkan catatan ke tiket duk
   ```ruby Ruby
   agent = client.beta.agents.create(
     name: "Support Agent",
-    model: Anthropic::Beta::BetaManagedAgentsModel::CLAUDE_OPUS_5_5,
+    model: Anthropic::Beta::BetaManagedAgentsModel::CLAUDE_OPUS_5_6,
     tools: [
       {
         type: "custom",
@@ -1896,7 +1898,7 @@ Contoh berikut menetapkan `auto` pada alat yang menambahkan catatan ke tiket duk
 
       let params = AgentCreateParams::builder()
           .name("Support Agent")
-          .model(BetaManagedAgentsModel::ClaudeOpus5_5)
+          .model(BetaManagedAgentsModel::ClaudeOpus5_6)
           .add_tool(tool)
           .build();
       let agent = client.beta().agents().create(params).await?;

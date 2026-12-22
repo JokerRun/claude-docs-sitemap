@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/claude_tag/slack_workspaces/list
-fetched_at: 2026-12-19T02:10:55.234426Z
-sha256: e0da4cb8f276a85bfba74242131a3efb76b995e2335e4815a0a956f5e4ba5a5b
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: cd00568229ec5be9be5874deddf760b6bddb26b9c3f3eed183d1305919b8a338
 ---
 
 ---
@@ -157,6 +157,8 @@ List the set-up Slack workspaces the organization owns, newest first by `created
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 

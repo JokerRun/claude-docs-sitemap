@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/manage-claude/user-profiles-verification-portal
-fetched_at: 2026-12-19T02:10:55.234426Z
-sha256: b587cb1ea0405a1f064e4de5b943d62374aa9639f0c98fc7e9d3dabb5eace5de
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: a0597eb6ad5e987577779351ff2b4fa8f210f1d7b7e6916162952037c76ff587
 ---
 
 ---
@@ -229,7 +229,10 @@ If you send user profile IDs to Claude Models on Google Cloud (Google managed) o
 Link each account or project that sends requests with user profile IDs. Keep your own usage in a separate account or project, which you don’t need to link.
 
 <Warning>
-  You can’t unlink an account or project yourself. Linking can also end access that Anthropic already gave it, such as a data retention exemption.
+  You can’t unlink an account or project yourself, and linking can change its access:
+
+  * It can end access that Anthropic already gave it, such as a data retention exemption.
+  * On Claude Models on Google Cloud (Google managed), it can give every end customer in the project ZDR once your company accepts ZDR terms: see [Keep ZDR off a Google Cloud project](https://platform.claude.com/docs/en/manage-claude/user-profiles/check-eligibility#keep-zdr-off-a-google-cloud-project).
 </Warning>
 
 Link only to the organization that creates your user profiles. If the account or project already has access of its own, ask your Anthropic account team before you link it. If you want [Enterprise Frontier Safeguards](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/overview) or ZDR for an AWS account, always start its link from AWS instead, and ask your account team how.
@@ -238,7 +241,9 @@ Linking an account or project has these steps:
 
 <Steps>
   <Step title="Start the link">
-    Have an admin or owner of the organization that creates your user profiles go to **Linked accounts** in Anthropic’s Verification Portal at `portal.anthropic.com`. If that organization is on Claude Platform on AWS, they open the portal from the [Programs](https://platform.claude.com/settings/programs) page in the Claude Console. Then, they start linking the account or project.
+    Have an admin or owner of the organization that creates your user profiles go to **Linked accounts** in Anthropic’s Verification Portal at `portal.anthropic.com`. Then, they start linking the account or project.
+
+    If that organization is on Claude Platform on AWS, they open the portal from the Claude Console instead. They [sign in from AWS](https://platform.claude.com/docs/en/build-with-claude/claude-platform-on-aws#signing-in) with the **Admin** role and click **Open Verification Portal** on the [Grants or Programs](https://platform.claude.com/settings/grants) page.
   </Step>
 
   <Step title="Follow the portal’s instructions">

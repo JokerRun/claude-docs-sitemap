@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/managed-agents/budgets
-fetched_at: 2026-12-20T02:11:22.297106Z
-sha256: df558bacf3d18f596ccd786209b707633895efd45dfbaee5e9c01f7122dbe2d4
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: 2625a103d17606c207342a137770e88c88fe9a0f3e32badf0683fc851b9581d3
 ---
 
 ---
@@ -26,8 +26,10 @@ featureMetadata:
     - claude-fable-5
     - claude-mythos-5
     - claude-mythos-preview
+    - claude-opus-5-6
     - claude-opus-5-5
     - claude-opus-5
+    - claude-sonnet-5-6
     - claude-sonnet-5-5
     - claude-sonnet-5
     - claude-haiku-5-5

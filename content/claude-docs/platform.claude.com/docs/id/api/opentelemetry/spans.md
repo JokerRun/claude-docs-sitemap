@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/api/opentelemetry/spans
-fetched_at: 2026-12-17T02:12:45.298633Z
-sha256: 4beb3fc1a4cf5dd51ce6646229fea6a68393a54922cf6bfa371ea516ec392f16
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: a8fb67e5b839d8a7e148a3f664e12cd5a0ef00a4e507f6852698b87294ad1f10
 ---
 
 ---
@@ -22,8 +22,10 @@ featureMetadata:
     - claude-fable-5
     - claude-mythos-5
     - claude-mythos-preview
+    - claude-opus-5-6
     - claude-opus-5-5
     - claude-opus-5
+    - claude-sonnet-5-6
     - claude-sonnet-5-5
     - claude-sonnet-5
     - claude-haiku-5-5

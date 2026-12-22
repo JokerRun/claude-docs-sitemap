@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/ultrareview
-fetched_at: 2026-12-17T02:12:45.298633Z
-sha256: 21eab5c6445e310673d2bdc685a5f90de6d4258c3cd66b313281c91212c0c250
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: 9ac52005394ce1e46c1dcfcc04f0063faeb83c3e98b895385d8575bb56cabb52
 ---
 
 ---
@@ -42,6 +42,9 @@ Your plan, provider, and organization also affect whether you can run ultrarevie
 * **Team and Enterprise plans**: you need Claude Code v2.1.321 or later, access to [cloud sessions](https://code.claude.com/docs/en/claude-code-on-the-web.md), and [usage credits turned on](#pricing-and-free-runs) for your organization. On an earlier version, `/code-review ultra` runs a local review in your session instead.
 * **Amazon Bedrock, Google Cloud's Agent Platform, and Microsoft Foundry**: ultrareview isn't available, and `/code-review ultra` runs a local review in your session instead
 * **Compliance settings**: you can't run ultrareview if your organization has enabled Zero Data Retention, has the [HIPAA configuration](https://code.claude.com/docs/en/hipaa-setup.md) applied to Claude Code and Cowork, or uses [customer-managed encryption keys](https://platform.claude.com/docs/en/manage-claude/cmek) (CMEK)
+* **Self-hosted environments**: Claude Code refuses to start ultrareview while your organization has the [**Allow self-hosted environments** setting](https://code.claude.com/docs/en/self-hosted-environments#availability-and-limitations) turned on
+
+You also need [feature-flag fetching](https://code.claude.com/docs/en/env-vars.md#features-that-need-feature-flag-fetching). Claude Code skips that fetch when you set an environment variable such as `CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC`.
 
 If you can't run ultrareview, run `/code-review` to review your changes locally.
 

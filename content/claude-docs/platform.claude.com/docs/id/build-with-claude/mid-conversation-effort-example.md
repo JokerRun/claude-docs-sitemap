@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/mid-conversation-effort-example
-fetched_at: 2026-12-18T02:11:50.851957Z
-sha256: 00e3bfa07e58598204df9064c212fe09befb0e7ecff992f33cbaa3423a9197e0
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: 735551ce72e2da9072d105d607f8cc40b333dfbfcfee6b9d33d9466a988d00cb
 ---
 
 ---
@@ -52,7 +52,7 @@ Contoh ini berupa satu file. Konstanta-konstanta mengontrol tingkat effort, bent
 
   client = anthropic.Anthropic()
 
-  MODEL = "claude-opus-5-5"
+  MODEL = "claude-opus-5-6"
   EFFORT = "xhigh"
 
   SYSTEM_PROMPT = (
@@ -82,7 +82,7 @@ Contoh ini berupa satu file. Konstanta-konstanta mengontrol tingkat effort, bent
 
   const client = new Anthropic();
 
-  const MODEL = "claude-opus-5-5";
+  const MODEL = "claude-opus-5-6";
   const EFFORT = "xhigh";
 
   const SYSTEM_PROMPT =
@@ -110,7 +110,7 @@ Contoh ini berupa satu file. Konstanta-konstanta mengontrol tingkat effort, bent
 
   AnthropicClient client = new();
 
-  const Model model = Model.ClaudeOpus5_5;
+  const Model model = Model.ClaudeOpus5_6;
   var effort = Effort.Xhigh;
 
   const string systemPrompt = "You are a helpful general-purpose agent. Answer the user's request directly.";
@@ -153,7 +153,7 @@ Contoh ini berupa satu file. Konstanta-konstanta mengontrol tingkat effort, bent
   var client = anthropic.NewClient()
 
   const (
-  	modelID = anthropic.ModelClaudeOpus5_5
+  	modelID = anthropic.ModelClaudeOpus5_6
   	effort  = anthropic.OutputConfigEffortXhigh
 
   	systemPrompt = "You are a helpful general-purpose agent. Answer the user's request directly."
@@ -212,7 +212,7 @@ Contoh ini berupa satu file. Konstanta-konstanta mengontrol tingkat effort, bent
 
   AnthropicClient client = AnthropicOkHttpClient.fromEnv();
 
-  static final Model MODEL = Model.CLAUDE_OPUS_5_5;
+  static final Model MODEL = Model.CLAUDE_OPUS_5_6;
   static final boolean DOC_TEST_MODE =
       !Objects.requireNonNullElse(System.getenv("DOC_TEST_MODE"), "").isEmpty();
   static final OutputConfig.Effort EFFORT = OutputConfig.Effort.XHIGH;
@@ -243,7 +243,7 @@ Contoh ini berupa satu file. Konstanta-konstanta mengontrol tingkat effort, bent
 
   $client = new Client();
 
-  const MODEL = 'claude-opus-5-5';
+  const MODEL = 'claude-opus-5-6';
   define('DOC_TEST_MODE', (string) getenv('DOC_TEST_MODE') !== '');
   const EFFORT = 'xhigh';
 
@@ -270,7 +270,7 @@ Contoh ini berupa satu file. Konstanta-konstanta mengontrol tingkat effort, bent
 
   CLIENT = Anthropic::Client.new
 
-  MODEL = "claude-opus-5-5"
+  MODEL = "claude-opus-5-6"
   EFFORT = :xhigh
 
   SYSTEM_PROMPT = "You are a helpful general-purpose agent. Answer the user's request directly."
@@ -307,7 +307,7 @@ Contoh ini berupa satu file. Konstanta-konstanta mengontrol tingkat effort, bent
   use tempfile::TempDir;
   use tokio::{process::Command, time::timeout};
 
-  const MODEL: Model = Model::ClaudeOpus5_5;
+  const MODEL: Model = Model::ClaudeOpus5_6;
   const EFFORT: EffortLevel = EffortLevel::XHigh;
 
   const SYSTEM_PROMPT: &str =
@@ -3323,7 +3323,7 @@ Agen menambahkan pesan pengguna terlebih dahulu, lalu pesan sistem apa pun yang 
     -H "anthropic-version: 2026-10-21" \
     -H "content-type: application/json" \
     -d '{
-      "model": "claude-opus-5-5",
+      "model": "claude-opus-5-6",
       "max_tokens": 64000,
       "system": "You are a helpful general-purpose agent. Answer the request from the user directly.",
       "output_config": {"effort": "xhigh"},
@@ -3363,7 +3363,7 @@ Agen menambahkan pesan pengguna terlebih dahulu, lalu pesan sistem apa pun yang 
   # mempersingkat deskripsi Workflow dan tidak menyertakan loop agen yang menjalankan panggilan alat
   # dan menyebarkan subagen. Untuk menjalankan contoh lengkap, gunakan Anthropic SDK.
   ant messages create <<'YAML'
-  model: claude-opus-5-5
+  model: claude-opus-5-6
   max_tokens: 64000
   system: You are a helpful general-purpose agent. Answer the user's request directly.
   output_config: {effort: xhigh}

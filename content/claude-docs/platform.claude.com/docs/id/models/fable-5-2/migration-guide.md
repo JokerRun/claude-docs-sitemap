@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/models/fable-5-2/migration-guide
-fetched_at: 2026-12-19T02:10:55.234426Z
-sha256: c3a37ad821c41fea37c38a0d1755e70f71f7e689bac1c3fdfaa1cac95b0b6fe6
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: d7c4341f1933b3b9e74cba6354e7020f9850040d2d46b21c3af9d5ff061ec318
 ---
 
 ---
@@ -41,7 +41,7 @@ Tinjau [pengaturan dasar](https://platform.claude.com/docs/id/models/fable-5-2/m
 
 * **Fable:** Migrasi [dari Claude Fable 5.1](https://platform.claude.com/docs/id/models/fable-5-2/migration-guide#migrating-from-claude-fable-5-1-to-claude-fable-5-2) atau [dari Claude Fable 5](https://platform.claude.com/docs/id/models/fable-5-2/migration-guide#migrating-from-claude-fable-5-to-claude-fable-5-2).
 * **Mythos:** Migrasi [dari Claude Mythos 5.1](https://platform.claude.com/docs/id/models/fable-5-2/migration-guide#migrating-from-claude-mythos-5-1-to-claude-mythos-5-2) atau [dari Claude Mythos 5](https://platform.claude.com/docs/id/models/fable-5-2/migration-guide#migrating-from-claude-mythos-5-to-claude-mythos-5-2).
-* **Opus:** Migrasi [dari Claude Opus 5.5](https://platform.claude.com/docs/id/models/fable-5-2/migration-guide#migrating-from-claude-opus-5-5-to-claude-fable-5-2), [dari Claude Opus 5](https://platform.claude.com/docs/id/models/fable-5-2/migration-guide#migrating-from-claude-opus-5-to-claude-fable-5-2), atau [dari Claude Opus 4.8 atau sebelumnya](https://platform.claude.com/docs/id/models/fable-5-2/migration-guide#migrating-from-claude-opus-4-8-to-claude-fable-5-2).
+* **Opus:** Migrasi [dari Claude Opus 5.6](https://platform.claude.com/docs/id/models/fable-5-2/migration-guide#migrating-from-claude-opus-5-6-to-claude-fable-5-2), [dari Claude Opus 5.5](https://platform.claude.com/docs/id/models/fable-5-2/migration-guide#migrating-from-claude-opus-5-5-to-claude-fable-5-2), [dari Claude Opus 5](https://platform.claude.com/docs/id/models/fable-5-2/migration-guide#migrating-from-claude-opus-5-to-claude-fable-5-2), atau [dari Claude Opus 4.8 atau sebelumnya](https://platform.claude.com/docs/id/models/fable-5-2/migration-guide#migrating-from-claude-opus-4-8-to-claude-fable-5-2).
 
 Untuk ikhtisar rilis ini, lihat [Yang baru di Claude Fable 5.2](https://platform.claude.com/docs/id/models/fable-5-2/whats-new-fable-5-2). Untuk perbedaan perilaku dan pola prompting khusus model, lihat [Prompting Claude Fable 5.2](https://platform.claude.com/docs/id/build-with-claude/prompt-engineering/prompting-claude-fable-5-2).
 
@@ -176,6 +176,17 @@ model = "claude-mythos-5-2"  # After
 * Tangani `stop_reason: "refusal"` dan baca `stop_details.category` sebelum konten respons. Lihat [Penolakan dan fallback](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback).
 * Jalankan ulang sweep effort Anda, dan tetapkan ulang baseline biaya dan latensi.
 * Periksa prompt sistem, skill, dan instruksi lain yang Anda bawa terhadap [Tinjau prompt dan harness yang dirancang untuk model sebelumnya](https://platform.claude.com/docs/id/build-with-claude/prompt-engineering/prompting-claude-fable-5-2#review-instructions-written-for-earlier-models).
+
+## Migrasi ke Claude Fable 5.2 dari Claude Opus 5.6
+
+Sebagian besar langkah untuk Claude Opus 5.5 berlaku untuk Claude Opus 5.6, yang memiliki harga, batas laju, dan effort default yang sama. Pertama, rencanakan langkah-langkah yang berbeda:
+
+* **Peralihan model:** Claude Fable 5.2 tidak dapat membaca blok thinking Claude Opus 5.6, sehingga API tidak menyertakannya, tanpa memunculkan error. Jika sebuah percakapan memerlukan penalaran sebelumnya, selesaikan percakapan tersebut di Claude Opus 5.6. Peralihan dari Claude Fable 5.2 ke Claude Opus 5.6 mempertahankan penalaran.
+* **Model fallback:** Jika Anda menyebutkan `claude-opus-5-5` sebagai model fallback, ganti dengan salah satu [target fallback yang diizinkan](https://platform.claude.com/docs/id/build-with-claude/fallback-credit#permitted-fallback-targets) untuk Claude Fable 5.2.
+* **Output terstruktur:** Periksa permintaan Anda terhadap [batas kompleksitas skema](https://platform.claude.com/docs/id/build-with-claude/structured-outputs/schema-rules#schema-complexity-limits) Claude Fable 5.2 yang lebih rendah, seperti 20 alat ketat alih-alih 256. Permintaan yang melebihi batas mengembalikan error 400.
+* **Pemeriksaan prefiks:** Jika kode Anda lolos [pemeriksaan prefiks](https://platform.claude.com/docs/id/build-with-claude/preserved-thinking/prefix-checks#prefix-check) di Claude Opus 5.6, Anda tidak perlu mengujinya lagi. Claude Fable 5.2 memeriksa pengeditan yang sama pada giliran sebelumnya.
+
+Kemudian, kerjakan [Migrasi ke Claude Fable 5.2 dari Claude Opus 5.5](https://platform.claude.com/docs/id/models/fable-5-2/migration-guide#migrating-from-claude-opus-5-5-to-claude-fable-5-2) dengan `claude-opus-5-6` sebagai ID model yang Anda ganti. Jika Anda menggunakan mode cepat, periksa [Ketersediaan mode cepat](https://platform.claude.com/docs/id/build-with-claude/fast-mode#feature-availability) untuk platform setiap model.
 
 ## Migrasi ke Claude Fable 5.2 dari Claude Opus 5.5
 
@@ -424,7 +435,37 @@ Sisa bagian ini membahas apa lagi yang berubah saat Anda berpindah dari Claude O
 
    Jangan sertakan `speed` dalam permintaan apa pun yang masih Anda kirim ke Claude Opus 4.8, seperti percobaan ulang.
 
-Jika kode Anda menggunakan Claude Opus 4.7 atau sebelumnya, terapkan juga sebagian dari daftar periksa migrasi panduan Claude Opus 5.5. Mulailah dari kelompok [Claude Opus 4.7 atau sebelumnya](https://platform.claude.com/docs/id/models/opus-5-5/migration-guide#migration-checklist-from-claude-opus-47) dan terapkan setiap kelompok setelahnya secara berurutan, hingga dan termasuk kelompok yang menyebutkan model Anda. Kelompok-kelompok ini mencakup perubahan permintaan yang dibuat sebelum Claude Opus 4.8, seperti parameter sampling dan beta header yang dihapus. Terapkan item mode cepat dari daftar periksa tersebut hanya jika [Ketersediaan mode cepat](https://platform.claude.com/docs/id/build-with-claude/fast-mode#feature-availability) mencantumkan model yang Anda tuju. Dalam organisasi dengan [kunci enkripsi yang dikelola pelanggan](https://platform.claude.com/docs/id/manage-claude/cmek), output terstruktur tidak tersedia untuk Claude Fable 5.2, jadi jangan terapkan item `output_config.format` di sana. Hapus `output_format` dari permintaan Anda sebagai gantinya, dan validasi JSON di kode Anda.
+### Langkah tambahan untuk Claude Opus 4.7 atau sebelumnya
+
+Untuk menyiapkan kode Anda bagi Claude Fable 5.2, terapkan setiap kelompok yang mencakup model Anda saat ini:
+
+* **Claude Opus 4.7 atau sebelumnya:**
+
+  * Hapus beta header jendela konteks apa pun.
+  * Jika kode Anda membangun ulang riwayat untuk memperbarui instruksi, kirim [pesan sistem di tengah percakapan](https://platform.claude.com/docs/id/build-with-claude/mid-conversation-system-messages) sebagai gantinya.
+
+* **Claude Opus 4.6 atau sebelumnya:**
+
+  * Hapus `temperature`, `top_p`, dan `top_k`.
+  * Hapus `thinking: {type: "enabled", budget_tokens: N}`, dan [pilih level effort](https://platform.claude.com/docs/id/build-with-claude/effort#recommended-effort-levels-for-claude-fable-5-2) sebagai gantinya.
+  * [Hitung ulang token prompt Anda](https://platform.claude.com/docs/id/build-with-claude/token-counting), karena teks yang sama dapat memakan lebih banyak token. Kemudian, tinjau kembali `max_tokens` (java, php: `maxTokens`; csharp, go: `MaxTokens`) dan pemicu compaction apa pun.
+  * Jika Anda mengirim gambar, anggarkan untuk [resolusi dan biaya token yang lebih tinggi](https://platform.claude.com/docs/id/build-with-claude/vision#evaluate-image-size). Perbarui kode apa pun yang [menskalakan ulang koordinat](https://platform.claude.com/docs/id/build-with-claude/vision-coordinates#rescale-coordinates-when-you-cannot-pre-resize).
+
+* **Claude Opus 4.5 atau sebelumnya:**
+
+  * Ganti prefill asisten dengan instruksi prompt sistem.
+  * Urai input alat dengan parser JSON standar.
+  * Ganti `output_format` dengan `output_config.format` (ruby: `output_config.format_`; java, php: `outputConfig.format`; csharp, go: `OutputConfig.Format`). Jika organisasi Anda menggunakan [kunci enkripsi yang dikelola pelanggan](https://platform.claude.com/docs/id/manage-claude/cmek), jangan kirim satu pun dari keduanya, dan validasi JSON di kode Anda.
+  * Hapus beta header `effort-2025-11-24` dan `interleaved-thinking-2025-05-14`.
+  * Hapus beta header `fine-grained-tool-streaming-2025-05-14`, dan [aktifkan fine-grained streaming](https://platform.claude.com/docs/id/agents-and-tools/tool-use/fine-grained-tool-streaming#how-to-use-fine-grained-tool-streaming) untuk setiap alat yang ditentukan pengguna yang memerlukannya.
+
+* **Claude Opus 4.1 atau sebelumnya:**
+
+  * Beralih ke versi terbaru alat [text editor](https://platform.claude.com/docs/id/agents-and-tools/tool-use/text-editor-tool), [code execution](https://platform.claude.com/docs/id/agents-and-tools/tool-use/code-execution-tool#upgrade-to-latest-tool-version), dan [computer use](https://platform.claude.com/docs/id/agents-and-tools/tool-use/computer-use-tool). Beri nama text editor `str_replace_based_edit_tool`, dan hapus kode apa pun yang menggunakan perintah `undo_edit`-nya.
+  * Tangani [alasan berhenti](https://platform.claude.com/docs/id/build-with-claude/handling-stop-reasons) `refusal` dan `model_context_window_exceeded`.
+  * Jika kode Anda mencocokkan parameter string pemanggilan alat secara persis, perhitungkan kemungkinan adanya baris baru di akhir.
+  * Hapus beta header `token-efficient-tools-2025-02-19` dan `output-128k-2025-02-19`.
+  * Tinjau prompt Anda terhadap [Praktik terbaik prompting](https://platform.claude.com/docs/id/build-with-claude/prompt-engineering/claude-prompting-best-practices).
 
 ### Daftar periksa migrasi
 
@@ -436,4 +477,4 @@ Jika kode Anda menggunakan Claude Opus 4.7 atau sebelumnya, terapkan juga sebagi
 * Jika Anda menggunakan alat advisor dan kode Anda membaca teks saran, hapus ketergantungan tersebut: saran tiba sebagai blok `advisor_redacted_result` yang terenkripsi.
 * Jika permintaan Anda mengatur `speed: "fast"`, hapus `speed`. Untuk menggunakan mode cepat di Claude Fable 5.2 sebagai gantinya, ikuti item mode cepat dalam [Apa yang berubah dari Claude Opus 5](https://platform.claude.com/docs/id/models/fable-5-2/migration-guide#what-changes-from-claude-opus-5).
 * Jalankan sweep effort baru pada eval Anda sendiri alih-alih membawa pengaturan yang disetel untuk Claude Opus 4.8.
-* Pada Claude Opus 4.7 atau sebelumnya, terapkan juga kelompok daftar periksa panduan Claude Opus 5.5 untuk model Anda. Lewati item mode cepat kecuali [Ketersediaan mode cepat](https://platform.claude.com/docs/id/build-with-claude/fast-mode#feature-availability) mencantumkan model yang Anda tuju. Dalam organisasi dengan [kunci enkripsi yang dikelola pelanggan](https://platform.claude.com/docs/id/manage-claude/cmek), lewati juga item `output_config.format` dan hapus `output_format` dari permintaan Anda.
+* Pada Claude Opus 4.7 atau sebelumnya, ikuti juga [langkah tambahan untuk model-model tersebut](https://platform.claude.com/docs/id/models/fable-5-2/migration-guide#extra-steps-from-claude-opus-4-7).

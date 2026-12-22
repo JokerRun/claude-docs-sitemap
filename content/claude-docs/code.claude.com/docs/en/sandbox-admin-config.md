@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/sandbox-admin-config
-fetched_at: 2026-12-18T02:11:50.851957Z
-sha256: 6bd3dfbf068c0c22a12bd892691b362d1ffbc2da2ebeadbf79dc6656a687b564
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: 1b7bc98ea7da2c1a0347ac56efd9fd56e59aa471bf6b531f5f08ca6ee46b596a
 ---
 
 ---
@@ -146,6 +146,7 @@ Developers can add entries to the following keys, on top of your managed entries
 
 * `excludedCommands`
 * [`filesystem.allowWrite`](https://code.claude.com/docs/en/settings-reference#sandbox-filesystem-allowwrite)
+* [`filesystem.ask`](https://code.claude.com/docs/en/settings-reference#sandbox-filesystem-ask)
 * [`network.allowUnixSockets`](https://code.claude.com/docs/en/settings-reference#sandbox-network-allowunixsockets)
 * [`network.allowMachLookup`](https://code.claude.com/docs/en/settings-reference#sandbox-network-allowmachlookup)
 * [`ignoreViolations`](https://code.claude.com/docs/en/settings-reference#sandbox-ignoreviolations)

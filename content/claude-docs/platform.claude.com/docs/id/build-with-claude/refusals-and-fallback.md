@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback
-fetched_at: 2026-12-20T02:11:22.297106Z
-sha256: 7578cff50237f035f74a76fea9d708dcd249987ed88b784321dc6bdc5bcaa405
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: 350050274a489d71a15c43204666cab575c42b826095b1e9e3ac2b9edb66f684
 ---
 
 ---
@@ -17,8 +17,10 @@ featureMetadata:
     - claude-mythos-5-1
     - claude-fable-5
     - claude-mythos-5
+    - claude-opus-5-6
     - claude-opus-5-5
     - claude-opus-5
+    - claude-sonnet-5-6
     - claude-sonnet-5-5
     - claude-haiku-5-5
   supportedPlatforms:
@@ -222,11 +224,21 @@ Tabel berikut mencantumkan kategori-kategori bernama. Ketika penolakan tidak ter
 | `category` | Artinya | Ditagih sebelum ada output |
 | ----- | ----- | ----- |
 | `"cyber"` | Permintaan dapat memungkinkan bahaya siber, seperti pengembangan malware atau exploit. Pekerjaan keamanan siber yang tidak berbahaya juga dapat memicu kategori ini. | Tidak |
-| `"cryptanalysis"` | Permintaan dapat membantu riset yang bertujuan membobol kriptografi yang digunakan secara luas dan diterapkan dalam sistem dunia nyata, termasuk skema lama atau yang tidak lagi direkomendasikan. Kategori ini juga mencakup riset yang bertujuan memecahkan masalah matematika yang menjadi dasar kriptografi tersebut. Pekerjaan matematika dan keamanan siber yang tidak berbahaya juga dapat memicu kategori ini. [Cyber Verification Program](https://support.claude.com/en/articles/14604842) tidak mencabut penolakan ini.<br /><br />Kategori ini berlaku untuk Claude Fable 5.2, Claude Mythos 5.2, dan Claude Opus 5.5. | Tidak |
+| `"cryptanalysis"` | Permintaan dapat membantu riset yang bertujuan membobol kriptografi yang digunakan secara luas dan diterapkan dalam sistem dunia nyata, termasuk skema lama atau yang tidak lagi direkomendasikan. Kategori ini juga mencakup riset yang bertujuan memecahkan masalah matematika yang menjadi dasar kriptografi tersebut. Pekerjaan matematika dan keamanan siber yang tidak berbahaya juga dapat memicu kategori ini. [Cyber Verification Program](https://support.claude.com/en/articles/14604842) tidak mencabut penolakan ini.<br /><br />Kategori ini berlaku untuk Claude Fable 5.2, Claude Mythos 5.2, Claude Opus 5.6, Claude Opus 5.5, dan Claude Sonnet 5.6. | Tidak |
 | `"bio"` | Permintaan dapat memungkinkan bahaya biologis, seperti metode laboratorium yang berbahaya. Pekerjaan ilmu hayati yang bermanfaat juga dapat memicu kategori ini. | Ya |
 | `"frontier_llm"` | Permintaan mungkin melibatkan pekerjaan yang dapat mempercepat pengembangan AI frontier. Pekerjaan riset AI yang berdekatan juga dapat memicu kategori ini. | Ya |
 | `"reasoning_extraction"` | Permintaan meminta model untuk mereproduksi penalaran internalnya dalam teks respons. Untuk mendapatkan penalaran dalam bentuk terstruktur, gunakan [pemikiran adaptif](https://platform.claude.com/docs/id/build-with-claude/thinking). Lihat [Simpan penalaran di blok thinking](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback#keep-reasoning-in-thinking-blocks). | Ya |
 | `"general_harms"` | Permintaan termasuk dalam area kebijakan penggunaan di luar kategori bernama lainnya. Pekerjaan yang tidak berbahaya juga dapat memicu kategori ini. | Tidak |
+
+### Penolakan riset matematika
+
+Claude Opus 5.6 dan Claude Sonnet 5.6 dapat menolak riset dalam kriptografi, matematika, dan ilmu komputer teoretis yang mungkin secara tidak langsung membantu membobol kriptografi yang sedang digunakan. Ini mencakup sebagian riset tidak berbahaya yang tampak tidak berkaitan dengan kriptografi. Apa yang dapat Anda harapkan bergantung pada bidangnya:
+
+* **Sering ditolak:** Riset dalam kriptografi, teori bilangan, teori kompleksitas, dan algoritma kuantum
+* **Terkadang ditolak:** Riset dalam bidang seperti geometri aljabar dan kombinatorika, serta mungkin bidang lain yang menjadi landasan kriptografi modern
+* **Seharusnya berfungsi seperti biasa:** Tugas kuliah matematika, matematika terapan, dan rekayasa kriptografi rutin
+
+Penolakan riset matematika memiliki kategori `"cryptanalysis"`. Anda dapat [mencobanya kembali pada model lain](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback#picking-a-fallback-approach). Claude Opus 5.5 dan Claude Sonnet 5.5 lebih jarang menolak riset semacam ini. Dengan [`fallbacks: "default"`](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback/server-side-fallback/requests#default-routing), kategori ini dirutekan dari Claude Opus 5.6 ke Claude Opus 5.5 dan dari Claude Sonnet 5.6 ke Claude Sonnet 5.5.
 
 ### Simpan penalaran di blok thinking
 
@@ -549,6 +561,7 @@ Perhatikan batasan-batasan berikut:
 
 * **Error:** Hanya penolakan pengklasifikasi keamanan yang memicu fallback. API mengembalikan error batas laju, error kelebihan beban, atau error server pada model yang diminta apa adanya.
 * **Gambar berukuran berlebih:** Perutean default melewati model fallback yang akan mengubah ukuran gambar bertanda `"oversized_image": "error"`. Anda tidak mendapatkan [penolakan gambar berukuran berlebih](https://platform.claude.com/docs/id/build-with-claude/vision-coordinates#oversized-image-error) di awal untuk model yang tidak Anda pilih.
+* **Thread pesan:** Pada sebuah thread, API [mungkin melewati model fallback](https://platform.claude.com/docs/id/build-with-claude/message-threads#fallbacks). Tool runner beta SDK [menggunakan thread secara default](https://platform.claude.com/docs/id/build-with-claude/message-threads#sdk-helper-handles).
 
 <Note>
   Header beta harus membawa tepat tanggal `2026-07-01`, yang mendukung baik `"default"` maupun bentuk daftar eksplisit, atau `2026-06-01`, yang hanya menerima bentuk daftar eksplisit. Dengan nilai `server-side-fallback-*` lainnya, parameter `fallbacks` ditolak dengan error 400. Jika Anda membangun berdasarkan pratinjau fitur ini yang lebih awal, perbarui header beta serta bentuk permintaan dan respons secara bersamaan ke yang ada di halaman ini.
@@ -556,7 +569,7 @@ Perhatikan batasan-batasan berikut:
 
 ### Menyebutkan model fallback Anda sendiri
 
-Alih-alih perutean default, Anda dapat mengatur `fallbacks` (csharp, go: `Fallbacks`) ke daftar hingga tiga model. Ketika model yang diminta menolak, API menjalankan model berikutnya dalam rantai pada permintaan yang sama. Gunakan bentuk ini ketika Anda ingin mengontrol dengan tepat model mana yang melayani permintaan yang ditolak, seperti mengunci model yang telah dikualifikasi oleh aplikasi Anda.
+Alih-alih perutean default, Anda dapat mengatur `fallbacks` (csharp, go: `Fallbacks`) ke daftar hingga tiga model. Ketika model yang diminta menolak, API menjalankan model berikutnya dalam rantai pada permintaan yang sama. Gunakan bentuk ini ketika Anda ingin mengontrol dengan tepat model mana yang melayani permintaan yang ditolak, seperti mengunci model yang telah dikualifikasi oleh aplikasi Anda. Penolakan `general_harms` atau `reasoning_extraction` dapat tetap berlaku bahkan ketika Anda menyebutkan model fallback. Untuk `reasoning_extraction`, [ubah prompt](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback#keep-reasoning-in-thinking-blocks) sebagai gantinya.
 
 Model fallback yang disebutkan dihitung dalam [pemeriksaan gambar berukuran terlalu besar](https://platform.claude.com/docs/id/build-with-claude/vision-coordinates#oversized-image-error). Permintaan yang blok gambarnya mengatur `"oversized_image": "error"` diperiksa di awal terhadap model yang diminta dan setiap fallback yang disebutkan. Permintaan ditolak jika salah satu dari mereka akan mengubah ukuran gambar tersebut, dan target penskalaan ulang yang dilaporkan dalam penolakan itu sesuai untuk semuanya.
 
@@ -715,7 +728,7 @@ Beberapa aturan berlaku untuk daftar `fallbacks`:
 * Entri dicoba secara berurutan. Setiap entri harus berbeda dari entri lainnya dan dari model yang diminta.
 * Setiap entri harus merupakan salah satu target yang diizinkan untuk model yang diminta. Dengan header beta diatur, daftar tersebut dipublikasikan sebagai `allowed_fallback_models` pada [entri model di Models API](https://platform.claude.com/docs/id/api/beta/models/list).
 * Setiap entri menyebutkan `model` dan dapat menimpa `max_tokens`, `thinking`, `output_config`, dan `speed` hanya untuk percobaan tersebut.
-* Permintaan harus valid sebagai permintaan langsung ke setiap model yang disebutkan, atau API menolaknya di awal. Dengan header `server-side-fallback-2026-07-01`, `speed`, `output_config.effort`, `output_config.task_budget`, dan tipe `thinking` pada permintaan adalah pengecualiannya. Jika model fallback tidak mendukung salah satu nilai tersebut, percobaannya menggunakan default model tersebut.
+* Permintaan harus valid sebagai permintaan langsung ke setiap model yang disebutkan, atau API menolaknya di awal. Dengan header `server-side-fallback-2026-07-01`, `speed`, `output_config.effort`, `output_config.task_budget`, dan tipe `thinking` pada permintaan adalah pengecualiannya. Jika model fallback tidak mendukung salah satu nilai tersebut, percobaannya menggunakan default model tersebut. API juga dapat menerima skema yang tidak dapat diberlakukannya pada model fallback. Dalam hal itu, tidak ada percobaan yang berjalan pada model tersebut atau pada entri berikutnya, dan Anda menerima penolakan. Lihat [Output terstruktur dan penggunaan alat ketat](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback#structured-outputs-and-strict-tool-use).
 * Ketika permintaan Claude Sonnet 5.5 dengan [`thinking: {"type": "between_tools"}`](https://platform.claude.com/docs/id/build-with-claude/thinking#turning-thinking-off) dialihkan ke Claude Sonnet 5 dengan header tersebut, percobaan berjalan dengan `thinking: {"type": "disabled"}` dan `display: "omitted"` sebagai gantinya.
 * Dengan header `server-side-fallback-2026-06-01`, model fallback yang tidak mendukung `speed: "fast"` pada permintaan berjalan dengan kecepatan standar. Untuk nilai `thinking` atau `output_config` yang tidak didukung, atur seluruh field tersebut pada entri model.
 * Sama seperti mode default, hanya penolakan oleh pengklasifikasi keamanan yang memicu fallback. Batas laju, kelebihan beban, atau error server pada model yang diminta dikembalikan kepada Anda apa adanya.
@@ -814,7 +827,7 @@ Pada permintaan streaming, percobaan ulang terjadi pada stream yang sama, dan ti
 **Ketika penolakan terjadi di tengah output:**
 
 * Blok konten yang terbuka ditutup, dan blok `fallback` (pasangan `content_block_start` dan `content_block_stop` biasa tanpa delta) menandai batasnya.
-* Model fallback melanjutkan dari output parsial. Hanya blok `text` dari output parsial yang diteruskan ke model fallback sebagai konteks. Tipe blok lain tetap berada di `content`.
+* Model fallback melanjutkan dari output parsial. Hanya blok `text` dari output parsial yang diteruskan ke model fallback sebagai konteks. Tipe blok lain tetap berada di `content`. Permintaan dengan skema mungkin tidak mendapatkan fallback pada titik ini. Lihat [Output terstruktur dan penggunaan alat ketat](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback#structured-outputs-and-strict-tool-use).
 * `message_start` sudah menyebutkan model yang diminta, jadi baca model yang melayani dari `to.model` pada blok `fallback` dan dari entri `fallback_message` di `usage.iterations` pada `message_delta` terakhir.
 
 ### Respons non-streaming
@@ -830,7 +843,27 @@ Anda menerima penolakan, tanpa percobaan fallback lebih lanjut, dalam kasus-kasu
 
 Penolakan tersebut biasanya membawa token [kredit fallback](https://platform.claude.com/docs/id/build-with-claude/fallback-credit) untuk percobaan ulang yang Anda kirim sendiri.
 
-Panggilan alat dari permintaan sebelumnya tidak menghalangi fallback. Dalam kasus lain, permintaan non-streaming tetap melakukan fallback bahkan ketika penolakan memotong panggilan alat. API membersihkan pekerjaan parsial dan mencoba ulang sebelum merespons.
+Panggilan alat dari permintaan sebelumnya tidak menghalangi fallback. Dalam kasus lain, permintaan non-streaming tanpa skema tetap melakukan fallback bahkan ketika penolakan memotong panggilan alat. API membersihkan pekerjaan parsial dan mencoba ulang sebelum merespons.
+
+### Output terstruktur dan penggunaan alat ketat
+
+Dengan [output terstruktur](https://platform.claude.com/docs/id/build-with-claude/structured-outputs) atau [penggunaan alat ketat](https://platform.claude.com/docs/id/agents-and-tools/tool-use/strict-tool-use), Anda dapat menerima penolakan tanpa percobaan fallback lebih lanjut. Ini berlaku ketika model yang diminta atau model fallback lebih baru dari Claude 5.5.
+
+Kasus-kasus berikut berlaku dengan atau tanpa streaming:
+
+* Penolakan terjadi setelah output yang tidak cocok dengan skema Anda. Jika output tersebut adalah panggilan alat, penolakan tidak membawa token [kredit fallback](https://platform.claude.com/docs/id/build-with-claude/fallback-credit). Jika berupa output JSON, menukarkan token dapat mengembalikan error 400. Jika demikian, kirim permintaan tanpa token tersebut. Alat server kemudian berjalan lagi.
+* Model yang diminta menerima skema Anda, tetapi API tidak dapat memberlakukannya pada model fallback. Misalnya, skema memiliki [kata kunci yang bukan bagian dari JSON Schema](https://platform.claude.com/docs/id/build-with-claude/structured-outputs/later-models#schema-keywords), atau permintaan melebihi [batas skema](https://platform.claude.com/docs/id/build-with-claude/structured-outputs/schema-rules#explicit-limits) model tersebut. API tidak menolak permintaan seperti itu di awal.
+
+Kasus-kasus berikut hanya berlaku pada stream:
+
+* Penolakan memotong panggilan alat ketat.
+* Stream telah mengirimkan teks, dan permintaan memiliki format output JSON.
+
+Jika permintaan memiliki skema dan model yang diminta adalah model Claude 5.5 atau yang lebih awal, aturan-aturan berikut juga berlaku:
+
+* Permintaan melakukan fallback ke model yang lebih baru dari Claude 5.5 hanya jika Anda mencantumkan model tersebut di `fallbacks`. Percobaan tersebut mengikuti aturan model itu, sehingga dapat berhenti dengan [`schema_enforcement_failed`](https://platform.claude.com/docs/id/build-with-claude/structured-outputs/output-that-never-matches).
+* Dengan `fallbacks: "default"`, API melewati [model yang lebih baru dari Claude 5.5](https://platform.claude.com/docs/id/build-with-claude/structured-outputs/later-models), sehingga penolakan dapat tetap berlaku.
+* Jika Anda mencantumkan model yang lebih baru dari Claude 5.5 dan permintaan memiliki alat server ketat selain eksekusi kode, API mengembalikan error 400.
 
 ### Penagihan dan batas laju
 
@@ -1457,8 +1490,8 @@ Penolakan pengklasifikasi tersedia atau dalam versi beta di model tertentu, terg
 
 | API | Status | Model |
 | ----- | ----- | ----- |
-| [Messages API](https://platform.claude.com/docs/id/build-with-claude/working-with-messages) | Tersedia | [Claude Fable 5.2](https://platform.claude.com/docs/id/models/fable-5-2/overview), [Claude Mythos 5.2](https://platform.claude.com/docs/id/models/mythos-5-2/overview), [Claude Fable 5.1](https://platform.claude.com/docs/id/models/fable-5-1/overview), [Claude Mythos 5.1](https://platform.claude.com/docs/id/models/mythos-5-1/overview), [Claude Fable 5](https://platform.claude.com/docs/id/models/fable-5/overview), [Claude Mythos 5](https://platform.claude.com/docs/id/models/mythos-5/overview), [Claude Opus 5.5](https://platform.claude.com/docs/id/models/opus-5-5/overview), [Claude Opus 5](https://platform.claude.com/docs/id/models/opus-5/overview), [Claude Sonnet 5.5](https://platform.claude.com/docs/id/models/sonnet-5-5/overview), [Claude Haiku 5.5](https://platform.claude.com/docs/id/models/haiku-5-5/overview) |
-| [Managed Agents](https://platform.claude.com/docs/id/managed-agents/overview) | Beta | Claude Fable 5.2, Claude Fable 5.1, Claude Fable 5, Claude Opus 5.5, Claude Opus 5, Claude Sonnet 5.5, Claude Haiku 5.5 |
+| [Messages API](https://platform.claude.com/docs/id/build-with-claude/working-with-messages) | Tersedia | [Claude Fable 5.2](https://platform.claude.com/docs/id/models/fable-5-2/overview), [Claude Mythos 5.2](https://platform.claude.com/docs/id/models/mythos-5-2/overview), [Claude Fable 5.1](https://platform.claude.com/docs/id/models/fable-5-1/overview), [Claude Mythos 5.1](https://platform.claude.com/docs/id/models/mythos-5-1/overview), [Claude Fable 5](https://platform.claude.com/docs/id/models/fable-5/overview), [Claude Mythos 5](https://platform.claude.com/docs/id/models/mythos-5/overview), [Claude Opus 5.6](https://platform.claude.com/docs/id/models/opus-5-6/overview), [Claude Opus 5.5](https://platform.claude.com/docs/id/models/opus-5-5/overview), [Claude Opus 5](https://platform.claude.com/docs/id/models/opus-5/overview), [Claude Sonnet 5.6](https://platform.claude.com/docs/id/models/sonnet-5-6/overview), [Claude Sonnet 5.5](https://platform.claude.com/docs/id/models/sonnet-5-5/overview), [Claude Haiku 5.5](https://platform.claude.com/docs/id/models/haiku-5-5/overview) |
+| [Managed Agents](https://platform.claude.com/docs/id/managed-agents/overview) | Beta | Claude Fable 5.2, Claude Fable 5.1, Claude Fable 5, Claude Opus 5.6, Claude Opus 5.5, Claude Opus 5, Claude Sonnet 5.6, Claude Sonnet 5.5, Claude Haiku 5.5 |
 
 #### [Amazon Bedrock](https://platform.claude.com/docs/id/build-with-claude/claude-in-amazon-bedrock)
 
@@ -1470,23 +1503,23 @@ Penolakan pengklasifikasi tersedia atau dalam versi beta di model tertentu, terg
 
 | API | Status | Model |
 | ----- | ----- | ----- |
-| [Messages API](https://platform.claude.com/docs/id/build-with-claude/working-with-messages) | Tersedia | Claude Fable 5.2, Claude Mythos 5.2, Claude Fable 5.1, Claude Mythos 5.1, Claude Fable 5, Claude Opus 5.5, Claude Opus 5, Claude Sonnet 5.5, Claude Haiku 5.5 |
+| [Messages API](https://platform.claude.com/docs/id/build-with-claude/working-with-messages) | Tersedia | Claude Fable 5.2, Claude Mythos 5.2, Claude Fable 5.1, Claude Mythos 5.1, Claude Fable 5, Claude Opus 5.6, Claude Opus 5.5, Claude Opus 5, Claude Sonnet 5.6, Claude Sonnet 5.5, Claude Haiku 5.5 |
 
 #### [Claude Platform on AWS](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws)
 
 | API | Status | Model |
 | ----- | ----- | ----- |
-| [Messages API](https://platform.claude.com/docs/id/build-with-claude/working-with-messages) | Tersedia | Claude Fable 5.2, Claude Fable 5.1, Claude Fable 5, Claude Opus 5.5, Claude Opus 5, Claude Sonnet 5.5, Claude Haiku 5.5 |
-| [Managed Agents](https://platform.claude.com/docs/id/managed-agents/overview) | Beta | Claude Fable 5.2, Claude Fable 5.1, Claude Fable 5, Claude Opus 5.5, Claude Opus 5, Claude Sonnet 5.5, Claude Haiku 5.5 |
+| [Messages API](https://platform.claude.com/docs/id/build-with-claude/working-with-messages) | Tersedia | Claude Fable 5.2, Claude Fable 5.1, Claude Fable 5, Claude Opus 5.6, Claude Opus 5.5, Claude Opus 5, Claude Sonnet 5.6, Claude Sonnet 5.5, Claude Haiku 5.5 |
+| [Managed Agents](https://platform.claude.com/docs/id/managed-agents/overview) | Beta | Claude Fable 5.2, Claude Fable 5.1, Claude Fable 5, Claude Opus 5.6, Claude Opus 5.5, Claude Opus 5, Claude Sonnet 5.6, Claude Sonnet 5.5, Claude Haiku 5.5 |
 
 #### [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed), [Claude Models on Google Cloud (Google managed)](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/google-managed), [Microsoft Foundry (hosted on Anthropic)](https://platform.claude.com/docs/id/build-with-claude/claude-in-microsoft-foundry)
 
 | API | Status | Model |
 | ----- | ----- | ----- |
-| [Messages API](https://platform.claude.com/docs/id/build-with-claude/working-with-messages) | Tersedia | Claude Fable 5.2, Claude Mythos 5.2, Claude Fable 5.1, Claude Mythos 5.1, Claude Fable 5, Claude Mythos 5, Claude Opus 5.5, Claude Opus 5, Claude Sonnet 5.5, Claude Haiku 5.5 |
+| [Messages API](https://platform.claude.com/docs/id/build-with-claude/working-with-messages) | Tersedia | Claude Fable 5.2, Claude Mythos 5.2, Claude Fable 5.1, Claude Mythos 5.1, Claude Fable 5, Claude Mythos 5, Claude Opus 5.6, Claude Opus 5.5, Claude Opus 5, Claude Sonnet 5.6, Claude Sonnet 5.5, Claude Haiku 5.5 |
 
 #### [Microsoft Foundry (hosted on Azure)](https://platform.claude.com/docs/id/build-with-claude/claude-in-microsoft-foundry)
 
 | API | Status | Model |
 | ----- | ----- | ----- |
-| [Messages API](https://platform.claude.com/docs/id/build-with-claude/working-with-messages) | Tersedia | Claude Opus 5.5, Claude Opus 5, Claude Sonnet 5.5, Claude Haiku 5.5 |
+| [Messages API](https://platform.claude.com/docs/id/build-with-claude/working-with-messages) | Tersedia | Claude Opus 5.5, Claude Opus 5, Claude Sonnet 5.6, Claude Sonnet 5.5, Claude Haiku 5.5 |

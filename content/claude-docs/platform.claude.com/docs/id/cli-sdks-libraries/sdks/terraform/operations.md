@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/cli-sdks-libraries/sdks/terraform/operations
-fetched_at: 2026-12-16T02:11:42.247658Z
-sha256: 80be87e93001e03ed52016f3fc3ef89969b76574295bfe52257a7b3f34a7853f
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: 7666fb5a62d7c16529a4700abc2c8620718988aa037ef895044aeee56629da8f
 ---
 
 ---
@@ -115,4 +115,4 @@ Untuk mencatat setiap permintaan dan respons, atur `TF_LOG_PROVIDER=DEBUG`:
 TF_LOG_PROVIDER=DEBUG terraform apply 2> provider.log
 ```
 
-Log menyamarkan kunci API, token, dan setiap field yang ditandai sebagai sensitif oleh skema.
+Dalam permintaan dan respons API yang dicatat di log, provider menyamarkan kredensialnya sendiri dan setiap field yang ditandai sebagai sensitif oleh skema. Secret masih dapat muncul di tempat lain, seperti di field lain atau pesan error, jadi periksa log sebelum Anda membagikannya.

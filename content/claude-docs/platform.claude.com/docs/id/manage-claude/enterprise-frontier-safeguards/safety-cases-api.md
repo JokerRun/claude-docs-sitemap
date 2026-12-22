@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/safety-cases-api
-fetched_at: 2026-12-20T02:11:22.297106Z
-sha256: 72db87c4793a8752c7333ed53519552317dbd17068f16638a71c19e6170c54fc
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: b2cf7ae3463d04e2ef75b0f7ce4b8542ea6fed1b77c9beb9dd943b452ab5b2cf
 ---
 
 ---
@@ -19,8 +19,10 @@ featureMetadata:
     - claude-fable-5
     - claude-mythos-5
     - claude-mythos-preview
+    - claude-opus-5-6
     - claude-opus-5-5
     - claude-opus-5
+    - claude-sonnet-5-6
     - claude-sonnet-5-5
     - claude-sonnet-5
     - claude-haiku-5-5
@@ -55,7 +57,7 @@ Untuk mendapatkan akses ke API Safety Cases:
 
 Kunci mendapatkan akses ini hanya jika Anda membuatnya saat API tersebut tersedia untuk organisasi Anda. Kunci yang dibuat sebelumnya tidak akan pernah mendapatkannya.
 
-Untuk menguji kunci tersebut, [tampilkan daftar Safety Cases Anda](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/safety-cases-api#poll) dengan kunci tersebut:
+Untuk menguji kunci tersebut, atur `ANTHROPIC_ADMIN_KEY` ke kunci tersebut dan [tampilkan daftar Safety Cases Anda](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/safety-cases-api#poll):
 
 | Respons | Artinya dan yang perlu dilakukan |
 | ----- | ----- |
@@ -66,15 +68,16 @@ Untuk menguji kunci tersebut, [tampilkan daftar Safety Cases Anda](https://platf
 
 Hapus kunci Admin API Console yang tidak Anda perlukan.
 
-Kunci tersebut hanya menjangkau Safety Cases dan pesan milik organisasinya sendiri, bahkan di bawah organisasi induk. Kunci ini adalah kunci Admin API Console penuh, dan mendapatkan ketiga scope berikut secara otomatis:
+Kunci tersebut hanya menjangkau Safety Cases milik organisasinya sendiri, bahkan di bawah organisasi induk. Kunci ini juga melakukan [semua hal lain yang dilakukan kunci Admin API Console](https://platform.claude.com/docs/id/manage-claude/admin-api-keys#what-a-console-admin-api-key-works-with), seperti mengelola anggota. Kunci ini mendapatkan scope berikut secara otomatis:
 
 | Scope | Yang diizinkan |
 | ----- | ----- |
 | `read:compliance_review_cases` | Mencantumkan dan membaca Safety Cases serta Safety Notices, yang tidak pernah memuat prompt atau respons suatu pesan. |
-| `read:compliance_review_items` | Membaca prompt, respons, dan pengirim pesan yang ditandai. |
 | `write:compliance_review_cases` | Menanggapi Safety Case. |
 
-Kunci lain juga dapat membaca data ini:
+Untuk [membaca pesan yang ditandai](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/safety-cases-api#read-a-message), dapatkan token akses.
+
+Beberapa kunci lain dapat membaca Safety Cases, Safety Notices, atau pesan yang ditandai:
 
 * **Safety Cases dan Safety Notices:** Di tempat API tersedia, kunci dengan [`read:org_audit`](https://platform.claude.com/docs/id/manage-claude/enterprise-admin-api-key-scopes#across-several-apis) hanya dapat membaca Safety Cases dan Safety Notices milik organisasinya sendiri. Kunci tersebut hanya dapat melakukannya jika organisasi tersebut memiliki organisasi induk.
 * **Pesan yang ditandai:** Di beberapa organisasi, kunci dengan `read:org_audit` juga dapat membaca pesan yang ditandai, begitu pula kunci dengan `read:compliance_user_data`. Beberapa kunci ini menjangkau pesan yang ditandai dari setiap organisasi di bawah organisasi induknya.
@@ -87,7 +90,7 @@ Kunci lain juga dapat membaca data ini:
 2. **Izinkan tindakan IAM.** Principal IAM yang memanggil memerlukan [tindakan IAM untuk Safety Cases](https://platform.claude.com/docs/id/api/claude-platform-on-aws-iam-actions#safety-cases) dan [dua tindakan AWS STS](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws#iam-policies) yang diperlukan setiap pemanggil. Tindakan Safety Case mencakup setiap workspace, jadi batasi siapa yang mendapatkannya.
 3. **Pilih base URL.** Gunakan [base URL](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws#making-requests) wilayah mana pun, karena masing-masing mengembalikan Safety Cases dari setiap wilayah.
 4. **Lakukan autentikasi dengan [kredensial AWS](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws#authentication) Anda.** Anda tidak memerlukan header `anthropic-workspace-id`.
-5. **Sesuaikan contoh.** Contoh di halaman ini mengirimkan kunci Admin API Console ke `https://api.anthropic.com`. Gunakan kredensial dan base URL Anda sendiri di setiap contoh, seperti yang dilakukan contoh di [Membuat permintaan di Claude Platform on AWS](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws#making-requests).
+5. **Sesuaikan contoh.** Contoh di halaman ini mengirimkan kredensial Claude API ke `https://api.anthropic.com`. Gunakan kredensial dan base URL Anda sendiri di setiap contoh, seperti yang dilakukan contoh di [Membuat permintaan di Claude Platform on AWS](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws#making-requests).
 
 Untuk menguji akses Anda, [tampilkan daftar Safety Cases Anda](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/safety-cases-api#poll). Respons 200 berarti Anda dapat menampilkan daftarnya, bahkan jika daftarnya kosong.
 
@@ -99,7 +102,7 @@ Untuk menguji akses Anda, [tampilkan daftar Safety Cases Anda](https://platform.
 2. **Berikan izin IAM.** Pemanggil memerlukan [izin untuk Safety Cases](https://platform.claude.com/docs/id/api/claude-models-on-google-cloud-anthropic-managed-iam-permissions#compliance), yang disertakan dalam `roles/claude.admin`. Izin tersebut mencakup setiap workspace, jadi batasi siapa yang mendapatkannya.
 3. **Gunakan [base URL tanpa workspace](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed#making-requests).** Tambahkan path API ke URL tersebut, seperti `/v1/compliance/review/cases`.
 4. **Lakukan autentikasi dengan [kredensial Google Cloud](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed#authentication) Anda.**
-5. **Sesuaikan contoh.** Contoh di halaman ini mengirimkan kunci Admin API Console ke `https://api.anthropic.com`. Gunakan kredensial dan base URL Anda sendiri di setiap contoh, seperti yang dilakukan contoh di [Melakukan permintaan di Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed#making-requests).
+5. **Sesuaikan contoh.** Contoh di halaman ini mengirimkan kredensial Claude API ke `https://api.anthropic.com`. Gunakan kredensial dan base URL Anda sendiri di setiap contoh, seperti yang dilakukan contoh di [Melakukan permintaan di Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed#making-requests).
 
 Untuk menguji akses Anda, [tampilkan daftar Safety Cases Anda](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/safety-cases-api#poll). Respons 200 berarti Anda dapat menampilkan daftarnya, bahkan jika daftarnya kosong.
 
@@ -404,23 +407,39 @@ Untuk menyelidiki Safety Case, baca pesan yang ditandai yang dicantumkannya di `
 
 Pesan akan kedaluwarsa, jadi baca dan simpan setiap pesan segera setelah Safety Case tiba. Pembacaan mengembalikan waktu kedaluwarsa pesan di `content_expires_at`. Waktu tersebut paling lama 28 hari setelah `created_at` milik pesan itu sendiri, dan Safety Case yang masih terbuka tidak memperpanjangnya. Pesan dapat berhenti dapat dibaca sebelum waktu tersebut.
 
+<Where cloud="claude" label="Claude Platform">
+
+Untuk membaca pesan, dapatkan token akses dengan scope `flagged_messages:read`. Anda memerlukan [peran admin](https://platform.claude.com/docs/id/manage-claude/admin-api#organization-roles-and-permissions) di organisasi Claude Console Anda. Dapatkan token tersebut dengan salah satu cara berikut:
+
+* **Masuk melalui CLI di komputer Anda sendiri:** Proses masuk menjadikan `flagged-messages` sebagai [profil aktif](https://platform.claude.com/docs/id/cli-sdks-libraries/cli/authentication#interactive-login) untuk setiap klien di komputer Anda. Tokennya hanya membaca pesan yang ditandai, sehingga permintaan lain yang menggunakannya akan gagal. Untuk masuk, jalankan `ant auth login --profile flagged-messages --scope flagged_messages:read`.
+* **Workload Identity Federation untuk sebuah workload:** Di Claude Console, [buat aturan federasi](https://platform.claude.com/docs/id/manage-claude/workload-identity-federation#set-up-federation) dengan scope tersebut. Cocokkan aturan tersebut dengan satu identitas workload yang persis. Akun layanan aturan tersebut juga memerlukan peran admin.
+
+Token tersebut mencakup setiap workspace di organisasinya, bahkan jika Anda mendapatkannya untuk satu workspace.
+
+CLI dan SDK mendapatkan token dari proses masuk Anda atau pengaturan federasi Anda. Hapus pengaturan `ANTHROPIC_API_KEY`, `ANTHROPIC_AUTH_TOKEN`, dan variabel lain apa pun yang [menimpa token tersebut](https://platform.claude.com/docs/id/manage-claude/wif-reference#credential-precedence).
+
+</Where>
+
 Untuk membaca pesan, kirimkan `item_id`-nya:
 
 <CodeGroup>
-  ```bash cURL
-  curl --fail-with-body -sS \
-    "https://api.anthropic.com/v1/compliance/review/items/msg_01XFDUDYJgAACzvnptvVoYEL" \
-    -H "x-api-key: $ANTHROPIC_ADMIN_KEY" \
-    -H "anthropic-version: 2026-10-21"
-  ```
+  <CodeGroupItem>
+    Di Claude API, permintaan ini mengirimkan token dari [masuk melalui CLI](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/safety-cases-api#read-a-message). Sebuah workload mengirimkan [token federasinya](https://platform.claude.com/docs/id/manage-claude/workload-identity-federation#authenticate-from-your-workload) setelah `Bearer` sebagai gantinya. Di platform cloud, kirimkan kredensial platform tersebut.
+
+    ```bash cURL
+    curl --fail-with-body -sS \
+      "https://api.anthropic.com/v1/compliance/review/items/msg_01XFDUDYJgAACzvnptvVoYEL" \
+      -H "Authorization: Bearer $(ant auth print-credentials --access-token)" \
+      -H "anthropic-version: 2026-10-21"
+    ```
+  </CodeGroupItem>
 
   ```bash CLI
-  ANTHROPIC_API_KEY="$ANTHROPIC_ADMIN_KEY" ant beta:compliance:review:items retrieve \
-    --item-id msg_01XFDUDYJgAACzvnptvVoYEL
+  ant beta:compliance:review:items retrieve --item-id msg_01XFDUDYJgAACzvnptvVoYEL
   ```
 
   ```python Python
-  client = anthropic.Anthropic(api_key=os.environ["ANTHROPIC_ADMIN_KEY"])
+  client = anthropic.Anthropic()
 
   item = client.beta.compliance.review.items.retrieve("msg_01XFDUDYJgAACzvnptvVoYEL")
 
@@ -428,7 +447,7 @@ Untuk membaca pesan, kirimkan `item_id`-nya:
   ```
 
   ```typescript TypeScript
-  const client = new Anthropic({ apiKey: process.env.ANTHROPIC_ADMIN_KEY });
+  const client = new Anthropic();
 
   const item = await client.beta.compliance.review.items.retrieve(
     "msg_01XFDUDYJgAACzvnptvVoYEL"
@@ -438,7 +457,7 @@ Untuk membaca pesan, kirimkan `item_id`-nya:
   ```
 
   ```csharp C#
-  AnthropicClient client = new() { ApiKey = Environment.GetEnvironmentVariable("ANTHROPIC_ADMIN_KEY") };
+  AnthropicClient client = new();
 
   var item = await client.Beta.Compliance.Review.Items.Retrieve("msg_01XFDUDYJgAACzvnptvVoYEL");
 
@@ -446,7 +465,7 @@ Untuk membaca pesan, kirimkan `item_id`-nya:
   ```
 
   ```go Go
-  client := anthropic.NewClient(option.WithAPIKey(os.Getenv("ANTHROPIC_ADMIN_KEY")))
+  client := anthropic.NewClient()
 
   item, err := client.Beta.Compliance.Review.Items.Get(
   	context.Background(),
@@ -461,9 +480,7 @@ Untuk membaca pesan, kirimkan `item_id`-nya:
   ```
 
   ```java Java
-  AnthropicClient client = AnthropicOkHttpClient.builder()
-      .apiKey(System.getenv("ANTHROPIC_ADMIN_KEY"))
-      .build();
+  AnthropicClient client = AnthropicOkHttpClient.fromEnv();
 
   var item = client.beta().compliance().review().items().retrieve("msg_01XFDUDYJgAACzvnptvVoYEL");
 
@@ -471,7 +488,7 @@ Untuk membaca pesan, kirimkan `item_id`-nya:
   ```
 
   ```php PHP
-  $client = new Client(apiKey: getenv('ANTHROPIC_ADMIN_KEY') ?: null);
+  $client = new Client();
 
   $item = $client->beta->compliance->review->items->retrieve('msg_01XFDUDYJgAACzvnptvVoYEL');
 
@@ -479,7 +496,7 @@ Untuk membaca pesan, kirimkan `item_id`-nya:
   ```
 
   ```ruby Ruby
-  client = Anthropic::Client.new(api_key: ENV.fetch("ANTHROPIC_ADMIN_KEY"))
+  client = Anthropic::Client.new
 
   item = client.beta.compliance.review.items.retrieve("msg_01XFDUDYJgAACzvnptvVoYEL")
 
@@ -489,8 +506,7 @@ Untuk membaca pesan, kirimkan `item_id`-nya:
   ```rust Rust
   #[tokio::main]
   async fn main() -> anyhow::Result<()> {
-      let admin_key = std::env::var("ANTHROPIC_ADMIN_KEY")?;
-      let client = ClientBuilder::from_env().api_key(admin_key).build()?;
+      let client = Client::from_env()?;
 
       let items = client.beta().compliance().review().items();
       let item = items.retrieve("msg_01XFDUDYJgAACzvnptvVoYEL").await?;
@@ -521,11 +537,11 @@ Respons memuat pesan tersebut serta pengirim yang dicatat oleh Anthropic:
   "details": {
     "type": "message",
     "message_id": "msg_01XFDUDYJgAACzvnptvVoYEL",
-    "model": "claude-opus-5-5",
+    "model": "claude-opus-5-6",
     "content": {
       "type": "create_message",
       "request": {
-        "model": "claude-opus-5-5",
+        "model": "claude-opus-5-6",
         "max_tokens": 1024,
         "messages": [{ "role": "user", "content": "Hello, Claude" }]
       },
@@ -549,6 +565,12 @@ Respons memuat pesan tersebut serta pengirim yang dicatat oleh Anthropic:
 * Dapat mengganti gambar atau dokumen dengan gambar yang diubah ukurannya atau placeholder
 
 Anthropic dapat menambahkan tipe `actor`, `read_reason`, dan `content_unavailable_reason` lain, jadi terimalah tipe yang tidak Anda kenali. Jika pembacaan mengembalikan error atau tidak ada konten, lihat [Pemecahan masalah API Safety Cases](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/safety-cases-api-troubleshooting).
+
+<Where cloud="claude" label="Claude Platform">
+
+Setelah Anda selesai menggunakan sesi masuk CLI, jalankan `ant auth logout --profile flagged-messages` dan [beralih kembali ke profil CLI Anda sebelumnya](https://platform.claude.com/docs/id/cli-sdks-libraries/cli/authentication#switch-between-workspaces). Jika Anda tidak memiliki profil lain, jalankan `ant auth logout --all` sebagai gantinya.
+
+</Where>
 
 ### Mengidentifikasi pengirim
 
@@ -596,10 +618,12 @@ Untuk menemukan orang yang menulis prompt, gunakan log Anda sendiri (lihat [Cata
 
 <Where cloud="claude" label="Claude Platform">
 
-Apakah Anda dapat membaca pesan yang Anda kirim dengan profil pengguna bergantung pada kuncinya:
+Token akses hanya dapat membaca pesan jika salah satu Safety Cases Anda mencantumkannya.
 
-* **Kunci Admin API Console** tidak dapat membaca pesan seperti itu. Permintaan tersebut mengembalikan error 404. Anthropic menulis [transkrip](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/safety-case-files#transcript) pesan tersebut ke bucket kasus workspace, jika workspace tersebut memilikinya.
-* **Kunci lain** dapat membaca pesan seperti itu di beberapa organisasi (lihat [Dapatkan akses](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/safety-cases-api#get-access)).
+Apakah Anda dapat membaca pesan yang Anda kirim dengan [profil pengguna](https://platform.claude.com/docs/id/manage-claude/user-profiles) bergantung pada kredensialnya:
+
+* **Token akses** tidak dapat membaca pesan seperti itu. Permintaan tersebut mengembalikan error 404. Anthropic menulis [file transkrip](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/safety-case-files#transcript) pesan tersebut ke [bucket kasus](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/faq#glossary) workspace, jika workspace tersebut memilikinya.
+* **Beberapa kunci Admin API Enterprise** dapat membaca pesan seperti itu di beberapa organisasi (lihat [Dapatkan akses](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/safety-cases-api#get-access)).
 
 Dengan kunci yang dapat membaca pesan seperti itu, apa yang Anda kirim di header `anthropic-user-profile-id` bergantung pada pesannya:
 
@@ -613,7 +637,7 @@ Dengan kunci yang dapat membaca pesan seperti itu, apa yang Anda kirim di header
 Batasan berikut berlaku untuk setiap pembacaan:
 
 * **Pesan yang dicantumkan:** Anda hanya dapat membaca pesan jika salah satu Safety Cases Anda mencantumkannya.
-* **Profil pengguna:** Anda tidak dapat membaca pesan yang Anda kirim dengan profil pengguna. Jika workspace memiliki bucket kasus, gunakan [transkrip](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/safety-case-files#transcript) pesan tersebut di bucket itu.
+* **Profil pengguna:** Anda tidak dapat membaca pesan yang Anda kirim dengan profil pengguna. Jika workspace memiliki bucket kasus, gunakan [file transkrip](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/safety-case-files#transcript) pesan tersebut di bucket itu.
 * **Batas laju:** Organisasi Anda dapat mengirimkan 40 pembacaan pesan per menit. Pembacaan yang melebihi batas tersebut mengembalikan error 429.
 
 Jangan sertakan header `anthropic-user-profile-id` di setiap pembacaan pesan, karena pembacaan yang mengirimkannya akan gagal.

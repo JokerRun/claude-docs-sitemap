@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/skills/delete
-fetched_at: 2026-12-19T02:10:55.234426Z
-sha256: 77a47a3b4eaa39d7e8f96c4c664bbd25d1c8d9c369bec0952e141f33c14946d8
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: 156edfb0f1f119895d919f8b8a916d7ab17d74f8cb2e512a229e9bcf6ce08ed9
 ---
 
 ---
@@ -145,6 +145,8 @@ Delete Skill
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 

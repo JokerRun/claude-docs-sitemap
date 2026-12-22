@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/workspaces/archive
-fetched_at: 2026-12-19T02:10:55.234426Z
-sha256: fa049294dc23e204dddc0fb2a9338ebf862026d0f79f25b2967868795e28c7ef
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: ec2b42ba90d2711a2cd4c338aeb8a0b60fd684236a62e646bb3eb493ccabf922
 ---
 
 ---
@@ -141,6 +141,8 @@ Archive Workspace
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 

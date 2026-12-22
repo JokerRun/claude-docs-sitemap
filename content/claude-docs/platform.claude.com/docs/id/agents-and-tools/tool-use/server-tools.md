@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/agents-and-tools/tool-use/server-tools
-fetched_at: 2026-12-18T02:11:50.851957Z
-sha256: a3bded1ec26adc400985b59d6907ed0a5dfd978f2111d260959336cd6a0d7274
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: 65fb9f2ca2785b98ac1e01e7ea733e524c4dc68ef2689ce32ba1bd4fec7e09c1
 ---
 
 ---
@@ -43,7 +43,7 @@ Berikut cara menangani alasan berhenti `pause_turn`:
     -H "anthropic-version: 2026-10-21" \
     -H "content-type: application/json" \
     -d '{
-      "model": "claude-opus-5-5",
+      "model": "claude-opus-5-6",
       "max_tokens": 4096,
       "messages": [
         {
@@ -59,7 +59,7 @@ Berikut cara menangani alasan berhenti `pause_turn`:
   # Permintaan awal. Jika "stop_reason" pada output bernilai "pause_turn", jalankan ulang dengan
   # konten asisten ditambahkan ke messages.
   ant messages create <<'YAML'
-  model: claude-opus-5-5
+  model: claude-opus-5-6
   max_tokens: 4096
   tools:
     - {type: web_search_20250305, name: web_search, max_uses: 10}
@@ -73,7 +73,7 @@ Berikut cara menangani alasan berhenti `pause_turn`:
 
   # Permintaan awal dengan pencarian web
   response = client.messages.create(
-      model="claude-opus-5-5",
+      model="claude-opus-5-6",
       max_tokens=4096,
       messages=[
           {
@@ -97,7 +97,7 @@ Berikut cara menangani alasan berhenti `pause_turn`:
 
       # Kirim permintaan lanjutan
       continuation = client.messages.create(
-          model="claude-opus-5-5",
+          model="claude-opus-5-6",
           max_tokens=4096,
           messages=messages,
           tools=[{"type": "web_search_20250305", "name": "web_search", "max_uses": 10}],
@@ -113,7 +113,7 @@ Berikut cara menangani alasan berhenti `pause_turn`:
 
   // Permintaan awal dengan pencarian web
   const response = await client.messages.create({
-    model: "claude-opus-5-5",
+    model: "claude-opus-5-6",
     max_tokens: 4096,
     messages: [
       {
@@ -145,7 +145,7 @@ Berikut cara menangani alasan berhenti `pause_turn`:
 
     // Kirim permintaan lanjutan
     const continuation = await client.messages.create({
-      model: "claude-opus-5-5",
+      model: "claude-opus-5-6",
       max_tokens: 4096,
       messages,
       tools: [
@@ -168,7 +168,7 @@ Berikut cara menangani alasan berhenti `pause_turn`:
 
   var parameters = new MessageCreateParams
   {
-      Model = Model.ClaudeOpus5_5,
+      Model = Model.ClaudeOpus5_6,
       MaxTokens = 4096,
       Messages = [
           new UserMessageParam
@@ -186,7 +186,7 @@ Berikut cara menangani alasan berhenti `pause_turn`:
       // Lanjutkan percakapan dengan konten yang dijeda
       var continuationParams = new MessageCreateParams
       {
-          Model = Model.ClaudeOpus5_5,
+          Model = Model.ClaudeOpus5_6,
           MaxTokens = 4096,
           Messages = [
               new UserMessageParam
@@ -220,7 +220,7 @@ Berikut cara menangani alasan berhenti `pause_turn`:
   }
 
   response, err := client.Messages.New(context.TODO(), anthropic.MessageNewParams{
-  	Model:     anthropic.ModelClaudeOpus5_5,
+  	Model:     anthropic.ModelClaudeOpus5_6,
   	MaxTokens: 4096,
   	Messages: []anthropic.MessageParam{
   		anthropic.NewUserMessage(anthropic.NewTextBlock("Search for comprehensive information about quantum computing breakthroughs in 2025")),
@@ -234,7 +234,7 @@ Berikut cara menangani alasan berhenti `pause_turn`:
   if response.StopReason == anthropic.StopReasonPauseTurn {
   	// Kirim kembali respons yang dijeda apa adanya agar Claude dapat melanjutkan giliran
   	continuation, err := client.Messages.New(context.TODO(), anthropic.MessageNewParams{
-  		Model:     anthropic.ModelClaudeOpus5_5,
+  		Model:     anthropic.ModelClaudeOpus5_6,
   		MaxTokens: 4096,
   		Messages: []anthropic.MessageParam{
   			anthropic.NewUserMessage(anthropic.NewTextBlock("Search for comprehensive information about quantum computing breakthroughs in 2025")),
@@ -259,7 +259,7 @@ Berikut cara menangani alasan berhenti `pause_turn`:
       AnthropicClient client = AnthropicOkHttpClient.fromEnv();
 
       MessageCreateParams params = MessageCreateParams.builder()
-          .model(Model.CLAUDE_OPUS_5_5)
+          .model(Model.CLAUDE_OPUS_5_6)
           .maxTokens(4096L)
           .addUserMessage("Search for comprehensive information about quantum computing breakthroughs in 2025")
           .addTool(WebSearchTool20250305.builder()
@@ -271,7 +271,7 @@ Berikut cara menangani alasan berhenti `pause_turn`:
 
       if (response.stopReason().map(StopReason.PAUSE_TURN::equals).orElse(false)) {
           MessageCreateParams continuationParams = MessageCreateParams.builder()
-              .model(Model.CLAUDE_OPUS_5_5)
+              .model(Model.CLAUDE_OPUS_5_6)
               .maxTokens(4096L)
               .addUserMessage("Search for comprehensive information about quantum computing breakthroughs in 2025")
               .addMessage(response)
@@ -299,7 +299,7 @@ Berikut cara menangani alasan berhenti `pause_turn`:
               'content' => 'Search for comprehensive information about quantum computing breakthroughs in 2025'
           ]
       ],
-      model: 'claude-opus-5-5',
+      model: 'claude-opus-5-6',
       tools: [
           [
               'type' => 'web_search_20250305',
@@ -324,7 +324,7 @@ Berikut cara menangani alasan berhenti `pause_turn`:
       $continuation = $client->messages->create(
           maxTokens: 4096,
           messages: $messages,
-          model: 'claude-opus-5-5',
+          model: 'claude-opus-5-6',
           tools: [
               [
                   'type' => 'web_search_20250305',
@@ -344,7 +344,7 @@ Berikut cara menangani alasan berhenti `pause_turn`:
   client = Anthropic::Client.new
 
   response = client.messages.create(
-    model: Anthropic::Model::CLAUDE_OPUS_5_5,
+    model: Anthropic::Model::CLAUDE_OPUS_5_6,
     max_tokens: 4096,
     messages: [
       {
@@ -375,7 +375,7 @@ Berikut cara menangani alasan berhenti `pause_turn`:
     ]
 
     continuation = client.messages.create(
-      model: Anthropic::Model::CLAUDE_OPUS_5_5,
+      model: Anthropic::Model::CLAUDE_OPUS_5_6,
       max_tokens: 4096,
       messages: messages,
       tools: [
@@ -401,7 +401,7 @@ Berikut cara menangani alasan berhenti `pause_turn`:
       "Search for comprehensive information about quantum computing breakthroughs in 2025",
   );
   let params = MessageCreateParams::builder()
-      .model(Model::ClaudeOpus5_5)
+      .model(Model::ClaudeOpus5_6)
       .max_tokens(4096)
       .messages([question])
       .add_tool(WebSearchTool20250305::new().max_uses(10))
@@ -545,7 +545,7 @@ Contoh berikut mengaktifkan web fetch bersama dengan alat `run_command` yang did
     -H "anthropic-version: 2026-10-21" \
     -H "content-type: application/json" \
     -d '{
-      "model": "claude-opus-5-5",
+      "model": "claude-opus-5-6",
       "max_tokens": 4096,
       "messages": [
         {
@@ -573,7 +573,7 @@ Contoh berikut mengaktifkan web fetch bersama dengan alat `run_command` yang did
   # blok hasil yang cocok, jalankan alat klien lalu jalankan ulang dengan konten asisten dan
   # pesan pengguna berisi hanya blok tool_result dari alat tersebut yang ditambahkan.
   ant messages create <<'YAML'
-  model: claude-opus-5-5
+  model: claude-opus-5-6
   max_tokens: 4096
   messages:
     - role: user
@@ -615,7 +615,7 @@ Contoh berikut mengaktifkan web fetch bersama dengan alat `run_command` yang did
   ]
 
   response = client.messages.create(
-      model="claude-opus-5-5", max_tokens=4096, tools=tools, messages=messages
+      model="claude-opus-5-6", max_tokens=4096, tools=tools, messages=messages
   )
 
   tool_results = [
@@ -633,7 +633,7 @@ Contoh berikut mengaktifkan web fetch bersama dengan alat `run_command` yang did
       # Blok server_tool_use tanpa blok hasil dalam respons ini belum selesai; hasilnya tiba di respons berikutnya.
       # Kirim kembali hanya blok tool_result klien, dengan alat yang sama.
       continuation = client.messages.create(
-          model="claude-opus-5-5",
+          model="claude-opus-5-6",
           max_tokens=4096,
           tools=tools,
           messages=[
@@ -677,7 +677,7 @@ Contoh berikut mengaktifkan web fetch bersama dengan alat `run_command` yang did
   ];
 
   const response = await client.messages.create({
-    model: "claude-opus-5-5",
+    model: "claude-opus-5-6",
     max_tokens: 4096,
     tools: [webFetchTool, runCommandTool],
     messages
@@ -699,7 +699,7 @@ Contoh berikut mengaktifkan web fetch bersama dengan alat `run_command` yang did
     // Blok server_tool_use tanpa blok hasil dalam respons ini belum selesai; hasilnya tiba di respons berikutnya.
     // Kirim kembali hanya blok tool_result klien, dengan alat yang sama.
     const continuation = await client.messages.create({
-      model: "claude-opus-5-5",
+      model: "claude-opus-5-6",
       max_tokens: 4096,
       tools: [webFetchTool, runCommandTool],
       messages: [
@@ -745,7 +745,7 @@ Contoh berikut mengaktifkan web fetch bersama dengan alat `run_command` yang did
 
   var response = await client.Messages.Create(new MessageCreateParams
   {
-      Model = Model.ClaudeOpus5_5,
+      Model = Model.ClaudeOpus5_6,
       MaxTokens = 4096,
       Tools = tools,
       Messages = [userMessage]
@@ -771,7 +771,7 @@ Contoh berikut mengaktifkan web fetch bersama dengan alat `run_command` yang did
       // Kirim kembali hanya blok tool_result klien, dengan alat yang sama.
       var continuation = await client.Messages.Create(new MessageCreateParams
       {
-          Model = Model.ClaudeOpus5_5,
+          Model = Model.ClaudeOpus5_6,
           MaxTokens = 4096,
           Tools = tools,
           Messages =
@@ -818,7 +818,7 @@ Contoh berikut mengaktifkan web fetch bersama dengan alat `run_command` yang did
   userMessage := anthropic.NewUserMessage(anthropic.NewTextBlock("Summarize https://example.com/article and run uname -a to tell me what system this is on."))
 
   response, err := client.Messages.New(context.TODO(), anthropic.MessageNewParams{
-  	Model:     anthropic.ModelClaudeOpus5_5,
+  	Model:     anthropic.ModelClaudeOpus5_6,
   	MaxTokens: 4096,
   	Tools:     tools,
   	Messages:  []anthropic.MessageParam{userMessage},
@@ -840,7 +840,7 @@ Contoh berikut mengaktifkan web fetch bersama dengan alat `run_command` yang did
   	// Blok server_tool_use tanpa blok hasil dalam respons ini belum selesai; hasilnya tiba di respons berikutnya.
   	// Kirim kembali hanya blok tool_result klien, dengan alat yang sama.
   	continuation, err := client.Messages.New(context.TODO(), anthropic.MessageNewParams{
-  		Model:     anthropic.ModelClaudeOpus5_5,
+  		Model:     anthropic.ModelClaudeOpus5_6,
   		MaxTokens: 4096,
   		Tools:     tools,
   		Messages: []anthropic.MessageParam{
@@ -877,7 +877,7 @@ Contoh berikut mengaktifkan web fetch bersama dengan alat `run_command` yang did
       String prompt = "Summarize https://example.com/article and run uname -a to tell me what system this is on.";
 
       Message response = client.messages().create(MessageCreateParams.builder()
-          .model(Model.CLAUDE_OPUS_5_5)
+          .model(Model.CLAUDE_OPUS_5_6)
           .maxTokens(4096L)
           .addTool(WebFetchTool20250910.builder()
               .maxUses(5L)
@@ -904,7 +904,7 @@ Contoh berikut mengaktifkan web fetch bersama dengan alat `run_command` yang did
           // Blok server_tool_use tanpa blok hasil dalam respons ini belum selesai; hasilnya tiba di respons berikutnya.
           // Kirim kembali hanya blok tool_result klien, dengan alat yang sama.
           Message continuation = client.messages().create(MessageCreateParams.builder()
-              .model(Model.CLAUDE_OPUS_5_5)
+              .model(Model.CLAUDE_OPUS_5_6)
               .maxTokens(4096L)
               .addTool(WebFetchTool20250910.builder()
                   .maxUses(5L)
@@ -945,7 +945,7 @@ Contoh berikut mengaktifkan web fetch bersama dengan alat `run_command` yang did
   $response = $client->messages->create(
       maxTokens: 4096,
       messages: [$userMessage],
-      model: 'claude-opus-5-5',
+      model: 'claude-opus-5-6',
       tools: $tools,
   );
 
@@ -971,7 +971,7 @@ Contoh berikut mengaktifkan web fetch bersama dengan alat `run_command` yang did
               ['role' => 'assistant', 'content' => $response->content],
               ['role' => 'user', 'content' => $toolResults],
           ],
-          model: 'claude-opus-5-5',
+          model: 'claude-opus-5-6',
           tools: $tools,
       );
       // Jika web_fetch ditunda, ia dijalankan pada permintaan ini dan
@@ -1005,7 +1005,7 @@ Contoh berikut mengaktifkan web fetch bersama dengan alat `run_command` yang did
   }
 
   response = client.messages.create(
-    model: Anthropic::Model::CLAUDE_OPUS_5_5,
+    model: Anthropic::Model::CLAUDE_OPUS_5_6,
     max_tokens: 4096,
     tools: tools,
     messages: [user_message]
@@ -1027,7 +1027,7 @@ Contoh berikut mengaktifkan web fetch bersama dengan alat `run_command` yang did
     # Blok server_tool_use tanpa blok hasil dalam respons ini belum selesai; hasilnya tiba di respons berikutnya.
     # Kirim kembali hanya blok tool_result klien, dengan alat yang sama.
     continuation = client.messages.create(
-      model: Anthropic::Model::CLAUDE_OPUS_5_5,
+      model: Anthropic::Model::CLAUDE_OPUS_5_6,
       max_tokens: 4096,
       tools: tools,
       messages: [
@@ -1063,7 +1063,7 @@ Contoh berikut mengaktifkan web fetch bersama dengan alat `run_command` yang did
           this is on.";
       let question = MessageParam::user(prompt);
       let params = MessageCreateParams::builder()
-          .model(Model::ClaudeOpus5_5)
+          .model(Model::ClaudeOpus5_6)
           .max_tokens(4096)
           .messages([question])
           .add_tool(WebFetchTool20250910::new().max_uses(5))

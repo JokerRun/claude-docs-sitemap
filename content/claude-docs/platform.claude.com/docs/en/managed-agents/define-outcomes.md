@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/managed-agents/define-outcomes
-fetched_at: 2026-12-20T02:11:22.297106Z
-sha256: dd51bc72c66a1578831d9f2841a1c60dba9c324414b4e2a40d2cc536cd8aab38
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: da96e0f5a0e1aba3f231d87b4b5819010c1c359b133c6290588d65ddcd0b8017
 ---
 
 ---
@@ -26,8 +26,10 @@ featureMetadata:
     - claude-fable-5
     - claude-mythos-5
     - claude-mythos-preview
+    - claude-opus-5-6
     - claude-opus-5-5
     - claude-opus-5
+    - claude-sonnet-5-6
     - claude-sonnet-5-5
     - claude-sonnet-5
     - claude-haiku-5-5

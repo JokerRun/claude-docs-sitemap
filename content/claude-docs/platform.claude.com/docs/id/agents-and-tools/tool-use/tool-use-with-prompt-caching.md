@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/agents-and-tools/tool-use/tool-use-with-prompt-caching
-fetched_at: 2026-12-19T02:10:55.234426Z
-sha256: 5308844b6280f2195657c171e85ac68b723cebd126242e9dcfe6244550c3a368
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: ab087bca622df79c2fe76f878a27b9e0562434773bf169bcad57a95ab99fe74d
 ---
 
 ---
@@ -58,6 +58,8 @@ Alat yang ditangguhkan (deferred) tidak disertakan dalam prefiks prompt sistem. 
 Anda dapat memulai percakapan dengan sekumpulan kecil alat yang selalu dimuat (di-cache), membiarkan model menemukan alat tambahan sesuai kebutuhan, dan mempertahankan cache hit yang sama di setiap giliran.
 
 `defer_loading` juga bekerja secara independen dari konstruksi grammar untuk [mode strict](https://platform.claude.com/docs/id/agents-and-tools/tool-use/strict-tool-use). Grammar dibangun dari daftar lengkap alat terlepas dari alat mana yang ditangguhkan, sehingga caching prompt dan caching grammar keduanya tetap terjaga ketika alat dimuat secara dinamis.
+
+Apa yang dikatakan bagian ini tentang grammar menggambarkan Claude 5.5 dan model-model sebelumnya. Untuk model-model yang lebih baru, lihat [Ketika pemanggilan tidak sesuai](https://platform.claude.com/docs/id/agents-and-tools/tool-use/strict-tool-use#when-a-call-does-not-match) di Penggunaan alat ketat.
 
 ## Apa yang membatalkan cache Anda
 

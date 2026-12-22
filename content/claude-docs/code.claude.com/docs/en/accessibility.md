@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/accessibility
-fetched_at: 2026-12-11T02:15:53.901275Z
-sha256: a4605caaaa85e969b26abfc74b2bb1b010d0a953e7929bd46415b87106335a7d
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: e0761e07ca111f02032412a7c5b1388ebdfec1fec805d3e817634d747d8131ca
 ---
 
 ---
@@ -61,7 +61,8 @@ The table lists each accessibility option, whether you set it as a flag, an envi
 | [`axScreenReader`](https://code.claude.com/docs/en/settings-reference#axscreenreader) | Setting | Screen reader mode for every session when `true`. |
 | [`CLAUDE_AX_STARTUP_QUIET_MS`](https://code.claude.com/docs/en/env-vars#variables) | Environment variable | How long Claude Code waits after the confirmation line before it draws the first prompt in screen reader mode. Requires Claude Code v2.1.217 or later. |
 | [`CLAUDE_AX_PREPARK_MS`](https://code.claude.com/docs/en/env-vars#variables) | Environment variable | When you set it, how many milliseconds Claude Code holds the terminal cursor at the start of the current line before writing a new or changed line in screen reader mode. Requires Claude Code v2.1.233 or later. |
-| [`CLAUDE_CODE_ACCESSIBILITY`](https://code.claude.com/docs/en/env-vars#variables) | Environment variable | A terminal cursor that stays visible for screen magnifiers such as macOS Zoom when you set it to `1`. The cursor follows the input caret and, on Claude Code v2.1.218 or later, the highlighted row in menus and panels such as `/config` and `/plugin`. |
+| [`CLAUDE_AX_ANNOUNCEMENT_HOLD_MS`](https://code.claude.com/docs/en/env-vars#variables) | Environment variable | How many milliseconds the screen stops updating after you approve a plan in screen reader mode, so your screen reader can announce the new permission mode. Requires Claude Code v2.1.288 or later. |
+| [`CLAUDE_CODE_ACCESSIBILITY`](https://code.claude.com/docs/en/env-vars#variables) | Environment variable | A terminal cursor that stays visible for screen magnifiers such as macOS Zoom when you set it to `1`. The cursor follows the input caret and the highlighted row in menus and panels such as `/config` and `/plugin`. |
 | [`prefersReducedMotion`](https://code.claude.com/docs/en/settings-reference#prefersreducedmotion) | Setting | Reduced or no spinners, shimmer, and other animations when `true`. |
 | [`theme`](https://code.claude.com/docs/en/settings-reference#theme) | Setting | The interface colors, including the colorblind-friendly `dark-daltonized` and `light-daltonized` themes. You can also pick one with [`/theme`](https://code.claude.com/docs/en/commands#all-commands). |
 | [`preferredNotifChannel`](https://code.claude.com/docs/en/settings-reference#preferrednotifchannel) | Setting | With the value `"terminal_bell"`, a terminal bell outside screen reader mode when Claude is waiting on you. |

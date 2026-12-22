@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/workload-identity-federation
-fetched_at: 2026-12-18T02:11:50.851957Z
-sha256: 3ffe1527332f9f82c1d52692bd632706b38278d09bf3179bd15c79e52a642c3f
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: 485b1f353a3635aa1ef2e4a1a2dbf7f699cc94e09fcf13cb3d3b6f254a93d05d
 ---
 
 ---
@@ -127,7 +127,7 @@ Anda dapat membangun klien dengan kredensial eksplisit atau tanpa argumen. Tanpa
     -H "anthropic-version: 2026-10-21" \
     -H "content-type: application/json" \
     -d '{
-      "model": "claude-opus-5-5",
+      "model": "claude-opus-5-6",
       "max_tokens": 1024,
       "messages": [{"role": "user", "content": "Hello, Claude"}]
     }'
@@ -143,7 +143,7 @@ Anda dapat membangun klien dengan kredensial eksplisit atau tanpa argumen. Tanpa
   export ANTHROPIC_SERVICE_ACCOUNT_ID=svac_...
 
   ant messages create \
-    --model claude-opus-5-5 \
+    --model claude-opus-5-6 \
     --max-tokens 1024 \
     --message '{role: user, content: "Hello, Claude"}'
   ```
@@ -164,7 +164,7 @@ Anda dapat membangun klien dengan kredensial eksplisit atau tanpa argumen. Tanpa
   )
 
   message = client.messages.create(
-      model="claude-opus-5-5",
+      model="claude-opus-5-6",
       max_tokens=1024,
       messages=[{"role": "user", "content": "Hello, Claude"}],
   )
@@ -189,7 +189,7 @@ Anda dapat membangun klien dengan kredensial eksplisit atau tanpa argumen. Tanpa
   });
 
   const message = await client.messages.create({
-    model: "claude-opus-5-5",
+    model: "claude-opus-5-6",
     max_tokens: 1024,
     messages: [{ role: "user", content: "Hello, Claude" }]
   });
@@ -216,7 +216,7 @@ Anda dapat membangun klien dengan kredensial eksplisit atau tanpa argumen. Tanpa
 
   var message = await client.Messages.Create(new()
   {
-      Model = Model.ClaudeOpus5_5,
+      Model = Model.ClaudeOpus5_6,
       MaxTokens = 1024,
       Messages = [new UserMessageParam { Content = "Hello, Claude" }],
   });
@@ -243,7 +243,7 @@ Anda dapat membangun klien dengan kredensial eksplisit atau tanpa argumen. Tanpa
   )
 
   message, err := client.Messages.New(context.TODO(), anthropic.MessageNewParams{
-  	Model:     anthropic.ModelClaudeOpus5_5,
+  	Model:     anthropic.ModelClaudeOpus5_6,
   	MaxTokens: 1024,
   	Messages: []anthropic.MessageParam{
   		anthropic.NewUserMessage(anthropic.NewTextBlock("Hello, Claude")),
@@ -290,7 +290,7 @@ Anda dapat membangun klien dengan kredensial eksplisit atau tanpa argumen. Tanpa
           .build();
 
       var message = client.messages().create(MessageCreateParams.builder()
-          .model(Model.CLAUDE_OPUS_5_5)
+          .model(Model.CLAUDE_OPUS_5_6)
           .maxTokens(1024)
           .addUserMessage("Hello, Claude")
           .build());
@@ -319,7 +319,7 @@ Anda dapat membangun klien dengan kredensial eksplisit atau tanpa argumen. Tanpa
   ));
 
   $message = $client->messages->create(
-      model: 'claude-opus-5-5',
+      model: 'claude-opus-5-6',
       maxTokens: 1024,
       messages: [['role' => 'user', 'content' => 'Hello, Claude']],
   );
@@ -342,7 +342,7 @@ Anda dapat membangun klien dengan kredensial eksplisit atau tanpa argumen. Tanpa
   )
 
   message = client.messages.create(
-    model: "claude-opus-5-5",
+    model: "claude-opus-5-6",
     max_tokens: 1024,
     messages: [{role: "user", content: "Hello, Claude"}]
   )
@@ -370,7 +370,7 @@ Anda dapat membangun klien dengan kredensial eksplisit atau tanpa argumen. Tanpa
 
       let question = MessageParam::user("Hello, Claude");
       let params = MessageCreateParams::builder()
-          .model(Model::ClaudeOpus5_5)
+          .model(Model::ClaudeOpus5_6)
           .max_tokens(1024)
           .messages([question])
           .build();

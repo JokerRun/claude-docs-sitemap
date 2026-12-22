@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/academy/enrollments/list
-fetched_at: 2026-12-21T02:13:29.159046Z
-sha256: a3cfad0b755ccacc664fa99f92df38f6fcee04e0a6df0ebec1ad41b67c2decf2
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: 6dc9b9295fe7f58ac6b7455c6dee328f3d2ba1bdeb81b89c6a6f92c51eccdb67
 ---
 
 ---
@@ -203,6 +203,8 @@ This endpoint is available to Claude Enterprise organizations only. It is not av
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 

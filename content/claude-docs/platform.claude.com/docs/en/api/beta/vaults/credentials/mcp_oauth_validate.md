@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/vaults/credentials/mcp_oauth_validate
-fetched_at: 2026-12-19T02:10:55.234426Z
-sha256: c79e77a61edc697a4491ac0cf3910dcd6965ad550feebbc7107329cc119e8330
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: b32e50f1d5ef654d27c6aa621733f7fafb3d12237fac3fc00cd6970b88de4207
 ---
 
 ---
@@ -147,6 +147,8 @@ Validate an MCP OAuth Credential
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 

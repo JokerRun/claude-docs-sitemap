@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/claude_code/managed_settings/configuration/retrieve
-fetched_at: 2026-12-19T02:10:55.234426Z
-sha256: b761c49a99d2a9b751fe2ac7c3356fe10d4ab2eea58f13712f7b514e9c92eaa3
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: ea538d183be6be1f3ae102b16faa641aa9f75dd16d70a10cca2b2440a5d0b50c
 ---
 
 ---
@@ -141,6 +141,8 @@ Every request must include the beta header `anthropic-beta: ce-claude-code-manag
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 

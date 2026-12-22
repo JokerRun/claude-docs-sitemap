@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/agents/versions/list
-fetched_at: 2026-12-19T02:10:55.234426Z
-sha256: 94a562b5243e9a87e754609d38a43d39092971dbce623d8f0e870e621e050ceb
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: 49b6239177e64adeb2e2946985efff638e580329e9d2a34e41d2cf34853c067a
 ---
 
 ---
@@ -158,6 +158,8 @@ List Agent Versions
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"thinking-display-titles-2026-12-01"`
+
   - `"user-profiles-billing-2026-10-01"`
 
 - `"anthropic-workspace-id": optional string`
@@ -229,6 +231,14 @@ List Agent Versions
       The model that will power your agent.
 
       See [models](https://docs.anthropic.com/en/docs/models-overview) for additional details and options.
+
+      - `"claude-opus-5-6"`
+
+        Powerful intelligence for coding, knowledge work, and long-running agents
+
+      - `"claude-sonnet-5-6"`
+
+        Efficient model for coding and agents
 
       - `"claude-fable-5-2"`
 

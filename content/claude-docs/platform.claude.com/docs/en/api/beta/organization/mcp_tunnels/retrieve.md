@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/mcp_tunnels/retrieve
-fetched_at: 2026-12-19T02:10:55.234426Z
-sha256: 26ef31d8a26a2d50653ae645a6cf9beba4f3b4da2393f7210395eb12b81e7939
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: 5dce4f7e2251cf3b9e7ddaf0e1d421934aec9d9cad19fbcc6c09d9fb4ccd35d9
 ---
 
 ---
@@ -147,6 +147,8 @@ Retrieve a single tunnel in the caller's organization by ID.
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 

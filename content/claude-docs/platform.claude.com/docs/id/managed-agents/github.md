@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/managed-agents/github
-fetched_at: 2026-12-20T02:11:22.297106Z
-sha256: b4471b15988f5065ea3a0d418d92315fb32eae70ce3f13399f0e1b9926a141fc
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: c529fafe820597084fda49ba186939a059604999466633345cabd028845fae00
 ---
 
 ---
@@ -26,8 +26,10 @@ featureMetadata:
     - claude-fable-5
     - claude-mythos-5
     - claude-mythos-preview
+    - claude-opus-5-6
     - claude-opus-5-5
     - claude-opus-5
+    - claude-sonnet-5-6
     - claude-sonnet-5-5
     - claude-sonnet-5
     - claude-haiku-5-5
@@ -60,7 +62,7 @@ Pertama, buat agen yang mendeklarasikan server GitHub MCP. Definisi agen menyimp
     -H "content-type: application/json" \
     -d '{
       "name": "Code Reviewer",
-      "model": "claude-opus-5-5",
+      "model": "claude-opus-5-6",
       "system": "You are a code review assistant with access to GitHub.",
       "mcp_servers": [
         {
@@ -94,7 +96,7 @@ Pertama, buat agen yang mendeklarasikan server GitHub MCP. Definisi agen menyimp
       ```markdown
       ---
       name: Code Reviewer
-      model: claude-opus-5-5
+      model: claude-opus-5-6
       mcp_servers:
         - type: url
           name: github
@@ -118,7 +120,7 @@ Pertama, buat agen yang mendeklarasikan server GitHub MCP. Definisi agen menyimp
   ```python Python
   agent = client.beta.agents.create(
       name="Code Reviewer",
-      model="claude-opus-5-5",
+      model="claude-opus-5-6",
       system="You are a code review assistant with access to GitHub.",
       mcp_servers=[
           {
@@ -146,7 +148,7 @@ Pertama, buat agen yang mendeklarasikan server GitHub MCP. Definisi agen menyimp
   ```typescript TypeScript
   const agent = await client.beta.agents.create({
     name: "Code Reviewer",
-    model: "claude-opus-5-5",
+    model: "claude-opus-5-6",
     system: "You are a code review assistant with access to GitHub.",
     mcp_servers: [
       {
@@ -175,7 +177,7 @@ Pertama, buat agen yang mendeklarasikan server GitHub MCP. Definisi agen menyimp
   var agent = await client.Beta.Agents.Create(new()
   {
       Name = "Code Reviewer",
-      Model = BetaManagedAgentsModel.ClaudeOpus5_5,
+      Model = BetaManagedAgentsModel.ClaudeOpus5_6,
       System = "You are a code review assistant with access to GitHub.",
       McpServers =
       [
@@ -200,7 +202,7 @@ Pertama, buat agen yang mendeklarasikan server GitHub MCP. Definisi agen menyimp
   agent, err := client.Beta.Agents.New(ctx, anthropic.BetaAgentNewParams{
   	Name: "Code Reviewer",
   	Model: anthropic.BetaManagedAgentsModelConfigParams{
-  		ID: anthropic.BetaManagedAgentsModelClaudeOpus5_5,
+  		ID: anthropic.BetaManagedAgentsModelClaudeOpus5_6,
   	},
   	System: anthropic.String("You are a code review assistant with access to GitHub."),
   	MCPServers: []anthropic.BetaManagedAgentsURLMCPServerParams{
@@ -237,7 +239,7 @@ Pertama, buat agen yang mendeklarasikan server GitHub MCP. Definisi agen menyimp
   ```java Java
   var agent = client.beta().agents().create(AgentCreateParams.builder()
       .name("Code Reviewer")
-      .model(BetaManagedAgentsModel.CLAUDE_OPUS_5_5)
+      .model(BetaManagedAgentsModel.CLAUDE_OPUS_5_6)
       .system("You are a code review assistant with access to GitHub.")
       .addMcpServer(BetaManagedAgentsUrlMcpServerParams.builder()
           .name("github")
@@ -265,7 +267,7 @@ Pertama, buat agen yang mendeklarasikan server GitHub MCP. Definisi agen menyimp
 
   $agent = $client->beta->agents->create(
       name: 'Code Reviewer',
-      model: BetaManagedAgentsModel::CLAUDE_OPUS_5_5,
+      model: BetaManagedAgentsModel::CLAUDE_OPUS_5_6,
       system: 'You are a code review assistant with access to GitHub.',
       mcpServers: [
           [
@@ -292,7 +294,7 @@ Pertama, buat agen yang mendeklarasikan server GitHub MCP. Definisi agen menyimp
   ```ruby Ruby
   agent = client.beta.agents.create(
     name: "Code Reviewer",
-    model: Anthropic::Beta::BetaManagedAgentsModel::CLAUDE_OPUS_5_5,
+    model: Anthropic::Beta::BetaManagedAgentsModel::CLAUDE_OPUS_5_6,
     system_: "You are a code review assistant with access to GitHub.",
     mcp_servers: [
       {
@@ -328,7 +330,7 @@ Pertama, buat agen yang mendeklarasikan server GitHub MCP. Definisi agen menyimp
 
   let params = AgentCreateParams::builder()
       .name("Code Reviewer")
-      .model(BetaManagedAgentsModel::ClaudeOpus5_5)
+      .model(BetaManagedAgentsModel::ClaudeOpus5_6)
       .system("You are a code review assistant with access to GitHub.")
       .add_mcp_server(server)
       .add_tool(toolset)
@@ -340,7 +342,7 @@ Pertama, buat agen yang mendeklarasikan server GitHub MCP. Definisi agen menyimp
   ```hcl Terraform
   resource "anthropic_beta_agent" "code_reviewer" {
     name  = "Code Reviewer"
-    model = { id = "claude-opus-5-5" }
+    model = { id = "claude-opus-5-6" }
     mcp_servers = [
       { url = { name = "github", url = "https://api.githubcopilot.com/mcp/" } },
     ]

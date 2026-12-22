@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/bedrock/sessions/delete
-fetched_at: 2026-12-19T02:10:55.234426Z
-sha256: 440441a74218faccca046fbf082d16e5c6f8a880b21ea503b58db20da30330fe
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: 560d19b6636e5d25efbaff23e6b6ce1c70ce0dcebcdc8e80ac63988e10ebe253
 ---
 
 ---
@@ -143,6 +143,8 @@ Delete Session
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 

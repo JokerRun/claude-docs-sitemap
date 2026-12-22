@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/user-profiles/platforms
-fetched_at: 2026-12-19T02:10:55.234426Z
-sha256: 3e42607641b765b009b0e43219045ae4b70025e63929a9650d5d774ef8030c31
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: 2b9369658eed6b63d8c0a552419f0a49f384d4c8b3015b83f2a72fda4ee0c81f
 ---
 
 ---
@@ -30,7 +30,7 @@ Jika Anda menawarkan zero data retention (ZDR) kepada pelanggan akhir, [rencanak
 ## Jika Anda menggunakan Amazon Bedrock
 
 * **Tempat Anda membuat profil pengguna:** Di organisasi di Claude API, kecuali jika Anda [membuatnya di Claude Platform on AWS sebagai gantinya](https://platform.claude.com/docs/id/manage-claude/user-profiles/platforms#if-you-create-profiles-on-claude-platform-on-aws).
-* **Apa yang Anda tautkan terlebih dahulu:** Setiap akun AWS yang mengirim ID profil pengguna ke Amazon Bedrock. Tautkan masing-masing ke organisasi tempat Anda membuat profil pengguna. Jika Anda menginginkan [Enterprise Frontier Safeguards](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/overview) atau ZDR untuk suatu akun, selalu mulai penautannya dari AWS, dan tanyakan caranya kepada tim akun Anthropic Anda. Jika tidak, [tautkan akun tersebut dari Verification Portal](https://platform.claude.com/docs/id/manage-claude/user-profiles-verification-portal#link-an-aws-account-or-google-cloud-project). Kemudian, beri tahu tim akun Anda akun mana yang Anda tautkan.
+* **Apa yang Anda tautkan terlebih dahulu:** Setiap akun AWS yang mengirim ID profil pengguna ke Amazon Bedrock. Tautkan masing-masing ke organisasi tempat Anda membuat profil pengguna. Jika Anda menginginkan [Enterprise Frontier Safeguards](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/overview) atau ZDR untuk suatu akun, selalu mulai penautannya dari AWS. Tanyakan caranya kepada tim akun Anthropic Anda. Untuk ZDR, lihat [Menyiapkan ZDR untuk pelanggan akhir Anda](https://platform.claude.com/docs/id/manage-claude/user-profiles/offer-zero-data-retention?cloud=aws_bedrock#set-up-zdr). Untuk akun lainnya, [tautkan akun tersebut dari Verification Portal](https://platform.claude.com/docs/id/manage-claude/user-profiles-verification-portal#link-an-aws-account-or-google-cloud-project). Kemudian, beri tahu tim akun Anda akun mana yang Anda tautkan.
 * **Tempat ID dikirim:** [Di body permintaan](https://platform.claude.com/docs/id/manage-claude/user-profiles/platforms#send-the-id-on-amazon-bedrock), pada [permintaan yang dapat membawanya](https://platform.claude.com/docs/id/manage-claude/user-profiles/platforms#amazon-bedrock-models).
 
 ### Permintaan yang dapat membawa ID profil pengguna
@@ -241,17 +241,19 @@ Jika Anda memanggil Amazon Bedrock dengan cara lain, kirim ID sebagai berikut:
 * **Apa yang Anda tautkan terlebih dahulu:** Tidak ada, jika Anda membuat profil pengguna di organisasi ini. Jika organisasi lain yang membuatnya, lihat [Jika permintaan mengembalikan `400`](https://platform.claude.com/docs/id/manage-claude/user-profiles/attribute-requests#if-a-request-returns-a-400).
 * **Tempat ID dikirim:** Di header `anthropic-user-profile-id`, yang ditetapkan oleh [argumen profil pengguna](https://platform.claude.com/docs/id/manage-claude/user-profiles/attribute-requests#attribute-each-request) milik SDK.
 * **Pembatasan dan pemblokiran:** Field penegakan tidak selalu melaporkannya. Untuk apa yang ditampilkan field ini, lihat [Mengelola profil pengguna di Claude Platform on AWS](https://platform.claude.com/docs/id/manage-claude/user-profiles/manage-profiles#if-you-use-claude-platform-on-aws).
+* **ZDR untuk pelanggan akhir:** Anda menyetujui **Platform Zero Data Retention terms** di Verification Portal. Lihat [cara membuka portal di platform Anda](https://platform.claude.com/docs/id/manage-claude/user-profiles/check-eligibility#accept-the-terms).
 
 ## Jika Anda menggunakan Claude Models on Google Cloud (Anthropic managed)
 
 * **Tempat Anda membuat profil pengguna:** Di organisasi Anda di [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed). Lakukan autentikasi dengan kredensial Google Cloud, bukan kunci API. Gunakan versi terbaru [klien SDK untuk Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed#install-an-sdk) atau [base URL tingkat organisasi](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed#making-requests).
 * **Apa yang Anda tautkan terlebih dahulu:** Tidak ada, jika Anda membuat profil pengguna di organisasi ini. Jika organisasi lain yang membuatnya, lihat [Jika permintaan mengembalikan `400`](https://platform.claude.com/docs/id/manage-claude/user-profiles/attribute-requests#if-a-request-returns-a-400).
 * **Tempat ID dikirim:** Di header `anthropic-user-profile-id`, yang ditetapkan oleh [argumen profil pengguna](https://platform.claude.com/docs/id/manage-claude/user-profiles/attribute-requests#attribute-each-request) milik SDK.
+* **ZDR untuk pelanggan akhir:** Anda menyetujui **Platform Zero Data Retention terms** di Verification Portal. Lihat [cara membuka portal di platform Anda](https://platform.claude.com/docs/id/manage-claude/user-profiles/check-eligibility#accept-the-terms).
 
 ## Jika Anda menggunakan Claude Models on Google Cloud (Google managed)
 
 * **Tempat Anda membuat profil pengguna:** Di organisasi di Claude API, kecuali jika Anda [membuatnya di Claude Platform on AWS sebagai gantinya](https://platform.claude.com/docs/id/manage-claude/user-profiles/platforms#if-you-create-profiles-on-claude-platform-on-aws).
-* **Apa yang Anda tautkan terlebih dahulu:** Setiap proyek Google Cloud yang mengirim ID profil pengguna ke Claude Models on Google Cloud (Google managed). [Tautkan setiap proyek](https://platform.claude.com/docs/id/manage-claude/user-profiles-verification-portal#link-an-aws-account-or-google-cloud-project) ke organisasi tempat Anda membuat profil pengguna. Kemudian, beri tahu tim akun Anthropic Anda proyek mana yang Anda tautkan.
+* **Apa yang Anda tautkan terlebih dahulu:** Setiap proyek Google Cloud yang mengirim ID profil pengguna ke Claude Models on Google Cloud (Google managed). Jika Anda menawarkan ZDR, lihat [Kecualikan proyek Google Cloud dari ZDR](https://platform.claude.com/docs/id/manage-claude/user-profiles/check-eligibility#keep-zdr-off-a-google-cloud-project) sebelum Anda menautkan proyek untuk pelanggan akhir yang tidak memenuhi syarat. [Tautkan setiap proyek](https://platform.claude.com/docs/id/manage-claude/user-profiles-verification-portal#link-an-aws-account-or-google-cloud-project) ke organisasi tempat Anda membuat profil pengguna. Kemudian, beri tahu tim akun Anthropic Anda proyek mana yang Anda tautkan.
 * **Tempat ID dikirim:** Di header `anthropic-user-profile-id`, bukan di body permintaan.
 
 Dengan SDK, gunakan versi terbaru [klien SDK untuk Claude Models on Google Cloud (Google managed)](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/google-managed#install-an-sdk-for-accessing-vertex-ai), yang Anda buat dengan `AnthropicVertex` (csharp: `AnthropicVertexClient`; go: `vertex.WithGoogleAuth()`; java: `VertexBackend`; php: `Anthropic\Vertex\Client`; ruby: `Anthropic::VertexClient`; rust: `vertex::Client`). Teruskan ID di [argumen profil pengguna](https://platform.claude.com/docs/id/manage-claude/user-profiles/attribute-requests#attribute-each-request) miliknya, dan klien akan mengirim header tersebut.

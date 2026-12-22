@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/compliance-faq
-fetched_at: 2026-12-12T02:15:17.858909Z
-sha256: a19076143bb220acd20d3e3187a5398349f2413a504573dfc4e5d5c1662ea16b
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: 895117a33214ae21596a239ac40c5a0f9ab58c622a8d167cc298dc5df3ac03ca
 ---
 
 ---
@@ -40,7 +40,7 @@ description: Jawaban atas pertanyaan umum tentang akses, cakupan (scope), retens
     Untuk memanggil Compliance API, Anda membuat salah satu dari dua jenis kunci berikut:
 
     * **Untuk akses penuh Compliance API ([Activity Feed](https://platform.claude.com/docs/id/manage-claude/compliance-activity-feed) ditambah chat, file, proyek, sesi, pengguna, metadata organisasi, dan pengaturan organisasi),** pemilik utama atau pemilik organisasi membuat [Compliance Access Key](https://platform.claude.com/docs/id/manage-claude/compliance-api-access#set-up-the-compliance-api) di claude.ai.
-    * **Untuk akses Activity Feed dan API Safety Cases,** admin organisasi di organisasi Claude Console Anda membuat [kunci Admin API](https://platform.claude.com/docs/id/manage-claude/compliance-api-access#create-an-admin-api-key) di Claude Console. Compliance API harus sudah diaktifkan untuk organisasi tersebut, dan admin harus membuat kunci Admin API saat Compliance API aktif agar kunci tersebut membawa scope `read:compliance_activities`. Kunci yang dibuat admin saat [API Safety Cases](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/safety-cases-api#get-access) tersedia untuk organisasi Anda juga dapat menjangkau API tersebut. Melalui API tersebut, kunci dapat membaca pesan yang ditandai dan merespons Safety Cases. Anda tidak dapat mengecualikan akses ini, jadi batasi siapa yang dapat membuat dan memegang kunci.
+    * **Untuk akses Activity Feed,** admin organisasi membuat [kunci Admin API Console](https://platform.claude.com/docs/id/manage-claude/compliance-api-access#create-an-admin-api-key) di Claude Console. Kunci tersebut membawa scope `read:compliance_activities` hanya jika admin membuatnya saat Compliance API aktif untuk organisasi tersebut. Untuk hal lain yang dapat dijangkau kunci tersebut, lihat [Kunci mana yang Anda perlukan?](https://platform.claude.com/docs/id/manage-claude/compliance-api-access#which-key-do-you-need) di halaman penyiapan Compliance API.
   </Accordion>
 
   <Accordion title="Dapatkah saya menggunakan kunci API Claude biasa dengan Compliance API?">
@@ -50,7 +50,14 @@ description: Jawaban atas pertanyaan umum tentang akses, cakupan (scope), retens
   </Accordion>
 
   <Accordion title="Mengapa kunci Admin API saya mengembalikan 403 pada endpoint chat atau file?">
-    Satu-satunya scope Compliance API pada kunci Admin API adalah `read:compliance_activities`, yang hanya mengotorisasi Activity Feed. Setiap endpoint Compliance API lainnya memerlukan scope yang hanya dapat dimiliki oleh Compliance Access Key yang dibuat di claude.ai. Pengecualiannya adalah [API Safety Cases](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/safety-cases-api#get-access): kunci Admin API yang Anda buat saat API tersebut tersedia juga membawa scope API tersebut. Memanggil endpoint konten atau direktori dengan kunci Admin API akan mengembalikan 403 yang menyebutkan scope yang diperlukan oleh keluarga endpoint tersebut: `read:compliance_user_data` untuk chat, file, proyek, lampiran proyek, sesi, pengguna, dan anggota grup, serta `read:compliance_org_data` untuk organisasi, peran, grup, dan pengaturan organisasi efektif. Misalnya, menampilkan daftar chat akan mengembalikan respons berikut.
+    Endpoint ini memerlukan scope yang hanya dapat dimiliki oleh Compliance Access Key yang dibuat di claude.ai. Memanggil endpoint konten atau direktori dengan kunci Admin API Console akan mengembalikan 403 yang menyebutkan scope yang diperlukan oleh keluarga endpoint tersebut:
+
+    | Scope | Keluarga endpoint |
+    | ----- | ----- |
+    | `read:compliance_user_data` | Chat, file, proyek, lampiran proyek, sesi, pengguna, dan anggota grup |
+    | `read:compliance_org_data` | Organisasi, peran, grup, dan pengaturan organisasi efektif |
+
+    Misalnya, menampilkan daftar chat akan mengembalikan respons berikut.
 
     ```json Response
     {

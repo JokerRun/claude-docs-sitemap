@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/service_accounts/workspaces/remove
-fetched_at: 2026-12-19T02:10:55.234426Z
-sha256: a93cc6329a9400ab350ae3c6d1aa81dd047c31739165eef2f31a6b465e681aca
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: c6e5adbda728092e212a31bd2c26104954e1eef71a136af795b85dd44ae178f5
 ---
 
 ---
@@ -157,6 +157,8 @@ to the implicit `workspace_user` membership. Archived workspaces return
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 

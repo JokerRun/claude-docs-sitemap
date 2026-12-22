@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/migration-2026-10-21
-fetched_at: 2026-12-02T02:18:14.112616Z
-sha256: 5c25bbf5a65e3ecd9d48800871613a6253c8c2eca17a6411d2af3fe578504286
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: bcf1ef3726f0b15b34f5ac922b04f609c867b90342f8f93b6dd904b9fd983474
 ---
 
 ---
@@ -35,7 +35,7 @@ The easiest way to upgrade your code
           -H "anthropic-version: 2026-10-21" \
           -H "content-type: application/json" \
           -d '{
-            "model": "claude-opus-5-5",
+            "model": "claude-opus-5-6",
             "max_tokens": 1024,
             "messages": [{"role": "user", "content": "Hello, Claude"}]
           }'

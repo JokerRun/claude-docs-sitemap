@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/skills-guide
-fetched_at: 2026-12-19T02:10:55.234426Z
-sha256: ea8a3973df7900d75d7f8c88bef2c79fb3f0e08205181757e8560a534f7cd5a3
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: fd38294fe81ef1c3d3278dde700f83b9380235aa3a62b564acd384d656f76c25
 ---
 
 ---
@@ -22,8 +22,10 @@ featureMetadata:
     - claude-fable-5
     - claude-mythos-5
     - claude-mythos-preview
+    - claude-opus-5-6
     - claude-opus-5-5
     - claude-opus-5
+    - claude-sonnet-5-6
     - claude-sonnet-5-5
     - claude-sonnet-5
     - claude-haiku-5-5
@@ -113,7 +115,7 @@ Strukturnya identik untuk Skills Anthropic maupun Skills kustom. Tentukan `type`
     -H "anthropic-version: 2026-10-21" \
     -H "content-type: application/json" \
     -d '{
-      "model": "claude-opus-5-5",
+      "model": "claude-opus-5-6",
       "max_tokens": 4096,
       "container": {
         "skills": [
@@ -137,7 +139,7 @@ Strukturnya identik untuk Skills Anthropic maupun Skills kustom. Tentukan `type`
 
   ```bash CLI
   ant messages create <<'YAML'
-  model: claude-opus-5-5
+  model: claude-opus-5-6
   max_tokens: 4096
   container:
     skills:
@@ -157,7 +159,7 @@ Strukturnya identik untuk Skills Anthropic maupun Skills kustom. Tentukan `type`
   client = anthropic.Anthropic()
 
   response = client.messages.create(
-      model="claude-opus-5-5",
+      model="claude-opus-5-6",
       max_tokens=4096,
       container={
           "skills": [{"type": "anthropic", "skill_id": "pptx", "version": "latest"}]
@@ -173,7 +175,7 @@ Strukturnya identik untuk Skills Anthropic maupun Skills kustom. Tentukan `type`
   const client = new Anthropic();
 
   const response = await client.messages.create({
-    model: "claude-opus-5-5",
+    model: "claude-opus-5-6",
     max_tokens: 4096,
     container: {
       skills: [
@@ -204,7 +206,7 @@ Strukturnya identik untuk Skills Anthropic maupun Skills kustom. Tentukan `type`
 
   var parameters = new MessageCreateParams
   {
-      Model = Model.ClaudeOpus5_5,
+      Model = Model.ClaudeOpus5_6,
       MaxTokens = 4096,
       Container = new ContainerParams
       {
@@ -230,7 +232,7 @@ Strukturnya identik untuk Skills Anthropic maupun Skills kustom. Tentukan `type`
   client := anthropic.NewClient()
 
   response, err := client.Messages.New(context.TODO(), anthropic.MessageNewParams{
-  	Model:     anthropic.ModelClaudeOpus5_5,
+  	Model:     anthropic.ModelClaudeOpus5_6,
   	MaxTokens: 4096,
   	Container: anthropic.MessageCreateParamsContainerUnion{
   		OfContainers: &anthropic.ContainerParams{
@@ -265,7 +267,7 @@ Strukturnya identik untuk Skills Anthropic maupun Skills kustom. Tentukan `type`
       AnthropicClient client = AnthropicOkHttpClient.fromEnv();
 
       MessageCreateParams params = MessageCreateParams.builder()
-          .model(Model.CLAUDE_OPUS_5_5)
+          .model(Model.CLAUDE_OPUS_5_6)
           .maxTokens(4096L)
           .container(ContainerParams.builder()
               .addSkill(SkillParams.builder()
@@ -291,7 +293,7 @@ Strukturnya identik untuk Skills Anthropic maupun Skills kustom. Tentukan `type`
       messages: [
           ['role' => 'user', 'content' => 'Create a presentation about renewable energy']
       ],
-      model: Model::CLAUDE_OPUS_5_5,
+      model: Model::CLAUDE_OPUS_5_6,
       container: [
           'skills' => [
               [
@@ -313,7 +315,7 @@ Strukturnya identik untuk Skills Anthropic maupun Skills kustom. Tentukan `type`
   client = Anthropic::Client.new
 
   message = client.messages.create(
-    model: Anthropic::Model::CLAUDE_OPUS_5_5,
+    model: Anthropic::Model::CLAUDE_OPUS_5_6,
     max_tokens: 4096,
     container: {
       skills: [
@@ -339,7 +341,7 @@ Strukturnya identik untuk Skills Anthropic maupun Skills kustom. Tentukan `type`
 
   let skill = SkillParams::anthropic("pptx").version("latest");
   let question = MessageParam::user("Create a presentation about renewable energy");
-  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 4096)
+  let params = MessageCreateParams::new(Model::ClaudeOpus5_6, [question], 4096)
       .container(ContainerParams::new().add_skill(skill))
       .add_tool(CodeExecutionTool20250825::new());
   let response = client.messages().create(params).await?;
@@ -375,7 +377,7 @@ Untuk menyediakan file input yang akan dikerjakan oleh Skills, [unggah file ters
 
   # Langkah 1: Gunakan Skill untuk membuat file
   response = client.messages.create(
-      model="claude-opus-5-5",
+      model="claude-opus-5-6",
       max_tokens=4096,
       container={
           "skills": [{"type": "anthropic", "skill_id": "xlsx", "version": "latest"}]
@@ -420,7 +422,7 @@ Untuk menyediakan file input yang akan dikerjakan oleh Skills, [unggah file ters
 
   // Langkah 1: Gunakan Skill untuk membuat file
   const response = await client.messages.create({
-    model: "claude-opus-5-5",
+    model: "claude-opus-5-6",
     max_tokens: 4096,
     container: {
       skills: [{ type: "anthropic", skill_id: "xlsx", version: "latest" }]
@@ -463,7 +465,7 @@ Untuk menyediakan file input yang akan dikerjakan oleh Skills, [unggah file ters
   // Langkah 1: Gunakan Skill untuk membuat file
   var parameters = new MessageCreateParams
   {
-      Model = Model.ClaudeOpus5_5,
+      Model = Model.ClaudeOpus5_6,
       MaxTokens = 4096,
       Container = new ContainerParams
       {
@@ -515,7 +517,7 @@ Untuk menyediakan file input yang akan dikerjakan oleh Skills, [unggah file ters
 
   	// Langkah 1: Gunakan Skill untuk membuat file
   	response, err := client.Messages.New(context.TODO(), anthropic.MessageNewParams{
-  		Model:     anthropic.ModelClaudeOpus5_5,
+  		Model:     anthropic.ModelClaudeOpus5_6,
   		MaxTokens: 4096,
   		Container: anthropic.MessageCreateParamsContainerUnion{
   			OfContainers: &anthropic.ContainerParams{
@@ -597,7 +599,7 @@ Untuk menyediakan file input yang akan dikerjakan oleh Skills, [unggah file ters
 
       // Langkah 1: Gunakan Skill untuk membuat file
       MessageCreateParams params = MessageCreateParams.builder()
-          .model(Model.CLAUDE_OPUS_5_5)
+          .model(Model.CLAUDE_OPUS_5_6)
           .maxTokens(4096L)
           .container(ContainerParams.builder()
               .addSkill(SkillParams.builder()
@@ -649,7 +651,7 @@ Untuk menyediakan file input yang akan dikerjakan oleh Skills, [unggah file ters
       messages: [
           ['role' => 'user', 'content' => 'Create an Excel file with a simple budget spreadsheet']
       ],
-      model: 'claude-opus-5-5',
+      model: 'claude-opus-5-6',
       container: [
           'skills' => [
               ['type' => 'anthropic', 'skillID' => 'xlsx', 'version' => 'latest']
@@ -693,7 +695,7 @@ Untuk menyediakan file input yang akan dikerjakan oleh Skills, [unggah file ters
 
   # Langkah 1: Gunakan Skill untuk membuat file
   response = client.messages.create(
-    model: "claude-opus-5-5",
+    model: "claude-opus-5-6",
     max_tokens: 4096,
     container: {
       skills: [{ type: "anthropic", skill_id: "xlsx", version: "latest" }]
@@ -741,7 +743,7 @@ Untuk menyediakan file input yang akan dikerjakan oleh Skills, [unggah file ters
   // Langkah 1: Gunakan Skill untuk membuat file
   let skill = SkillParams::anthropic("xlsx").version("latest");
   let question = MessageParam::user("Create an Excel file with a simple budget spreadsheet");
-  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 4096)
+  let params = MessageCreateParams::new(Model::ClaudeOpus5_6, [question], 4096)
       .container(ContainerParams::new().add_skill(skill))
       .add_tool(CodeExecutionTool20250825::new());
   let response = client.messages().create(params).await?;
@@ -979,7 +981,7 @@ Objek `container` pada respons membawa `id` container dan timestamp `expires_at`
 
   # Permintaan pertama membuat container
   response1 = client.messages.create(
-      model="claude-opus-5-5",
+      model="claude-opus-5-6",
       max_tokens=4096,
       container={
           "skills": [{"type": "anthropic", "skill_id": "xlsx", "version": "latest"}]
@@ -1004,7 +1006,7 @@ Objek `container` pada respons membawa `id` container dan timestamp `expires_at`
   ]
 
   response2 = client.messages.create(
-      model="claude-opus-5-5",
+      model="claude-opus-5-6",
       max_tokens=4096,
       container={
           "id": response1.container.id,  # Reuse container
@@ -1020,7 +1022,7 @@ Objek `container` pada respons membawa `id` container dan timestamp `expires_at`
 
   // Permintaan pertama membuat container
   const response1 = await client.messages.create({
-    model: "claude-opus-5-5",
+    model: "claude-opus-5-6",
     max_tokens: 4096,
     container: {
       skills: [{ type: "anthropic", skill_id: "xlsx", version: "latest" }]
@@ -1044,7 +1046,7 @@ Objek `container` pada respons membawa `id` container dan timestamp `expires_at`
   ];
 
   const response2 = await client.messages.create({
-    model: "claude-opus-5-5",
+    model: "claude-opus-5-6",
     max_tokens: 4096,
     container: {
       id: response1.container!.id, // Reuse container
@@ -1061,7 +1063,7 @@ Objek `container` pada respons membawa `id` container dan timestamp `expires_at`
   // Permintaan pertama dengan Skill
   var parameters1 = new MessageCreateParams
   {
-      Model = Model.ClaudeOpus5_5,
+      Model = Model.ClaudeOpus5_6,
       MaxTokens = 4096,
       Container = new ContainerParams
       {
@@ -1090,7 +1092,7 @@ Objek `container` pada respons membawa `id` container dan timestamp `expires_at`
 
   var parameters2 = new MessageCreateParams
   {
-      Model = Model.ClaudeOpus5_5,
+      Model = Model.ClaudeOpus5_6,
       MaxTokens = 4096,
       Container = new ContainerParams
       {
@@ -1122,7 +1124,7 @@ Objek `container` pada respons membawa `id` container dan timestamp `expires_at`
   client := anthropic.NewClient()
 
   response1, err := client.Messages.New(context.TODO(), anthropic.MessageNewParams{
-  	Model:     anthropic.ModelClaudeOpus5_5,
+  	Model:     anthropic.ModelClaudeOpus5_6,
   	MaxTokens: 4096,
   	Container: anthropic.MessageCreateParamsContainerUnion{
   		OfContainers: &anthropic.ContainerParams{
@@ -1156,7 +1158,7 @@ Objek `container` pada respons membawa `id` container dan timestamp `expires_at`
   assistantText := strings.Join(textParts, "\n")
 
   response2, err := client.Messages.New(context.TODO(), anthropic.MessageNewParams{
-  	Model:     anthropic.ModelClaudeOpus5_5,
+  	Model:     anthropic.ModelClaudeOpus5_6,
   	MaxTokens: 4096,
   	Container: anthropic.MessageCreateParamsContainerUnion{
   		OfContainers: &anthropic.ContainerParams{
@@ -1196,7 +1198,7 @@ Objek `container` pada respons membawa `id` container dan timestamp `expires_at`
       AnthropicClient client = AnthropicOkHttpClient.fromEnv();
 
       MessageCreateParams params1 = MessageCreateParams.builder()
-          .model(Model.CLAUDE_OPUS_5_5)
+          .model(Model.CLAUDE_OPUS_5_6)
           .maxTokens(4096L)
           .container(ContainerParams.builder()
               .addSkill(SkillParams.builder()
@@ -1212,7 +1214,7 @@ Objek `container` pada respons membawa `id` container dan timestamp `expires_at`
       Message response1 = client.messages().create(params1);
 
       MessageCreateParams params2 = MessageCreateParams.builder()
-          .model(Model.CLAUDE_OPUS_5_5)
+          .model(Model.CLAUDE_OPUS_5_6)
           .maxTokens(4096L)
           .container(ContainerParams.builder()
               .id(response1.container().get().id())
@@ -1245,7 +1247,7 @@ Objek `container` pada respons membawa `id` container dan timestamp `expires_at`
       messages: [
           ['role' => 'user', 'content' => 'Create a sample sales dataset and analyze it']
       ],
-      model: 'claude-opus-5-5',
+      model: 'claude-opus-5-6',
       container: [
           'skills' => [
               ['type' => 'anthropic', 'skillID' => 'xlsx', 'version' => 'latest']
@@ -1269,7 +1271,7 @@ Objek `container` pada respons membawa `id` container dan timestamp `expires_at`
   $response2 = $client->messages->create(
       maxTokens: 4096,
       messages: $messages,
-      model: 'claude-opus-5-5',
+      model: 'claude-opus-5-6',
       container: [
           'id' => $response1->container->id,
           'skills' => [
@@ -1288,7 +1290,7 @@ Objek `container` pada respons membawa `id` container dan timestamp `expires_at`
   client = Anthropic::Client.new
 
   response1 = client.messages.create(
-    model: "claude-opus-5-5",
+    model: "claude-opus-5-6",
     max_tokens: 4096,
     container: {
       skills: [{ type: "anthropic", skill_id: "xlsx", version: "latest" }]
@@ -1312,7 +1314,7 @@ Objek `container` pada respons membawa `id` container dan timestamp `expires_at`
   ]
 
   response2 = client.messages.create(
-    model: "claude-opus-5-5",
+    model: "claude-opus-5-6",
     max_tokens: 4096,
     container: {
       id: response1.container.id,
@@ -1338,7 +1340,7 @@ Objek `container` pada respons membawa `id` container dan timestamp `expires_at`
       let skill = SkillParams::anthropic("xlsx").version("latest");
       let container = ContainerParams::new().add_skill(skill);
       let question = MessageParam::user("Create a sample sales dataset and analyze it");
-      let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 4096)
+      let params = MessageCreateParams::new(Model::ClaudeOpus5_6, [question], 4096)
           .container(container.clone())
           .add_tool(CodeExecutionTool20250825::new());
       let response1 = client.messages().create(&params).await?;
@@ -1383,7 +1385,7 @@ Tangani alasan berhenti `pause_turn`:
   max_retries = 10
 
   response = client.messages.create(
-      model="claude-opus-5-5",
+      model="claude-opus-5-6",
       max_tokens=4096,
       container={
           "skills": [
@@ -1405,7 +1407,7 @@ Tangani alasan berhenti `pause_turn`:
 
       messages.append({"role": "assistant", "content": response.content})
       response = client.messages.create(
-          model="claude-opus-5-5",
+          model="claude-opus-5-6",
           max_tokens=4096,
           container={
               "id": response.container.id,
@@ -1430,7 +1432,7 @@ Tangani alasan berhenti `pause_turn`:
   const maxRetries = 10;
 
   let response = await client.messages.create({
-    model: "claude-opus-5-5",
+    model: "claude-opus-5-6",
     max_tokens: 4096,
     container: {
       skills: [{ type: "custom", skill_id: "skill_01AbCdEfGhIjKlMnOpQrStUv", version: "latest" }]
@@ -1450,7 +1452,7 @@ Tangani alasan berhenti `pause_turn`:
       content: response.content as Anthropic.ContentBlockParam[]
     });
     response = await client.messages.create({
-      model: "claude-opus-5-5",
+      model: "claude-opus-5-6",
       max_tokens: 4096,
       container: {
         id: response.container!.id,
@@ -1482,7 +1484,7 @@ Tangani alasan berhenti `pause_turn`:
   {
       var parameters = new MessageCreateParams
       {
-          Model = Model.ClaudeOpus5_5,
+          Model = Model.ClaudeOpus5_6,
           MaxTokens = 4096,
           Container = containerId is null
               ? new ContainerParams
@@ -1539,7 +1541,7 @@ Tangani alasan berhenti `pause_turn`:
   maxRetries := 10
 
   response, err := client.Messages.New(context.TODO(), anthropic.MessageNewParams{
-  	Model:     anthropic.ModelClaudeOpus5_5,
+  	Model:     anthropic.ModelClaudeOpus5_6,
   	MaxTokens: 4096,
   	Container: anthropic.MessageCreateParamsContainerUnion{
   		OfContainers: &anthropic.ContainerParams{
@@ -1569,7 +1571,7 @@ Tangani alasan berhenti `pause_turn`:
   	messages = append(messages, response.ToParam())
 
   	response, err = client.Messages.New(context.TODO(), anthropic.MessageNewParams{
-  		Model:     anthropic.ModelClaudeOpus5_5,
+  		Model:     anthropic.ModelClaudeOpus5_6,
   		MaxTokens: 4096,
   		Container: anthropic.MessageCreateParamsContainerUnion{
   			OfContainers: &anthropic.ContainerParams{
@@ -1611,7 +1613,7 @@ Tangani alasan berhenti `pause_turn`:
 
       Message response = client.messages().create(
           MessageCreateParams.builder()
-              .model(Model.CLAUDE_OPUS_5_5)
+              .model(Model.CLAUDE_OPUS_5_6)
               .maxTokens(4096L)
               .container(ContainerParams.builder()
                   .addSkill(SkillParams.builder()
@@ -1634,7 +1636,7 @@ Tangani alasan berhenti `pause_turn`:
 
           response = client.messages().create(
               MessageCreateParams.builder()
-                  .model(Model.CLAUDE_OPUS_5_5)
+                  .model(Model.CLAUDE_OPUS_5_6)
                   .maxTokens(4096L)
                   .container(ContainerParams.builder()
                       .id(response.container().get().id())
@@ -1662,7 +1664,7 @@ Tangani alasan berhenti `pause_turn`:
   $response = $client->messages->create(
       maxTokens: 4096,
       messages: $messages,
-      model: 'claude-opus-5-5',
+      model: 'claude-opus-5-6',
       container: [
           'skills' => [
               [
@@ -1685,7 +1687,7 @@ Tangani alasan berhenti `pause_turn`:
       $response = $client->messages->create(
           maxTokens: 4096,
           messages: $messages,
-          model: 'claude-opus-5-5',
+          model: 'claude-opus-5-6',
           container: [
               'id' => $response->container->id,
               'skills' => [
@@ -1710,7 +1712,7 @@ Tangani alasan berhenti `pause_turn`:
   max_retries = 10
 
   response = client.messages.create(
-    model: "claude-opus-5-5",
+    model: "claude-opus-5-6",
     max_tokens: 4096,
     container: {
       skills: [
@@ -1731,7 +1733,7 @@ Tangani alasan berhenti `pause_turn`:
     messages << { role: "assistant", content: response.content }
 
     response = client.messages.create(
-      model: "claude-opus-5-5",
+      model: "claude-opus-5-6",
       max_tokens: 4096,
       container: {
         id: response.container.id,
@@ -1761,7 +1763,7 @@ Tangani alasan berhenti `pause_turn`:
   let skill = SkillParams::custom("skill_01AbCdEfGhIjKlMnOpQrStUv").version("latest");
   let container = ContainerParams::new().add_skill(skill);
   let question = MessageParam::user("Generate and process a large sample dataset");
-  let mut params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 4096)
+  let mut params = MessageCreateParams::new(Model::ClaudeOpus5_6, [question], 4096)
       .container(container.clone())
       .add_tool(CodeExecutionTool20250825::new());
   let mut response = client.messages().create(&params).await?;
@@ -1792,7 +1794,7 @@ Gabungkan beberapa Skills dalam satu permintaan untuk menangani alur kerja yang 
     -H "anthropic-version: 2026-10-21" \
     -H "content-type: application/json" \
     -d '{
-      "model": "claude-opus-5-5",
+      "model": "claude-opus-5-6",
       "max_tokens": 4096,
       "container": {
         "skills": [
@@ -1826,7 +1828,7 @@ Gabungkan beberapa Skills dalam satu permintaan untuk menangani alur kerja yang 
 
   ```bash CLI
   ant messages create <<'YAML'
-  model: claude-opus-5-5
+  model: claude-opus-5-6
   max_tokens: 4096
   container:
     skills:
@@ -1852,7 +1854,7 @@ Gabungkan beberapa Skills dalam satu permintaan untuk menangani alur kerja yang 
   client = anthropic.Anthropic()
 
   response = client.messages.create(
-      model="claude-opus-5-5",
+      model="claude-opus-5-6",
       max_tokens=4096,
       container={
           "skills": [
@@ -1876,7 +1878,7 @@ Gabungkan beberapa Skills dalam satu permintaan untuk menangani alur kerja yang 
   const client = new Anthropic();
 
   const response = await client.messages.create({
-    model: "claude-opus-5-5",
+    model: "claude-opus-5-6",
     max_tokens: 4096,
     container: {
       skills: [
@@ -1917,7 +1919,7 @@ Gabungkan beberapa Skills dalam satu permintaan untuk menangani alur kerja yang 
 
   var parameters = new MessageCreateParams
   {
-      Model = Model.ClaudeOpus5_5,
+      Model = Model.ClaudeOpus5_6,
       MaxTokens = 4096,
       Container = new ContainerParams
       {
@@ -1955,7 +1957,7 @@ Gabungkan beberapa Skills dalam satu permintaan untuk menangani alur kerja yang 
   client := anthropic.NewClient()
 
   response, err := client.Messages.New(context.TODO(), anthropic.MessageNewParams{
-  	Model:     anthropic.ModelClaudeOpus5_5,
+  	Model:     anthropic.ModelClaudeOpus5_6,
   	MaxTokens: 4096,
   	Container: anthropic.MessageCreateParamsContainerUnion{
   		OfContainers: &anthropic.ContainerParams{
@@ -2000,7 +2002,7 @@ Gabungkan beberapa Skills dalam satu permintaan untuk menangani alur kerja yang 
       AnthropicClient client = AnthropicOkHttpClient.fromEnv();
 
       MessageCreateParams params = MessageCreateParams.builder()
-          .model(Model.CLAUDE_OPUS_5_5)
+          .model(Model.CLAUDE_OPUS_5_6)
           .maxTokens(4096L)
           .container(ContainerParams.builder()
               .skills(List.of(
@@ -2038,7 +2040,7 @@ Gabungkan beberapa Skills dalam satu permintaan untuk menangani alur kerja yang 
       messages: [
           ['role' => 'user', 'content' => 'Analyze sales data and create a presentation']
       ],
-      model: 'claude-opus-5-5',
+      model: 'claude-opus-5-6',
       container: [
           'skills' => [
               [
@@ -2070,7 +2072,7 @@ Gabungkan beberapa Skills dalam satu permintaan untuk menangani alur kerja yang 
   client = Anthropic::Client.new
 
   message = client.messages.create(
-    model: "claude-opus-5-5",
+    model: "claude-opus-5-6",
     max_tokens: 4096,
     container: {
       skills: [
@@ -2110,7 +2112,7 @@ Gabungkan beberapa Skills dalam satu permintaan untuk menangani alur kerja yang 
       SkillParams::custom("skill_01AbCdEfGhIjKlMnOpQrStUv").version("latest"),
   ]);
   let question = MessageParam::user("Analyze sales data and create a presentation");
-  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 4096)
+  let params = MessageCreateParams::new(Model::ClaudeOpus5_6, [question], 4096)
       .container(container)
       .add_tool(CodeExecutionTool20250825::new());
   let response = client.messages().create(params).await?;
@@ -2835,7 +2837,7 @@ Versi baru adalah snapshot lengkap, bukan delta: unggah seluruh kumpulan file Sk
     -H "anthropic-version: 2026-10-21" \
     -H "content-type: application/json" \
     -d '{
-      "model": "claude-opus-5-5",
+      "model": "claude-opus-5-6",
       "max_tokens": 4096,
       "container": {
         "skills": [{
@@ -2854,7 +2856,7 @@ Versi baru adalah snapshot lengkap, bukan delta: unggah seluruh kumpulan file Sk
     -H "anthropic-version: 2026-10-21" \
     -H "content-type: application/json" \
     -d '{
-      "model": "claude-opus-5-5",
+      "model": "claude-opus-5-6",
       "max_tokens": 4096,
       "container": {
         "skills": [{
@@ -2876,7 +2878,7 @@ Versi baru adalah snapshot lengkap, bukan delta: unggah seluruh kumpulan file Sk
 
   # Gunakan versi tertentu: ID dari respons pembuatan
   ant messages create <<YAML
-  model: claude-opus-5-5
+  model: claude-opus-5-6
   max_tokens: 4096
   container:
     skills:
@@ -2893,7 +2895,7 @@ Versi baru adalah snapshot lengkap, bukan delta: unggah seluruh kumpulan file Sk
 
   # Gunakan versi terbaru
   ant messages create <<YAML
-  model: claude-opus-5-5
+  model: claude-opus-5-6
   max_tokens: 4096
   container:
     skills:
@@ -2923,7 +2925,7 @@ Versi baru adalah snapshot lengkap, bukan delta: unggah seluruh kumpulan file Sk
 
   # Gunakan versi tertentu
   response = client.messages.create(
-      model="claude-opus-5-5",
+      model="claude-opus-5-6",
       max_tokens=4096,
       container={
           "skills": [
@@ -2940,7 +2942,7 @@ Versi baru adalah snapshot lengkap, bukan delta: unggah seluruh kumpulan file Sk
 
   # Gunakan versi terbaru
   response = client.messages.create(
-      model="claude-opus-5-5",
+      model="claude-opus-5-6",
       max_tokens=4096,
       container={
           "skills": [
@@ -2968,7 +2970,7 @@ Versi baru adalah snapshot lengkap, bukan delta: unggah seluruh kumpulan file Sk
 
   // Gunakan versi tertentu
   const specificVersionResponse = await client.messages.create({
-    model: "claude-opus-5-5",
+    model: "claude-opus-5-6",
     max_tokens: 4096,
     container: {
       skills: [
@@ -2985,7 +2987,7 @@ Versi baru adalah snapshot lengkap, bukan delta: unggah seluruh kumpulan file Sk
 
   // Gunakan versi terbaru
   const latestVersionResponse = await client.messages.create({
-    model: "claude-opus-5-5",
+    model: "claude-opus-5-6",
     max_tokens: 4096,
     container: {
       skills: [
@@ -3030,7 +3032,7 @@ Versi baru adalah snapshot lengkap, bukan delta: unggah seluruh kumpulan file Sk
   // Gunakan versi tertentu
   var specificVersionParams = new MessageCreateParams
   {
-      Model = Model.ClaudeOpus5_5,
+      Model = Model.ClaudeOpus5_6,
       MaxTokens = 4096,
       Container = new ContainerParams
       {
@@ -3054,7 +3056,7 @@ Versi baru adalah snapshot lengkap, bukan delta: unggah seluruh kumpulan file Sk
   // Gunakan versi terbaru
   var latestVersionParams = new MessageCreateParams
   {
-      Model = Model.ClaudeOpus5_5,
+      Model = Model.ClaudeOpus5_6,
       MaxTokens = 4096,
       Container = new ContainerParams
       {
@@ -3107,7 +3109,7 @@ Versi baru adalah snapshot lengkap, bukan delta: unggah seluruh kumpulan file Sk
 
   // Gunakan versi tertentu
   response, err := client.Messages.New(context.TODO(), anthropic.MessageNewParams{
-  	Model:     anthropic.ModelClaudeOpus5_5,
+  	Model:     anthropic.ModelClaudeOpus5_6,
   	MaxTokens: 4096,
   	Container: anthropic.MessageCreateParamsContainerUnion{
   		OfContainers: &anthropic.ContainerParams{
@@ -3134,7 +3136,7 @@ Versi baru adalah snapshot lengkap, bukan delta: unggah seluruh kumpulan file Sk
 
   // Gunakan versi terbaru
   latestResponse, err := client.Messages.New(context.TODO(), anthropic.MessageNewParams{
-  	Model:     anthropic.ModelClaudeOpus5_5,
+  	Model:     anthropic.ModelClaudeOpus5_6,
   	MaxTokens: 4096,
   	Container: anthropic.MessageCreateParamsContainerUnion{
   		OfContainers: &anthropic.ContainerParams{
@@ -3190,7 +3192,7 @@ Versi baru adalah snapshot lengkap, bukan delta: unggah seluruh kumpulan file Sk
 
   // Gunakan versi tertentu
   MessageCreateParams specificVersionParams = MessageCreateParams.builder()
-      .model(Model.CLAUDE_OPUS_5_5)
+      .model(Model.CLAUDE_OPUS_5_6)
       .maxTokens(4096L)
       .container(ContainerParams.builder()
           .addSkill(SkillParams.builder()
@@ -3208,7 +3210,7 @@ Versi baru adalah snapshot lengkap, bukan delta: unggah seluruh kumpulan file Sk
 
   // Gunakan versi terbaru
   MessageCreateParams latestVersionParams = MessageCreateParams.builder()
-      .model(Model.CLAUDE_OPUS_5_5)
+      .model(Model.CLAUDE_OPUS_5_6)
       .maxTokens(4096L)
       .container(ContainerParams.builder()
           .addSkill(SkillParams.builder()
@@ -3252,7 +3254,7 @@ Versi baru adalah snapshot lengkap, bukan delta: unggah seluruh kumpulan file Sk
   $response = $client->messages->create(
       maxTokens: 4096,
       messages: [['role' => 'user', 'content' => 'Use updated Skill']],
-      model: 'claude-opus-5-5',
+      model: 'claude-opus-5-6',
       container: [
           'skills' => [[
               'type' => 'custom',
@@ -3268,7 +3270,7 @@ Versi baru adalah snapshot lengkap, bukan delta: unggah seluruh kumpulan file Sk
   $latestResponse = $client->messages->create(
       maxTokens: 4096,
       messages: [['role' => 'user', 'content' => 'Use latest Skill version']],
-      model: 'claude-opus-5-5',
+      model: 'claude-opus-5-6',
       container: [
           'skills' => [[
               'type' => 'custom',
@@ -3303,7 +3305,7 @@ Versi baru adalah snapshot lengkap, bukan delta: unggah seluruh kumpulan file Sk
 
   # Gunakan versi tertentu
   response = client.messages.create(
-    model: Anthropic::Model::CLAUDE_OPUS_5_5,
+    model: Anthropic::Model::CLAUDE_OPUS_5_6,
     max_tokens: 4096,
     container: {
       skills: [{
@@ -3319,7 +3321,7 @@ Versi baru adalah snapshot lengkap, bukan delta: unggah seluruh kumpulan file Sk
 
   # Gunakan versi terbaru
   latest_response = client.messages.create(
-    model: Anthropic::Model::CLAUDE_OPUS_5_5,
+    model: Anthropic::Model::CLAUDE_OPUS_5_6,
     max_tokens: 4096,
     container: {
       skills: [{
@@ -3359,7 +3361,7 @@ Versi baru adalah snapshot lengkap, bukan delta: unggah seluruh kumpulan file Sk
   // Gunakan versi tertentu
   let skill = SkillParams::custom(skill_id).version(new_version.id);
   let question = MessageParam::user("Use updated Skill");
-  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 4096)
+  let params = MessageCreateParams::new(Model::ClaudeOpus5_6, [question], 4096)
       .container(ContainerParams::new().add_skill(skill))
       .add_tool(CodeExecutionTool20250825::new());
   let response = client.messages().create(params).await?;
@@ -3367,7 +3369,7 @@ Versi baru adalah snapshot lengkap, bukan delta: unggah seluruh kumpulan file Sk
   // Gunakan versi terbaru
   let skill = SkillParams::custom(skill_id).version("latest");
   let question = MessageParam::user("Use latest Skill version");
-  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 4096)
+  let params = MessageCreateParams::new(Model::ClaudeOpus5_6, [question], 4096)
       .container(ContainerParams::new().add_skill(skill))
       .add_tool(CodeExecutionTool20250825::new());
   let response = client.messages().create(params).await?;
@@ -3546,7 +3548,7 @@ Kemudian gunakan bersama Skill Excel untuk membuat model keuangan. Berikan ID Sk
     -H "anthropic-version: 2026-10-21" \
     -H "content-type: application/json" \
     -d '{
-      "model": "claude-opus-5-5",
+      "model": "claude-opus-5-6",
       "max_tokens": 4096,
       "container": {
         "skills": [
@@ -3575,7 +3577,7 @@ Kemudian gunakan bersama Skill Excel untuk membuat model keuangan. Berikan ID Sk
 
   ```bash CLI
   ant messages create <<'YAML'
-  model: claude-opus-5-5
+  model: claude-opus-5-6
   max_tokens: 4096
   container:
     skills:
@@ -3602,7 +3604,7 @@ Kemudian gunakan bersama Skill Excel untuk membuat model keuangan. Berikan ID Sk
 
   # Gunakan bersama Excel untuk membuat model keuangan
   response = client.messages.create(
-      model="claude-opus-5-5",
+      model="claude-opus-5-6",
       max_tokens=4096,
       container={
           "skills": [
@@ -3629,7 +3631,7 @@ Kemudian gunakan bersama Skill Excel untuk membuat model keuangan. Berikan ID Sk
 
   // Gunakan bersama Excel untuk membuat model keuangan
   const response = await client.messages.create({
-    model: "claude-opus-5-5",
+    model: "claude-opus-5-6",
     max_tokens: 4096,
     container: {
       skills: [
@@ -3657,7 +3659,7 @@ Kemudian gunakan bersama Skill Excel untuk membuat model keuangan. Berikan ID Sk
   // Gunakan bersama Excel untuk membuat model keuangan
   var parameters = new MessageCreateParams
   {
-      Model = Model.ClaudeOpus5_5,
+      Model = Model.ClaudeOpus5_6,
       MaxTokens = 4096,
       Container = new ContainerParams
       {
@@ -3693,7 +3695,7 @@ Kemudian gunakan bersama Skill Excel untuk membuat model keuangan. Berikan ID Sk
 
   // Gunakan bersama Excel untuk membuat model keuangan
   response, err := client.Messages.New(context.TODO(), anthropic.MessageNewParams{
-  	Model:     anthropic.ModelClaudeOpus5_5,
+  	Model:     anthropic.ModelClaudeOpus5_6,
   	MaxTokens: 4096,
   	Container: anthropic.MessageCreateParamsContainerUnion{
   		OfContainers: &anthropic.ContainerParams{
@@ -3737,7 +3739,7 @@ Kemudian gunakan bersama Skill Excel untuk membuat model keuangan. Berikan ID Sk
 
       // Gunakan bersama Skill Excel untuk membuat model keuangan
       MessageCreateParams params = MessageCreateParams.builder()
-          .model(Model.CLAUDE_OPUS_5_5)
+          .model(Model.CLAUDE_OPUS_5_6)
           .maxTokens(4096L)
           .container(ContainerParams.builder()
               .skills(List.of(
@@ -3774,7 +3776,7 @@ Kemudian gunakan bersama Skill Excel untuk membuat model keuangan. Berikan ID Sk
       messages: [
           ['role' => 'user', 'content' => 'Build a DCF valuation model for a SaaS company']
       ],
-      model: 'claude-opus-5-5',
+      model: 'claude-opus-5-6',
       container: [
           'skills' => [
               ['type' => 'anthropic', 'skillID' => 'xlsx', 'version' => 'latest'],
@@ -3796,7 +3798,7 @@ Kemudian gunakan bersama Skill Excel untuk membuat model keuangan. Berikan ID Sk
 
   # Gunakan bersama Excel untuk membuat model keuangan
   response = client.messages.create(
-    model: "claude-opus-5-5",
+    model: "claude-opus-5-6",
     max_tokens: 4096,
     container: {
       skills: [
@@ -3824,7 +3826,7 @@ Kemudian gunakan bersama Skill Excel untuk membuat model keuangan. Berikan ID Sk
       SkillParams::custom(dcf_skill_id).version("latest"),
   ]);
   let question = MessageParam::user("Build a DCF valuation model for a SaaS company");
-  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 4096)
+  let params = MessageCreateParams::new(Model::ClaudeOpus5_6, [question], 4096)
       .container(container)
       .add_tool(CodeExecutionTool20250825::new());
   let response = client.messages().create(params).await?;
@@ -3889,7 +3891,7 @@ Tab SDK di bagian ini menunjukkan nilai `container` yang perlu disertakan dalam 
     -H "anthropic-version: 2026-10-21" \
     -H "content-type: application/json" \
     -d '{
-      "model": "claude-opus-5-5",
+      "model": "claude-opus-5-6",
       "max_tokens": 4096,
       "container": {
         "skills": [{
@@ -3906,7 +3908,7 @@ Tab SDK di bagian ini menunjukkan nilai `container` yang perlu disertakan dalam 
   ```bash CLI
   # Sematkan ke versi tertentu demi stabilitas
   ant messages create <<YAML
-  model: claude-opus-5-5
+  model: claude-opus-5-6
   max_tokens: 4096
   container:
     skills:
@@ -4039,7 +4041,7 @@ Tab SDK di bagian ini menunjukkan nilai `container` yang perlu disertakan dalam 
     -H "anthropic-version: 2026-10-21" \
     -H "content-type: application/json" \
     -d '{
-      "model": "claude-opus-5-5",
+      "model": "claude-opus-5-6",
       "max_tokens": 4096,
       "container": {
         "skills": [{
@@ -4056,7 +4058,7 @@ Tab SDK di bagian ini menunjukkan nilai `container` yang perlu disertakan dalam 
   ```bash CLI
   # Gunakan latest untuk pengembangan aktif
   ant messages create <<YAML
-  model: claude-opus-5-5
+  model: claude-opus-5-6
   max_tokens: 4096
   container:
     skills:
@@ -4190,7 +4192,7 @@ Jika Anda menggunakan [Caching prompt](https://platform.claude.com/docs/id/build
     -H "anthropic-version: 2026-10-21" \
     -H "content-type: application/json" \
     -d '{
-      "model": "claude-opus-5-5",
+      "model": "claude-opus-5-6",
       "max_tokens": 4096,
       "container": {
         "skills": [
@@ -4207,7 +4209,7 @@ Jika Anda menggunakan [Caching prompt](https://platform.claude.com/docs/id/build
     -H "anthropic-version: 2026-10-21" \
     -H "content-type: application/json" \
     -d '{
-      "model": "claude-opus-5-5",
+      "model": "claude-opus-5-6",
       "max_tokens": 4096,
       "container": {
         "skills": [
@@ -4223,7 +4225,7 @@ Jika Anda menggunakan [Caching prompt](https://platform.claude.com/docs/id/build
   ```bash CLI
   # Skills dirender ke dalam prompt sistem dengan urutan tetap yang ramah cache
   ant messages create <<'YAML'
-  model: claude-opus-5-5
+  model: claude-opus-5-6
   max_tokens: 4096
   container:
     skills:
@@ -4240,7 +4242,7 @@ Jika Anda menggunakan [Caching prompt](https://platform.claude.com/docs/id/build
 
   # Mengubah daftar Skills ([xlsx] versus [xlsx, pptx]) mengubah prefiks: cache miss, sedangkan daftar yang identik menghasilkan cache hit
   ant messages create <<'YAML'
-  model: claude-opus-5-5
+  model: claude-opus-5-6
   max_tokens: 4096
   container:
     skills:
@@ -4264,7 +4266,7 @@ Jika Anda menggunakan [Caching prompt](https://platform.claude.com/docs/id/build
 
   # Skills dirender ke dalam prompt sistem dengan urutan tetap yang ramah cache
   response1 = client.messages.create(
-      model="claude-opus-5-5",
+      model="claude-opus-5-6",
       max_tokens=4096,
       container={
           "skills": [{"type": "anthropic", "skill_id": "xlsx", "version": "latest"}]
@@ -4275,7 +4277,7 @@ Jika Anda menggunakan [Caching prompt](https://platform.claude.com/docs/id/build
 
   # Mengubah daftar Skills ([xlsx] versus [xlsx, pptx]) mengubah prefiks: cache miss, sedangkan daftar yang identik menghasilkan cache hit
   response2 = client.messages.create(
-      model="claude-opus-5-5",
+      model="claude-opus-5-6",
       max_tokens=4096,
       container={
           "skills": [
@@ -4297,7 +4299,7 @@ Jika Anda menggunakan [Caching prompt](https://platform.claude.com/docs/id/build
 
   // Skills dirender ke dalam prompt sistem dengan urutan tetap yang ramah cache
   const response1 = await client.messages.create({
-    model: "claude-opus-5-5",
+    model: "claude-opus-5-6",
     max_tokens: 4096,
     container: {
       skills: [{ type: "anthropic", skill_id: "xlsx", version: "latest" }]
@@ -4308,7 +4310,7 @@ Jika Anda menggunakan [Caching prompt](https://platform.claude.com/docs/id/build
 
   // Mengubah daftar Skills ([xlsx] versus [xlsx, pptx]) mengubah prefiks: cache miss, sedangkan daftar yang identik menghasilkan cache hit
   const response2 = await client.messages.create({
-    model: "claude-opus-5-5",
+    model: "claude-opus-5-6",
     max_tokens: 4096,
     container: {
       skills: [
@@ -4327,7 +4329,7 @@ Jika Anda menggunakan [Caching prompt](https://platform.claude.com/docs/id/build
   // Skills dirender ke dalam prompt sistem dengan urutan tetap yang ramah cache
   var parameters1 = new MessageCreateParams
   {
-      Model = Model.ClaudeOpus5_5,
+      Model = Model.ClaudeOpus5_6,
       MaxTokens = 4096,
       Container = new ContainerParams
       {
@@ -4351,7 +4353,7 @@ Jika Anda menggunakan [Caching prompt](https://platform.claude.com/docs/id/build
   // Mengubah daftar Skills ([xlsx] vs [xlsx, pptx]) mengubah prefiks: cache miss, sedangkan daftar yang identik menghasilkan cache hit
   var parameters2 = new MessageCreateParams
   {
-      Model = Model.ClaudeOpus5_5,
+      Model = Model.ClaudeOpus5_6,
       MaxTokens = 4096,
       Container = new ContainerParams
       {
@@ -4384,7 +4386,7 @@ Jika Anda menggunakan [Caching prompt](https://platform.claude.com/docs/id/build
 
   // Skills dirender ke dalam prompt sistem dengan urutan tetap yang ramah cache
   response1, err := client.Messages.New(context.TODO(), anthropic.MessageNewParams{
-  	Model:     anthropic.ModelClaudeOpus5_5,
+  	Model:     anthropic.ModelClaudeOpus5_6,
   	MaxTokens: 4096,
   	Container: anthropic.MessageCreateParamsContainerUnion{
   		OfContainers: &anthropic.ContainerParams{
@@ -4411,7 +4413,7 @@ Jika Anda menggunakan [Caching prompt](https://platform.claude.com/docs/id/build
 
   // Mengubah daftar Skills ([xlsx] versus [xlsx, pptx]) mengubah prefiks: cache miss, sedangkan daftar identik menghasilkan cache hit
   response2, err := client.Messages.New(context.TODO(), anthropic.MessageNewParams{
-  	Model:     anthropic.ModelClaudeOpus5_5,
+  	Model:     anthropic.ModelClaudeOpus5_6,
   	MaxTokens: 4096,
   	Container: anthropic.MessageCreateParamsContainerUnion{
   		OfContainers: &anthropic.ContainerParams{
@@ -4452,7 +4454,7 @@ Jika Anda menggunakan [Caching prompt](https://platform.claude.com/docs/id/build
 
       // Skills dirender ke dalam prompt sistem dengan urutan tetap yang ramah cache
       MessageCreateParams params1 = MessageCreateParams.builder()
-          .model(Model.CLAUDE_OPUS_5_5)
+          .model(Model.CLAUDE_OPUS_5_6)
           .maxTokens(4096L)
           .container(ContainerParams.builder()
               .skills(List.of(
@@ -4472,7 +4474,7 @@ Jika Anda menggunakan [Caching prompt](https://platform.claude.com/docs/id/build
 
       // Mengubah daftar Skills ([xlsx] versus [xlsx, pptx]) mengubah prefiks: cache miss, sedangkan daftar yang identik menghasilkan cache hit
       MessageCreateParams params2 = MessageCreateParams.builder()
-          .model(Model.CLAUDE_OPUS_5_5)
+          .model(Model.CLAUDE_OPUS_5_6)
           .maxTokens(4096L)
           .container(ContainerParams.builder()
               .skills(List.of(
@@ -4506,7 +4508,7 @@ Jika Anda menggunakan [Caching prompt](https://platform.claude.com/docs/id/build
       messages: [
           ['role' => 'user', 'content' => 'Analyze sales data']
       ],
-      model: Model::CLAUDE_OPUS_5_5,
+      model: Model::CLAUDE_OPUS_5_6,
       container: [
           'skills' => [
               ['type' => 'anthropic', 'skillID' => 'xlsx', 'version' => 'latest']
@@ -4524,7 +4526,7 @@ Jika Anda menggunakan [Caching prompt](https://platform.claude.com/docs/id/build
       messages: [
           ['role' => 'user', 'content' => 'Create a presentation']
       ],
-      model: Model::CLAUDE_OPUS_5_5,
+      model: Model::CLAUDE_OPUS_5_6,
       container: [
           'skills' => [
               ['type' => 'anthropic', 'skillID' => 'xlsx', 'version' => 'latest'],
@@ -4543,7 +4545,7 @@ Jika Anda menggunakan [Caching prompt](https://platform.claude.com/docs/id/build
 
   # Skills dirender ke dalam prompt sistem dengan urutan tetap yang ramah cache
   response1 = client.messages.create(
-    model: Anthropic::Model::CLAUDE_OPUS_5_5,
+    model: Anthropic::Model::CLAUDE_OPUS_5_6,
     max_tokens: 4096,
     container: {
       skills: [{ type: "anthropic", skill_id: "xlsx", version: "latest" }]
@@ -4555,7 +4557,7 @@ Jika Anda menggunakan [Caching prompt](https://platform.claude.com/docs/id/build
 
   # Mengubah daftar Skills ([xlsx] vs [xlsx, pptx]) mengubah prefiks: cache miss, sedangkan daftar yang identik menghasilkan cache hit
   response2 = client.messages.create(
-    model: Anthropic::Model::CLAUDE_OPUS_5_5,
+    model: Anthropic::Model::CLAUDE_OPUS_5_6,
     max_tokens: 4096,
     container: {
       skills: [
@@ -4575,7 +4577,7 @@ Jika Anda menggunakan [Caching prompt](https://platform.claude.com/docs/id/build
   // Skills dirender ke dalam prompt sistem dalam urutan tetap yang ramah cache
   let xlsx = SkillParams::anthropic("xlsx").version("latest");
   let question = MessageParam::user("Analyze sales data");
-  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 4096)
+  let params = MessageCreateParams::new(Model::ClaudeOpus5_6, [question], 4096)
       .container(ContainerParams::new().skills([xlsx.clone()]))
       .add_tool(CodeExecutionTool20250825::new());
   let response1 = client.messages().create(params).await?;
@@ -4584,7 +4586,7 @@ Jika Anda menggunakan [Caching prompt](https://platform.claude.com/docs/id/build
   // sedangkan daftar yang identik menghasilkan cache hit
   let pptx = SkillParams::anthropic("pptx").version("latest");
   let question = MessageParam::user("Create a presentation");
-  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 4096)
+  let params = MessageCreateParams::new(Model::ClaudeOpus5_6, [question], 4096)
       .container(ContainerParams::new().skills([xlsx, pptx]))
       .add_tool(CodeExecutionTool20250825::new());
   let response2 = client.messages().create(params).await?;
@@ -4611,7 +4613,7 @@ Tangani error terkait Skill dengan baik:
 
   try:
       response = client.messages.create(
-          model="claude-opus-5-5",
+          model="claude-opus-5-6",
           max_tokens=4096,
           container={
               "skills": [
@@ -4638,7 +4640,7 @@ Tangani error terkait Skill dengan baik:
 
   try {
     const response = await client.messages.create({
-      model: "claude-opus-5-5",
+      model: "claude-opus-5-6",
       max_tokens: 4096,
       container: {
         skills: [
@@ -4668,7 +4670,7 @@ Tangani error terkait Skill dengan baik:
   {
       var parameters = new MessageCreateParams
       {
-          Model = Model.ClaudeOpus5_5,
+          Model = Model.ClaudeOpus5_6,
           MaxTokens = 4096,
           Container = new ContainerParams
           {
@@ -4699,7 +4701,7 @@ Tangani error terkait Skill dengan baik:
   client := anthropic.NewClient()
 
   response, err := client.Messages.New(context.TODO(), anthropic.MessageNewParams{
-  	Model:     anthropic.ModelClaudeOpus5_5,
+  	Model:     anthropic.ModelClaudeOpus5_6,
   	MaxTokens: 4096,
   	Container: anthropic.MessageCreateParamsContainerUnion{
   		OfContainers: &anthropic.ContainerParams{
@@ -4744,7 +4746,7 @@ Tangani error terkait Skill dengan baik:
 
       try {
           MessageCreateParams params = MessageCreateParams.builder()
-              .model(Model.CLAUDE_OPUS_5_5)
+              .model(Model.CLAUDE_OPUS_5_6)
               .maxTokens(4096L)
               .container(ContainerParams.builder()
                   .addSkill(SkillParams.builder()
@@ -4780,7 +4782,7 @@ Tangani error terkait Skill dengan baik:
           messages: [
               ['role' => 'user', 'content' => 'Process data']
           ],
-          model: 'claude-opus-5-5',
+          model: 'claude-opus-5-6',
           container: [
               'skills' => [
                   [
@@ -4809,7 +4811,7 @@ Tangani error terkait Skill dengan baik:
 
   begin
     response = client.messages.create(
-      model: "claude-opus-5-5",
+      model: "claude-opus-5-6",
       max_tokens: 4096,
       container: {
         skills: [
@@ -4845,7 +4847,7 @@ Tangani error terkait Skill dengan baik:
 
   let skill = SkillParams::custom("skill_01AbCdEfGhIjKlMnOpQrStUv").version("latest");
   let question = MessageParam::user("Process data");
-  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 4096)
+  let params = MessageCreateParams::new(Model::ClaudeOpus5_6, [question], 4096)
       .container(ContainerParams::new().add_skill(skill))
       .add_tool(CodeExecutionTool20250825::new());
 

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/structured-outputs/schema-rules
-fetched_at: 2026-12-20T02:11:22.297106Z
-sha256: db0dbea680d681909908cc0b13b73b0194d9279f4b7f8fe68e516bbb831ddf2c
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: c8b9f427fa09b1fa4146e9e612fd2a91f1985dd4669338f22057760d2735a1ee
 ---
 
 ---
@@ -22,8 +22,10 @@ featureMetadata:
     - claude-fable-5
     - claude-mythos-5
     - claude-mythos-preview
+    - claude-opus-5-6
     - claude-opus-5-5
     - claude-opus-5
+    - claude-sonnet-5-6
     - claude-sonnet-5-5
     - claude-sonnet-5
     - claude-haiku-5-5
@@ -65,7 +67,7 @@ Anda dapat menggunakan fitur-fitur berikut dalam skema:
 
 Fitur-fitur berikut mengembalikan error 400 beserta detailnya:
 
-* Skema rekursif
+* Skema rekursif yang menggunakan `$defs` atau `definitions`
 * `oneOf` (gunakan `anyOf` sebagai gantinya)
 * `not`
 * `anyOf` dalam objek skema yang sama dengan kata kunci seperti `type` atau `properties` (anotasi seperti `title` dan `description` tidak masalah)
@@ -74,9 +76,14 @@ Fitur-fitur berikut mengembalikan error 400 beserta detailnya:
 * Tipe kompleks di dalam enum
 * `$ref` eksternal (misalnya, `'$ref': 'http://...'`)
 * Batasan numerik (seperti `minimum`, `maximum`, `multipleOf`)
-* Batasan string (`minLength`, `maxLength`)
 * Batasan array selain `minItems` bernilai 0 atau 1
 * `additionalProperties` yang diatur ke nilai apa pun selain `false` (lihat [Objek dengan kunci arbitrer](https://platform.claude.com/docs/id/build-with-claude/structured-outputs/schema-rules#objects-with-arbitrary-keys))
+
+Pada model yang lebih baru dari Claude 5.5, [lebih banyak kata kunci yang mengembalikan error](https://platform.claude.com/docs/id/build-with-claude/structured-outputs/later-models#schema-keywords).
+
+API menerima `minLength` dan `maxLength` tetapi tidak menerapkannya, jadi periksa panjang string dalam kode Anda sendiri.
+
+API juga menerima referensi ke skema root (`"$ref": "#"`) di luar `$defs` dan `definitions`. Pada Claude 5.5 dan model sebelumnya, Claude tidak dapat menyarangkan nilai di sana, sehingga output memiliki nilai yang kosong atau tidak valid, tanpa error. Untuk mengembalikan struktur pohon, gunakan array datar yang setiap itemnya menyebutkan induknya.
 
 Sebagian besar helper SDK dapat [mentransformasi skema](https://platform.claude.com/docs/id/build-with-claude/structured-outputs/sdk-helpers#how-sdk-transformation-works) yang menggunakan batasan yang tidak didukung.
 
@@ -126,9 +133,11 @@ Jika Anda tidak mengetahui kuncinya sebelumnya, gunakan array sebagai gantinya. 
 
 ## Urutan properti
 
-Properti mempertahankan urutan skema Anda, dengan satu catatan: **properti wajib muncul lebih dulu, diikuti oleh properti opsional**.
+Bagian ini menjelaskan Claude 5.5 dan model sebelumnya. Untuk model yang lebih baru, lihat [Respons](https://platform.claude.com/docs/id/build-with-claude/structured-outputs/later-models#responses) di Output terstruktur pada model yang lebih baru.
 
-Misalnya, dengan skema berikut:
+Claude menulis properti sesuai urutan yang dicantumkan dalam skema Anda, baik properti tersebut wajib maupun opsional. Claude dapat melewati properti opsional, dan tidak dapat kembali ke properti tersebut setelah menulis properti yang muncul setelahnya.
+
+Dalam skema ini, `notes` yang opsional muncul sebelum properti wajib:
 
 ```json
 {
@@ -144,18 +153,17 @@ Misalnya, dengan skema berikut:
 }
 ```
 
-Output mencantumkan `name` dan `email` (wajib, sesuai urutan skema), lalu `notes` dan `age` (opsional, sesuai urutan skema):
+Jika Claude memulai dengan `name`, output tidak dapat menyertakan `notes`, bahkan ketika input Anda memiliki nilai untuknya. Permintaan tetap berhasil:
 
 ```json
 {
   "name": "John Smith",
   "email": "john@example.com",
-  "notes": "Interested in enterprise plan",
   "age": 35
 }
 ```
 
-Jika urutan properti dalam output penting bagi aplikasi Anda, tandai semua properti sebagai wajib, atau perhitungkan pengurutan ulang ini dalam logika parsing Anda.
+Untuk menghindari nilai yang hilang, tandai semua properti sebagai wajib, dan izinkan `null` untuk nilai yang mungkin tidak ada dalam input Anda. Jika Anda tetap menggunakan properti opsional, cantumkan setelah properti wajib.
 
 ## Batas kompleksitas skema
 
@@ -163,7 +171,7 @@ Output terstruktur bekerja dengan mengompilasi skema JSON Anda menjadi sebuah â€
 
 ### Batas eksplisit
 
-Batas berikut berlaku untuk semua permintaan dengan `output_config.format` atau `strict: true`:
+Batas berikut berlaku untuk Claude 5.5 dan model sebelumnya. Pada model yang lebih baru, satu-satunya batas kompleksitas adalah 256 alat ketat per permintaan dan [batas internal tambahan](https://platform.claude.com/docs/id/build-with-claude/structured-outputs/schema-rules#additional-internal-limits).
 
 | Batas | Nilai | Deskripsi |
 | ----- | ----- | ----- |
@@ -181,11 +189,13 @@ Permintaan yang melampaui batas internal mengembalikan error 400 dengan pesan `S
 
 ## Kompilasi dan caching grammar
 
+Bagian ini menjelaskan Claude 5.5 dan model sebelumnya. Untuk model yang lebih baru, lihat [Kompilasi skema](https://platform.claude.com/docs/id/build-with-claude/structured-outputs/later-models#schema-compilation) di Output terstruktur pada model yang lebih baru.
+
 API mengompilasi setiap skema menjadi grammar dan menyimpannya dalam cache:
 
 * **Latensi permintaan pertama:** Pertama kali Anda menggunakan skema tertentu, terdapat latensi tambahan selama grammar dikompilasi.
 * **Caching otomatis:** Grammar yang telah dikompilasi disimpan dalam cache selama 24 jam sejak penggunaan terakhir, sehingga permintaan berikutnya jauh lebih cepat.
-* **Invalidasi cache:** Mengubah struktur skema JSON akan menginvalidasi cache grammar. Ketika sebuah permintaan menggunakan output terstruktur dan penggunaan alat sekaligus, mengubah kumpulan alatnya juga akan menginvalidasinya. Mengubah hanya field `name` atau `description` tidak menginvalidasinya.
+* **Invalidasi cache:** Mengubah struktur skema JSON akan menginvalidasi cache grammar. Ketika sebuah permintaan menggunakan output terstruktur dan penggunaan alat sekaligus, mengubah kumpulan alatnya juga akan menginvalidasinya. Mengubah hanya field `description` tidak menginvalidasinya.
 * **Status grammar:** Status grammar direset di antara bagian, sehingga [pemikiran](https://platform.claude.com/docs/id/build-with-claude/thinking) tetap bebas dari skema.
 
 ## Langkah selanjutnya

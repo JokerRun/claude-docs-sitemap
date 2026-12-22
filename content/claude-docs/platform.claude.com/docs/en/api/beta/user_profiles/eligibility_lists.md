@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/user_profiles/eligibility_lists
-fetched_at: 2026-12-19T02:10:55.234426Z
-sha256: e1c7f613f9d8a07decf9d6d89cb1979d90dec74ceb73fd2c93f431618a38c0ee
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: 046cfcc483f168a9fbf7a2191520525b42284d30782a06c25c39f99c049a8625
 ---
 
 ---
@@ -157,6 +157,8 @@ List the versions of the eligibility list that `policy` names, newest first. To 
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 
@@ -382,6 +384,8 @@ Read one version of an eligibility list. Only platforms that Anthropic has appro
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"thinking-display-titles-2026-12-01"`
+
   - `"user-profiles-billing-2026-10-01"`
 
 - `"anthropic-workspace-id": optional string`
@@ -599,6 +603,8 @@ Download the file of one version of an eligibility list. Compare the copy's leng
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 

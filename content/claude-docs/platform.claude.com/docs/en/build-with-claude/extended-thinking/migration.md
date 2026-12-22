@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/build-with-claude/extended-thinking/migration
-fetched_at: 2026-12-21T02:13:29.159046Z
-sha256: 886676a30e1590b4f3cf77a099e116920c8317e2f2d46c21b041307d72cb5fbf
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: b7ec1b1bf49c1d3b9ea0b786b9f8183b02a31e766f0b37a91a48991e3d09dc33
 ---
 
 ---
@@ -45,7 +45,7 @@ Check what would break:
 Migrate if your requests set `thinking.type` to `"enabled"` and one of these is true:
 
 * You call Claude Opus 4.6 or Claude Sonnet 4.6. Requests work, but extended thinking is deprecated on these models.
-* You’re moving to a Claude 4.7 or later model, such as Claude Opus 5.5. These models return a 400 error for `"enabled"`.
+* You’re moving to a Claude 4.7 or later model, such as Claude Opus 5.6. These models return a 400 error for `"enabled"`.
 
 Claude Opus 4.5 and Claude Haiku 4.5 have only extended thinking. Keep `budget_tokens` there until you move to a model that has [adaptive thinking](https://platform.claude.com/docs/en/build-with-claude/thinking/adaptive). Claude Opus 4.5 is deprecated, and [Model deprecations](https://platform.claude.com/docs/en/about-claude/model-deprecations) has its retirement date and replacement.
 

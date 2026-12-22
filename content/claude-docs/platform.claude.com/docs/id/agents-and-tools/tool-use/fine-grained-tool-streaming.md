@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/agents-and-tools/tool-use/fine-grained-tool-streaming
-fetched_at: 2026-12-20T02:11:22.297106Z
-sha256: 4080907e834124d530c4bd17823cda7289d2279ee2a05ec9b9c34ed0992b38cf
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: 4377e66034f4fdfcfc4f1b11865054467060f130b1c3b324d255158558ae5955
 ---
 
 ---
@@ -22,8 +22,10 @@ featureMetadata:
     - claude-fable-5
     - claude-mythos-5
     - claude-mythos-preview
+    - claude-opus-5-6
     - claude-opus-5-5
     - claude-opus-5
+    - claude-sonnet-5-6
     - claude-sonnet-5-5
     - claude-sonnet-5
     - claude-haiku-5-5
@@ -64,7 +66,7 @@ Contoh berikut mengaktifkan streaming fine-grained untuk alat `make_file` dan me
     -H "x-api-key: $ANTHROPIC_API_KEY" \
     -H "anthropic-version: 2026-10-21" \
     -d '{
-      "model": "claude-opus-5-5",
+      "model": "claude-opus-5-6",
       "max_tokens": 65536,
       "tools": [
         {
@@ -99,7 +101,7 @@ Contoh berikut mengaktifkan streaming fine-grained untuk alat `make_file` dan me
 
   ```bash CLI
   ant messages create --stream <<'YAML'
-  model: claude-opus-5-5
+  model: claude-opus-5-6
   max_tokens: 65536
   tools:
     - name: make_file
@@ -128,7 +130,7 @@ Contoh berikut mengaktifkan streaming fine-grained untuk alat `make_file` dan me
 
   with client.messages.stream(
       max_tokens=65536,
-      model="claude-opus-5-5",
+      model="claude-opus-5-6",
       tools=[
           {
               "name": "make_file",
@@ -172,7 +174,7 @@ Contoh berikut mengaktifkan streaming fine-grained untuk alat `make_file` dan me
   const client = new Anthropic();
 
   const stream = client.messages.stream({
-    model: "claude-opus-5-5",
+    model: "claude-opus-5-6",
     max_tokens: 65536,
     tools: [
       {
@@ -221,7 +223,7 @@ Contoh berikut mengaktifkan streaming fine-grained untuk alat `make_file` dan me
 
   MessageCreateParams parameters = new()
   {
-      Model = Model.ClaudeOpus5_5,
+      Model = Model.ClaudeOpus5_6,
       MaxTokens = 65536,
       Tools =
       [
@@ -306,7 +308,7 @@ Contoh berikut mengaktifkan streaming fine-grained untuk alat `make_file` dan me
   }
 
   stream := client.Messages.NewStreaming(context.Background(), anthropic.MessageNewParams{
-  	Model:     anthropic.ModelClaudeOpus5_5,
+  	Model:     anthropic.ModelClaudeOpus5_6,
   	MaxTokens: 65536,
   	Tools:     []anthropic.ToolUnionParam{{OfTool: &makeFileTool}},
   	Messages: []anthropic.MessageParam{
@@ -362,7 +364,7 @@ Contoh berikut mengaktifkan streaming fine-grained untuk alat `make_file` dan me
       .build();
 
   MessageCreateParams params = MessageCreateParams.builder()
-      .model(Model.CLAUDE_OPUS_5_5)
+      .model(Model.CLAUDE_OPUS_5_6)
       .maxTokens(65536L)
       .addTool(makeFileTool)
       .addUserMessage("Can you write a long poem and make a file called poem.txt?")
@@ -401,7 +403,7 @@ Contoh berikut mengaktifkan streaming fine-grained untuk alat `make_file` dan me
 
   $stream = $client->messages->createStream(
       maxTokens: 65536,
-      model: Model::CLAUDE_OPUS_5_5,
+      model: Model::CLAUDE_OPUS_5_6,
       tools: [
           [
               'name' => 'make_file',
@@ -460,7 +462,7 @@ Contoh berikut mengaktifkan streaming fine-grained untuk alat `make_file` dan me
   client = Anthropic::Client.new
 
   stream = client.messages.stream(
-    model: Anthropic::Models::Model::CLAUDE_OPUS_5_5,
+    model: Anthropic::Models::Model::CLAUDE_OPUS_5_6,
     max_tokens: 65_536,
     tools: [
       {
@@ -521,7 +523,7 @@ Contoh berikut mengaktifkan streaming fine-grained untuk alat `make_file` dan me
 
       let question = MessageParam::user("Can you write a long poem and make a file called poem.txt?");
       let params = MessageCreateParams::builder()
-          .model(Model::ClaudeOpus5_5)
+          .model(Model::ClaudeOpus5_6)
           .max_tokens(65536)
           .messages([question])
           .add_tool(make_file)
@@ -556,6 +558,8 @@ Complete tool input: {"filename": "poem.txt", "lines_of_text": ["The Wanderer's 
 
 Tanpa `eager_input_streaming`, API melakukan buffering dan memvalidasi setiap nilai parameter sebelum melakukan streaming kembali, sehingga tidak ada yang tercetak untuk parameter besar sampai Claude selesai menghasilkannya. Dengannya, fragmen tiba sejak Claude memulai parameter, dan biasanya lebih panjang, dengan lebih sedikit pemotongan di tengah kata.
 
+Pada [model yang lebih baru dari Claude 5.5](https://platform.claude.com/docs/id/build-with-claude/structured-outputs/later-models), input dari [alat ketat](https://platform.claude.com/docs/id/agents-and-tools/tool-use/strict-tool-use) dapat tiba dalam bagian-bagian yang lebih besar atau sekaligus di akhir pemanggilan. Hal ini terjadi bahkan ketika streaming fine-grained aktif. Blok pemanggilan tersebut dapat tetap terbuka dengan inputnya terpotong, jadi jalankan alat hanya ketika alasan berhentinya adalah `tool_use`. Jangan kirim blok yang masih terbuka kembali dalam permintaan Anda berikutnya. Lihat [Streaming pemanggilan alat ketat](https://platform.claude.com/docs/id/agents-and-tools/tool-use/strict-tool-use#streaming-strict-tool-calls).
+
 ## Mengakumulasi delta input alat
 
 Kontrak akumulasinya sama seperti untuk streaming penggunaan alat standar, jadi bagian ini berlaku dengan maupun tanpa `eager_input_streaming`. Lihat [Delta JSON input](https://platform.claude.com/docs/id/build-with-claude/streaming#input-json-delta) di Streaming pesan untuk format event-nya. Streaming alat fine-grained mengubah apa yang dapat Anda asumsikan tentang hasilnya: server melakukan streaming fragmen tanpa memvalidasinya, sehingga string terakumulasi mungkin bukan JSON yang valid.
@@ -589,7 +593,7 @@ Ketidakcocokan tipe antara `input: {}` awal (objek) dan `partial_json` (string) 
   tool_inputs: dict[int, str] = {}  # index -> accumulated JSON string
 
   with client.messages.stream(
-      model="claude-opus-5-5",
+      model="claude-opus-5-6",
       max_tokens=1024,
       tools=[
           {
@@ -629,7 +633,7 @@ Ketidakcocokan tipe antara `input: {}` awal (objek) dan `partial_json` (string) 
   const toolInputs = new Map<number, string>();
 
   const stream = client.messages.stream({
-    model: "claude-opus-5-5",
+    model: "claude-opus-5-6",
     max_tokens: 1024,
     tools: [
       {
@@ -682,7 +686,7 @@ Ketidakcocokan tipe antara `input: {}` awal (objek) dan `partial_json` (string) 
 
   MessageCreateParams parameters = new()
   {
-      Model = Model.ClaudeOpus5_5,
+      Model = Model.ClaudeOpus5_6,
       MaxTokens = 1024,
       Tools =
       [
@@ -751,7 +755,7 @@ Ketidakcocokan tipe antara `input: {}` awal (objek) dan `partial_json` (string) 
   toolInputs := map[int64]string{} // content block index -> accumulated JSON
 
   stream := client.Messages.NewStreaming(context.Background(), anthropic.MessageNewParams{
-  	Model:     anthropic.ModelClaudeOpus5_5,
+  	Model:     anthropic.ModelClaudeOpus5_6,
   	MaxTokens: 1024,
   	Tools: []anthropic.ToolUnionParam{{
   		OfTool: &anthropic.ToolParam{
@@ -816,7 +820,7 @@ Ketidakcocokan tipe antara `input: {}` awal (objek) dan `partial_json` (string) 
       .build();
 
   MessageCreateParams createParams = MessageCreateParams.builder()
-      .model(Model.CLAUDE_OPUS_5_5)
+      .model(Model.CLAUDE_OPUS_5_6)
       .maxTokens(1024)
       .addTool(weatherTool)
       .addUserMessage("Weather in Paris?")
@@ -875,7 +879,7 @@ Ketidakcocokan tipe antara `input: {}` awal (objek) dan `partial_json` (string) 
 
   $stream = $client->messages->createStream(
       maxTokens: 1024,
-      model: Model::CLAUDE_OPUS_5_5,
+      model: Model::CLAUDE_OPUS_5_6,
       tools: [
           [
               'name' => 'get_weather',
@@ -926,7 +930,7 @@ Ketidakcocokan tipe antara `input: {}` awal (objek) dan `partial_json` (string) 
   tool_inputs = {} # index -> accumulated JSON string
 
   stream = client.messages.stream_raw(
-    model: Anthropic::Models::Model::CLAUDE_OPUS_5_5,
+    model: Anthropic::Models::Model::CLAUDE_OPUS_5_6,
     max_tokens: 1024,
     tools: [
       {
@@ -984,7 +988,7 @@ Ketidakcocokan tipe antara `input: {}` awal (objek) dan `partial_json` (string) 
 
       let question = MessageParam::user("Weather in Paris?");
       let params = MessageCreateParams::builder()
-          .model(Model::ClaudeOpus5_5)
+          .model(Model::ClaudeOpus5_6)
           .max_tokens(1024)
           .messages([question])
           .add_tool(get_weather)
@@ -1052,6 +1056,8 @@ Kembalikan pembungkus tersebut, yang diserialisasi menjadi string, sebagai `cont
 <Note>
   Bangun pembungkus tersebut dengan library JSON Anda alih-alih dengan menggabungkan string, sehingga tanda kutip dan karakter khusus lainnya dalam input yang tidak valid di-escape dengan benar.
 </Note>
+
+Bagian ini tidak berlaku untuk [pemanggilan alat ketat yang bloknya tetap terbuka](https://platform.claude.com/docs/id/agents-and-tools/tool-use/strict-tool-use#streaming-strict-tool-calls). Jangan sertakan pemanggilan tersebut dalam permintaan Anda berikutnya.
 
 ## Langkah selanjutnya
 

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/about-claude/use-case-guides/legal-summarization
-fetched_at: 2026-12-19T02:10:55.234426Z
-sha256: 2b1e5aae6143b4bbee9a99e3fa2a87789b08804e0a38913da33e6e0427664097
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: 4a96d4457a3a570185d698e060d4cb117b1fb64e0b7c34d5d9d5dea31f7de2ad
 ---
 
 ---
@@ -175,9 +175,9 @@ Lihat panduan tentang [menetapkan kriteria keberhasilan](https://platform.claude
 
 ### Pilih model Claude yang tepat
 
-Ringkasan hukum harus akurat, jadi mulailah dengan Claude Opus 5.5. Jika ukuran atau jumlah dokumen Anda membuat biaya menjadi perhatian, cobalah model yang lebih kecil seperti Claude Haiku 5.5.
+Ringkasan hukum harus akurat, jadi mulailah dengan Claude Opus 5.6. Jika ukuran atau jumlah dokumen Anda membuat biaya menjadi perhatian, cobalah model yang lebih kecil seperti Claude Haiku 5.5.
 
-Tabel berikut memperkirakan biaya untuk meringkas 1.000 perjanjian sewa-ulang yang masing-masing berukuran 300.000 karakter.
+Tabel berikut memperkirakan biaya untuk meringkas 1.000 perjanjian sewa-ulang yang masing-masing berukuran 300.000 karakter. Untuk Claude Opus 5.6, gunakan kolom Claude Opus 5.5 sebagai panduan. Harganya sama, tetapi jumlah token dapat berbeda.
 
 | Perkiraan | Claude Opus 5.5 | Claude Haiku 5.5 |
 | ----- | ----- | ----- |
@@ -502,7 +502,7 @@ Berikut adalah contoh cara membuat prompt yang memastikan ringkasan yang dihasil
 
 
   def summarize_document(
-      text, details_to_extract, model="claude-opus-5-5", max_tokens=16000
+      text, details_to_extract, model="claude-opus-5-6", max_tokens=16000
   ):
       # Format detail yang akan diekstrak untuk ditempatkan dalam konteks prompt
       details_to_extract_str = "\n".join(details_to_extract)
@@ -548,7 +548,7 @@ Berikut adalah contoh cara membuat prompt yang memastikan ringkasan yang dihasil
   async function summarizeDocument(
     text: string,
     detailsToExtract: string[],
-    model: Anthropic.Model = "claude-opus-5-5",
+    model: Anthropic.Model = "claude-opus-5-6",
     maxTokens = 16000
   ): Promise<string> {
     // Format detail yang akan diekstrak untuk ditempatkan dalam konteks prompt
@@ -598,7 +598,7 @@ Berikut adalah contoh cara membuat prompt yang memastikan ringkasan yang dihasil
   async Task<string> SummarizeDocument(
       string text,
       IReadOnlyList<string> detailsToExtract,
-      Model model = Model.ClaudeOpus5_5,
+      Model model = Model.ClaudeOpus5_6,
       long maxTokens = 16000
   )
   {
@@ -698,7 +698,7 @@ Berikut adalah contoh cara membuat prompt yang memastikan ringkasan yang dihasil
 
   // printSubleaseSummary meringkas perjanjian sewa ulang dan mencetak ringkasannya.
   func printSubleaseSummary() {
-  	subleaseSummary := summarizeDocument(documentText, detailsToExtract, anthropic.ModelClaudeOpus5_5, 16000)
+  	subleaseSummary := summarizeDocument(documentText, detailsToExtract, anthropic.ModelClaudeOpus5_6, 16000)
   	fmt.Println(subleaseSummary)
   }
   ```
@@ -747,7 +747,7 @@ Berikut adalah contoh cara membuat prompt yang memastikan ringkasan yang dihasil
 
   void printSubleaseSummary() {
       String subleaseSummary = summarizeDocument(
-          documentText, detailsToExtract, Model.CLAUDE_OPUS_5_5, 16000);
+          documentText, detailsToExtract, Model.CLAUDE_OPUS_5_6, 16000);
       IO.println(subleaseSummary);
   }
   ```
@@ -759,7 +759,7 @@ Berikut adalah contoh cara membuat prompt yang memastikan ringkasan yang dihasil
   $summarizeDocument = function (
       string $text,
       array $detailsToExtract,
-      Model $model = Model::CLAUDE_OPUS_5_5,
+      Model $model = Model::CLAUDE_OPUS_5_6,
       int $maxTokens = 16000,
   ) use ($client): string {
       // Format detail yang akan diekstrak untuk ditempatkan dalam konteks prompt
@@ -805,7 +805,7 @@ Berikut adalah contoh cara membuat prompt yang memastikan ringkasan yang dihasil
   # Inisialisasi klien Anthropic
   CLIENT = Anthropic::Client.new
 
-  def summarize_document(text, details_to_extract, model: Anthropic::Model::CLAUDE_OPUS_5_5, max_tokens: 16_000)
+  def summarize_document(text, details_to_extract, model: Anthropic::Model::CLAUDE_OPUS_5_6, max_tokens: 16_000)
     # Format detail yang akan diekstrak untuk ditempatkan dalam konteks prompt
     details_to_extract_str = details_to_extract.join("\n")
 
@@ -874,7 +874,7 @@ Berikut adalah contoh cara membuat prompt yang memastikan ringkasan yang dihasil
                     accurate and detailed summaries of sublease agreements.";
       let question = MessageParam::user(prompt);
       let params = MessageCreateParams::builder()
-          .model(Model::ClaudeOpus5_5)
+          .model(Model::ClaudeOpus5_6)
           .max_tokens(16_000)
           .messages([question])
           .system(system)
@@ -962,7 +962,7 @@ Berikut adalah contoh cara melakukan meta-peringkasan:
 
 
   def summarize_long_document(
-      text, details_to_extract, model="claude-opus-5-5", max_tokens=16000
+      text, details_to_extract, model="claude-opus-5-6", max_tokens=16000
   ):
       # Format detail yang akan diekstrak untuk ditempatkan dalam konteks prompt
       details_to_extract_str = "\n".join(details_to_extract)
@@ -1023,7 +1023,7 @@ Berikut adalah contoh cara melakukan meta-peringkasan:
   async function summarizeLongDocument(
     text: string,
     detailsToExtract: string[],
-    model: Anthropic.Model = "claude-opus-5-5",
+    model: Anthropic.Model = "claude-opus-5-6",
     maxTokens = 16000
   ): Promise<string> {
     // Format detail yang akan diekstrak untuk ditempatkan dalam konteks prompt
@@ -1082,7 +1082,7 @@ Berikut adalah contoh cara melakukan meta-peringkasan:
   async Task<string> SummarizeLongDocument(
       string text,
       IReadOnlyList<string> detailsToExtract,
-      Model model = Model.ClaudeOpus5_5,
+      Model model = Model.ClaudeOpus5_6,
       long maxTokens = 16000
   )
   {
@@ -1207,7 +1207,7 @@ Berikut adalah contoh cara melakukan meta-peringkasan:
 
   // printLongSummary meringkas perjanjian sewa ulang per chunk dan mencetak ringkasan gabungannya.
   func printLongSummary() {
-  	longSummary := summarizeLongDocument(documentText, detailsToExtract, anthropic.ModelClaudeOpus5_5, 16000)
+  	longSummary := summarizeLongDocument(documentText, detailsToExtract, anthropic.ModelClaudeOpus5_6, 16000)
   	fmt.Println(longSummary)
   }
   ```
@@ -1267,7 +1267,7 @@ Berikut adalah contoh cara melakukan meta-peringkasan:
 
   void printLongSummary() {
       String longSummary = summarizeLongDocument(
-          documentText, detailsToExtract, Model.CLAUDE_OPUS_5_5, 16000);
+          documentText, detailsToExtract, Model.CLAUDE_OPUS_5_6, 16000);
       IO.println(longSummary);
   }
   ```
@@ -1278,7 +1278,7 @@ Berikut adalah contoh cara melakukan meta-peringkasan:
   $summarizeLongDocument = function (
       string $text,
       array $detailsToExtract,
-      Model $model = Model::CLAUDE_OPUS_5_5,
+      Model $model = Model::CLAUDE_OPUS_5_6,
       int $maxTokens = 16000,
   ) use ($client, $chunkText, $summarizeDocument): string {
       // Format detail yang akan diekstrak untuk ditempatkan dalam konteks prompt
@@ -1335,7 +1335,7 @@ Berikut adalah contoh cara melakukan meta-peringkasan:
     text.chars.each_slice(chunk_size).map(&:join)
   end
 
-  def summarize_long_document(text, details_to_extract, model: Anthropic::Model::CLAUDE_OPUS_5_5, max_tokens: 16_000)
+  def summarize_long_document(text, details_to_extract, model: Anthropic::Model::CLAUDE_OPUS_5_6, max_tokens: 16_000)
     # Format detail yang akan diekstrak untuk ditempatkan dalam konteks prompt
     details_to_extract_str = details_to_extract.join("\n")
 
@@ -1423,7 +1423,7 @@ Berikut adalah contoh cara melakukan meta-peringkasan:
 
       let question = MessageParam::user(final_summary_prompt);
       let params = MessageCreateParams::builder()
-          .model(Model::ClaudeOpus5_5)
+          .model(Model::ClaudeOpus5_6)
           .max_tokens(16_000)
           .messages([question])
           .system("You are a legal expert that summarizes notes on one document.")

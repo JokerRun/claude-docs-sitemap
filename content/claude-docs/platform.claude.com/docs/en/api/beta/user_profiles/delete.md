@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/user_profiles/delete
-fetched_at: 2026-12-21T02:13:29.159046Z
-sha256: 81481f30e5aad9b9d1021ca0e1269bb4d912b86dbb5add4d351a25512b8eb82b
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: ad3d0cbf5d269d5102e91ce9fb85fee1c05d9dba7c1ca76e9da001fae3e8ea6e
 ---
 
 ---
@@ -145,6 +145,8 @@ Stop sending the profile's ID first. See the [User profiles guide](https://platf
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 

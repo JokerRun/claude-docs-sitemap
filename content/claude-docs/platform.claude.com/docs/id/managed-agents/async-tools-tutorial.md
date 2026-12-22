@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/managed-agents/async-tools-tutorial
-fetched_at: 2026-12-18T02:11:50.851957Z
-sha256: d28c18e8be1361bde27be18c6fca76f687d534962e37bd521843a3550f645729
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: ce5045d082134ba10a4c9c5a6e7e171ae4c1313ea50915130cc0efc5acf7bd8b
 ---
 
 ---
@@ -45,7 +45,7 @@ Buat agen dengan satu [alat kustom](https://platform.claude.com/docs/id/managed-
       -H "content-type: application/json" \
       -d '{
         "name": "Release Agent",
-        "model": "claude-opus-5-5",
+        "model": "claude-opus-5-6",
         "tools": [
           {
             "type": "custom",
@@ -73,7 +73,7 @@ Buat agen dengan satu [alat kustom](https://platform.claude.com/docs/id/managed-
       ```markdown
       ---
       name: Release Agent
-      model: claude-opus-5-5
+      model: claude-opus-5-6
       tools:
         - type: custom
           name: deploy
@@ -100,7 +100,7 @@ Buat agen dengan satu [alat kustom](https://platform.claude.com/docs/id/managed-
 
   agent = client.beta.agents.create(
       name="Release Agent",
-      model="claude-opus-5-5",
+      model="claude-opus-5-6",
       tools=[
           {
               "type": "custom",
@@ -126,7 +126,7 @@ Buat agen dengan satu [alat kustom](https://platform.claude.com/docs/id/managed-
 
   const agent = await client.beta.agents.create({
     name: "Release Agent",
-    model: "claude-opus-5-5",
+    model: "claude-opus-5-6",
     tools: [
       {
         type: "custom",
@@ -153,7 +153,7 @@ Buat agen dengan satu [alat kustom](https://platform.claude.com/docs/id/managed-
   var agent = await client.Beta.Agents.Create(new()
   {
       Name = "Release Agent",
-      Model = BetaManagedAgentsModel.ClaudeOpus5_5,
+      Model = BetaManagedAgentsModel.ClaudeOpus5_6,
       Tools =
       [
           new BetaManagedAgentsCustomToolParams
@@ -193,7 +193,7 @@ Buat agen dengan satu [alat kustom](https://platform.claude.com/docs/id/managed-
   	agent, err := client.Beta.Agents.New(ctx, anthropic.BetaAgentNewParams{
   		Name: "Release Agent",
   		Model: anthropic.BetaManagedAgentsModelConfigParams{
-  			ID: anthropic.BetaManagedAgentsModelClaudeOpus5_5,
+  			ID: anthropic.BetaManagedAgentsModelClaudeOpus5_6,
   		},
   		Tools: []anthropic.BetaAgentNewParamsToolUnion{{
   			OfCustom: &anthropic.BetaManagedAgentsCustomToolParams{
@@ -229,7 +229,7 @@ Buat agen dengan satu [alat kustom](https://platform.claude.com/docs/id/managed-
 
       var agent = client.beta().agents().create(AgentCreateParams.builder()
           .name("Release Agent")
-          .model(BetaManagedAgentsModel.CLAUDE_OPUS_5_5)
+          .model(BetaManagedAgentsModel.CLAUDE_OPUS_5_6)
           .addTool(BetaManagedAgentsCustomToolParams.builder()
               .name("deploy")
               .description("Deploy a Git branch to staging")
@@ -259,7 +259,7 @@ Buat agen dengan satu [alat kustom](https://platform.claude.com/docs/id/managed-
 
   $agent = $client->beta->agents->create(
       name: 'Release Agent',
-      model: BetaManagedAgentsModel::CLAUDE_OPUS_5_5,
+      model: BetaManagedAgentsModel::CLAUDE_OPUS_5_6,
       tools: [
           BetaManagedAgentsCustomToolParams::with(
               name: 'deploy',
@@ -281,7 +281,7 @@ Buat agen dengan satu [alat kustom](https://platform.claude.com/docs/id/managed-
 
   agent = client.beta.agents.create(
     name: "Release Agent",
-    model: Anthropic::Beta::BetaManagedAgentsModel::CLAUDE_OPUS_5_5,
+    model: Anthropic::Beta::BetaManagedAgentsModel::CLAUDE_OPUS_5_6,
     tools: [
       {
         type: :custom,
@@ -326,7 +326,7 @@ Buat agen dengan satu [alat kustom](https://platform.claude.com/docs/id/managed-
           .build();
       let params = AgentCreateParams::builder()
           .name("Release Agent")
-          .model(BetaManagedAgentsModel::ClaudeOpus5_5)
+          .model(BetaManagedAgentsModel::ClaudeOpus5_6)
           .add_tool(deploy)
           .build();
       let agent = client.beta().agents().create(params).await?;

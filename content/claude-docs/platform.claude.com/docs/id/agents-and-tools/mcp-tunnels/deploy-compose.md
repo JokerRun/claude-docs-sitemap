@@ -1,32 +1,32 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/agents-and-tools/mcp-tunnels/deploy-compose
-fetched_at: 2026-12-17T02:12:45.298633Z
-sha256: ce7bb54dc3bf90f12ae89173fd19c363e86390c37e83c6cf154934bf3f4f3558
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: e8a5b9b6b35a237544b53a5eed12807dee95629d32ec7208345c88010439a741
 ---
 
 ---
 title: Menerapkan tunnel MCP untuk Claude Platform dengan Docker Compose
 url: https://platform.claude.com/docs/id/agents-and-tools/mcp-tunnels/deploy-compose
-description: Instal stack MCP tunnel pada VM menggunakan Docker Compose.
+description: Instal stack tunnel MCP pada VM menggunakan Docker Compose.
 ---
 
 <Note>
   Tunnel MCP di Claude Platform sedang dalam pratinjau riset. [Minta akses](https://claude.com/form/mcp-tunnels) untuk mencobanya. Untuk Claude Enterprise, lihat [Tunnel MCP di Claude Enterprise](https://platform.claude.com/docs/id/agents-and-tools/mcp-tunnels/claude-enterprise/overview).
 </Note>
 
-Panduan ini menerapkan [stack tunnel](https://platform.claude.com/docs/id/agents-and-tools/mcp-tunnels/concepts#components) sebagai container yang diperkuat (hardened) pada satu host. Konfigurasi yang sama dapat direplikasi di beberapa host untuk ketersediaan.
+Panduan ini menerapkan [tunnel stack](https://platform.claude.com/docs/id/agents-and-tools/mcp-tunnels/concepts#components) sebagai container yang diperkuat (hardened) pada satu host. Konfigurasi yang sama dapat direplikasi di beberapa host untuk ketersediaan.
 
 ## Sebelum Anda mulai
 
 Anda memerlukan:
 
-* **Sebuah tunnel.** Dengan akses terprogram, [komponen setup](https://platform.claude.com/docs/id/agents-and-tools/mcp-tunnels/concepts#components) membuatkan tunnel untuk Anda ketika Anda tidak menyediakan ID tunnel; untuk terhubung ke tunnel yang sudah ada, [buat tunnel tersebut di Claude Console](https://platform.claude.com/docs/id/agents-and-tools/mcp-tunnels/console#create-a-tunnel) dan catat ID tunnel (`tnl_...`). Penyediaan manual selalu dimulai dari tunnel yang dibuat di Console.
+* **Sebuah tunnel.** Dengan akses programatik, [komponen setup](https://platform.claude.com/docs/id/agents-and-tools/mcp-tunnels/concepts#components) membuatkan tunnel untuk Anda ketika Anda tidak menyediakan ID tunnel; untuk terhubung ke tunnel yang sudah ada, [buat tunnel tersebut di Claude Console](https://platform.claude.com/docs/id/agents-and-tools/mcp-tunnels/console#create-a-tunnel) dan catat ID tunnel (`tnl_...`). Penyediaan manual selalu dimulai dari tunnel yang dibuat di Console.
 
 * **Cara bagi host untuk mengautentikasi ke Tunnels API.**
 
-  * **Akses terprogram (direkomendasikan).** Aktifkan **Siapkan akses programatik** saat membuat tunnel agar komponen setup dapat mengautentikasi melalui Workload Identity Federation. Jika Anda membiarkan komponen setup membuat tunnel, buat aturan federasi langsung di halaman [Identitas beban kerja](https://platform.claude.com/keys/workload-identity) (`platform.claude.com/keys/workload-identity`) di Claude Console sebagai gantinya. Catat ID aturan federasi (`fdrl_...`) dan ID organisasi Anda.
-  * **Manual.** Lewati akses terprogram. Anda akan [mendapatkan token tunnel dari Console](https://platform.claude.com/docs/id/agents-and-tools/mcp-tunnels/console#get-the-connection-details), membuat CA dan sertifikat server sendiri, dan [mendaftarkan CA di Console](https://platform.claude.com/docs/id/agents-and-tools/mcp-tunnels/console#add-a-ca-certificate).
+  * **Akses programatik (direkomendasikan).** Aktifkan **Siapkan akses programatik** saat membuat tunnel agar komponen setup dapat mengautentikasi melalui Workload Identity Federation. Jika Anda membiarkan komponen setup membuat tunnel, buat aturan federasi langsung di halaman [Identitas beban kerja](https://platform.claude.com/keys/workload-identity) (`platform.claude.com/keys/workload-identity`) di Claude Console sebagai gantinya. Catat ID aturan federasi (`fdrl_...`) dan ID organisasi Anda.
+  * **Manual.** Lewati akses programatik. Anda akan [mendapatkan token tunnel dari Console](https://platform.claude.com/docs/id/agents-and-tools/mcp-tunnels/console#get-the-connection-details), membuat CA dan sertifikat server sendiri, dan [mendaftarkan CA di Console](https://platform.claude.com/docs/id/agents-and-tools/mcp-tunnels/console#add-a-ca-certificate).
 
 * **Host dengan Docker dan Docker Compose** yang terinstal. Alur manual juga memerlukan `openssl` (1.1.1 atau lebih baru).
 
@@ -64,8 +64,8 @@ Langkah-langkah Instal berikut melakukan `cd` ke `mcp-tunnel/` dan mencatat di m
 Panduan ini menyediakan satu pendekatan referensi menggunakan Docker Compose. Anda bertanggung jawab untuk menyesuaikannya agar memenuhi persyaratan keamanan organisasi Anda.
 
 <Tabs>
-  <Tab title="Dengan akses terprogram">
-    Jalur ini mengharuskan host memiliki penyedia identitas OIDC (seperti server metadata VM cloud atau SPIFFE). Jika tidak, gunakan tab **Tanpa akses terprogram** sebagai gantinya.
+  <Tab title="Dengan akses programatik">
+    Jalur ini mengharuskan host memiliki penyedia identitas OIDC (seperti server metadata VM cloud atau SPIFFE). Jika tidak, gunakan tab **Tanpa akses programatik** sebagai gantinya.
 
     Komponen setup menggunakan Workload Identity Federation untuk mengambil token tunnel, membuat CA dan sertifikat server, serta mendaftarkan CA ke Anthropic.
 
@@ -230,7 +230,7 @@ Panduan ini menyediakan satu pendekatan referensi menggunakan Docker Compose. An
     </Steps>
   </Tab>
 
-  <Tab title="Tanpa akses terprogram">
+  <Tab title="Tanpa akses programatik">
     Gunakan alur ini jika Anda tidak mengaktifkan **Siapkan akses programatik**, atau untuk pengembangan dan pengujian lokal. Tidak ada service `setup`.
 
     <Steps>
@@ -392,7 +392,7 @@ Panduan ini menyediakan satu pendekatan referensi menggunakan Docker Compose. An
 
 File compose membaca `TUNNEL_TOKEN` dari lingkungan host tanpa nilai default, jadi Anda harus mengulangi ekspor di setiap shell baru dan setelah reboot.
 
-Untuk deployment multi-VM, salin direktori `mcp-tunnel/` ke setiap host, atur `TUNNEL_TOKEN`, dan jalankan `docker compose up -d`. Dalam alur terprogram, `TUNNEL_TOKEN` adalah `$(sudo cat data/tunnel-token)`; dalam alur manual, nilainya adalah yang Anda salin dari Console. Token tunnel dan sertifikat yang sama berfungsi di semua replika.
+Untuk deployment multi-VM, salin direktori `mcp-tunnel/` ke setiap host, atur `TUNNEL_TOKEN`, dan jalankan `docker compose up -d`. Dalam alur programatik, `TUNNEL_TOKEN` adalah `$(sudo cat data/tunnel-token)`; dalam alur manual, nilainya adalah yang Anda salin dari Console. Token tunnel dan sertifikat yang sama berfungsi di semua replika.
 
 ## Verifikasi deployment
 
@@ -404,7 +404,7 @@ Jalankan perintah di bagian ini dari dalam direktori deployment `mcp-tunnel/`.
 
 ### Merotasi token tunnel
 
-Dengan akses terprogram, naikkan `--token-version` di perintah service `setup`, atur pengidentifikasi Workload Identity Federation, buat JWT OIDC baru, dan jalankan ulang komponen setup:
+Dengan akses programatik, naikkan `--token-version` di perintah service `setup`, atur pengidentifikasi Workload Identity Federation, buat JWT OIDC baru, dan jalankan ulang komponen setup:
 
 ```bash
 # Edit docker-compose.yaml: naikkan bilangan bulat pada argumen layanan setup
@@ -428,7 +428,7 @@ docker compose up -d cloudflared
 
 Argumen `--token-version` diedit di `docker-compose.yaml` alih-alih diteruskan di baris perintah agar nilai baru tetap tersimpan untuk eksekusi komponen setup berikutnya. Komponen setup mengautentikasi dengan Workload Identity Federation; tidak ada token API yang perlu dicabut.
 
-Tanpa akses terprogram, klik **Rotasikan token** di halaman detail tunnel di Console, lalu perbarui variabel environment `TUNNEL_TOKEN` di setiap host dan restart cloudflared (`docker compose up -d cloudflared`).
+Tanpa akses programatik, klik **Rotasikan token** di halaman detail tunnel di Console, lalu perbarui variabel environment `TUNNEL_TOKEN` di setiap host dan restart cloudflared (`docker compose up -d cloudflared`).
 
 <Warning>
   Mengklik **Rotasikan token** langsung membatalkan token saat ini. Antara saat itu dan pembaruan `TUNNEL_TOKEN` di setiap host serta restart cloudflared, host mana pun yang cloudflared-nya restart (crash, reboot host) tidak dapat terhubung kembali. Perbarui setiap host segera setelah merotasi.
@@ -438,7 +438,7 @@ Tanpa akses terprogram, klik **Rotasikan token** di halaman detail tunnel di Con
 
 Anda bertanggung jawab untuk memantau masa berlaku dan memperbarui sertifikat server sebelum kedaluwarsa.
 
-Dengan akses terprogram:
+Dengan akses programatik:
 
 ```bash
 docker compose run --rm setup renew-cert --output=dir:/data
@@ -450,7 +450,7 @@ Argumen CLI menggantikan `command` service `setup` (argumen `init`) tetapi mempe
   Teruskan `--renew-before=720h` agar perintah tidak melakukan apa pun ketika masa berlaku yang tersisa lebih dari 30 hari. Ini membuatnya aman untuk dijalankan sesuai jadwal tetap.
 </Tip>
 
-Tanpa akses terprogram, tandatangani sertifikat server baru dengan CA Anda yang sudah ada (CA yang terdaftar di Console tidak berubah) dan ganti `data/tls.crt`. Atur `TUNNEL_DOMAIN` terlebih dahulu jika Anda menjalankan ini dari shell baru.
+Tanpa akses programatik, tandatangani sertifikat server baru dengan CA Anda yang sudah ada (CA yang terdaftar di Console tidak berubah) dan ganti `data/tls.crt`. Atur `TUNNEL_DOMAIN` terlebih dahulu jika Anda menjalankan ini dari shell baru.
 
 ```bash
 export TUNNEL_DOMAIN=YOUR_TUNNEL_DOMAIN_HERE

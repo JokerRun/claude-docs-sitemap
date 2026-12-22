@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/working-with-messages
-fetched_at: 2026-12-20T02:11:22.297106Z
-sha256: f36ec5cd09a622069fd5efc28fb053036222357923b6d8ab42cf41f642bcc6de
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: cde1197013eb4287f43d310a24fd809b3396f5cbaad5e96f32e9a6d416e09a7b
 ---
 
 ---
@@ -22,8 +22,10 @@ featureMetadata:
     - claude-fable-5
     - claude-mythos-5
     - claude-mythos-preview
+    - claude-opus-5-6
     - claude-opus-5-5
     - claude-opus-5
+    - claude-sonnet-5-6
     - claude-sonnet-5-5
     - claude-sonnet-5
     - claude-haiku-5-5
@@ -67,7 +69,7 @@ Untuk spesifikasi API lengkap, lihat [referensi Messages API](https://platform.c
     -H "anthropic-version: 2026-10-21" \
     -H "content-type: application/json" \
     -d '{
-      "model": "claude-opus-5-5",
+      "model": "claude-opus-5-6",
       "max_tokens": 1024,
       "messages": [
         {"role": "user", "content": "Hello, Claude"}
@@ -77,14 +79,14 @@ Untuk spesifikasi API lengkap, lihat [referensi Messages API](https://platform.c
 
   ```bash CLI
   ant messages create \
-    --model claude-opus-5-5 \
+    --model claude-opus-5-6 \
     --max-tokens 1024 \
     --message '{role: user, content: "Hello, Claude"}'
   ```
 
   ```python Python
   message = anthropic.Anthropic().messages.create(
-      model="claude-opus-5-5",
+      model="claude-opus-5-6",
       max_tokens=1024,
       messages=[{"role": "user", "content": "Hello, Claude"}],
   )
@@ -95,7 +97,7 @@ Untuk spesifikasi API lengkap, lihat [referensi Messages API](https://platform.c
   const anthropic = new Anthropic();
 
   const message = await anthropic.messages.create({
-    model: "claude-opus-5-5",
+    model: "claude-opus-5-6",
     max_tokens: 1024,
     messages: [{ role: "user", content: "Hello, Claude" }]
   });
@@ -107,7 +109,7 @@ Untuk spesifikasi API lengkap, lihat [referensi Messages API](https://platform.c
 
   var parameters = new MessageCreateParams
   {
-      Model = Model.ClaudeOpus5_5,
+      Model = Model.ClaudeOpus5_6,
       MaxTokens = 1024,
       Messages = [new UserMessageParam { Content = "Hello, Claude" }]
   };
@@ -119,7 +121,7 @@ Untuk spesifikasi API lengkap, lihat [referensi Messages API](https://platform.c
   client := anthropic.NewClient()
 
   response, err := client.Messages.New(context.TODO(), anthropic.MessageNewParams{
-  	Model:     anthropic.ModelClaudeOpus5_5,
+  	Model:     anthropic.ModelClaudeOpus5_6,
   	MaxTokens: 1024,
   	Messages: []anthropic.MessageParam{
   		anthropic.NewUserMessage(anthropic.NewTextBlock("Hello, Claude")),
@@ -135,7 +137,7 @@ Untuk spesifikasi API lengkap, lihat [referensi Messages API](https://platform.c
   AnthropicClient client = AnthropicOkHttpClient.fromEnv();
 
   MessageCreateParams params = MessageCreateParams.builder()
-      .model(Model.CLAUDE_OPUS_5_5)
+      .model(Model.CLAUDE_OPUS_5_6)
       .maxTokens(1024L)
       .addUserMessage("Hello, Claude")
       .build();
@@ -150,7 +152,7 @@ Untuk spesifikasi API lengkap, lihat [referensi Messages API](https://platform.c
   $message = $client->messages->create(
       maxTokens: 1024,
       messages: [['role' => 'user', 'content' => 'Hello, Claude']],
-      model: Model::CLAUDE_OPUS_5_5,
+      model: Model::CLAUDE_OPUS_5_6,
   );
   echo json_encode($message, JSON_PRETTY_PRINT), PHP_EOL;
   ```
@@ -159,7 +161,7 @@ Untuk spesifikasi API lengkap, lihat [referensi Messages API](https://platform.c
   client = Anthropic::Client.new
 
   message = client.messages.create(
-    model: Anthropic::Model::CLAUDE_OPUS_5_5,
+    model: Anthropic::Model::CLAUDE_OPUS_5_6,
     max_tokens: 1024,
     messages: [
       { role: "user", content: "Hello, Claude" }
@@ -172,7 +174,7 @@ Untuk spesifikasi API lengkap, lihat [referensi Messages API](https://platform.c
   let client = anthropic::Client::from_env()?;
 
   let params = MessageCreateParams::new(
-      Model::ClaudeOpus5_5,
+      Model::ClaudeOpus5_6,
       [MessageParam::user("Hello, Claude")],
       1024, // max_tokens
   );
@@ -192,7 +194,7 @@ Untuk spesifikasi API lengkap, lihat [referensi Messages API](https://platform.c
       "text": "Hello!"
     }
   ],
-  "model": "claude-opus-5-5",
+  "model": "claude-opus-5-6",
   "stop_reason": "end_turn",
   "stop_sequence": null,
   "usage": {
@@ -217,7 +219,7 @@ Pesan `assistant` sebelumnya tidak harus berasal dari Claude. Anda dapat menulis
     -H "anthropic-version: 2026-10-21" \
     -H "content-type: application/json" \
     -d '{
-      "model": "claude-opus-5-5",
+      "model": "claude-opus-5-6",
       "max_tokens": 1024,
       "messages": [
         {"role": "user", "content": "Hello, Claude"},
@@ -229,7 +231,7 @@ Pesan `assistant` sebelumnya tidak harus berasal dari Claude. Anda dapat menulis
 
   ```bash CLI
   ant messages create \
-    --model claude-opus-5-5 \
+    --model claude-opus-5-6 \
     --max-tokens 1024 \
     --message '{role: user, content: "Hello, Claude"}' \
     --message '{role: assistant, content: "Hello!"}' \
@@ -238,7 +240,7 @@ Pesan `assistant` sebelumnya tidak harus berasal dari Claude. Anda dapat menulis
 
   ```python Python
   message = anthropic.Anthropic().messages.create(
-      model="claude-opus-5-5",
+      model="claude-opus-5-6",
       max_tokens=1024,
       messages=[
           {"role": "user", "content": "Hello, Claude"},
@@ -253,7 +255,7 @@ Pesan `assistant` sebelumnya tidak harus berasal dari Claude. Anda dapat menulis
   const anthropic = new Anthropic();
 
   const message = await anthropic.messages.create({
-    model: "claude-opus-5-5",
+    model: "claude-opus-5-6",
     max_tokens: 1024,
     messages: [
       { role: "user", content: "Hello, Claude" },
@@ -269,7 +271,7 @@ Pesan `assistant` sebelumnya tidak harus berasal dari Claude. Anda dapat menulis
 
   var parameters = new MessageCreateParams
   {
-      Model = Model.ClaudeOpus5_5,
+      Model = Model.ClaudeOpus5_6,
       MaxTokens = 1024,
       Messages =
       [
@@ -287,7 +289,7 @@ Pesan `assistant` sebelumnya tidak harus berasal dari Claude. Anda dapat menulis
   client := anthropic.NewClient()
 
   response, err := client.Messages.New(context.TODO(), anthropic.MessageNewParams{
-  	Model:     anthropic.ModelClaudeOpus5_5,
+  	Model:     anthropic.ModelClaudeOpus5_6,
   	MaxTokens: 1024,
   	Messages: []anthropic.MessageParam{
   		anthropic.NewUserMessage(anthropic.NewTextBlock("Hello, Claude")),
@@ -305,7 +307,7 @@ Pesan `assistant` sebelumnya tidak harus berasal dari Claude. Anda dapat menulis
   AnthropicClient client = AnthropicOkHttpClient.fromEnv();
 
   MessageCreateParams params = MessageCreateParams.builder()
-      .model(Model.CLAUDE_OPUS_5_5)
+      .model(Model.CLAUDE_OPUS_5_6)
       .maxTokens(1024L)
       .addUserMessage("Hello, Claude")
       .addAssistantMessage("Hello!")
@@ -326,7 +328,7 @@ Pesan `assistant` sebelumnya tidak harus berasal dari Claude. Anda dapat menulis
           ['role' => 'assistant', 'content' => 'Hello!'],
           ['role' => 'user', 'content' => 'Can you describe LLMs to me?'],
       ],
-      model: Model::CLAUDE_OPUS_5_5,
+      model: Model::CLAUDE_OPUS_5_6,
   );
 
   echo json_encode($message, JSON_PRETTY_PRINT), PHP_EOL;
@@ -336,7 +338,7 @@ Pesan `assistant` sebelumnya tidak harus berasal dari Claude. Anda dapat menulis
   client = Anthropic::Client.new
 
   message = client.messages.create(
-    model: Anthropic::Model::CLAUDE_OPUS_5_5,
+    model: Anthropic::Model::CLAUDE_OPUS_5_6,
     max_tokens: 1024,
     messages: [
       { role: "user", content: "Hello, Claude" },
@@ -355,7 +357,7 @@ Pesan `assistant` sebelumnya tidak harus berasal dari Claude. Anda dapat menulis
       MessageParam::assistant("Hello!"),
       MessageParam::user("Can you describe LLMs to me?"),
   ];
-  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, messages, 1024);
+  let params = MessageCreateParams::new(Model::ClaudeOpus5_6, messages, 1024);
   let message = client.messages().create(params).await?;
   println!("{message:#?}");
   ```
@@ -372,7 +374,7 @@ Pesan `assistant` sebelumnya tidak harus berasal dari Claude. Anda dapat menulis
       "text": "Sure, I'd be happy to provide..."
     }
   ],
-  "model": "claude-opus-5-5",
+  "model": "claude-opus-5-6",
   "stop_reason": "end_turn",
   "stop_sequence": null,
   "usage": {
@@ -614,7 +616,7 @@ Contoh berikut mengajukan pertanyaan pilihan ganda dari contoh prefill tanpa pes
     -H "anthropic-version: 2026-10-21" \
     -H "content-type: application/json" \
     -d '{
-      "model": "claude-opus-5-5",
+      "model": "claude-opus-5-6",
       "max_tokens": 1024,
       "system": "Answer with only the letter of the correct option. Work it out in your thinking first. The reply is plain text with no Markdown and holds nothing but the answer.",
       "messages": [
@@ -625,7 +627,7 @@ Contoh berikut mengajukan pertanyaan pilihan ganda dari contoh prefill tanpa pes
 
   ```bash CLI
   ant messages create \
-    --model claude-opus-5-5 \
+    --model claude-opus-5-6 \
     --max-tokens 1024 \
     --system "Answer with only the letter of the correct option. Work it out in your thinking first. The reply is plain text with no Markdown and holds nothing but the answer." \
     --message '{role: user, content: "What is Latin for ant? (A) Apoidea, (B) Rhopalocera, (C) Formicidae"}'
@@ -633,7 +635,7 @@ Contoh berikut mengajukan pertanyaan pilihan ganda dari contoh prefill tanpa pes
 
   ```python Python
   message = anthropic.Anthropic().messages.create(
-      model="claude-opus-5-5",
+      model="claude-opus-5-6",
       max_tokens=1024,
       system="Answer with only the letter of the correct option. Work it out in your thinking first. The reply is plain text with no Markdown and holds nothing but the answer.",
       messages=[
@@ -655,7 +657,7 @@ Contoh berikut mengajukan pertanyaan pilihan ganda dari contoh prefill tanpa pes
   const anthropic = new Anthropic();
 
   const message = await anthropic.messages.create({
-    model: "claude-opus-5-5",
+    model: "claude-opus-5-6",
     max_tokens: 1024,
     system:
       "Answer with only the letter of the correct option. Work it out in your thinking first. The reply is plain text with no Markdown and holds nothing but the answer.",
@@ -678,7 +680,7 @@ Contoh berikut mengajukan pertanyaan pilihan ganda dari contoh prefill tanpa pes
 
   var parameters = new MessageCreateParams
   {
-      Model = Model.ClaudeOpus5_5,
+      Model = Model.ClaudeOpus5_6,
       MaxTokens = 1024,
       System = "Answer with only the letter of the correct option. Work it out in your thinking first. The reply is plain text with no Markdown and holds nothing but the answer.",
       Messages = [
@@ -707,7 +709,7 @@ Contoh berikut mengajukan pertanyaan pilihan ganda dari contoh prefill tanpa pes
   client := anthropic.NewClient()
 
   message, err := client.Messages.New(context.TODO(), anthropic.MessageNewParams{
-  	Model:     anthropic.ModelClaudeOpus5_5,
+  	Model:     anthropic.ModelClaudeOpus5_6,
   	MaxTokens: 1024,
   	System: []anthropic.TextBlockParam{
   		{Text: "Answer with only the letter of the correct option. Work it out in your thinking first. The reply is plain text with no Markdown and holds nothing but the answer."},
@@ -736,7 +738,7 @@ Contoh berikut mengajukan pertanyaan pilihan ganda dari contoh prefill tanpa pes
   AnthropicClient client = AnthropicOkHttpClient.fromEnv();
 
   MessageCreateParams params = MessageCreateParams.builder()
-      .model(Model.CLAUDE_OPUS_5_5)
+      .model(Model.CLAUDE_OPUS_5_6)
       .maxTokens(1024L)
       .system("Answer with only the letter of the correct option. Work it out in your thinking first. The reply is plain text with no Markdown and holds nothing but the answer.")
       .addUserMessage("What is Latin for ant? (A) Apoidea, (B) Rhopalocera, (C) Formicidae")
@@ -762,7 +764,7 @@ Contoh berikut mengajukan pertanyaan pilihan ganda dari contoh prefill tanpa pes
       messages: [
           ['role' => 'user', 'content' => 'What is Latin for ant? (A) Apoidea, (B) Rhopalocera, (C) Formicidae'],
       ],
-      model: Model::CLAUDE_OPUS_5_5,
+      model: Model::CLAUDE_OPUS_5_6,
       system: 'Answer with only the letter of the correct option. Work it out in your thinking first. The reply is plain text with no Markdown and holds nothing but the answer.',
   );
   $answer = null;
@@ -782,7 +784,7 @@ Contoh berikut mengajukan pertanyaan pilihan ganda dari contoh prefill tanpa pes
   client = Anthropic::Client.new
 
   message = client.messages.create(
-    model: Anthropic::Model::CLAUDE_OPUS_5_5,
+    model: Anthropic::Model::CLAUDE_OPUS_5_6,
     max_tokens: 1024,
     system_: "Answer with only the letter of the correct option. Work it out in your thinking first. The reply is plain text with no Markdown and holds nothing but the answer.",
     messages: [
@@ -808,7 +810,7 @@ Contoh berikut mengajukan pertanyaan pilihan ganda dari contoh prefill tanpa pes
       let system = "Answer with only the letter of the correct option. Work it out in your thinking \
           first. The reply is plain text with no Markdown and holds nothing but the answer.";
       let params = MessageCreateParams::builder()
-          .model(Model::ClaudeOpus5_5)
+          .model(Model::ClaudeOpus5_6)
           .max_tokens(1024)
           .messages([question])
           .system(system)
@@ -842,7 +844,7 @@ API mengembalikan respons seperti berikut. Dengan SDK, contoh ini hanya mencetak
       "text": "C"
     }
   ],
-  "model": "claude-opus-5-5",
+  "model": "claude-opus-5-6",
   "stop_reason": "end_turn",
   "stop_sequence": null,
   "usage": {
@@ -881,7 +883,7 @@ Contoh berikut membuat dua permintaan terpisah dengan gambar yang sama, yang per
     -H "content-type: application/json" \
     -d @- <<EOF
   {
-    "model": "claude-opus-5-5",
+    "model": "claude-opus-5-6",
     "max_tokens": 1024,
     "messages": [
       {"role": "user", "content": [
@@ -902,7 +904,7 @@ Contoh berikut membuat dua permintaan terpisah dengan gambar yang sama, yang per
     -H "anthropic-version: 2026-10-21" \
     -H "content-type: application/json" \
     -d '{
-      "model": "claude-opus-5-5",
+      "model": "claude-opus-5-6",
       "max_tokens": 1024,
       "messages": [
         {"role": "user", "content": [
@@ -922,7 +924,7 @@ Contoh berikut membuat dua permintaan terpisah dengan gambar yang sama, yang per
     -o ./vision-example.jpg
 
   ant messages create <<'YAML'
-  model: claude-opus-5-5
+  model: claude-opus-5-6
   max_tokens: 1024
   messages:
     - role: user
@@ -938,7 +940,7 @@ Contoh berikut membuat dua permintaan terpisah dengan gambar yang sama, yang per
 
   # Opsi 2: gambar yang direferensikan lewat URL
   ant messages create <<'YAML'
-  model: claude-opus-5-5
+  model: claude-opus-5-6
   max_tokens: 1024
   messages:
     - role: user
@@ -962,7 +964,7 @@ Contoh berikut membuat dua permintaan terpisah dengan gambar yang sama, yang per
   image_data = base64.standard_b64encode(httpx2.get(image_url).content).decode("utf-8")
 
   message = anthropic.Anthropic().messages.create(
-      model="claude-opus-5-5",
+      model="claude-opus-5-6",
       max_tokens=1024,
       messages=[
           {
@@ -985,7 +987,7 @@ Contoh berikut membuat dua permintaan terpisah dengan gambar yang sama, yang per
 
   # Opsi 2: gambar yang dirujuk melalui URL
   message_from_url = anthropic.Anthropic().messages.create(
-      model="claude-opus-5-5",
+      model="claude-opus-5-6",
       max_tokens=1024,
       messages=[
           {
@@ -1016,7 +1018,7 @@ Contoh berikut membuat dua permintaan terpisah dengan gambar yang sama, yang per
   const imageData = Buffer.from(imageArrayBuffer).toString("base64");
 
   const message = await anthropic.messages.create({
-    model: "claude-opus-5-5",
+    model: "claude-opus-5-6",
     max_tokens: 1024,
     messages: [
       {
@@ -1042,7 +1044,7 @@ Contoh berikut membuat dua permintaan terpisah dengan gambar yang sama, yang per
 
   // Opsi 2: gambar yang dirujuk melalui URL
   const messageFromUrl = await anthropic.messages.create({
-    model: "claude-opus-5-5",
+    model: "claude-opus-5-6",
     max_tokens: 1024,
     messages: [
       {
@@ -1083,7 +1085,7 @@ Contoh berikut membuat dua permintaan terpisah dengan gambar yang sama, yang per
 
   var parameters = new MessageCreateParams
   {
-      Model = Model.ClaudeOpus5_5,
+      Model = Model.ClaudeOpus5_6,
       MaxTokens = 1024,
       Messages =
       [
@@ -1110,7 +1112,7 @@ Contoh berikut membuat dua permintaan terpisah dengan gambar yang sama, yang per
   // Opsi 2: gambar yang dirujuk melalui URL
   var parametersFromUrl = new MessageCreateParams
   {
-      Model = Model.ClaudeOpus5_5,
+      Model = Model.ClaudeOpus5_6,
       MaxTokens = 1024,
       Messages =
       [
@@ -1159,7 +1161,7 @@ Contoh berikut membuat dua permintaan terpisah dengan gambar yang sama, yang per
   imageData := base64.StdEncoding.EncodeToString(imageBytes)
 
   message, err := client.Messages.New(context.TODO(), anthropic.MessageNewParams{
-  	Model:     anthropic.ModelClaudeOpus5_5,
+  	Model:     anthropic.ModelClaudeOpus5_6,
   	MaxTokens: 1024,
   	Messages: []anthropic.MessageParam{
   		anthropic.NewUserMessage(
@@ -1175,7 +1177,7 @@ Contoh berikut membuat dua permintaan terpisah dengan gambar yang sama, yang per
 
   // Opsi 2: gambar yang direferensikan melalui URL
   messageFromURL, err := client.Messages.New(context.TODO(), anthropic.MessageNewParams{
-  	Model:     anthropic.ModelClaudeOpus5_5,
+  	Model:     anthropic.ModelClaudeOpus5_6,
   	MaxTokens: 1024,
   	Messages: []anthropic.MessageParam{
   		anthropic.NewUserMessage(
@@ -1221,7 +1223,7 @@ Contoh berikut membuat dua permintaan terpisah dengan gambar yang sama, yang per
 
   Message message = client.messages().create(
       MessageCreateParams.builder()
-          .model(Model.CLAUDE_OPUS_5_5)
+          .model(Model.CLAUDE_OPUS_5_6)
           .maxTokens(1024L)
           .addUserMessageOfContentBlockParams(base64Content)
           .build());
@@ -1243,7 +1245,7 @@ Contoh berikut membuat dua permintaan terpisah dengan gambar yang sama, yang per
 
   Message messageFromUrl = client.messages().create(
       MessageCreateParams.builder()
-          .model(Model.CLAUDE_OPUS_5_5)
+          .model(Model.CLAUDE_OPUS_5_6)
           .maxTokens(1024L)
           .addUserMessageOfContentBlockParams(urlContent)
           .build());
@@ -1279,7 +1281,7 @@ Contoh berikut membuat dua permintaan terpisah dengan gambar yang sama, yang per
               ],
           ],
       ],
-      model: 'claude-opus-5-5',
+      model: 'claude-opus-5-6',
   );
   echo $message;
 
@@ -1304,7 +1306,7 @@ Contoh berikut membuat dua permintaan terpisah dengan gambar yang sama, yang per
               ],
           ],
       ],
-      model: 'claude-opus-5-5',
+      model: 'claude-opus-5-6',
   );
   echo $message_from_url;
   ```
@@ -1321,7 +1323,7 @@ Contoh berikut membuat dua permintaan terpisah dengan gambar yang sama, yang per
   image_data = Base64.strict_encode64(Net::HTTP.get(URI(image_url)))
 
   message = client.messages.create(
-    model: "claude-opus-5-5",
+    model: "claude-opus-5-6",
     max_tokens: 1024,
     messages: [
       {
@@ -1347,7 +1349,7 @@ Contoh berikut membuat dua permintaan terpisah dengan gambar yang sama, yang per
 
   # Opsi 2: gambar yang direferensikan melalui URL
   message_from_url = client.messages.create(
-    model: "claude-opus-5-5",
+    model: "claude-opus-5-6",
     max_tokens: 1024,
     messages: [
       {
@@ -1388,7 +1390,7 @@ Contoh berikut membuat dua permintaan terpisah dengan gambar yang sama, yang per
           ImageBlockParam::from_bytes(image_data, Base64ImageSourceMediaType::Jpeg).into(),
           ContentBlockParam::text("What is in the above image?"),
       ]);
-      let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024);
+      let params = MessageCreateParams::new(Model::ClaudeOpus5_6, [question], 1024);
       let message = client.messages().create(params).await?;
       println!("{message:#?}");
 
@@ -1397,7 +1399,7 @@ Contoh berikut membuat dua permintaan terpisah dengan gambar yang sama, yang per
           ImageBlockParam::from_url(image_url).into(),
           ContentBlockParam::text("What is in the above image?"),
       ]);
-      let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024);
+      let params = MessageCreateParams::new(Model::ClaudeOpus5_6, [question], 1024);
       let message_from_url = client.messages().create(params).await?;
       println!("{message_from_url:#?}");
       Ok(())
@@ -1416,7 +1418,7 @@ Contoh berikut membuat dua permintaan terpisah dengan gambar yang sama, yang per
       "text": "This image is a beautiful minimalist/flat-design illustration of a sunset landscape. Here's what it contains:\n\n**Sky & Sun:**\n- A warm gradient sky transitioning from golden-yellow at the top to deep orange toward the horizon\n- A large pale yellow sun positioned in the upper-right area\n\n**Birds:**\n- Three small silhouetted birds flying in the upper-left portion of the sky, depicted as simple \"M\" or \"v\" shapes\n\n**Mountains:**\n- Multiple layered mountain peaks in purple and maroon tones\n- The mountains overlap to create depth, with varying shades of dusty purple and deep burgundy\n\n**Water:**\n- A dark purple body of water at the bottom of the image\n- A reflection of the sun shown as horizontal cream/peach colored lines in the center-bottom area\n\nThe overall style is clean, geometric, and uses a warm sunset color palette (oranges, yellows, purples, and maroons), giving it a peaceful, serene aesthetic typical of modern vector/flat design artwork."
     }
   ],
-  "model": "claude-opus-5-5",
+  "model": "claude-opus-5-6",
   "stop_reason": "end_turn",
   "stop_sequence": null,
   "usage": {

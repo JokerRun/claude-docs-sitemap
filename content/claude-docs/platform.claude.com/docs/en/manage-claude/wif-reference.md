@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/manage-claude/wif-reference
-fetched_at: 2026-12-11T02:15:53.901275Z
-sha256: 8196541d8c8491e989a6e113aebfc69f405a6c3b55cd7c8091521c75d5d1b15b
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: d6aefa76bb7f6f7a6484f265a956a4bb003bbd6b7be751cb88558aad4efea870
 ---
 
 ---
@@ -140,8 +140,9 @@ The `oauth_scope` you set on a federation rule determines which Claude API endpo
 | `workspace:inference` | The inference endpoints in the rule’s workspace: [Messages](https://platform.claude.com/docs/en/api/messages) (including streaming and token counting), [Models](https://platform.claude.com/docs/en/api/models/list), and the [OpenAI-compatible chat endpoint](https://platform.claude.com/docs/en/cli-sdks-libraries/libraries/openai-sdk). Use this for workloads that only need to call Claude and never need to manage Files, Skills, or other resources. |
 | `workspace:manage_tunnels` | The [MCP tunnels API](https://platform.claude.com/docs/en/agents-and-tools/mcp-tunnels/reference#tunnels-api): create, list, and get tunnels, register and archive CA certificates, reveal and rotate the tunnel token, and archive tunnels. The Console’s create-tunnel modal window locks this scope when you create a rule from it. |
 | `org:admin` | Full access to the [Admin API](https://platform.claude.com/docs/en/manage-claude/admin-api) (organization members, invites, workspaces, API keys, and the rest). An OAuth `org:admin` token can only create or modify rules scoped to `workspace:developer` or `workspace:inference`. It cannot update an issuer that backs a rule with any other scope. See [Permissions and constraints](https://platform.claude.com/docs/en/manage-claude/wif-admin-api#permissions-and-constraints). |
+| `flagged_messages:read` | The Safety Cases API [endpoint that reads a flagged message](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/safety-cases-api#read-a-message) from any workspace in the organization. |
 
-A request to an endpoint outside the token’s scope returns HTTP 403. Finer-grained scopes (by resource, or read versus write) are not available.
+A request to an endpoint outside the token’s scope returns HTTP 403.
 
 ### Permission boundaries
 
@@ -151,6 +152,12 @@ A federation rule’s `oauth_scope` is a ceiling: the minted token can never exc
 | ----- | ----- | ----- |
 | `workspace:developer` | `admin` | Claude API access in the rule’s workspace only. The scope caps the token below the role. |
 | `org:admin` | `admin` | Full Admin API access (organization members, invites, workspaces, API keys, and the rest), minus the OAuth-caller exceptions. See [Permissions and constraints](https://platform.claude.com/docs/en/manage-claude/wif-admin-api#permissions-and-constraints). |
+
+A rule with `flagged_messages:read` has these requirements:
+
+* Its service account needs the `admin` organization role.
+* An organization admin must create it in the Claude Console.
+* Only an organization admin can edit it or change its issuer’s signing keys.
 
 ## Validation rules
 

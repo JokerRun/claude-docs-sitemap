@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/managed-agents/tools-web-restrictions
-fetched_at: 2026-12-20T02:11:22.297106Z
-sha256: d6efe286d91db027a4d0b04fea783d1f5e376525050818cc1e4cfea065abe5a5
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: 8a35f1df5d63451bd7e136cb418290d55ce03d3c4e0399b353a066365a18e784
 ---
 
 ---
@@ -22,8 +22,10 @@ featureMetadata:
     - claude-fable-5
     - claude-mythos-5
     - claude-mythos-preview
+    - claude-opus-5-6
     - claude-opus-5-5
     - claude-opus-5
+    - claude-sonnet-5-6
     - claude-sonnet-5-5
     - claude-sonnet-5
     - claude-haiku-5-5
@@ -74,7 +76,7 @@ The following example creates an agent that limits `web_search` to two sites and
     -H "content-type: application/json" \
     -d '{
       "name": "Research Agent",
-      "model": "claude-opus-5-5",
+      "model": "claude-opus-5-6",
       "tools": [
         {
           "type": "agent_toolset_20260401",
@@ -110,7 +112,7 @@ The following example creates an agent that limits `web_search` to two sites and
       ```markdown
       ---
       name: Research Agent
-      model: claude-opus-5-5
+      model: claude-opus-5-6
       tools:
         - type: agent_toolset_20260401
           configs:
@@ -137,7 +139,7 @@ The following example creates an agent that limits `web_search` to two sites and
 
   agent = client.beta.agents.create(
       name="Research Agent",
-      model="claude-opus-5-5",
+      model="claude-opus-5-6",
       tools=[
           {
               "type": "agent_toolset_20260401",
@@ -171,7 +173,7 @@ The following example creates an agent that limits `web_search` to two sites and
 
   const agent = await client.beta.agents.create({
     name: "Research Agent",
-    model: "claude-opus-5-5",
+    model: "claude-opus-5-6",
     tools: [
       {
         type: "agent_toolset_20260401",
@@ -210,7 +212,7 @@ The following example creates an agent that limits `web_search` to two sites and
   var agent = await client.Beta.Agents.Create(new()
   {
       Name = "Research Agent",
-      Model = BetaManagedAgentsModel.ClaudeOpus5_5,
+      Model = BetaManagedAgentsModel.ClaudeOpus5_6,
       Tools =
       [
           new BetaManagedAgentsAgentToolset20260401Params
@@ -253,7 +255,7 @@ The following example creates an agent that limits `web_search` to two sites and
   agent, err := client.Beta.Agents.New(ctx, anthropic.BetaAgentNewParams{
   	Name: "Research Agent",
   	Model: anthropic.BetaManagedAgentsModelConfigParams{
-  		ID: anthropic.BetaManagedAgentsModelClaudeOpus5_5,
+  		ID: anthropic.BetaManagedAgentsModelClaudeOpus5_6,
   	},
   	Tools: []anthropic.BetaAgentNewParamsToolUnion{{
   		OfAgentToolset20260401: &anthropic.BetaManagedAgentsAgentToolset20260401Params{
@@ -306,7 +308,7 @@ The following example creates an agent that limits `web_search` to two sites and
 
       var agent = client.beta().agents().create(AgentCreateParams.builder()
           .name("Research Agent")
-          .model(BetaManagedAgentsModel.CLAUDE_OPUS_5_5)
+          .model(BetaManagedAgentsModel.CLAUDE_OPUS_5_6)
           .addTool(BetaManagedAgentsAgentToolset20260401Params.builder()
               .addConfig(BetaManagedAgentsWebSearchToolConfigParams.builder()
                   .allowedDomains(List.of("docs.example.com", "arxiv.org"))
@@ -344,7 +346,7 @@ The following example creates an agent that limits `web_search` to two sites and
 
   $agent = $client->beta->agents->create(
       name: 'Research Agent',
-      model: BetaManagedAgentsModel::CLAUDE_OPUS_5_5,
+      model: BetaManagedAgentsModel::CLAUDE_OPUS_5_6,
       tools: [
           BetaManagedAgentsAgentToolset20260401Params::with(
               configs: [
@@ -376,7 +378,7 @@ The following example creates an agent that limits `web_search` to two sites and
 
   agent = client.beta.agents.create(
     name: "Research Agent",
-    model: Anthropic::Beta::BetaManagedAgentsModel::CLAUDE_OPUS_5_5,
+    model: Anthropic::Beta::BetaManagedAgentsModel::CLAUDE_OPUS_5_6,
     tools: [
       {
         type: :agent_toolset_20260401,
@@ -432,7 +434,7 @@ The following example creates an agent that limits `web_search` to two sites and
 
       let params = AgentCreateParams::builder()
           .name("Research Agent")
-          .model(BetaManagedAgentsModel::ClaudeOpus5_5)
+          .model(BetaManagedAgentsModel::ClaudeOpus5_6)
           .add_tool(toolset)
           .build();
       let agent = client.beta().agents().create(params).await?;
@@ -449,7 +451,7 @@ The following example creates an agent that limits `web_search` to two sites and
   ```hcl Terraform
   resource "anthropic_beta_agent" "research_agent" {
     name  = "Research Agent"
-    model = { id = "claude-opus-5-5" }
+    model = { id = "claude-opus-5-6" }
     tools = [
       {
         agent_toolset_20260401 = {

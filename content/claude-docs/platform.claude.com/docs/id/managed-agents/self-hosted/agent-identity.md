@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/managed-agents/self-hosted/agent-identity
-fetched_at: 2026-12-17T02:12:45.298633Z
-sha256: bfd7fcfa44154eb3e70ce53246423e1356b01a1a97c02c6b7f3398a7946c901b
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: f2c32f38b032adc9e656ab707cb4dfb2d848fcc9f608cee14e041d0bcaf72409
 ---
 
 ---
@@ -180,6 +180,12 @@ Untuk `-agent`, berikan ID agen yang diizinkan oleh gateway. Jika kunci dimiliki
 
 Perintah ini mencetak satu baris untuk setiap permintaan yang dikirimnya, beserta jawaban gateway. Eksekusi yang lolos kemudian mencetak baris yang diawali dengan `check-gateway: PASS`, dan keluar dengan kode `0`. Eksekusi yang gagal menyebutkan apa yang salah, pada baris yang diawali dengan `check-gateway:`, dan keluar dengan kode `1`.
 
+#### Menguji header `Agent-Identity-Token`
+
+Setiap eksekusi menguji satu header, `Authorization` secara default. Untuk menguji `Agent-Identity-Token` sebagai gantinya, tambahkan `-agent-token-header`.
+
+Perintah ini tidak mengirimkan [kredensial vault](https://platform.claude.com/docs/id/managed-agents/vaults). Jika penerima memerlukan kredensial tersebut untuk menampilkan daftar alat, perintah ini selalu gagal, jadi uji penerima tersebut dalam sebuah sesi. Baik perintah ini maupun sesi tidak menunjukkan bahwa penerima menolak kredensial vault yang dikirim tanpa token, jadi minta pemiliknya memastikan hal tersebut.
+
 ## Pengelola rahasia
 
 Secara default, server menyimpan rahasia dari [kredensial vault](https://platform.claude.com/docs/id/managed-agents/vaults) di database-nya. Dengan bagian `secret_store`, server menulis rahasia setiap kredensial vault baru ke “secret manager” (pengelola rahasia) Anda, di bawah prefiks nama yang Anda khususkan untuknya. Database hanya menyimpan referensi.
@@ -318,14 +324,36 @@ File gateway mengatur pengaturan `egress` server lainnya, jadi jangan tambahkan 
 
 ### Aktifkan gateway di Kubernetes
 
-Langkah-langkah ini dimulai dari deployment di [Menerapkan di Kubernetes](https://platform.claude.com/docs/id/managed-agents/self-hosted/kubernetes). Langkah-langkah ini menggunakan variabel `REGISTRY`, `TAG`, dan `PLATFORM` dari halaman tersebut serta kedua file values-nya. Jalankan perintah dari direktori teratas arsip rilis yang terinstal, dengan OpenSSL 3.0 atau yang lebih baru. Chart sandbox tidak menyediakan gateway di Azure Kubernetes Service (AKS).
+Langkah-langkah ini dimulai dari deployment di [Menerapkan di Kubernetes](https://platform.claude.com/docs/id/managed-agents/self-hosted/kubernetes). Langkah-langkah ini menggunakan variabel `REGISTRY`, `TAG`, dan `PLATFORM` dari halaman tersebut serta kedua file values-nya. Jalankan perintah dari direktori teratas arsip rilis yang terinstal, dengan OpenSSL 3.0 atau yang lebih baru.
+
+#### Siapkan klaster
+
+Dalam kasus-kasus berikut, siapkan klaster Anda terlebih dahulu:
+
+* **Anda menggunakan Azure Kubernetes Service (AKS):** Penuhi [persyaratan AKS untuk mode `gateway`](https://platform.claude.com/docs/id/managed-agents/self-hosted/kubernetes#other-clusters).
+* **Anda menggunakan DNS tingkat node:** Nonaktifkan di node sandbox, karena sandbox yang dapat menjangkaunya gagal dalam [pemeriksaan saat startup](https://platform.claude.com/docs/id/managed-agents/self-hosted/kubernetes#startup-checks).
+* **Network policy Anda sendiri mengizinkan DNS klaster:** [Kecualikan sandbox dari policy tersebut](https://platform.claude.com/docs/id/managed-agents/self-hosted/kubernetes#cluster-dns).
+
+#### Periksa port server Anda
 
 Upgrade chart server dalam langkah-langkah ini juga menambahkan network policy atas pod-pod server. Periksa dua port yang dicakupnya sebelum Anda memulai:
 
 * **Port 9464, port metrik:** Policy ini menutupnya. Jika Prometheus melakukan scraping pada port tersebut, atur `server.telemetry.prometheus.scraper.namespace` di `cma-server-values.yaml` ke namespace tempat Prometheus berjalan.
 * **Port 8400, port API:** Policy ini mengizinkan semua sumber. Jika policy Anda sendiri membatasi siapa yang dapat menjangkau port 8400, batasan tersebut berhenti berfungsi. Network policy bersifat akumulatif, sehingga koneksi dapat lolos jika salah satu policy mengizinkannya.
 
+Untuk mempertahankan batasan Anda sendiri pada port 8400, tambahkan `egressGateway.ownAPIPortPolicy: true` saat Anda mengedit `cma-server-values.yaml` di langkah 4 dari [Instal gateway egress](https://platform.claude.com/docs/id/managed-agents/self-hosted/agent-identity#install-the-gateway). Policy Anda kemudian harus mengizinkan sumber-sumber berikut pada port tersebut:
+
+* Klien atau load balancer Anda
+* Sandbox dan dispatcher di namespace `cma`
+* Pod berlabel `anthropic.com/role: environment` di namespace `cma-server`
+
+Dengan pengaturan tersebut, jika Anda menggunakan scraper Prometheus, izinkan scraper itu pada port 9464 di policy Anda sendiri alih-alih mengatur `scraper.namespace`.
+
+#### Instal gateway egress
+
 Jika alat seperti Argo CD mengelola deployment Anda, nonaktifkan sinkronisasi otomatisnya, atau alat tersebut dapat membatalkan perubahan Anda dan memulai ulang apa yang Anda hentikan. Biarkan tetap nonaktif hingga semuanya berjalan kembali dan sumber alat tersebut sesuai dengan apa yang Anda deploy.
+
+Untuk menginstal gateway egress, ikuti langkah-langkah berikut:
 
 <Steps>
   <Step title="Build dan push image gateway">
@@ -357,7 +385,7 @@ Jika alat seperti Argo CD mengelola deployment Anda, nonaktifkan sinkronisasi ot
 
     ```bash
     kubectl -n cma scale deployment cma-dispatcher --replicas=0
-    kubectl -n cma delete sandboxwarmpool cma-sandbox
+    kubectl -n cma delete sandboxwarmpools --all
     kubectl -n cma delete sandboxclaims --all
     ```
 
@@ -408,6 +436,10 @@ Jika alat seperti Argo CD mengelola deployment Anda, nonaktifkan sinkronisasi ot
     ```
 
     Pertahankan nilai `egress` lainnya di file tersebut. Untuk mencetak alamat dan port endpoint API, jalankan `kubectl get endpoints kubernetes -n default`. Jika port-nya bukan 443, atur juga `egress.gateway.apiServerPort`.
+
+    Jika Amazon VPC CNI menerapkan network policy, biarkan `apiServerPort` pada `443`. Dalam hal tersebut, tambahkan juga `CLUSTER-IP` dari `kubectl get service kubernetes -n default` ke `apiServerCIDRs` sebagai `/32`.
+
+    Kemudian, jalankan upgrade:
 
     ```bash
     helm upgrade cma kubernetes/chart --namespace cma -f cma-values.yaml --wait

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/environments/list
-fetched_at: 2026-12-19T02:10:55.234426Z
-sha256: e1aa5b121c01061ccf15830749014e0ea34b69a8be3cb7e3b43195031eb3cfce
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: 31b9fa4ddaaa4970f6b191a272111c8105f8c7f10b93001f7cf759fd482858d6
 ---
 
 ---
@@ -155,6 +155,8 @@ List environments with pagination support.
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 

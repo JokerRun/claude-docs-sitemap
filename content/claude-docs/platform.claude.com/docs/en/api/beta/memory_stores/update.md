@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/memory_stores/update
-fetched_at: 2026-12-19T02:10:55.234426Z
-sha256: 85f1bda9a6763fa2c3e6a94e2ac39917638eb9f0da7093e0570c5b2007fac95d
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: 05d5bd39c3085d54d1133d9c9f0f339b70547e744d245da9b8d22c0eb549e7b4
 ---
 
 ---
@@ -147,6 +147,8 @@ Update a Memory Store
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 

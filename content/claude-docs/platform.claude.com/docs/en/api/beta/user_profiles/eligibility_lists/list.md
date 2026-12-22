@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/user_profiles/eligibility_lists/list
-fetched_at: 2026-12-19T02:10:55.234426Z
-sha256: 29e4443197b08ef46bd3cb36f2b8e85b62d7bb25ab08976768fde0b6b479118d
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: 722f211aa1ac32e491c7ec509e74640932be07485986cae4876f9bc98f0642bc
 ---
 
 ---
@@ -155,6 +155,8 @@ List the versions of the eligibility list that `policy` names, newest first. To 
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 

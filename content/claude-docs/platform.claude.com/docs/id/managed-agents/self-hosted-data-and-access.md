@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/managed-agents/self-hosted-data-and-access
-fetched_at: 2026-12-17T02:12:45.298633Z
-sha256: 609abcdf35939af9f4323436970f36d9a474562d3150cf5f3f209db71423ba10
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: c1f7a46dd5bcf4d15ebe063ae0f240526c33737c51cfa3e58c36f620cd90c515
 ---
 
 ---
@@ -102,6 +102,8 @@ Server juga menyimpan catatan setiap balasan model, secara default selama 45 har
 Mengatur `store.model_request_retention_days` ke `0` menghentikan pencatatan tersebut, dan menghapus catatan tersebut secara permanen dari database Anda, biasanya dalam 2 jam setelah restart terakhir. Cadangan tetap menyimpan salinannya. Tanpa catatan tersebut, server tidak dapat menemukan sesi di balik sebuah balasan. Rilis sebelumnya gagal dimulai dengan pengaturan ini, jadi [tingkatkan setiap server](https://platform.claude.com/docs/id/managed-agents/self-hosted/upgrade) ke rilis terbaru terlebih dahulu. Kemudian, atur pengaturan tersebut dan [restart server Anda](https://platform.claude.com/docs/id/managed-agents/self-hosted/configuration-reference#apply-a-change-to-the-settings-file).
 
 Sesi dan riwayatnya tetap tersimpan di database Anda sampai Anda menghapusnya. Server tidak menghapus sesi karena usianya, baik diarsipkan maupun tidak. Menghapus sesi melalui API akan menghapus sesi tersebut beserta riwayatnya dari database Anda, meskipun server tetap menyimpan ID sesi tersebut. Server dapat menolak penghapusan saat sesi sedang berjalan. Penghapusan tersebut tidak menjangkau salinan di tempat lain, seperti cadangan database, log dan trace yang diekspor, atau apa yang ditulis agen ke [memory store](https://platform.claude.com/docs/id/managed-agents/memory). Di Kubernetes, volume `/workspace` milik sesi dapat tetap ada setelah penghapusan, sebagaimana dijelaskan di [Membebaskan volume sesi](https://platform.claude.com/docs/id/managed-agents/self-hosted/kubernetes#free-a-sessions-volume).
+
+Di Docker Compose, file `/workspace` milik setiap sesi tetap berada di volume pada host Docker hingga [stack menghapus volume tersebut](https://platform.claude.com/docs/id/managed-agents/self-hosted/sandbox-files#how-long-files-last). Stack yang dihentikan tidak menghapus volume apa pun. Setiap orang di grup `docker` milik host dapat membaca file tersebut, termasuk clone dari repositori privat.
 
 ### Ketentuan untuk panggilan model
 

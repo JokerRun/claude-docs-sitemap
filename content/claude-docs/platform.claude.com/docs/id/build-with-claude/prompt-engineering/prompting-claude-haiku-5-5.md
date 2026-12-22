@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/prompt-engineering/prompting-claude-haiku-5-5
-fetched_at: 2026-12-20T02:11:22.297106Z
-sha256: 746708eabcb0218068f1405fe51bf34463f9cb4d0227383297a28a920a74c8c3
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: 904151bdb8e03946b8ff470cacc3864787589c392688eac791d7e0fd94b70efe
 ---
 
 ---
@@ -38,7 +38,7 @@ Prompt Claude Haiku 4.5 yang sudah ada seharusnya berkinerja baik tanpa perubaha
 * `low` adalah tingkat termurah dan tercepat. Gunakan untuk chat, tugas alat yang singkat, dan permintaan sederhana bervolume tinggi. Dalam prompt agen yang panjang, model lebih mungkin melewatkan pencarian, berhenti lebih awal, atau melewatkan pemeriksaan pada tingkat ini.
 * `medium` adalah default. Mulailah dari sini untuk sebagian besar pekerjaan, termasuk coding agentik.
 * `high` cocok untuk pekerjaan berbasis pengetahuan, tugas agen yang lebih panjang, dan kepatuhan instruksi yang ketat.
-* `xhigh` dan `max` ditujukan untuk pekerjaan di mana peningkatan kualitas pada eval Anda sepadan dengan biayanya. Thinking dan balasan menjadi jauh lebih panjang pada tingkat ini, jadi jalankan juga eval Anda pada Claude Sonnet 5.5 dan bandingkan kinerja, biaya, dan kecepatannya.
+* `xhigh` dan `max` ditujukan untuk pekerjaan di mana peningkatan kualitas pada eval Anda sepadan dengan biayanya. Thinking dan balasan menjadi jauh lebih panjang pada tingkat ini, jadi jalankan juga eval Anda pada Claude Sonnet 5.6 dan bandingkan kinerja, biaya, dan kecepatannya.
 
 Saat Anda menyetel effort, ikuti tips berikut:
 

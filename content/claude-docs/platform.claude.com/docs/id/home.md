@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/home
-fetched_at: 2026-12-19T02:10:55.234426Z
-sha256: 18a34b174c7e4fb92d7cfeabbaaefdd7497d69af1c158dd39da4c6620eb1e960
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: c28be7dfef83e9262243a781e23c6d32011f42e2f4a2903432e7490320a56f40
 ---
 
 ---
@@ -34,11 +34,11 @@ description: Bangun dengan model Claude melalui Messages API atau Claude Managed
 
   ## Jelajahi model Claude
 
-  Jika Anda tidak yakin model mana yang akan digunakan, mulailah dengan [Claude Opus 5.5](https://platform.claude.com/docs/id/models/opus-5-5/overview) untuk sebagian besar beban kerja. Gunakan [Claude Fable 5.2](https://platform.claude.com/docs/id/models/fable-5-2/overview) untuk penalaran yang menuntut dan pekerjaan agentik jangka panjang, atau ketika hasil evaluasi (evals) Anda pada Claude Opus 5.5 dengan tingkat effort yang lebih tinggi masih belum memadai. Semua model saat ini mendukung input teks dan gambar, output teks, kemampuan multibahasa, “vision” (penglihatan), dan “tool use” (penggunaan alat).
+  Jika Anda tidak yakin model mana yang akan digunakan, mulailah dengan [Claude Opus 5.6](https://platform.claude.com/docs/id/models/opus-5-6/overview) untuk sebagian besar beban kerja. Gunakan [Claude Fable 5.2](https://platform.claude.com/docs/id/models/fable-5-2/overview) untuk penalaran yang menuntut dan pekerjaan agentik jangka panjang, atau ketika hasil evaluasi (evals) Anda pada Claude Opus 5.6 dengan tingkat effort yang lebih tinggi masih belum memadai. Semua model saat ini mendukung input teks dan gambar, output teks, kemampuan multibahasa, “vision” (penglihatan), dan “tool use” (penggunaan alat). Jika organisasi Anda menggunakan zero data retention, periksa [persyaratan retensi data](https://platform.claude.com/docs/id/manage-claude/api-and-data-retention#model-specific-data-retention-requirements) sebelum Anda memilih Claude Opus 5.6 atau Claude Fable 5.2.
 
   * [Claude Fable 5.2](https://platform.claude.com/docs/id/models/fable-5-2/overview) (`claude-fable-5-2`) — Most capable — *For demanding reasoning and long-horizon agentic work* — $8 / input MTok, $40 / output MTok
-  * [Claude Opus 5.5](https://platform.claude.com/docs/id/models/opus-5-5/overview) (`claude-opus-5-5`) — Complex projects — *For long-running agentic coding and knowledge work* — $4 / input MTok, $20 / output MTok
-  * [Claude Sonnet 5.5](https://platform.claude.com/docs/id/models/sonnet-5-5/overview) (`claude-sonnet-5-5`) — Everyday tasks — *The best combination of speed and intelligence* — $2 / input MTok, $10 / output MTok
+  * [Claude Opus 5.6](https://platform.claude.com/docs/id/models/opus-5-6/overview) (`claude-opus-5-6`) — Complex projects — *For long-running agentic coding and knowledge work* — $4 / input MTok, $20 / output MTok
+  * [Claude Sonnet 5.6](https://platform.claude.com/docs/id/models/sonnet-5-6/overview) (`claude-sonnet-5-6`) — Everyday tasks — *The best combination of speed and intelligence* — $2 / input MTok, $10 / output MTok
   * [Claude Haiku 5.5](https://platform.claude.com/docs/id/models/haiku-5-5/overview) (`claude-haiku-5-5`) — Fastest — *Untuk tugas bervolume tinggi yang sensitif terhadap latensi* — From $0.10 / input MTok, From $0.50 / output MTok
 
   [Bandingkan model](https://platform.claude.com/docs/id/models/overview)
@@ -75,7 +75,7 @@ description: Bangun dengan model Claude melalui Messages API atau Claude Managed
 
   client = anthropic.Anthropic()
   message = client.messages.create(
-      model="claude-opus-5-5",
+      model="claude-opus-5-6",
       max_tokens=1024,
       messages=[{"role": "user", "content": "Hello, Claude"}],
   )
@@ -96,7 +96,7 @@ description: Bangun dengan model Claude melalui Messages API atau Claude Managed
 
   const client = new Anthropic();
   const message = await client.messages.create({
-    model: "claude-opus-5-5",
+    model: "claude-opus-5-6",
     max_tokens: 1024,
     messages: [{ role: "user", content: "Hello, Claude" }]
   });
@@ -119,7 +119,7 @@ description: Bangun dengan model Claude melalui Messages API atau Claude Managed
   var client = new AnthropicClient();
   var message = await client.Messages.Create(new()
   {
-      Model = Model.ClaudeOpus5_5,
+      Model = Model.ClaudeOpus5_6,
       MaxTokens = 1024,
       Messages = [new UserMessageParam { Content = "Hello, Claude" }]
   });
@@ -150,7 +150,7 @@ description: Bangun dengan model Claude melalui Messages API atau Claude Managed
   	client := anthropic.NewClient()
   	hello := anthropic.NewTextBlock("Hello, Claude")
   	params := anthropic.MessageNewParams{
-  		Model:     anthropic.ModelClaudeOpus5_5,
+  		Model:     anthropic.ModelClaudeOpus5_6,
   		MaxTokens: 1024,
   		Messages:  []anthropic.MessageParam{anthropic.NewUserMessage(hello)},
   	}
@@ -168,7 +168,7 @@ description: Bangun dengan model Claude melalui Messages API atau Claude Managed
   * [Maven Central](https://central.sonatype.com/artifact/com.anthropic/anthropic-java)
 
   ```kotlin
-  implementation("com.anthropic:anthropic-java:3.25.0")
+  implementation("com.anthropic:anthropic-java:3.26.0")
   ```
 
   ```java Java
@@ -179,7 +179,7 @@ description: Bangun dengan model Claude melalui Messages API atau Claude Managed
   static void main() {
       var client = AnthropicOkHttpClient.fromEnv();
       var message = client.messages().create(MessageCreateParams.builder()
-          .model(Model.CLAUDE_OPUS_5_5)
+          .model(Model.CLAUDE_OPUS_5_6)
           .maxTokens(1024)
           .addUserMessage("Hello, Claude")
           .build());
@@ -206,7 +206,7 @@ description: Bangun dengan model Claude melalui Messages API atau Claude Managed
 
   $client = new Client();
   $message = $client->messages->create(
-      model: Model::CLAUDE_OPUS_5_5,
+      model: Model::CLAUDE_OPUS_5_6,
       maxTokens: 1024,
       messages: [['role' => 'user', 'content' => 'Hello, Claude']],
   );
@@ -227,7 +227,7 @@ description: Bangun dengan model Claude melalui Messages API atau Claude Managed
 
   client = Anthropic::Client.new
   message = client.messages.create(
-    model: Anthropic::Model::CLAUDE_OPUS_5_5,
+    model: Anthropic::Model::CLAUDE_OPUS_5_6,
     max_tokens: 1024,
     messages: [{ role: "user", content: "Hello, Claude" }]
   )
@@ -254,7 +254,7 @@ description: Bangun dengan model Claude melalui Messages API atau Claude Managed
   async fn main() -> anthropic::Result<()> {
       let client = Client::from_env()?;
       let params = MessageCreateParams::builder()
-          .model(Model::ClaudeOpus5_5)
+          .model(Model::ClaudeOpus5_6)
           .max_tokens(1024)
           .messages([MessageParam::user("Hello, Claude")])
           .build();
@@ -275,7 +275,7 @@ description: Bangun dengan model Claude melalui Messages API atau Claude Managed
 
   ```bash CLI
   ant messages create \
-    --model claude-opus-5-5 \
+    --model claude-opus-5-6 \
     --max-tokens 1024 \
     --message '{role: user, content: "Hello, Claude"}'
   ```
@@ -290,7 +290,7 @@ description: Bangun dengan model Claude melalui Messages API atau Claude Managed
     -H "anthropic-version: 2026-10-21" \
     -H "content-type: application/json" \
     -d '{
-      "model": "claude-opus-5-5",
+      "model": "claude-opus-5-6",
       "max_tokens": 1024,
       "messages": [{"role": "user", "content": "Hello, Claude"}]
     }'
@@ -306,7 +306,7 @@ description: Bangun dengan model Claude melalui Messages API atau Claude Managed
     </HomeFeature>
 
     <HomeFeature title="Output terstruktur" href="https://platform.claude.com/docs/id/build-with-claude/structured-outputs" art="structured-outputs">
-      Membuat respons Claude mengikuti skema JSON yang Anda berikan, sehingga output valid dan dapat di-parse.
+      Membuat respons Claude mengikuti skema JSON yang Anda berikan.
     </HomeFeature>
 
     <HomeFeature title="Effort" href="https://platform.claude.com/docs/id/build-with-claude/effort" art="effort">
@@ -349,11 +349,11 @@ description: Bangun dengan model Claude melalui Messages API atau Claude Managed
 
   ## Yang baru
 
-  * December 18, 2026: [Gambar dari alat MCP](https://platform.claude.com/docs/id/release-notes/overview#mcp-tool-images-beta) — Kami telah meluncurkan gambar dari alat MCP dalam versi beta untuk konektor MCP.
-  * December 18, 2026: [Sertifikat TLS beralih ke kunci P-384](https://platform.claude.com/docs/id/release-notes/overview#p-384-tls-certificates) — Sertifikat TLS untuk Claude API, Claude Console, dan claude.ai sedang beralih ke kunci P-384.
-  * December 18, 2026: [Pembaruan plugin yang disinkronkan dengan Git dapat menunggu pemindaian kontennya](https://platform.claude.com/docs/id/release-notes/overview#plugins-api-synced-updates-wait-for-scan) — Pembaruan yang disinkronkan dengan Git untuk plugin milik organisasi kini dapat menunggu pemindaian kontennya sementara anggota tetap menggunakan versi yang mereka miliki.
-  * December 17, 2026: [Enterprise Frontier Safeguards untuk pelanggan Anda](https://platform.claude.com/docs/id/release-notes/overview#enterprise-frontier-safeguards-for-your-customers) — Perusahaan yang disetujui kini dapat menawarkan Enterprise Frontier Safeguards (EFS) kepada pelanggan mereka sendiri yang memenuhi syarat.
-  * December 16, 2026: [Ekspor OpenTelemetry kini tidak lagi dalam tahap beta](https://platform.claude.com/docs/id/release-notes/overview#opentelemetry-out-of-beta) — Ekspor OpenTelemetry kini tidak lagi dalam tahap beta, dan API tujuan telemetri tidak lagi memerlukan header beta telemetry-destinations-2026-08-11.
+  * December 21, 2026: [Claude Opus 5.6](https://platform.claude.com/docs/id/release-notes/overview#claude-opus-5-6) — Kami telah meluncurkan Claude Opus 5.6 (claude-opus-5-6), yang dibangun untuk coding agentik dan pekerjaan pengetahuan yang berjalan lama.
+  * December 21, 2026: [Claude Sonnet 5.6](https://platform.claude.com/docs/id/release-notes/overview#claude-sonnet-5-6) — Kami telah meluncurkan Claude Sonnet 5.6 (claude-sonnet-5-6), yang dibuat untuk beban kerja coding, agen, dan enterprise dengan cakupan yang jelas.
+  * December 21, 2026: [Output terstruktur pada model yang lebih baru dari Claude 5.5](https://platform.claude.com/docs/id/release-notes/overview#structured-outputs-later-models) — Pada model yang lebih baru dari Claude 5.5, respons dengan output terstruktur atau pemanggilan alat ketat dapat berhenti dengan alasan berhenti baru schema\_enforcement\_failed.
+  * December 21, 2026: [Pendaftaran Claude Academy di Admin API](https://platform.claude.com/docs/id/release-notes/overview#academy-enrollments) — Organisasi Claude Enterprise kini dapat menggunakan Admin API untuk membaca anggota mana yang mengikuti kursus Claude Academy mana dan siapa yang telah menyelesaikannya.
+  * December 21, 2026: [Mode cepat untuk Claude Opus 5.6 di Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/id/release-notes/overview#fast-mode-claude-opus-5-6-google-cloud-anthropic-managed) — Di Claude Models on Google Cloud (Anthropic managed), kami telah meluncurkan “fast mode” (mode cepat) untuk Claude Opus 5.6.
 
   [Catatan rilis](https://platform.claude.com/docs/id/release-notes/overview)
 

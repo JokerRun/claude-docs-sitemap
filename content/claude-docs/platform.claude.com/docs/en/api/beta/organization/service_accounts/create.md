@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/service_accounts/create
-fetched_at: 2026-12-19T02:10:55.234426Z
-sha256: 185e0df53e119755ede138325e5e4a37e4d32271351000e50ef560a92ed2ddca
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: 065bc3eabd8497d6f3c76460934f240dc890bc4bde88a3add88134f6fbd04ebe
 ---
 
 ---
@@ -146,6 +146,8 @@ create `developer`-role service accounts.
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 

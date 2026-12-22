@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/managed-agents/session-observability
-fetched_at: 2026-12-20T02:11:22.297106Z
-sha256: ebef87c9c823a24cf8925b8ad5a0d8f6b878ffdabc50355b39ed32b46b475396
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: 04b4ee9308e70c4391c485c50c6294e05ec9bf9ae331977e3fbedd4522f21887
 ---
 
 ---
@@ -26,8 +26,10 @@ featureMetadata:
     - claude-fable-5
     - claude-mythos-5
     - claude-mythos-preview
+    - claude-opus-5-6
     - claude-opus-5-5
     - claude-opus-5
+    - claude-sonnet-5-6
     - claude-sonnet-5-5
     - claude-sonnet-5
     - claude-haiku-5-5

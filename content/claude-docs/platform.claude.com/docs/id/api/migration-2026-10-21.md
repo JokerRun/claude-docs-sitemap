@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/api/migration-2026-10-21
-fetched_at: 2026-12-02T02:18:14.112616Z
-sha256: b58a42126f02f3d1d5243bc9bbb131fb4a4b2d0f873a0ecd947161449b2b557e
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: 7c515bc6109ddc22a76a7e32acb795a81de6c1dd42206d913750d6681aa1f357
 ---
 
 ---
@@ -35,7 +35,7 @@ Cara termudah untuk meningkatkan kode Anda
           -H "anthropic-version: 2026-10-21" \
           -H "content-type: application/json" \
           -d '{
-            "model": "claude-opus-5-5",
+            "model": "claude-opus-5-6",
             "max_tokens": 1024,
             "messages": [{"role": "user", "content": "Hello, Claude"}]
           }'

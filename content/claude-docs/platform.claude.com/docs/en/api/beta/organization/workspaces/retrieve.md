@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/workspaces/retrieve
-fetched_at: 2026-12-19T02:10:55.234426Z
-sha256: 1745180c0eeed889d87743afad3aad1e721036018c1d06657a9a597145074443
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: c00a92b5271ca8e601797d0c29fc3cf75d18856a9cffa156c89c456dc2697424
 ---
 
 ---
@@ -143,6 +143,8 @@ Get Workspace
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 

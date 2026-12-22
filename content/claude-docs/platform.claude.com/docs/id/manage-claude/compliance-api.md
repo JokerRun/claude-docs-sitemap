@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/compliance-api
-fetched_at: 2026-12-17T02:12:45.298633Z
-sha256: 9a3b493111a7e73887b0624c906f795179ed1b7ed1833898043aa0d381aae011
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: 705870fb5d03432070d8af4d2da0b92d2a7e7fc55dc833389680bdc692ab704b
 ---
 
 ---
@@ -14,7 +14,7 @@ description: Akses terprogram ke aktivitas Claude, chat, file, proyek, sesi di a
 Compliance API memberi pelanggan Claude Enterprise dan Claude Console akses terprogram ke Activity Feed organisasi mereka. Untuk organisasi Claude Enterprise, API ini juga mencakup direktori pengguna, peran, dan grup di seluruh organisasi tertaut; pengaturan efektif yang berlaku untuk setiap organisasi; chat, file, dan proyek yang mendasarinya di organisasi claude.ai; serta sesi di Cowork, Claude Code, Claude Science, Claude for Microsoft 365, add-in Claude untuk Google Docs, Google Sheets, dan Google Slides, Claude in Chrome, Claude Tag, serta pengalaman Projects baru. Tim keamanan, hukum, dan kepatuhan menggunakannya untuk mengaudit aktivitas, mengambil atau menghapus konten, dan mengalirkan peristiwa ke alat hilir.
 
 <Note>
-  Dua jenis kunci membuka akses ke Compliance API. **Compliance Access Key** (dibuat di claude.ai) menjangkau setiap endpoint kecuali sebagian API Safety Cases, dan **kunci Admin API** (dibuat di Claude Console) menjangkau Activity Feed. Kunci Admin API yang Anda buat saat [API Safety Cases](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/safety-cases-api#get-access) tersedia untuk organisasi Anda juga menjangkau API tersebut. Lihat [Kunci mana yang Anda butuhkan?](https://platform.claude.com/docs/id/manage-claude/compliance-api-access#which-key-do-you-need) untuk perbandingan lengkap jenis kunci.
+  Apa yang dapat Anda jangkau bergantung pada kredensial Anda. Untuk membandingkan jenis kunci, lihat [Kunci mana yang Anda butuhkan?](https://platform.claude.com/docs/id/manage-claude/compliance-api-access#which-key-do-you-need) di halaman penyiapan Compliance API.
 </Note>
 
 Panggilan berikut mengembalikan peristiwa aktivitas terbaru di organisasi Anda. Kunci apa pun dengan scope `read:compliance_activities` dapat melakukannya. Untuk membuat kunci dan memberinya scope tersebut, lihat [Menyiapkan Compliance API](https://platform.claude.com/docs/id/manage-claude/compliance-api-access).
@@ -64,10 +64,12 @@ Setiap endpoint berada di bawah `/v1/compliance/*` dan menerima header `anthropi
 * **Organisasi Claude Models on Google Cloud (Anthropic managed):** Anda tidak membuat kunci-kunci ini. Untuk membaca Activity Feed atau memanggil [API Safety Cases](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/safety-cases-api?cloud=gcp#get-access), gunakan kredensial platform tersebut dan base URL-nya tanpa workspace. Lihat [Melakukan permintaan di Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed#making-requests).
 * **Organisasi Claude Platform on AWS:** Anda tidak membuat kunci-kunci ini. Untuk membaca Activity Feed atau memanggil [API Safety Cases](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/safety-cases-api?cloud=aws#get-access), gunakan base URL dan kredensial platform tersebut. Lihat [Membuat permintaan di Claude Platform on AWS](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws#making-requests).
 
-Jenis dan scope sebuah kunci menentukan apa yang dapat dijangkaunya:
+Jenis dan scope sebuah kredensial menentukan apa yang dapat dijangkaunya:
 
 * Activity Feed (`GET /v1/compliance/activities`) tersedia untuk kunci apa pun yang memiliki scope `read:compliance_activities`. Untuk filter, paginasi, dan objek `Activity` lengkap, lihat [Mengkueri Activity Feed](https://platform.claude.com/docs/id/manage-claude/compliance-activity-feed).
-* Endpoint lainnya memerlukan Compliance Access Key yang memiliki scope yang relevan. Pengecualiannya adalah [API Safety Cases](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/safety-cases-api#get-access). Kunci Admin API Console yang Anda buat saat API tersebut tersedia untuk organisasi Anda juga menjangkaunya.
+* Endpoint Safety Case menerima sebagian Compliance Access Key dan kunci Admin API Console. Lihat [Mendapatkan akses ke API Safety Cases](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/safety-cases-api#get-access).
+* Untuk [membaca pesan yang ditandai](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/safety-cases-api#read-a-message), gunakan token akses OAuth alih-alih kunci.
+* Endpoint lainnya memerlukan Compliance Access Key yang memiliki scope yang relevan.
 
 Tenant Claude Enterprise memiliki satu “parent organization” (organisasi induk), yaitu kontainer tingkat teratas yang memusatkan identitas, dengan organisasi tertaut dari dua jenis: organisasi claude.ai, tempat pengguna melakukan chat dan menyimpan konten, dan organisasi Claude Console, tempat pengguna mengelola beban kerja Claude API. Untuk kunci yang mencakup organisasi induk, endpoint direktori (organisasi, pengguna, peran, dan grup) mengembalikan data dari setiap organisasi tertaut dari kedua jenis tersebut. Endpoint konten (chat, file, proyek, lampiran proyek, dan sesi) hanya melayani data Claude Enterprise:
 

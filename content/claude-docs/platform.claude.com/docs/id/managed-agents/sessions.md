@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/managed-agents/sessions
-fetched_at: 2026-12-19T02:10:55.234426Z
-sha256: 725863d9f60e6a94ed2134d1204a5a21d8dd088b6c26b8e208ddcc6b63edb87a
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: b17d57167603b38cbc8a7765fa8503d2ed70b6e5d215c6dfb1e31962af1ae98f
 ---
 
 ---
@@ -26,8 +26,10 @@ featureMetadata:
     - claude-fable-5
     - claude-mythos-5
     - claude-mythos-preview
+    - claude-opus-5-6
     - claude-opus-5-5
     - claude-opus-5
+    - claude-sonnet-5-6
     - claude-sonnet-5-5
     - claude-sonnet-5
     - claude-haiku-5-5
@@ -534,7 +536,7 @@ Contoh berikut memulai sesi yang menimpa model dan mengosongkan prompt sistem:
       "agent": {
         "type": "agent_with_overrides",
         "id": "'"$AGENT_ID"'",
-        "model": {"id": "claude-sonnet-5-5"},
+        "model": {"id": "claude-sonnet-5-6"},
         "system": null
       },
       "environment_id": "'"$ENVIRONMENT_ID"'"
@@ -547,7 +549,7 @@ Contoh berikut memulai sesi yang menimpa model dan mengosongkan prompt sistem:
     type: agent_with_overrides
     id: $AGENT_ID
     model:
-      id: claude-sonnet-5-5
+      id: claude-sonnet-5-6
     system: null
   environment_id: $ENVIRONMENT_ID
   YAML
@@ -558,7 +560,7 @@ Contoh berikut memulai sesi yang menimpa model dan mengosongkan prompt sistem:
       agent={
           "type": "agent_with_overrides",
           "id": agent.id,
-          "model": {"id": "claude-sonnet-5-5"},
+          "model": {"id": "claude-sonnet-5-6"},
           "system": None,  # clear the agent's system prompt for this session
       },
       environment_id=environment.id,
@@ -573,7 +575,7 @@ Contoh berikut memulai sesi yang menimpa model dan mengosongkan prompt sistem:
     agent: {
       type: "agent_with_overrides",
       id: agent.id,
-      model: { id: "claude-sonnet-5-5" },
+      model: { id: "claude-sonnet-5-6" },
       system: null // clear the agent's system prompt for this session
     },
     environment_id: environment.id
@@ -591,7 +593,7 @@ Contoh berikut memulai sesi yang menimpa model dan mengosongkan prompt sistem:
           ID = agent.ID,
           Model = new BetaManagedAgentsModelConfigParams
           {
-              ID = BetaManagedAgentsModel.ClaudeSonnet5_5,
+              ID = BetaManagedAgentsModel.ClaudeSonnet5_6,
           },
           System = null, // clear the agent's system prompt for this session
       },
@@ -608,7 +610,7 @@ Contoh berikut memulai sesi yang menimpa model dan mengosongkan prompt sistem:
   		OfBetaManagedAgentsAgentWithOverrides: &anthropic.BetaManagedAgentsAgentWithOverridesParams{
   			ID: agent.ID,
   			Model: anthropic.BetaManagedAgentsModelConfigParams{
-  				ID: anthropic.BetaManagedAgentsModelClaudeSonnet5_5,
+  				ID: anthropic.BetaManagedAgentsModelClaudeSonnet5_6,
   			},
   			// Hapus prompt sistem agen untuk sesi ini.
   			System: param.Null[string](),
@@ -629,7 +631,7 @@ Contoh berikut memulai sesi yang menimpa model dan mengosongkan prompt sistem:
       .agent(BetaManagedAgentsAgentWithOverridesParams.builder()
           .id(agent.id())
           .model(BetaManagedAgentsModelConfigParams.builder()
-              .id(BetaManagedAgentsModel.CLAUDE_SONNET_5_5)
+              .id(BetaManagedAgentsModel.CLAUDE_SONNET_5_6)
               .build())
           .system((String) null) // clear the agent's system prompt for this session
           .build())
@@ -643,7 +645,7 @@ Contoh berikut memulai sesi yang menimpa model dan mengosongkan prompt sistem:
   ```php PHP
   $overrides = BetaManagedAgentsAgentWithOverridesParams::with(
       id: $agent->id,
-      model: ['id' => BetaManagedAgentsModel::CLAUDE_SONNET_5_5],
+      model: ['id' => BetaManagedAgentsModel::CLAUDE_SONNET_5_6],
   );
   // Kosongkan prompt sistem untuk sesi ini. Akses array diperlukan di sini:
   // create() menghapus null dari array mentah dan ::with() menganggap arg null sebagai dihilangkan.
@@ -665,7 +667,7 @@ Contoh berikut memulai sesi yang menimpa model dan mengosongkan prompt sistem:
     agent: Anthropic::Beta::BetaManagedAgentsAgentWithOverridesParams.new(
       type: :agent_with_overrides,
       id: agent.id,
-      model: {id: Anthropic::Beta::BetaManagedAgentsModel::CLAUDE_SONNET_5_5},
+      model: {id: Anthropic::Beta::BetaManagedAgentsModel::CLAUDE_SONNET_5_6},
       system_: nil
     ),
     environment_id: environment.id
@@ -677,7 +679,7 @@ Contoh berikut memulai sesi yang menimpa model dan mengosongkan prompt sistem:
 
   ```rust Rust
   let model =
-      BetaManagedAgentsModelConfigParams::new(BetaManagedAgentsModel::ClaudeSonnet5_5);
+      BetaManagedAgentsModelConfigParams::new(BetaManagedAgentsModel::ClaudeSonnet5_6);
   let overrides = BetaManagedAgentsAgentWithOverridesParams::new(&agent.id)
       .model(model)
       .system(Nullable::Null); // clear the agent's system prompt for this session
@@ -711,7 +713,7 @@ Contoh berikut memulai sesi dari agen yang modelnya tidak memiliki penyematan ge
       "agent": {
         "type": "agent_with_overrides",
         "id": "'"$AGENT_ID"'",
-        "model": {"id": "claude-opus-5-5", "inference_geo": "us"}
+        "model": {"id": "claude-opus-5-6", "inference_geo": "us"}
       },
       "environment_id": "'"$ENVIRONMENT_ID"'"
     }'
@@ -724,7 +726,7 @@ Contoh berikut memulai sesi dari agen yang modelnya tidak memiliki penyematan ge
     type: agent_with_overrides
     id: $AGENT_ID
     model:
-      id: claude-opus-5-5
+      id: claude-opus-5-6
       inference_geo: us
   environment_id: $ENVIRONMENT_ID
   YAML
@@ -736,7 +738,7 @@ Contoh berikut memulai sesi dari agen yang modelnya tidak memiliki penyematan ge
           "type": "agent_with_overrides",
           "id": agent.id,
           # Mengganti `model` agen sepenuhnya: nyatakan ulang `id`, tambahkan `inference_geo` untuk menyematkan.
-          "model": {"id": "claude-opus-5-5", "inference_geo": "us"},
+          "model": {"id": "claude-opus-5-6", "inference_geo": "us"},
       },
       environment_id=environment.id,
   )
@@ -749,7 +751,7 @@ Contoh berikut memulai sesi dari agen yang modelnya tidak memiliki penyematan ge
       type: "agent_with_overrides",
       id: agent.id,
       // Menggantikan `model` agen sepenuhnya: nyatakan ulang `id`, tambahkan `inference_geo` untuk menyematkan.
-      model: { id: "claude-opus-5-5", inference_geo: "us" }
+      model: { id: "claude-opus-5-6", inference_geo: "us" }
     },
     environment_id: environment.id
   });
@@ -765,7 +767,7 @@ Contoh berikut memulai sesi dari agen yang modelnya tidak memiliki penyematan ge
           // Menggantikan `model` agen sepenuhnya: nyatakan ulang `id`, tambahkan `inference_geo` untuk menyematkan.
           Model = new BetaManagedAgentsModelConfigParams
           {
-              ID = BetaManagedAgentsModel.ClaudeOpus5_5,
+              ID = BetaManagedAgentsModel.ClaudeOpus5_6,
               InferenceGeo = "us",
           },
       },
@@ -781,7 +783,7 @@ Contoh berikut memulai sesi dari agen yang modelnya tidak memiliki penyematan ge
   			ID: agent.ID,
   			// Mengganti `model` agen sepenuhnya: nyatakan ulang `id`, tambahkan `inference_geo` untuk menyematkan.
   			Model: anthropic.BetaManagedAgentsModelConfigParams{
-  				ID:           anthropic.BetaManagedAgentsModelClaudeOpus5_5,
+  				ID:           anthropic.BetaManagedAgentsModelClaudeOpus5_6,
   				InferenceGeo: anthropic.String("us"),
   			},
   		},
@@ -800,7 +802,7 @@ Contoh berikut memulai sesi dari agen yang modelnya tidak memiliki penyematan ge
           .id(agent.id())
           // Menggantikan `model` agen sepenuhnya: nyatakan ulang `id`, tambahkan `inference_geo` untuk menyematkan.
           .model(BetaManagedAgentsModelConfigParams.builder()
-              .id(BetaManagedAgentsModel.CLAUDE_OPUS_5_5)
+              .id(BetaManagedAgentsModel.CLAUDE_OPUS_5_6)
               .inferenceGeo("us")
               .build())
           .build())
@@ -815,7 +817,7 @@ Contoh berikut memulai sesi dari agen yang modelnya tidak memiliki penyematan ge
           id: $agent->id,
           // Mengganti `model` agen sepenuhnya: nyatakan ulang `id`, tambahkan `inference_geo` untuk menyematkan.
           model: BetaManagedAgentsModelConfigParams::with(
-              id: 'claude-opus-5-5',
+              id: 'claude-opus-5-6',
               inferenceGeo: 'us',
           ),
       ),
@@ -830,7 +832,7 @@ Contoh berikut memulai sesi dari agen yang modelnya tidak memiliki penyematan ge
       type: :agent_with_overrides,
       id: agent.id,
       # Mengganti `model` agen sepenuhnya: nyatakan ulang `id`, tambahkan `inference_geo` untuk menyematkan.
-      model: {id: "claude-opus-5-5", inference_geo: "us"}
+      model: {id: "claude-opus-5-6", inference_geo: "us"}
     },
     environment_id: environment.id
   )
@@ -839,7 +841,7 @@ Contoh berikut memulai sesi dari agen yang modelnya tidak memiliki penyematan ge
 
   ```rust Rust
   // Mengganti `model` milik agen secara penuh: nyatakan ulang `id`, tambahkan `inference_geo` untuk menyematkan.
-  let model = BetaManagedAgentsModelConfigParams::new(BetaManagedAgentsModel::ClaudeOpus5_5)
+  let model = BetaManagedAgentsModelConfigParams::new(BetaManagedAgentsModel::ClaudeOpus5_6)
       .inference_geo("us");
   let params = SessionCreateParams::builder()
       .agent(BetaManagedAgentsAgentWithOverridesParams::new(&agent.id).model(model))

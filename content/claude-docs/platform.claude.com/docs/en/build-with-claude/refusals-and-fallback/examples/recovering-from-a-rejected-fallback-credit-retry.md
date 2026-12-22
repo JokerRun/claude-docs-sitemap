@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/examples/recovering-from-a-rejected-fallback-credit-retry
-fetched_at: 2026-12-21T02:13:29.159046Z
-sha256: 3274e393a1293f562da22877eacb24035a1793db915ca0e7fac969c8f48a889a
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: a8b2209aabe522aa1eca419f9b6dbe75771a14d6f1905424d3c56c7fa49677b6
 ---
 
 ---
@@ -18,8 +18,10 @@ featureMetadata:
     - claude-fable-5-1
     - claude-mythos-5-1
     - claude-fable-5
+    - claude-opus-5-6
     - claude-opus-5-5
     - claude-opus-5
+    - claude-sonnet-5-6
     - claude-sonnet-5-5
   supportedPlatforms:
     Claude API: beta

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/bedrock/sessions/list
-fetched_at: 2026-12-19T02:10:55.234426Z
-sha256: 3d9ff234bc68615f1e799986165d6443080493f89f8b57d35ea339524fba7a3c
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: 1c1cff080c7ce793dac32eaa9d1424e960304814094ce2360d3c5fa479c7150a
 ---
 
 ---
@@ -223,6 +223,8 @@ List Sessions
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 

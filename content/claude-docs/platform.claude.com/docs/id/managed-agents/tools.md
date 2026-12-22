@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/managed-agents/tools
-fetched_at: 2026-12-20T02:11:22.297106Z
-sha256: a8dc99eb525bf3ea9082c47b24db8bc570e89551395495b1a9d221b7c17883c1
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: 40535f368dfbcc139fd5d741d299e95e4865e5f273a433bf1889ad07fa25527e
 ---
 
 ---
@@ -26,8 +26,10 @@ featureMetadata:
     - claude-fable-5
     - claude-mythos-5
     - claude-mythos-preview
+    - claude-opus-5-6
     - claude-opus-5-5
     - claude-opus-5
+    - claude-sonnet-5-6
     - claude-sonnet-5-5
     - claude-sonnet-5
     - claude-haiku-5-5
@@ -85,7 +87,7 @@ Contoh berikut mengaktifkan toolset dan menonaktifkan `web_fetch`:
     -H "content-type: application/json" \
     -d '{
       "name": "Coding Assistant",
-      "model": "claude-opus-5-5",
+      "model": "claude-opus-5-6",
       "tools": [
         {
           "type": "agent_toolset_20260401",
@@ -106,7 +108,7 @@ Contoh berikut mengaktifkan toolset dan menonaktifkan `web_fetch`:
       ```markdown
       ---
       name: Coding Assistant
-      model: claude-opus-5-5
+      model: claude-opus-5-6
       tools:
         - type: agent_toolset_20260401
           configs:
@@ -120,7 +122,7 @@ Contoh berikut mengaktifkan toolset dan menonaktifkan `web_fetch`:
   ```python Python
   agent = client.beta.agents.create(
       name="Coding Assistant",
-      model="claude-opus-5-5",
+      model="claude-opus-5-6",
       tools=[
           {
               "type": "agent_toolset_20260401",
@@ -135,7 +137,7 @@ Contoh berikut mengaktifkan toolset dan menonaktifkan `web_fetch`:
   ```typescript TypeScript
   const agent = await client.beta.agents.create({
     name: "Coding Assistant",
-    model: "claude-opus-5-5",
+    model: "claude-opus-5-6",
     tools: [
       {
         type: "agent_toolset_20260401",
@@ -151,7 +153,7 @@ Contoh berikut mengaktifkan toolset dan menonaktifkan `web_fetch`:
   var agent = await client.Beta.Agents.Create(new()
   {
       Name = "Coding Assistant",
-      Model = BetaManagedAgentsModel.ClaudeOpus5_5,
+      Model = BetaManagedAgentsModel.ClaudeOpus5_6,
       Tools =
       [
           new BetaManagedAgentsAgentToolset20260401Params
@@ -169,7 +171,7 @@ Contoh berikut mengaktifkan toolset dan menonaktifkan `web_fetch`:
   agent, err := client.Beta.Agents.New(ctx, anthropic.BetaAgentNewParams{
   	Name: "Coding Assistant",
   	Model: anthropic.BetaManagedAgentsModelConfigParams{
-  		ID: anthropic.BetaManagedAgentsModelClaudeOpus5_5,
+  		ID: anthropic.BetaManagedAgentsModelClaudeOpus5_6,
   	},
   	Tools: []anthropic.BetaAgentNewParamsToolUnion{{
   		OfAgentToolset20260401: &anthropic.BetaManagedAgentsAgentToolset20260401Params{
@@ -191,7 +193,7 @@ Contoh berikut mengaktifkan toolset dan menonaktifkan `web_fetch`:
 
   var agent = client.beta().agents().create(AgentCreateParams.builder()
       .name("Coding Assistant")
-      .model(BetaManagedAgentsModel.CLAUDE_OPUS_5_5)
+      .model(BetaManagedAgentsModel.CLAUDE_OPUS_5_6)
       .addTool(BetaManagedAgentsAgentToolset20260401Params.builder()
           .addConfig(BetaManagedAgentsWebFetchToolConfigParams.builder()
               .enabled(false)
@@ -207,7 +209,7 @@ Contoh berikut mengaktifkan toolset dan menonaktifkan `web_fetch`:
 
   $agent = $client->beta->agents->create(
       name: 'Coding Assistant',
-      model: BetaManagedAgentsModel::CLAUDE_OPUS_5_5,
+      model: BetaManagedAgentsModel::CLAUDE_OPUS_5_6,
       tools: [
           BetaManagedAgentsAgentToolset20260401Params::with(
               configs: [
@@ -221,7 +223,7 @@ Contoh berikut mengaktifkan toolset dan menonaktifkan `web_fetch`:
   ```ruby Ruby
   agent = client.beta.agents.create(
     name: "Coding Assistant",
-    model: Anthropic::Beta::BetaManagedAgentsModel::CLAUDE_OPUS_5_5,
+    model: Anthropic::Beta::BetaManagedAgentsModel::CLAUDE_OPUS_5_6,
     tools: [
       {
         type: :agent_toolset_20260401,
@@ -250,7 +252,7 @@ Contoh berikut mengaktifkan toolset dan menonaktifkan `web_fetch`:
           .add_config(BetaManagedAgentsWebFetchToolConfigParams::new().enabled(false));
       let params = AgentCreateParams::builder()
           .name("Coding Assistant")
-          .model(BetaManagedAgentsModel::ClaudeOpus5_5)
+          .model(BetaManagedAgentsModel::ClaudeOpus5_6)
           .add_tool(toolset)
           .build();
       let agent = client.beta().agents().create(params).await?;
@@ -261,7 +263,7 @@ Contoh berikut mengaktifkan toolset dan menonaktifkan `web_fetch`:
   ```hcl Terraform
   resource "anthropic_beta_agent" "coding_assistant" {
     name  = "Coding Assistant"
-    model = { id = "claude-opus-5-5" }
+    model = { id = "claude-opus-5-6" }
     tools = [
       {
         agent_toolset_20260401 = {
@@ -366,7 +368,7 @@ Contoh berikut membuat agen dengan satu alat kustom, `get_weather`, dan tanpa al
     -H "content-type: application/json" \
     -d '{
       "name": "Weather Agent",
-      "model": "claude-opus-5-5",
+      "model": "claude-opus-5-6",
       "tools": [
         {
           "type": "custom",
@@ -393,7 +395,7 @@ Contoh berikut membuat agen dengan satu alat kustom, `get_weather`, dan tanpa al
       ```markdown
       ---
       name: Weather Agent
-      model: claude-opus-5-5
+      model: claude-opus-5-6
       tools:
         - type: custom
           name: get_weather
@@ -414,7 +416,7 @@ Contoh berikut membuat agen dengan satu alat kustom, `get_weather`, dan tanpa al
   ```python Python
   agent = client.beta.agents.create(
       name="Weather Agent",
-      model="claude-opus-5-5",
+      model="claude-opus-5-6",
       tools=[
           {
               "type": "custom",
@@ -435,7 +437,7 @@ Contoh berikut membuat agen dengan satu alat kustom, `get_weather`, dan tanpa al
   ```typescript TypeScript
   const agent = await client.beta.agents.create({
     name: "Weather Agent",
-    model: "claude-opus-5-5",
+    model: "claude-opus-5-6",
     tools: [
       {
         type: "custom",
@@ -458,7 +460,7 @@ Contoh berikut membuat agen dengan satu alat kustom, `get_weather`, dan tanpa al
   var agent = await client.Beta.Agents.Create(new()
   {
       Name = "Weather Agent",
-      Model = BetaManagedAgentsModel.ClaudeOpus5_5,
+      Model = BetaManagedAgentsModel.ClaudeOpus5_6,
       Tools =
       [
           new BetaManagedAgentsCustomToolParams
@@ -484,7 +486,7 @@ Contoh berikut membuat agen dengan satu alat kustom, `get_weather`, dan tanpa al
   agent, err := client.Beta.Agents.New(ctx, anthropic.BetaAgentNewParams{
   	Name: "Weather Agent",
   	Model: anthropic.BetaManagedAgentsModelConfigParams{
-  		ID: anthropic.BetaManagedAgentsModelClaudeOpus5_5,
+  		ID: anthropic.BetaManagedAgentsModelClaudeOpus5_6,
   	},
   	Tools: []anthropic.BetaAgentNewParamsToolUnion{{
   		OfCustom: &anthropic.BetaManagedAgentsCustomToolParams{
@@ -514,7 +516,7 @@ Contoh berikut membuat agen dengan satu alat kustom, `get_weather`, dan tanpa al
 
   var agent = client.beta().agents().create(AgentCreateParams.builder()
       .name("Weather Agent")
-      .model(BetaManagedAgentsModel.CLAUDE_OPUS_5_5)
+      .model(BetaManagedAgentsModel.CLAUDE_OPUS_5_6)
       .addTool(BetaManagedAgentsCustomToolParams.builder()
           .name("get_weather")
           .description("Get current weather for a location")
@@ -537,7 +539,7 @@ Contoh berikut membuat agen dengan satu alat kustom, `get_weather`, dan tanpa al
 
   $agent = $client->beta->agents->create(
       name: 'Weather Agent',
-      model: BetaManagedAgentsModel::CLAUDE_OPUS_5_5,
+      model: BetaManagedAgentsModel::CLAUDE_OPUS_5_6,
       tools: [
           BetaManagedAgentsCustomToolParams::with(
               name: 'get_weather',
@@ -554,7 +556,7 @@ Contoh berikut membuat agen dengan satu alat kustom, `get_weather`, dan tanpa al
   ```ruby Ruby
   agent = client.beta.agents.create(
     name: "Weather Agent",
-    model: Anthropic::Beta::BetaManagedAgentsModel::CLAUDE_OPUS_5_5,
+    model: Anthropic::Beta::BetaManagedAgentsModel::CLAUDE_OPUS_5_6,
     tools: [
       {
         type: :custom,
@@ -597,7 +599,7 @@ Contoh berikut membuat agen dengan satu alat kustom, `get_weather`, dan tanpa al
 
       let params = AgentCreateParams::builder()
           .name("Weather Agent")
-          .model(BetaManagedAgentsModel::ClaudeOpus5_5)
+          .model(BetaManagedAgentsModel::ClaudeOpus5_6)
           .add_tool(tool)
           .build();
       let agent = client.beta().agents().create(params).await?;
@@ -608,7 +610,7 @@ Contoh berikut membuat agen dengan satu alat kustom, `get_weather`, dan tanpa al
   ```hcl Terraform
   resource "anthropic_beta_agent" "weather_agent" {
     name  = "Weather Agent"
-    model = { id = "claude-opus-5-5" }
+    model = { id = "claude-opus-5-6" }
     tools = [
       {
         custom = {

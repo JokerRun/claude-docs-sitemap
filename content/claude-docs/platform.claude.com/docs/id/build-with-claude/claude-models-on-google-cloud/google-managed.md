@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/google-managed
-fetched_at: 2026-12-19T02:10:55.234426Z
-sha256: fb252c517c8de3285a5243c59b9c1bf5813e83ead570e35e5a26ad27ed6ad35a
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: d76fdae56dced22cf11e57d2251a8739e60a47819c8a066c69004d31c1fedb13
 ---
 
 ---
@@ -27,6 +27,8 @@ Untuk menggunakan Claude Models on Google Cloud (Google managed), Anda memerluka
 
    * **SDK:** Klien menggunakan Application Default Credentials. Untuk menyiapkannya, Anda mungkin perlu menjalankan `gcloud auth application-default login`.
    * **cURL:** Anda dapat memperoleh token dari `gcloud auth print-access-token`. Perintah tersebut menggunakan login milik gcloud CLI sendiri, jadi jalankan `gcloud auth login` atau `gcloud init` terlebih dahulu.
+
+5. Untuk setiap contoh yang memanggil Claude Opus 5.6, proyek yang memenuhi [persyaratan retensi data](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/google-managed#data-retention) model tersebut.
 
 ### Menginstal SDK
 
@@ -62,8 +64,8 @@ Untuk menggunakan Claude Models on Google Cloud (Google managed), Anda memerluka
     <Tabs>
       <Tab title="Gradle">
         ```kotlin
-        implementation("com.anthropic:anthropic-java:3.25.0")
-        implementation("com.anthropic:anthropic-java-vertex:3.25.0")
+        implementation("com.anthropic:anthropic-java:3.26.0")
+        implementation("com.anthropic:anthropic-java-vertex:3.26.0")
         ```
       </Tab>
 
@@ -72,12 +74,12 @@ Untuk menggunakan Claude Models on Google Cloud (Google managed), Anda memerluka
         <dependency>
             <groupId>com.anthropic</groupId>
             <artifactId>anthropic-java</artifactId>
-            <version>3.25.0</version>
+            <version>3.26.0</version>
         </dependency>
         <dependency>
             <groupId>com.anthropic</groupId>
             <artifactId>anthropic-java-vertex</artifactId>
-            <version>3.25.0</version>
+            <version>3.26.0</version>
         </dependency>
         ```
       </Tab>
@@ -122,7 +124,7 @@ Contoh-contoh berikut menggunakan [endpoint global](https://platform.claude.com/
 
 <CodeGroup exclude="shell:CLI">
   ```bash cURL
-  curl https://aiplatform.googleapis.com/v1/projects/MY_PROJECT_ID/locations/global/publishers/anthropic/models/claude-opus-5-5:rawPredict \
+  curl https://aiplatform.googleapis.com/v1/projects/MY_PROJECT_ID/locations/global/publishers/anthropic/models/claude-opus-5-6:rawPredict \
     -H "Authorization: Bearer $(gcloud auth print-access-token)" \
     -H "Content-Type: application/json" \
     -d '{
@@ -145,7 +147,7 @@ Contoh-contoh berikut menggunakan [endpoint global](https://platform.claude.com/
   client = AnthropicVertex(project_id=project_id, region=region)
 
   message = client.messages.create(
-      model="claude-opus-5-5",
+      model="claude-opus-5-6",
       max_tokens=1024,
       messages=[
           {
@@ -170,7 +172,7 @@ Contoh-contoh berikut menggunakan [endpoint global](https://platform.claude.com/
   });
 
   const result = await client.messages.create({
-    model: "claude-opus-5-5",
+    model: "claude-opus-5-6",
     max_tokens: 1024,
     messages: [
       {
@@ -193,7 +195,7 @@ Contoh-contoh berikut menggunakan [endpoint global](https://platform.claude.com/
 
   var parameters = new MessageCreateParams
   {
-      Model = Model.ClaudeOpus5_5,
+      Model = Model.ClaudeOpus5_6,
       MaxTokens = 1024,
       Messages = [new UserMessageParam { Content = "Hey Claude!" }]
   };
@@ -218,7 +220,7 @@ Contoh-contoh berikut menggunakan [endpoint global](https://platform.claude.com/
   	)
 
   	message, err := client.Messages.New(context.Background(), anthropic.MessageNewParams{
-  		Model:     anthropic.ModelClaudeOpus5_5,
+  		Model:     anthropic.ModelClaudeOpus5_6,
   		MaxTokens: 1024,
   		Messages: []anthropic.MessageParam{
   			anthropic.NewUserMessage(anthropic.NewTextBlock("Hey Claude!")),
@@ -255,7 +257,7 @@ Contoh-contoh berikut menggunakan [endpoint global](https://platform.claude.com/
           .messages()
           .create(
               MessageCreateParams.builder()
-                  .model(Model.CLAUDE_OPUS_5_5)
+                  .model(Model.CLAUDE_OPUS_5_6)
                   .maxTokens(1024)
                   .addUserMessage("Hey Claude!")
                   .build()
@@ -280,7 +282,7 @@ Contoh-contoh berikut menggunakan [endpoint global](https://platform.claude.com/
       messages: [
           ['role' => 'user', 'content' => 'Hey Claude!']
       ],
-      model: Model::CLAUDE_OPUS_5_5,
+      model: Model::CLAUDE_OPUS_5_6,
   );
 
   foreach ($message->content as $block) {
@@ -299,7 +301,7 @@ Contoh-contoh berikut menggunakan [endpoint global](https://platform.claude.com/
   )
 
   message = client.messages.create(
-    model: Anthropic::Model::CLAUDE_OPUS_5_5,
+    model: Anthropic::Model::CLAUDE_OPUS_5_6,
     max_tokens: 1024,
     messages: [{ role: "user", content: "Hey Claude!" }]
   )
@@ -320,7 +322,7 @@ Contoh-contoh berikut menggunakan [endpoint global](https://platform.claude.com/
 
   let question = MessageParam::user("Hey Claude!");
   let params = MessageCreateParams::builder()
-      .model(Model::ClaudeOpus5_5)
+      .model(Model::ClaudeOpus5_6)
       .max_tokens(1024)
       .messages([question])
       .build();
@@ -339,6 +341,7 @@ Contoh-contoh berikut menggunakan [endpoint global](https://platform.claude.com/
 | Claude Mythos 5.1 ([limited availability](https://support.claude.com/articles/14604842)) | `claude-mythos-5-1` |
 | Claude Fable 5 | `claude-fable-5` |
 | Claude Mythos 5 ([limited availability](https://support.claude.com/articles/14604842)) | `claude-mythos-5` |
+| Claude Opus 5.6 | `claude-opus-5-6` |
 | Claude Opus 5.5 | `claude-opus-5-5` |
 | Claude Opus 5 | `claude-opus-5` |
 | Claude Opus 4.8 | `claude-opus-4-8` |
@@ -347,6 +350,7 @@ Contoh-contoh berikut menggunakan [endpoint global](https://platform.claude.com/
 | Claude Opus 4.5 ([deprecated](https://platform.claude.com/docs/id/about-claude/model-deprecations)) | `claude-opus-4-5@20251101` |
 | Claude Opus 4.1 ([deprecated](https://platform.claude.com/docs/id/about-claude/model-deprecations)) | `claude-opus-4-1@20250805` |
 | Claude Opus 4 ([deprecated](https://platform.claude.com/docs/id/about-claude/model-deprecations)) | `claude-opus-4@20250514` |
+| Claude Sonnet 5.6 | `claude-sonnet-5-6` |
 | Claude Sonnet 5.5 | `claude-sonnet-5-5` |
 | Claude Sonnet 5 | `claude-sonnet-5` |
 | Claude Sonnet 4.6 | `claude-sonnet-4-6` |
@@ -395,7 +399,7 @@ Contoh-contoh berikut menggunakan endpoint multi-region `us`. Baris yang disorot
 <CodeGroup exclude="shell:CLI">
   ```bash cURL
   # Pengenal multi-region, "us" atau "eu", muncul di hostname dan di path
-  curl https://aiplatform.us.rep.googleapis.com/v1/projects/MY_PROJECT_ID/locations/us/publishers/anthropic/models/claude-opus-5-5:rawPredict \
+  curl https://aiplatform.us.rep.googleapis.com/v1/projects/MY_PROJECT_ID/locations/us/publishers/anthropic/models/claude-opus-5-6:rawPredict \
     -H "Authorization: Bearer $(gcloud auth print-access-token)" \
     -H "Content-Type: application/json" \
     -d '{
@@ -564,6 +568,10 @@ Google Cloud menagih Anda untuk Claude Models on Google Cloud (Google managed). 
 
 Google Cloud mengatur penanganan data untuk Claude Models on Google Cloud (Google managed). Untuk detailnya, lihat [Agent Platform dan zero data retention](https://cloud.google.com/vertex-ai/generative-ai/docs/data-governance).
 
+[Covered Models](https://platform.claude.com/docs/id/manage-claude/api-and-data-retention#model-specific-data-retention-requirements), termasuk Claude Opus 5.6, memerlukan retensi data selama 30 hari kecuali Anda memenuhi syarat untuk menggunakannya dengan retensi data nol. Jika Anda memerlukan retensi data nol, tanyakan kepada tim akun Anda apakah Anda memenuhi syarat.
+
+Untuk memenuhi persyaratan retensi, buka halaman model dari [Model Claude Anthropic di Google Cloud](https://docs.cloud.google.com/gemini/platform/models/partner-models/claude) dan ikuti langkah-langkah untuk mengaktifkan model di proyek Anda.
+
 ### Pemantauan dan logging
 
 Untuk mencatat log prompt dan completion untuk Claude Models on Google Cloud (Google managed), gunakan [layanan logging permintaan-respons](https://cloud.google.com/vertex-ai/generative-ai/docs/multimodal/request-response-logging) dari Agent Platform.
@@ -597,7 +605,7 @@ Untuk mengetahui apa yang berubah saat Anda berpindah, lihat [Perbedaan kedua pe
         -H "content-type: application/json" \
         -H "anthropic-version: 2026-10-21" \
         -d '{
-          "model": "claude-opus-5-5",
+          "model": "claude-opus-5-6",
           "max_tokens": 1024,
           "messages": [
             {"role": "user", "content": "Hello, Claude"}
@@ -607,7 +615,7 @@ Untuk mengetahui apa yang berubah saat Anda berpindah, lihat [Perbedaan kedua pe
 
       ```bash CLI
       ant messages create \
-        --model claude-opus-5-5 \
+        --model claude-opus-5-6 \
         --max-tokens 1024 \
         --message '{role: user, content: "Hello, Claude"}'
       ```
@@ -681,7 +689,7 @@ Untuk mengetahui apa yang berubah saat Anda berpindah, lihat [Perbedaan kedua pe
 
     <CodeGroup exclude="shell:CLI">
       ```bash cURL
-      curl https://aiplatform.googleapis.com/v1/projects/MY_PROJECT_ID/locations/global/publishers/anthropic/models/claude-opus-5-5:rawPredict \
+      curl https://aiplatform.googleapis.com/v1/projects/MY_PROJECT_ID/locations/global/publishers/anthropic/models/claude-opus-5-6:rawPredict \
         -H "Authorization: Bearer $(gcloud auth print-access-token)" \
         -H "Content-Type: application/json" \
         -d '{

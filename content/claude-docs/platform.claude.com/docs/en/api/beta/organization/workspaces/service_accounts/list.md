@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/workspaces/service_accounts/list
-fetched_at: 2026-12-19T02:10:55.234426Z
-sha256: 5fb4db9222b8506a4c8f83187b8298f9696f6c5c6fc65ebf9c3fd3d8b05717e5
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: 62deb6564872218206f4cec3b754bdbd430418b2ec1484f67878fa208563a209
 ---
 
 ---
@@ -164,6 +164,8 @@ omitted from the results.
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 

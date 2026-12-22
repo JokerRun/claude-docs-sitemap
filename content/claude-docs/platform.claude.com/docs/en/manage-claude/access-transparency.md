@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/manage-claude/access-transparency
-fetched_at: 2026-12-19T02:10:55.234426Z
-sha256: 1548c35ebbe2db134d92274bfd0c90dbe63c046844d4abf3f602f1b981c482b3
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: dc1b7c0ba867145113d65f393d0f05e39302284685129e0c2fd25c42e9b5ad19
 ---
 
 ---
@@ -80,7 +80,7 @@ Before you attach a [customer-managed encryption key](https://platform.claude.co
 
 Attaching a key can turn on Access Transparency. The first case that fits your organization says where:
 
-* **Offering Enterprise Frontier Safeguards to your customers:** After [Anthropic’s setup](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/platforms-set-up#anthropic-setup), this case covers the organization that carries your customers’ traffic. Attaching a key doesn’t turn on Access Transparency for that whole organization. It turns on for one workspace at a time. See [When and where Access Transparency turns on](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/platforms-workspace-rules#when-it-turns-on).
+* **Offering Enterprise Frontier Safeguards to your customers:** This case covers the organization that carries your customers’ traffic. Attaching a key doesn’t turn on Access Transparency for that whole organization. It turns on for one workspace at a time. See [When and where Access Transparency turns on](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/platforms-workspace-rules#when-it-turns-on).
 * **Claude Platform, Claude Platform on AWS, or Claude Models on Google Cloud (Anthropic managed):** It turns on only for the workspace that you attach the key to.
 * **Claude Enterprise:** It turns on for your whole organization, but it doesn’t cover content in claude.ai. See [What Access Transparency does not cover](https://platform.claude.com/docs/en/manage-claude/access-transparency#what-access-transparency-does-not-cover).
 
@@ -118,7 +118,7 @@ Each `anthropic_access` activity carries the standard Activity fields plus the f
 | ----- | ----- | ----- |
 | `id` | string | Unique identifier for this activity |
 | `accessed_at` | RFC 3339 string | When the access occurred. Might be earlier than when the activity becomes visible in your feed |
-| `created_at` | RFC 3339 string | When Anthropic recorded the event. An event usually becomes visible in your feed shortly after; see [Timing](https://platform.claude.com/docs/en/manage-claude/access-transparency-log#timing) for when it can lag |
+| `created_at` | RFC 3339 string | When Anthropic recorded the event. An event usually becomes visible in your feed shortly after; see [Transparency log timing](https://platform.claude.com/docs/en/manage-claude/access-transparency-log#timing) for when it can lag |
 | `actor` | object | Always `{ "type": "anthropic_actor", "email_address": null }`. Individual employee identity is not disclosed |
 | `accessor_department` | string | The Anthropic team that performed the access (for example, `Safeguards`) |
 | `reason_code` | enum | See [Reason codes](https://platform.claude.com/docs/en/manage-claude/access-transparency#reason-codes) |
@@ -210,7 +210,7 @@ The following table lists which surfaces are covered by Access Transparency. Cov
 | Claude Code (using an API key) | Yes | API traffic from Claude Code is covered as Claude API traffic |
 | Claude Platform on AWS | Yes | Claude Platform on AWS generates Access Transparency events within the Compliance API (not AWS CloudTrail) |
 | Claude Models on Google Cloud (Anthropic managed) | Yes | Claude Models on Google Cloud (Anthropic managed) generates Access Transparency events within the Compliance API, which you [read with Google Cloud credentials](https://platform.claude.com/docs/en/manage-claude/compliance-api-access#set-up-the-compliance-api) |
-| Claude API (`api.anthropic.com`) (Batch, Files) | No | The Claude API Batch and Files APIs are not covered, just like they are not covered by ZDR |
+| Message Batches API and Files API (`api.anthropic.com`) | No | As with ZDR, these APIs are not covered |
 | Claude for Enterprise (claude.ai seats) | No | Not covered |
 | Claude for Work | No | Not covered |
 | Claude Free, Pro, Max, Ultra | No | Consumer plans are not eligible |

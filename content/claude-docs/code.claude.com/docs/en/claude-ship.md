@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/claude-ship
-fetched_at: 2026-12-19T02:10:55.234426Z
-sha256: 950a8cabfb26dfc71b684b1b47475b488e93f5953fdfcdaddbbbc981e46c4442
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: 8e43bf23f883f62d04801f9ee4b20695e3df3170301c71acd1a366e9414bdcf1
 ---
 
 ---
@@ -51,7 +51,7 @@ This diagram shows each agent's part in a pull request, and the parts that stay 
 
 ### PR Steward pushes fixes
 
-[PR Steward](https://code.claude.com/docs/en/pr-steward.md) works on failing checks, merge conflicts, and review comments from people and from review bots such as Code Review. It pushes commits with its fixes.
+[PR Steward](https://code.claude.com/docs/en/pr-steward.md) works on failing checks, merge conflicts, and review comments from human reviewers and from review bots such as Code Review. It pushes commits with its fixes.
 
 Steward is designed not to approve or merge pull requests. Use branch protection to require the approvals you want before anything merges. See [Limits on approvals and merges](https://code.claude.com/docs/en/pr-steward-security.md#limits-on-approvals-and-merges).
 

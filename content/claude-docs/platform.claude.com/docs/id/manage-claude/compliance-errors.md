@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/compliance-errors
-fetched_at: 2026-12-17T02:12:45.298633Z
-sha256: 6f300fa07625708bb0db4ce38b9473c96ac5e7777f5ceb84837f5092fdb26020
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: 2900b2b4946bf11c8b6fca182a3c72fd4b40eeb7eccf68926e43bcf08ab79bdc
 ---
 
 ---
@@ -264,6 +264,8 @@ Jika permintaan terlama-terlebih-dahulu mengembalikan error ini, jangan coba ula
 
 Permintaan membawa Compliance Access Key (`sk-ant-api01-...`) atau kunci Admin API (`sk-ant-admin01-...`) yang tidak berhasil diautentikasi. Permintaan yang tidak membawa kunci, atau membawa kunci jenis lain, akan mengembalikan 404 ([Permintaan tidak terautentikasi](https://platform.claude.com/docs/id/manage-claude/compliance-errors#request-not-authenticated)) sebagai gantinya pada setiap endpoint kecuali pengaturan organisasi dan Security posture. Kunci valid dengan scope yang salah akan mengembalikan [403 Forbidden](https://platform.claude.com/docs/id/manage-claude/compliance-errors#403-forbidden).
 
+Pembacaan pesan yang ditandai yang mengirimkan “access token” (token akses) tidak memerlukan kunci. Pembacaan tersebut mengembalikan error 401 ketika token tidak valid, kedaluwarsa, atau dicabut. Untuk perbaikannya, lihat [Pembacaan pesan mengembalikan error 401](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/safety-cases-api-troubleshooting#read-401).
+
 ### Kunci API tidak valid, dinonaktifkan, atau kedaluwarsa
 
 **Tipe:** `authentication_error`
@@ -302,7 +304,12 @@ Pada endpoint baca, daftar `Needed one of:` juga mencakup `read:org_audit`. Scop
 
 Scope Compliance Access Key tidak dapat diubah setelah dibuat. Untuk menambahkan scope, buat kunci baru.
 
-Organisasi Claude Console mandiri adalah organisasi yang tidak memiliki organisasi induk. Organisasi tersebut tidak dapat membuat Compliance Access Key, sehingga perbaikan yang memerlukannya tidak berlaku untuk organisasi tersebut. Dengan kunci Admin API Console yang dibuat saat Compliance API diaktifkan, organisasi tersebut dapat mengkueri Activity Feed. Kunci Admin API Console yang Anda buat saat [API Safety Cases](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/safety-cases-api#get-access) tersedia untuk organisasi Anda juga dapat menjangkau API tersebut. Kunci Admin API Console lainnya akan mendapatkan error 403 dari API tersebut. Jika API tersebut tersedia untuk organisasi Anda, buat [kunci Admin API Console](https://platform.claude.com/docs/id/manage-claude/compliance-api-access#create-an-admin-api-key) lain.
+Organisasi Claude Console mandiri adalah organisasi yang tidak memiliki organisasi induk. Organisasi tersebut tidak dapat membuat Compliance Access Key, sehingga perbaikan yang memerlukannya tidak berlaku untuk organisasi tersebut. Dengan kunci Admin API Console yang dibuat saat Compliance API diaktifkan, organisasi tersebut dapat mengkueri Activity Feed.
+
+Pada API Safety Cases, perbaikannya bergantung pada apa yang Anda minta:
+
+* **Safety Cases:** Buat [kunci Admin API Console](https://platform.claude.com/docs/id/manage-claude/compliance-api-access#create-an-admin-api-key) saat API tersebut tersedia untuk organisasi Anda. Kunci yang dibuat sebelumnya akan mendapatkan error 403.
+* **Pesan yang ditandai:** Error ini dapat memiliki penyebab dan pesan lain. Lihat [Pembacaan pesan mengembalikan error 403](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/safety-cases-api-troubleshooting#read-403).
 
 Pada proyek dalam pengalaman Projects baru, penghapusan proyek dan file juga dapat mengembalikan 403 yang tidak berkaitan dengan scope. Respons ini biasanya membawa kode error. Lihat [Penghapusan ditolak oleh pengaturan organisasi](https://platform.claude.com/docs/id/manage-claude/compliance-errors#delete-refused-by-organization-settings).
 
@@ -434,11 +441,14 @@ String jenis aktivitas yang dikutip di setiap Perbaikan, seperti `claude_chat_cr
 Not found
 ```
 
-**Penyebab:** Permintaan tidak membawa kredensial yang diterima oleh Compliance API: tidak ada kunci API yang dikirim, atau kunci tersebut bukan Compliance Access Key (`sk-ant-api01-...`) atau kunci Admin API (`sk-ant-admin01-...`), misalnya, kunci Claude API (`sk-ant-api03-...`). Status, tipe, dan pesannya sama dengan path yang tidak ada dan tidak bergantung pada endpoint atau ID sumber daya apa pun, sehingga endpoint list seperti `GET /v1/compliance/activities` juga mengembalikan body ini. Satu-satunya pengecualian selain Security posture adalah `GET /v1/compliance/organizations/{organization_id}/settings`, yang menjawab permintaan semacam ini dengan 401 `authentication_error`. Endpoint Security posture, `GET /v1/compliance/organizations/{organization_id}/security_posture`, menjawabnya dengan cara yang sama. Pada setiap endpoint, Compliance Access Key atau kunci Admin API yang tidak berhasil diautentikasi akan mengembalikan [401 Unauthorized](https://platform.claude.com/docs/id/manage-claude/compliance-errors#401-unauthorized) sebagai gantinya.
+**Penyebab:** Permintaan tidak membawa kredensial yang diterima oleh Compliance API. Anda tidak mengirim kunci API, atau kunci tersebut bukan Compliance Access Key (`sk-ant-api01-...`) atau kunci Admin API Console (`sk-ant-admin01-...`). Misalnya, kunci API pengembang (`sk-ant-api03-...`) tidak berfungsi.
+
+Status, tipe, dan pesannya sama dengan path yang tidak ada. Semuanya tidak bergantung pada endpoint atau ID sumber daya apa pun. Endpoint list seperti `GET /v1/compliance/activities` juga mengembalikan body ini. Dua endpoint menjawab permintaan semacam ini dengan 401 `authentication_error`: `GET /v1/compliance/organizations/{organization_id}/settings` dan endpoint Security posture, `GET /v1/compliance/organizations/{organization_id}/security_posture`. Pada setiap endpoint, Compliance Access Key atau kunci Admin API Console yang tidak berhasil diautentikasi akan mengembalikan [401 Unauthorized](https://platform.claude.com/docs/id/manage-claude/compliance-errors#401-unauthorized) sebagai gantinya.
 
 **Perbaikan:** Ikuti langkah untuk kasus Anda:
 
 * **Kunci hilang atau salah:** Kirim kunci di header `x-api-key` dan periksa bahwa kunci tersebut diawali dengan `sk-ant-api01-` atau `sk-ant-admin01-`. Lihat [Kunci mana yang Anda perlukan?](https://platform.claude.com/docs/id/manage-claude/compliance-api-access#which-key-do-you-need) untuk jenis-jenis kunci.
+* **Pembacaan pesan yang ditandai:** Alih-alih kunci, kirim [token akses untuk pesan yang ditandai](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/safety-cases-api#read-a-message). Untuk penyebab lainnya, lihat [Setiap pembacaan pesan mengembalikan error 404](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/safety-cases-api-troubleshooting#every-read-404).
 * **`Not found` pada satu path sementara path lain berhasil:** Jika header dan kunci sudah benar, periksa path tersebut terhadap [referensi Compliance API](https://platform.claude.com/docs/id/api/compliance).
 * **Endpoint Security posture:** Lihat [Error di Referensi hasil Security posture](https://platform.claude.com/docs/id/manage-claude/compliance-security-posture/results-reference#handle-errors) sebagai gantinya.
 * **Endpoint log transparansi:** Dengan kunci yang valid, `Not found` polos dapat berarti bahwa tidak ada log yang dapat dibaca oleh kunci ini. Lihat [Error di panduan log transparansi](https://platform.claude.com/docs/id/manage-claude/access-transparency-log#errors).

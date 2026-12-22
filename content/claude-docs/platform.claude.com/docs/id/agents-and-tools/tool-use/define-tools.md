@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/agents-and-tools/tool-use/define-tools
-fetched_at: 2026-12-20T02:11:22.297106Z
-sha256: de38517a7c823fc626d8aad07c4fcfb98c8bf81038415b2a46da62d843d68ca3
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: 5199fbb141c13f01580f742dcbf834ad30cdc9e81967ee9eba63f8d375b4732e
 ---
 
 ---
@@ -19,8 +19,10 @@ featureMetadata:
     - claude-fable-5
     - claude-mythos-5
     - claude-mythos-preview
+    - claude-opus-5-6
     - claude-opus-5-5
     - claude-opus-5
+    - claude-sonnet-5-6
     - claude-sonnet-5-5
     - claude-sonnet-5
     - claude-haiku-5-5
@@ -188,7 +190,7 @@ Tambahkan field `input_examples` opsional ke definisi alat Anda dengan array obj
     -H "x-api-key: $ANTHROPIC_API_KEY" \
     -H "anthropic-version: 2026-10-21" \
     -d '{
-      "model": "claude-opus-5-5",
+      "model": "claude-opus-5-6",
       "max_tokens": 1024,
       "tools": [
         {
@@ -224,7 +226,7 @@ Tambahkan field `input_examples` opsional ke definisi alat Anda dengan array obj
 
   ```bash CLI
   ant messages create <<'YAML'
-  model: claude-opus-5-5
+  model: claude-opus-5-6
   max_tokens: 1024
   tools:
     - name: get_weather
@@ -256,7 +258,7 @@ Tambahkan field `input_examples` opsional ke definisi alat Anda dengan array obj
   client = anthropic.Anthropic()
 
   response = client.messages.create(
-      model="claude-opus-5-5",
+      model="claude-opus-5-6",
       max_tokens=1024,
       tools=[
           {
@@ -296,7 +298,7 @@ Tambahkan field `input_examples` opsional ke definisi alat Anda dengan array obj
   const client = new Anthropic();
 
   const response = await client.messages.create({
-    model: "claude-opus-5-5",
+    model: "claude-opus-5-6",
     max_tokens: 1024,
     tools: [
       {
@@ -344,7 +346,7 @@ Tambahkan field `input_examples` opsional ke definisi alat Anda dengan array obj
 
   var parameters = new MessageCreateParams
   {
-      Model = Model.ClaudeOpus5_5,
+      Model = Model.ClaudeOpus5_6,
       MaxTokens = 1024,
       Tools = [
           new ToolUnion(new Tool()
@@ -390,7 +392,7 @@ Tambahkan field `input_examples` opsional ke definisi alat Anda dengan array obj
   client := anthropic.NewClient()
 
   response, err := client.Messages.New(context.TODO(), anthropic.MessageNewParams{
-  	Model:     anthropic.ModelClaudeOpus5_5,
+  	Model:     anthropic.ModelClaudeOpus5_6,
   	MaxTokens: 1024,
   	Tools: []anthropic.ToolUnionParam{
   		{OfTool: &anthropic.ToolParam{
@@ -444,7 +446,7 @@ Tambahkan field `input_examples` opsional ke definisi alat Anda dengan array obj
       AnthropicClient client = AnthropicOkHttpClient.fromEnv();
 
       MessageCreateParams params = MessageCreateParams.builder()
-          .model(Model.CLAUDE_OPUS_5_5)
+          .model(Model.CLAUDE_OPUS_5_6)
           .maxTokens(1024L)
           .addTool(Tool.builder()
               .name("get_weather")
@@ -493,7 +495,7 @@ Tambahkan field `input_examples` opsional ke definisi alat Anda dengan array obj
       messages: [
           ['role' => 'user', 'content' => "What's the weather like in San Francisco?"]
       ],
-      model: Model::CLAUDE_OPUS_5_5,
+      model: Model::CLAUDE_OPUS_5_6,
       tools: [
           [
               'name' => 'get_weather',
@@ -535,7 +537,7 @@ Tambahkan field `input_examples` opsional ke definisi alat Anda dengan array obj
   client = Anthropic::Client.new
 
   message = client.messages.create(
-    model: Anthropic::Model::CLAUDE_OPUS_5_5,
+    model: Anthropic::Model::CLAUDE_OPUS_5_6,
     max_tokens: 1024,
     tools: [
       {
@@ -609,7 +611,7 @@ Tambahkan field `input_examples` opsional ke definisi alat Anda dengan array obj
 
       let question = MessageParam::user("What's the weather like in San Francisco?");
       let params = MessageCreateParams::builder()
-          .model(Model::ClaudeOpus5_5)
+          .model(Model::ClaudeOpus5_6)
           .max_tokens(1024)
           .messages([question])
           .add_tool(tool)
@@ -639,8 +641,8 @@ Gunakan [alternatif untuk penggunaan alat paksa](https://platform.claude.com/doc
 
 * Claude Fable 5.2 dan Claude Fable 5.1
 * [Claude Mythos 5.2](https://platform.claude.com/docs/id/models/mythos-5-2/overview) dan [Claude Mythos 5.1](https://platform.claude.com/docs/id/models/mythos-5-1/overview)
-* Claude Opus 5.5
-* Claude Sonnet 5.5
+* Claude Opus 5.6 dan Claude Opus 5.5
+* Claude Sonnet 5.6 dan Claude Sonnet 5.5
 
 Model lain menerima penggunaan alat paksa. Fitur ini berfungsi dengan [pemikiran adaptif](https://platform.claude.com/docs/id/build-with-claude/thinking) tetapi mengembalikan error dengan [pemikiran diperpanjang](https://platform.claude.com/docs/id/build-with-claude/extended-thinking) manual (`thinking: {type: "enabled"}`).
 

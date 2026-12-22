@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/environments/work/poll
-fetched_at: 2026-12-19T02:10:55.234426Z
-sha256: 77932355b11042d0ac8b4623135e43dbd85d5a9f5305f95fbab622aafe5958cb
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: 5ada9d8a4643bb46e0740f0af603d5bda99700dff326b4c0daa27dfa50835add
 ---
 
 ---
@@ -157,6 +157,8 @@ Long poll for work items in the queue.
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 

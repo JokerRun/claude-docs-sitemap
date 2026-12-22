@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/wif-providers/gcp
-fetched_at: 2026-12-18T02:11:50.851957Z
-sha256: 39d550642425a9e96e8ba92ab70472b68459ac7ba007ae714571a3f5ee4554e8
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: 1c84f950231ea14f6c43e6635aa590329591f8fbd6b37c7a0281e3e375fdc308
 ---
 
 ---
@@ -165,7 +165,7 @@ Di dalam workload Google Cloud Anda, ambil token identitas dari server metadata.
     -H "anthropic-version: 2026-10-21" \
     -H "content-type: application/json" \
     -d '{
-      "model": "claude-opus-5-5",
+      "model": "claude-opus-5-6",
       "max_tokens": 1024,
       "messages": [{"role": "user", "content": "Hello from Cloud Run"}]
     }'
@@ -183,7 +183,7 @@ Di dalam workload Google Cloud Anda, ambil token identitas dari server metadata.
   # Untuk aturan yang diaktifkan bagi semua workspace atau lebih dari satu, atur ANTHROPIC_PROFILE
   # ke profil federasi yang menetapkan workspace_id.
   ant messages create \
-    --model claude-opus-5-5 \
+    --model claude-opus-5-6 \
     --max-tokens 1024 \
     --message '{role: user, content: "Hello from Cloud Run"}'
   ```
@@ -214,7 +214,7 @@ Di dalam workload Google Cloud Anda, ambil token identitas dari server metadata.
   )
 
   message = client.messages.create(
-      model="claude-opus-5-5",
+      model="claude-opus-5-6",
       max_tokens=1024,
       messages=[{"role": "user", "content": "Hello from Cloud Run"}],
   )
@@ -248,7 +248,7 @@ Di dalam workload Google Cloud Anda, ambil token identitas dari server metadata.
   });
 
   const message = await client.messages.create({
-    model: "claude-opus-5-5",
+    model: "claude-opus-5-6",
     max_tokens: 1024,
     messages: [{ role: "user", content: "Hello from Cloud Run" }]
   });
@@ -275,7 +275,7 @@ Di dalam workload Google Cloud Anda, ambil token identitas dari server metadata.
 
   var message = await client.Messages.Create(new()
   {
-      Model = Model.ClaudeOpus5_5,
+      Model = Model.ClaudeOpus5_6,
       MaxTokens = 1024,
       Messages = [new UserMessageParam { Content = "Hello from Cloud Run" }],
   });
@@ -329,7 +329,7 @@ Di dalam workload Google Cloud Anda, ambil token identitas dari server metadata.
   )
 
   message, err := client.Messages.New(context.TODO(), anthropic.MessageNewParams{
-  	Model:     anthropic.ModelClaudeOpus5_5,
+  	Model:     anthropic.ModelClaudeOpus5_6,
   	MaxTokens: 1024,
   	Messages: []anthropic.MessageParam{
   		anthropic.NewUserMessage(anthropic.NewTextBlock("Hello from Cloud Run")),
@@ -390,7 +390,7 @@ Di dalam workload Google Cloud Anda, ambil token identitas dari server metadata.
           .build();
 
       var message = client.messages().create(MessageCreateParams.builder()
-          .model(Model.CLAUDE_OPUS_5_5)
+          .model(Model.CLAUDE_OPUS_5_6)
           .maxTokens(1024)
           .addUserMessage("Hello from Cloud Run")
           .build());
@@ -432,7 +432,7 @@ Di dalam workload Google Cloud Anda, ambil token identitas dari server metadata.
   $client = new Client(credentials: $credentials);
 
   $message = $client->messages->create(
-      model: 'claude-opus-5-5',
+      model: 'claude-opus-5-6',
       maxTokens: 1024,
       messages: [['role' => 'user', 'content' => 'Hello from Cloud Run']],
   );
@@ -456,7 +456,7 @@ Di dalam workload Google Cloud Anda, ambil token identitas dari server metadata.
   client = Anthropic::Client.new(credentials: credentials)
 
   message = client.messages.create(
-    model: "claude-opus-5-5",
+    model: "claude-opus-5-6",
     max_tokens: 1024,
     messages: [{role: "user", content: "Hello from Cloud Run"}]
   )
@@ -496,7 +496,7 @@ Di dalam workload Google Cloud Anda, ambil token identitas dari server metadata.
 
       let question = MessageParam::user("Hello from Cloud Run");
       let params = MessageCreateParams::builder()
-          .model(Model::ClaudeOpus5_5)
+          .model(Model::ClaudeOpus5_6)
           .max_tokens(1024)
           .messages([question])
           .build();

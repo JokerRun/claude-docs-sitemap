@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/structured-outputs/sdk-helpers
-fetched_at: 2026-12-20T02:11:22.297106Z
-sha256: 77f38a02b10f42319c56acbab0d13b55b3ee1700783763844a1b52c0d0ca8c63
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: a852f84c4836cd282c9f6463cdadbd8e5d7fd9972d80d7097f57a362e8645abe
 ---
 
 ---
@@ -22,8 +22,10 @@ featureMetadata:
     - claude-fable-5
     - claude-mythos-5
     - claude-mythos-preview
+    - claude-opus-5-6
     - claude-opus-5-5
     - claude-opus-5
+    - claude-sonnet-5-6
     - claude-sonnet-5-5
     - claude-sonnet-5
     - claude-haiku-5-5
@@ -88,7 +90,7 @@ static class BookList {
 
 void main() {
     StructuredMessageCreateParams<BookList> createParams = MessageCreateParams.builder()
-        .model(Model.CLAUDE_OPUS_5_5)
+        .model(Model.CLAUDE_OPUS_5_6)
         .maxTokens(2048)
         .outputConfig(BookList.class, JsonSchemaLocalValidation.NO)
         .addUserMessage("List some famous late twentieth century novels.")
@@ -309,7 +311,7 @@ class Output < Anthropic::BaseModel
 end
 
 message = client.messages.create(
-  model: Anthropic::Model::CLAUDE_OPUS_5_5,
+  model: Anthropic::Model::CLAUDE_OPUS_5_6,
   max_tokens: 1024,
   messages: [{ role: "user", content: "give me some famous numbers" }],
   output_config: { format: Output }

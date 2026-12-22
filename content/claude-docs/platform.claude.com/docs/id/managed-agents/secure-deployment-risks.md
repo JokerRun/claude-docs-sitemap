@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/managed-agents/secure-deployment-risks
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: 7bfc7fa424fc361d30f6eda7ac7ecd74404b0a2abf7fa3ca730328a4181cb9bc
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: 28f272fac61f7960fd4ad145111cc6514aed2116e7b0dbb06a4de283313720aa
 ---
 
 ---
@@ -26,8 +26,10 @@ featureMetadata:
     - claude-fable-5
     - claude-mythos-5
     - claude-mythos-preview
+    - claude-opus-5-6
     - claude-opus-5-5
     - claude-opus-5
+    - claude-sonnet-5-6
     - claude-sonnet-5-5
     - claude-sonnet-5
     - claude-haiku-5-5

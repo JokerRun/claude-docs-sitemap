@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/sessions/resources/add
-fetched_at: 2026-12-19T02:10:55.234426Z
-sha256: d9faae0ec89a6b63d85a7b04324b45728e95d99d0d117098bfc3585815799de8
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: 47f45df3d005b4674bc66f1e6e2c441973ebb080ec93c7c0a48cb888a8e26e0a
 ---
 
 ---
@@ -141,6 +141,8 @@ Add Session Resource
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 

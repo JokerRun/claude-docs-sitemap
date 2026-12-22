@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/managed-agents/webhooks
-fetched_at: 2026-12-20T02:11:22.297106Z
-sha256: 82d35b733002fcb87c84a456c735fdfc531b6ae8333bb5464f7a2559abb1038a
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: b4873523f3d486c7b7f69378fac376be939ea72d6394ebc12677323c3333080d
 ---
 
 ---
@@ -26,8 +26,10 @@ featureMetadata:
     - claude-fable-5
     - claude-mythos-5
     - claude-mythos-preview
+    - claude-opus-5-6
     - claude-opus-5-5
     - claude-opus-5
+    - claude-sonnet-5-6
     - claude-sonnet-5-5
     - claude-sonnet-5
     - claude-haiku-5-5

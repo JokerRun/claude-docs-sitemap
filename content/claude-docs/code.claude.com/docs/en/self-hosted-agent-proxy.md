@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/self-hosted-agent-proxy
-fetched_at: 2026-12-20T02:11:22.297106Z
-sha256: 3ac9baeb1b04f1cbb2b391de51e14a34b547c1a60cf49f9d5aacb031590ed2a2
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: 95a147a05bb63d2c346aeeeb8c43dd3812e6dab1030d331911340ae8929e2915
 ---
 
 ---
@@ -73,7 +73,7 @@ Keep the Anthropic API's host, `api.anthropic.com`, out of the allowed domains a
 
 A session can use a bundle only where the bundle applies. To choose where a bundle applies, open it from the **Bundles** tab under **Claude's access** in [**Organization settings > Claude Tag**](https://claude.ai/admin-settings/claude-tag), and use the switches under **Where it applies**:
 
-* **Slack, a workspace, or a channel**: the bundle reaches Claude Tag sessions there. See [where a bundle applies](https://claude.com/docs/claude-tag/admins/attach-to-scope#choose-where-a-bundle-applies). By default, people don't need a Claude account to ask Claude to use the bundle. To limit who can use Claude in Slack, see [Restrict who can use Claude](https://claude.com/docs/claude-tag/admins/restrict-access#restrict-who-can-use-claude).
+* **Slack, a workspace, or a channel**: the bundle reaches Claude Tag sessions there. See [where a bundle applies](https://claude.com/docs/claude-tag/admins/attach-to-scope#choose-where-a-bundle-applies). By default, Slack users there don't need a Claude account to ask Claude to use the bundle. To limit who can use Claude in Slack, see [Restrict who can use Claude](https://claude.com/docs/claude-tag/admins/restrict-access#restrict-who-can-use-claude).
 * **Everywhere**: the bundle also reaches other cloud sessions, such as those started at claude.ai/code. It reaches cloud sessions in Anthropic-hosted environments too.
 * **PR Steward**: PR Steward gets a bundle's credentials only when [its switch is on](https://code.claude.com/docs/en/pr-steward-setup.md#give-pr-steward-credentials-from-a-claude-tag-bundle).
 

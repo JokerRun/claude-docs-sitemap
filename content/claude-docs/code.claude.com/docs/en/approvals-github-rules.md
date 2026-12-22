@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/approvals-github-rules
-fetched_at: 2026-12-19T02:10:55.234426Z
-sha256: e7569b4fc0ad82887e2739791a1aa45e3801cf23961152da0e514cc55bbddc24
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: c4124af05eb110165b18f111f268283507077913ebe414c36bd1ec79e4dc015b
 ---
 
 ---
@@ -72,7 +72,7 @@ Each part of that rule does a job:
 | `claude: comments` | Approvals doesn't post Claude's approval |
 | `nested: inherit` | The rule also applies under [policy files in subdirectories](https://code.claude.com/docs/en/approvals-policy.md#policy-files-in-subdirectories). A parent policy file can bypass it with [`nested: bypass`](https://code.claude.com/docs/en/approvals-policy#rule-keys) |
 | `humans` | A [machine user](https://code.claude.com/docs/en/approvals-policy.md#whether-a-pull-request’s-author-counts), a user account that a script or an agent drives, can fill this seat. To keep one out, add its login, as in `[humans, "!pr/authors", "!acme-ci"]` |
-| `"!pr/authors"` | Excludes the pull request's authors. On a [fork's pull request](https://code.claude.com/docs/en/approvals-pull-requests.md#pull-requests-from-forks-and-outside-contributors), no approval counts toward this seat |
+| `"!pr/authors"` | Excludes the pull request's [known authors](https://code.claude.com/docs/en/approvals-policy.md#whether-a-pull-request’s-author-counts). On a fork's pull request, Approvals can miss who pushed |
 | `advisory` | [Keeps automatic Code Reviews](https://code.claude.com/docs/en/approvals.md#keep-automatic-code-reviews) |
 
 For paths that need more people, copy the rule, narrow `paths`, and raise `count`.

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/claude-on-amazon-bedrock-legacy
-fetched_at: 2026-12-19T02:10:55.234426Z
-sha256: d14908d631910a069dd034d764539d4f443ee2cc8c64fcc5e9be65b5e7c95c3c
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: 51c5e36dd1900c404547282d4fe4ebda9ff9a8323e905dcc18cb9ca9066ecd98
 ---
 
 ---
@@ -58,6 +58,8 @@ aws sts get-caller-identity
     ```
 
     Jika proyek Anda juga mereferensikan paket `Anthropic`, pertahankan di bawah versi 13.
+
+    Tetapkan variabel lingkungan `AWS_REGION`, karena versi ini tidak dapat menggunakan region dari file konfigurasi AWS Anda.
 
     Contoh di [Daftar model yang tersedia](https://platform.claude.com/docs/id/build-with-claude/claude-on-amazon-bedrock-legacy#list-available-models) juga memerlukan klien Bedrock dari AWS. Instal dengan `dotnet add package AWSSDK.Bedrock`.
   </Tab>
@@ -157,9 +159,24 @@ aws sts get-caller-identity
 
 Buka [AWS Console > Bedrock > Akses model](https://console.aws.amazon.com/bedrock/home?region=us-west-2#/modelaccess) dan minta akses ke model Anthropic. Perhatikan bahwa ketersediaan model Anthropic bervariasi menurut region. Lihat [dokumentasi AWS tentang ketersediaan model menurut region](https://docs.aws.amazon.com/bedrock/latest/userguide/models-regions.html) untuk informasi terbaru.
 
+### Retensi data
+
+[Covered Models](https://platform.claude.com/docs/id/manage-claude/api-and-data-retention#model-specific-data-retention-requirements), termasuk Claude Opus 5.6, memerlukan retensi data selama 30 hari kecuali Anda memenuhi syarat untuk menggunakannya dengan retensi data nol. Jika Anda memerlukan retensi data nol, tanyakan kepada tim akun Anda apakah Anda memenuhi syarat.
+
+Kecuali Anthropic atau AWS telah mengonfirmasi bahwa akun Anda dapat menggunakan Claude Opus 5.6 dengan “zero data retention” (retensi data nol), model tersebut hanya berjalan dalam [mode retensi data](https://docs.aws.amazon.com/bedrock/latest/userguide/data-retention.html) yang menyimpan prompt dan respons, seperti `aws_review`:
+
+* Jika akun Anda sudah mengaktifkan retensi data, misalnya untuk menggunakan Claude Fable, prompt dan respons untuk Claude Opus 5.6 juga disimpan. Pengaturan tersebut berlaku di seluruh akun AWS Anda di setiap region tempat Anda menetapkannya. Sebuah proyek juga dapat memiliki pengaturannya sendiri.
+* Jika pengaturan tersebut dinonaktifkan dan akun Anda belum dikonfirmasi untuk retensi data nol, Amazon Bedrock menolak permintaan ke model ini. Untuk mengaktifkan retensi 30 hari, buka kartu model tersebut dari [kartu model Anthropic](https://docs.aws.amazon.com/bedrock/latest/userguide/model-cards-anthropic.html) milik AWS dan ikuti petunjuknya.
+
+Jika Anda memenuhi syarat untuk [Enterprise Frontier Safeguards di Amazon Bedrock](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/setup-amazon-bedrock), penggunaan model ini oleh Anda sendiri dapat memenuhi syarat untuk retensi data nol. Hal tersebut tidak memerlukan bucket Amazon S3. Sebelum Anda mengandalkannya, konfirmasikan kepada AWS bahwa retensi data nol aktif untuk akun Anda. Jika Anda sudah memiliki bucket yang terhubung, tanyakan kepada AWS apakah bucket tersebut menerima data model ini. [Cyber Verification Program memiliki persyaratannya sendiri](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/cyber-verification-program#amazon-bedrock).
+
+Jika Anda memerlukan retensi data nol, tetap gunakan Claude Opus 5.5 hingga tim akun AWS atau Anthropic Anda mengonfirmasi akun Anda.
+
+Di AWS GovCloud (US), Claude Opus 5.6 hanya tersedia dengan retensi data nol, bagi pelanggan yang memenuhi syarat untuk [Enterprise Frontier Safeguards](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/overview). Anda tidak perlu menyiapkan Enterprise Frontier Safeguards untuk mendapatkan akses ini. Tanyakan kepada tim akun AWS Anda apakah akun Anda dapat menggunakan model tersebut di sana.
+
 ### ID model API
 
-Untuk memanggil model, teruskan ID “inference profile” (profil inferensi) model tersebut: prefiks, titik, dan ID model dasar. Misalnya, global.anthropic.claude-opus-5-5 memanggil Claude Opus 5.5. Prefiks menentukan ke mana AWS merutekan permintaan melalui [“cross-region inference” (inferensi lintas region)](https://docs.aws.amazon.com/bedrock/latest/userguide/cross-region-inference.html) (CRIS). Untuk mempelajari bagaimana prefiks memengaruhi perutean dan harga, lihat [Endpoint global versus regional](https://platform.claude.com/docs/id/build-with-claude/claude-on-amazon-bedrock-legacy#global-vs-regional-endpoints).
+Untuk memanggil model, teruskan ID “inference profile” (profil inferensi) model tersebut: prefiks, titik, dan ID model dasar. Misalnya, global.anthropic.claude-opus-5-6 memanggil Claude Opus 5.6. Prefiks menentukan ke mana AWS merutekan permintaan melalui [“cross-region inference” (inferensi lintas region)](https://docs.aws.amazon.com/bedrock/latest/userguide/cross-region-inference.html) (CRIS). Untuk mempelajari bagaimana prefiks memengaruhi perutean dan harga, lihat [Endpoint global versus regional](https://platform.claude.com/docs/id/build-with-claude/claude-on-amazon-bedrock-legacy#global-vs-regional-endpoints).
 
 Sebagai pengganti ID profil inferensi, Anda dapat meneruskan ARN lengkapnya: `arn:aws:bedrock:{region}:{account-id}:inference-profile/{inference-profile-id}`.
 
@@ -172,6 +189,7 @@ Tabel berikut mencantumkan ID dasar setiap model dan prefiks yang dapat digunaka
 | Claude Fable 5.1 | `anthropic.claude-fable-5-1` | Yes | Yes | No | No | No |
 | Claude Mythos 5.1 ([limited availability](https://support.claude.com/articles/14604842)) | `anthropic.claude-mythos-5-1` | Yes | Yes | No | No | No |
 | Claude Fable 5 | `anthropic.claude-fable-5` | Yes | Yes | No | No | No |
+| Claude Opus 5.6 | `anthropic.claude-opus-5-6` | Yes | Yes | No | No | No |
 | Claude Opus 5.5 | `anthropic.claude-opus-5-5` | Yes | Yes | Yes | Yes | Yes |
 | Claude Opus 5 | `anthropic.claude-opus-5` | Yes | Yes | Yes | No | Yes |
 | Claude Opus 4.8 | `anthropic.claude-opus-4-8` | Yes | Yes | Yes | Yes | Yes |
@@ -179,6 +197,7 @@ Tabel berikut mencantumkan ID dasar setiap model dan prefiks yang dapat digunaka
 | Claude Opus 4.6 | `anthropic.claude-opus-4-6-v1` | Yes | Yes | Yes | No | Yes |
 | Claude Opus 4.5 ([deprecated](https://platform.claude.com/docs/id/about-claude/model-deprecations)) | `anthropic.claude-opus-4-5-20251101-v1:0` | Yes | Yes | Yes | No | No |
 | Claude Opus 4.1 ([deprecated](https://platform.claude.com/docs/id/about-claude/model-deprecations)) | `anthropic.claude-opus-4-1-20250805-v1:0` | No | Yes | No | No | No |
+| Claude Sonnet 5.6 | `anthropic.claude-sonnet-5-6` | Yes | Yes | No | No | No |
 | Claude Sonnet 5.5 | `anthropic.claude-sonnet-5-5` | Yes | Yes | Yes | Yes | Yes |
 | Claude Sonnet 5 | `anthropic.claude-sonnet-5` | Yes | Yes | Yes | No | Yes |
 | Claude Sonnet 4.6 | `anthropic.claude-sonnet-4-6` | Yes | Yes | Yes | Yes | Yes |
@@ -346,11 +365,29 @@ Contoh berikut mencetak ID model dasar dari semua model Claude yang tersedia mel
 
 ### Membuat permintaan
 
+Sebelum Anda memanggil [Covered Model](https://platform.claude.com/docs/id/manage-claude/api-and-data-retention#model-specific-data-retention-requirements), seperti Claude Opus 5.6, pastikan Anda memenuhi [persyaratan retensi data](https://platform.claude.com/docs/id/build-with-claude/claude-on-amazon-bedrock-legacy#data-retention)-nya.
+
 Contoh berikut menunjukkan cara menghasilkan teks dari Claude di Bedrock:
 
 <Tabs>
   <Tab title="cURL">
-    Memanggil API `InvokeModel` dengan kredensial AWS memerlukan penandatanganan permintaan SigV4, yang ditangani SDK dan CLI `ant` untuk Anda. Untuk endpoint Bedrock yang dapat Anda panggil dengan perintah cURL mandiri, lihat [Membuat permintaan pertama Anda dengan Claude di Amazon Bedrock](https://platform.claude.com/docs/id/build-with-claude/claude-in-amazon-bedrock#making-your-first-request).
+    cURL menandatangani permintaan dengan kredensial AWS di variabel lingkungan. Untuk ID model yang berisi titik dua, gunakan cURL 8.9.0 atau yang lebih baru, yang menandatangani path tersebut dengan benar.
+
+    ```bash
+    # Atur variabel dari konfigurasi AWS CLI Anda
+    eval "$(aws configure export-credentials --format env)"
+
+    curl https://bedrock-runtime.us-west-2.amazonaws.com/model/global.anthropic.claude-opus-5-6/invoke \
+      --aws-sigv4 "aws:amz:us-west-2:bedrock" \
+      -u "$AWS_ACCESS_KEY_ID:$AWS_SECRET_ACCESS_KEY" \
+      -H "x-amz-security-token: $AWS_SESSION_TOKEN" \
+      -H "content-type: application/json" \
+      -d '{
+        "anthropic_version": "bedrock-2023-05-31",
+        "max_tokens": 1024,
+        "messages": [{"role": "user", "content": "Hello, world"}]
+      }'
+    ```
   </Tab>
 
   <Tab title="CLI">
@@ -367,12 +404,12 @@ Contoh berikut menunjukkan cara menghasilkan teks dari Claude di Bedrock:
 
     ```bash
     ANTHROPIC_BEDROCK_REGION=us-west-2 ant messages create \
-      --model global.anthropic.claude-opus-5-5 \
+      --model global.anthropic.claude-opus-5-6 \
       --max-tokens 1024 \
       --message '{role: user, content: "Hello, world"}'
     ```
 
-    CLI mengirimkan [versi API `2026-10-21`](https://platform.claude.com/docs/id/api/versioning), yang tidak didukung di Amazon Bedrock oleh model bernomor 4.6 atau lebih rendah dalam [tabel model](https://platform.claude.com/docs/id/build-with-claude/claude-on-amazon-bedrock-legacy#api-model-ids). Untuk memanggil model tersebut, gunakan versi SDK di [Instal SDK untuk mengakses Bedrock](https://platform.claude.com/docs/id/build-with-claude/claude-on-amazon-bedrock-legacy#install-an-sdk-for-accessing-bedrock).
+    Secara default, CLI mengirimkan [versi API `2026-10-21`](https://platform.claude.com/docs/id/api/versioning), yang tidak didukung di Amazon Bedrock oleh model bernomor 4.6 atau lebih rendah dalam [tabel model](https://platform.claude.com/docs/id/build-with-claude/claude-on-amazon-bedrock-legacy#api-model-ids). Untuk memanggil model tersebut, tetapkan `anthropic_version` ke `bedrock-2023-05-31` dalam [body permintaan melalui stdin](https://platform.claude.com/docs/id/cli-sdks-libraries/cli/using#stdin), seperti pada [Mengirim beta melalui InvokeModel](https://platform.claude.com/docs/id/build-with-claude/claude-on-amazon-bedrock-legacy#send-a-beta-through-invoke-model).
   </Tab>
 
   <Tab title="Python">
@@ -603,7 +640,7 @@ Contoh berikut menunjukkan cara menghasilkan teks dari Claude di Bedrock:
     )
 
     response = bedrock.invoke_model(
-        body=body, modelId="global.anthropic.claude-opus-5-5"
+        body=body, modelId="global.anthropic.claude-opus-5-6"
     )
 
     response_body = json.loads(response.get("body").read())
@@ -613,6 +650,305 @@ Contoh berikut menunjukkan cara menghasilkan teks dari Claude di Bedrock:
 </Tabs>
 
 Untuk detailnya, lihat [SDK, CLI, dan library](https://platform.claude.com/docs/id/cli-sdks-libraries/overview) dan [dokumentasi Amazon Bedrock](https://docs.aws.amazon.com/bedrock/).
+
+### Mengirim beta melalui InvokeModel
+
+SDK dan CLI `ant` memanggil InvokeModel API pada endpoint ini. InvokeModel membaca beta dari array `anthropic_beta` di body permintaan, bukan dari header.
+
+Jika Anda menggunakan SDK, instal versi di [Instal SDK untuk mengakses Bedrock](https://platform.claude.com/docs/id/build-with-claude/claude-on-amazon-bedrock-legacy#install-an-sdk-for-accessing-bedrock).
+
+Permintaan ini mengirimkan beta `compact-2026-09-04` untuk merangkum percakapan dengan [compaction sesuai permintaan di Bedrock](https://platform.claude.com/docs/id/build-with-claude/claude-on-amazon-bedrock-legacy#compaction-on-demand-on-bedrock):
+
+<CodeGroup>
+  <CodeGroupItem>
+    ```bash cURL
+    curl https://bedrock-runtime.us-west-2.amazonaws.com/model/global.anthropic.claude-opus-5-6/invoke \
+      --aws-sigv4 "aws:amz:us-west-2:bedrock" \
+      -u "$AWS_ACCESS_KEY_ID:$AWS_SECRET_ACCESS_KEY" \
+      -H "x-amz-security-token: $AWS_SESSION_TOKEN" \
+      -H "content-type: application/json" \
+      -d '{
+        "anthropic_version": "bedrock-2023-05-31",
+        "anthropic_beta": ["compact-2026-09-04"],
+        "max_tokens": 16000,
+        "messages": [
+          {"role": "user", "content": "Name the main entities for a recipe app."},
+          {"role": "assistant", "content": "Recipe, Ingredient, and Step."},
+          {"role": "user", "content": "Now suggest field names for Recipe."}
+        ],
+        "compaction": {"type": "summarize"}
+      }'
+    ```
+
+    Untuk menetapkan variabel kredensial, lihat [Membuat permintaan](https://platform.claude.com/docs/id/build-with-claude/claude-on-amazon-bedrock-legacy#making-requests).
+  </CodeGroupItem>
+
+  <CodeGroupItem>
+    ```bash CLI
+    ANTHROPIC_BEDROCK_REGION=us-west-2 ant beta:messages create \
+      --beta compact-2026-09-04 <<'YAML'
+    anthropic_version: bedrock-2023-05-31
+    model: global.anthropic.claude-opus-5-6
+    max_tokens: 16000
+    messages:
+      - role: user
+        content: Name the main entities for a recipe app.
+      - role: assistant
+        content: Recipe, Ingredient, and Step.
+      - role: user
+        content: Now suggest field names for Recipe.
+    compaction:
+      type: summarize
+    YAML
+    ```
+
+    CLI menempatkan beta di body permintaan. Untuk versi API dan pengaturan yang perlu dibiarkan tidak ditetapkan, lihat [Membuat permintaan](https://platform.claude.com/docs/id/build-with-claude/claude-on-amazon-bedrock-legacy#making-requests).
+  </CodeGroupItem>
+
+  ```python Python
+  from anthropic import AnthropicBedrock
+
+  client = AnthropicBedrock(aws_region="us-west-2")
+
+  response = client.beta.messages.create(
+      model="global.anthropic.claude-opus-4-6-v1",
+      max_tokens=16000,
+      # SDK menempatkan ini di body permintaan
+      betas=["compact-2026-09-04"],
+      messages=[
+          {"role": "user", "content": "Name the main entities for a recipe app."},
+          {"role": "assistant", "content": "Recipe, Ingredient, and Step."},
+          {"role": "user", "content": "Now suggest field names for Recipe."},
+      ],
+      compaction={"type": "summarize"},
+  )
+  print(f"Stop reason: {response.stop_reason}")
+  ```
+
+  ```typescript TypeScript
+  import AnthropicBedrock from "@anthropic-ai/bedrock-sdk";
+
+  const client = new AnthropicBedrock({ awsRegion: "us-west-2" });
+
+  const response = await client.beta.messages.create({
+    model: "global.anthropic.claude-opus-4-6-v1",
+    max_tokens: 16000,
+    // SDK menempatkan ini di body permintaan
+    betas: ["compact-2026-09-04"],
+    messages: [
+      { role: "user", content: "Name the main entities for a recipe app." },
+      { role: "assistant", content: "Recipe, Ingredient, and Step." },
+      { role: "user", content: "Now suggest field names for Recipe." }
+    ],
+    compaction: { type: "summarize" }
+  });
+  console.log(`Stop reason: ${response.stop_reason}`);
+  ```
+
+  ```csharp C#
+  using Anthropic.Bedrock;
+  using Anthropic.Models.Beta;
+  using Anthropic.Models.Beta.Messages;
+
+  AnthropicBedrockClient client = new(
+      await AnthropicBedrockCredentialsHelper.FromEnv()
+      ?? throw new InvalidOperationException("AWS credentials not configured.")
+  );
+
+  var response = await client.Beta.Messages.Create(new MessageCreateParams
+  {
+      Model = "global.anthropic.claude-opus-4-6-v1",
+      MaxTokens = 16000,
+      // SDK menempatkan ini di body permintaan
+      Betas = [AnthropicBeta.Compact2026_09_04],
+      Messages =
+      [
+          new() { Role = Role.User, Content = "Name the main entities for a recipe app." },
+          new() { Role = Role.Assistant, Content = "Recipe, Ingredient, and Step." },
+          new() { Role = Role.User, Content = "Now suggest field names for Recipe." },
+      ],
+      Compaction = new BetaCompactionConfig(), // type defaults to "summarize"
+  });
+
+  Console.WriteLine($"Stop reason: {response.StopReason?.Raw()}");
+  ```
+
+  ```go Go
+  import (
+  	"context"
+  	"fmt"
+  	"log"
+
+  	"github.com/anthropics/anthropic-sdk-go"
+  	"github.com/anthropics/anthropic-sdk-go/bedrock"
+  )
+  // ...
+  	ctx := context.Background()
+  	client := anthropic.NewClient(bedrock.WithLoadDefaultConfig(ctx))
+
+  	response, err := client.Beta.Messages.New(ctx, anthropic.BetaMessageNewParams{
+  		Model:     "global.anthropic.claude-opus-4-6-v1",
+  		MaxTokens: 16000,
+  		// SDK menempatkan ini di body permintaan
+  		Betas: []anthropic.AnthropicBeta{anthropic.AnthropicBetaCompact2026_09_04},
+  		Messages: []anthropic.BetaMessageParam{
+  			anthropic.NewBetaUserMessage(
+  				anthropic.NewBetaTextBlock("Name the main entities for a recipe app."),
+  			),
+  			{
+  				Role: anthropic.BetaMessageParamRoleAssistant,
+  				Content: []anthropic.BetaContentBlockParamUnion{
+  					anthropic.NewBetaTextBlock("Recipe, Ingredient, and Step."),
+  				},
+  			},
+  			anthropic.NewBetaUserMessage(
+  				anthropic.NewBetaTextBlock("Now suggest field names for Recipe."),
+  			),
+  		},
+  		Compaction: anthropic.BetaCompactionConfigUnionParam{
+  			OfSummarize: &anthropic.BetaSummarizeCompactionParam{},
+  		},
+  	})
+  	if err != nil {
+  		log.Fatal(err)
+  	}
+  	fmt.Println("Stop reason:", response.StopReason)
+  ```
+
+  ```java Java
+  import com.anthropic.bedrock.backends.BedrockBackend;
+  import com.anthropic.client.okhttp.AnthropicOkHttpClient;
+  import com.anthropic.models.beta.AnthropicBeta;
+  import com.anthropic.models.beta.messages.BetaCompactionConfig;
+  import com.anthropic.models.beta.messages.MessageCreateParams;
+
+  void main() {
+      var client = AnthropicOkHttpClient.builder()
+          .backend(BedrockBackend.fromEnv())
+          .build();
+
+      var params = MessageCreateParams.builder()
+          .model("global.anthropic.claude-opus-4-6-v1")
+          .maxTokens(16000)
+          // SDK menempatkan ini di body permintaan
+          .addBeta(AnthropicBeta.COMPACT_2026_09_04)
+          .addUserMessage("Name the main entities for a recipe app.")
+          .addAssistantMessage("Recipe, Ingredient, and Step.")
+          .addUserMessage("Now suggest field names for Recipe.")
+          .compaction(BetaCompactionConfig.builder().build()) // type defaults to "summarize"
+          .build();
+
+      var response = client.beta().messages().create(params);
+      response.stopReason().ifPresent(reason -> IO.println("Stop reason: " + reason));
+  }
+  ```
+
+  ```php PHP
+  use Anthropic\Bedrock\Client;
+  use Anthropic\Beta\AnthropicBeta;
+  use Anthropic\Beta\Messages\BetaCompactionConfig;
+
+  $client = Client::fromEnvironment(region: 'us-west-2');
+
+  $response = $client->beta->messages->create(
+      model: 'global.anthropic.claude-opus-4-6-v1',
+      maxTokens: 16000,
+      // SDK menempatkan ini di body permintaan
+      betas: [AnthropicBeta::COMPACT_2026_09_04],
+      messages: [
+          ['role' => 'user', 'content' => 'Name the main entities for a recipe app.'],
+          ['role' => 'assistant', 'content' => 'Recipe, Ingredient, and Step.'],
+          ['role' => 'user', 'content' => 'Now suggest field names for Recipe.'],
+      ],
+      compaction: BetaCompactionConfig::with(), // type defaults to 'summarize'
+  );
+
+  echo "Stop reason: {$response->stopReason}", PHP_EOL;
+  ```
+
+  ```ruby Ruby
+  client = Anthropic::BedrockClient.new(aws_region: "us-west-2")
+
+  response = client.beta.messages.create(
+    model: "global.anthropic.claude-opus-4-6-v1",
+    max_tokens: 16000,
+    messages: [
+      { role: "user", content: "Name the main entities for a recipe app." },
+      { role: "assistant", content: "Recipe, Ingredient, and Step." },
+      { role: "user", content: "Now suggest field names for Recipe." }
+    ],
+    compaction: { type: "summarize" },
+    # Versi SDK ini mengirim betas sebagai header, jadi atur field body sebagai gantinya
+    request_options: { extra_body: { anthropic_beta: ["compact-2026-09-04"] } }
+  )
+  puts "Stop reason: #{response.stop_reason}"
+  ```
+
+  ```rust Rust
+  use anthropic::{
+      platforms::bedrock,
+      types::beta::{
+          AnthropicBeta,
+          messages::{BetaCompactionConfig, BetaMessageParam, MessageCreateParams},
+      },
+  };
+
+  #[tokio::main]
+  async fn main() -> anthropic::Result<()> {
+      let client = bedrock::ClientBuilder::from_env()
+          .region("us-west-2")
+          // Wajib untuk model bernomor 4.6 atau lebih rendah
+          .default_header("anthropic-version", "bedrock-2023-05-31")
+          .build()?;
+
+      let params = MessageCreateParams::builder()
+          .model("global.anthropic.claude-opus-4-6-v1")
+          .max_tokens(16_000)
+          // SDK menempatkan ini di body permintaan
+          .add_beta(AnthropicBeta::Compact2026_09_04)
+          .messages([
+              BetaMessageParam::user("Name the main entities for a recipe app."),
+              BetaMessageParam::assistant("Recipe, Ingredient, and Step."),
+              BetaMessageParam::user("Now suggest field names for Recipe."),
+          ])
+          .compaction(BetaCompactionConfig::summarize())
+          .build();
+      let response = client.beta().messages().create(params).await?;
+      if let Some(stop_reason) = response.stop_reason {
+          println!("Stop reason: {stop_reason}");
+      }
+      Ok(())
+  }
+  ```
+
+  ```python Boto3 (Python)
+  import json
+
+  import boto3
+
+  bedrock = boto3.client(service_name="bedrock-runtime", region_name="us-west-2")
+
+  body = {
+      "anthropic_version": "bedrock-2023-05-31",
+      "anthropic_beta": ["compact-2026-09-04"],
+      "max_tokens": 16000,
+      "messages": [
+          {"role": "user", "content": "Name the main entities for a recipe app."},
+          {"role": "assistant", "content": "Recipe, Ingredient, and Step."},
+          {"role": "user", "content": "Now suggest field names for Recipe."},
+      ],
+      "compaction": {"type": "summarize"},
+  }
+
+  response = bedrock.invoke_model(
+      modelId="global.anthropic.claude-opus-5-6", body=json.dumps(body)
+  )
+  message = json.loads(response["body"].read())
+  print(f"Stop reason: {message['stop_reason']}")
+  ```
+</CodeGroup>
+
+Untuk mengirim beta lain, ganti nama dan parameter beta compaction dengan milik beta Anda.
 
 ### Autentikasi bearer token
 
@@ -628,13 +964,13 @@ Anda juga dapat meneruskan token ke klien SDK. Contoh berikut mengirimkan permin
   </Tab>
 
   <Tab title="CLI">
-    CLI `ant` membaca token dari variabel lingkungan `AWS_BEARER_TOKEN_BEDROCK`. Untuk pengaturan yang perlu dibiarkan tidak ditetapkan dan model yang memerlukan SDK sebagai gantinya, lihat [Membuat permintaan](https://platform.claude.com/docs/id/build-with-claude/claude-on-amazon-bedrock-legacy#making-requests).
+    CLI `ant` membaca token dari variabel lingkungan `AWS_BEARER_TOKEN_BEDROCK`. Untuk pengaturan yang perlu dibiarkan tidak ditetapkan dan model yang memerlukan versi API sebelumnya, lihat [Membuat permintaan](https://platform.claude.com/docs/id/build-with-claude/claude-on-amazon-bedrock-legacy#making-requests).
 
     ```bash
     AWS_BEARER_TOKEN_BEDROCK="your-bearer-token" \
       ANTHROPIC_BEDROCK_REGION=us-west-2 \
       ant messages create \
-        --model us.anthropic.claude-opus-5-5 \
+        --model us.anthropic.claude-opus-5-6 \
         --max-tokens 1024 \
         --message '{role: user, content: "Hello!"}'
     ```
@@ -856,6 +1192,7 @@ Untuk memeriksa fitur yang tidak tercantum di sini, temukan fitur tersebut di [I
 * [Pemikiran](https://platform.claude.com/docs/id/build-with-claude/thinking)
 * [Penggunaan alat](https://platform.claude.com/docs/id/agents-and-tools/tool-use/overview), termasuk [alat Bash](https://platform.claude.com/docs/id/agents-and-tools/tool-use/bash-tool), [alat penggunaan komputer](https://platform.claude.com/docs/id/agents-and-tools/tool-use/computer-use-tool), [alat memori](https://platform.claude.com/docs/id/agents-and-tools/tool-use/memory-tool), dan [alat editor teks](https://platform.claude.com/docs/id/agents-and-tools/tool-use/text-editor-tool)
 * [Kutipan](https://platform.claude.com/docs/id/build-with-claude/citations)
+* [Compaction sesuai permintaan di Bedrock](https://platform.claude.com/docs/id/build-with-claude/claude-on-amazon-bedrock-legacy#compaction-on-demand-on-bedrock), dalam beta pada [model yang didukung](https://platform.claude.com/docs/id/build-with-claude/compaction-on-demand#feature-availability) melalui InvokeModel API
 * [Output terstruktur](https://platform.claude.com/docs/id/build-with-claude/structured-outputs)
 * [Profil pengguna](https://platform.claude.com/docs/id/manage-claude/user-profiles), pada [model yang menerima ID profil pengguna](https://platform.claude.com/docs/id/manage-claude/user-profiles/platforms#amazon-bedrock-models) (kirim ID di [body permintaan](https://platform.claude.com/docs/id/manage-claude/user-profiles/platforms#send-the-id-on-amazon-bedrock), bukan di header)
 
@@ -866,14 +1203,14 @@ Untuk memeriksa fitur yang tidak tercantum di sini, temukan fitur tersebut di [I
 * Infrastruktur agen (Agent Skills, konektor MCP, pemanggilan alat terprogram)
 * Endpoint API (Message Batches, Models, Admin, Compliance, Usage and Cost)
 * Claude Managed Agents
-* Fallback sisi server ([parameter `fallbacks`](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback#server-side-fallback); gunakan [pola fallback sisi klien](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback#client-side-fallback) sebagai gantinya)
+* Fallback sisi server ([parameter `fallbacks`](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback/server-side-fallback); gunakan pola [fallback sisi klien](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback/client-side-fallback) sebagai gantinya)
 * Caching prompt otomatis ([field `cache_control` tingkat atas](https://platform.claude.com/docs/id/build-with-claude/prompt-caching#automatic-caching); gunakan [breakpoint cache eksplisit](https://platform.claude.com/docs/id/build-with-claude/prompt-caching#explicit-cache-breakpoints) sebagai gantinya)
 
 ### Toolset penggunaan komputer dan penggunaan browser di Bedrock
 
 Toolset [penggunaan komputer](https://platform.claude.com/docs/id/agents-and-tools/tool-use/computer-use-tool) dan [penggunaan browser](https://platform.claude.com/docs/id/agents-and-tools/tool-use/browser-use-tool) tersedia melalui InvokeModel API pada model tertentu. Kedua toolset berfungsi pada model yang sama. Untuk daftarnya, lihat entri untuk Amazon Bedrock (`bedrock-runtime`) di [Ketersediaan alat penggunaan browser](https://platform.claude.com/docs/id/agents-and-tools/tool-use/browser-use-tool#feature-availability).
 
-Untuk menggunakan salah satunya, tambahkan entri bertipe `computer_toolset_20260801` atau `browser_toolset_20260801` ke array `tools`. Tidak ada header beta yang diperlukan untuk kedua toolset tersebut.
+Untuk menggunakan salah satunya, tambahkan entri bertipe `computer_toolset_20260801` atau `browser_toolset_20260801` ke array `tools`.
 
 ### Dukungan PDF di Bedrock
 
@@ -889,10 +1226,16 @@ Untuk menggunakan salah satunya, tambahkan entri bertipe `computer_toolset_20260
 
 Dalam permintaan InvokeModel, pesan `role: "system"` dapat menetapkan `output_config.effort` untuk [mengubah effort di tengah percakapan](https://platform.claude.com/docs/id/build-with-claude/effort-per-message). Effort per pesan masih dalam beta, dan permintaan memerlukan kedua hal berikut:
 
-* Beta `mid-conversation-output-config-2026-07-01` di array `anthropic_beta` pada body
+* Beta `mid-conversation-output-config-2026-07-01`, yang dikirim seperti yang ditunjukkan di [Mengirim beta melalui InvokeModel](https://platform.claude.com/docs/id/build-with-claude/claude-on-amazon-bedrock-legacy#send-a-beta-through-invoke-model)
 * Model yang tercantum untuk Amazon Bedrock (`bedrock-runtime`) di [Ketersediaan effort per pesan](https://platform.claude.com/docs/id/build-with-claude/effort-per-message#feature-availability)
 
 Jika salah satunya tidak ada, permintaan dapat mengembalikan error 400 `messages.N.output_config: Extra inputs are not permitted`. `N` adalah indeks pesan `system` di `messages`.
+
+### Compaction sesuai permintaan di Bedrock
+
+[Compaction sesuai permintaan](https://platform.claude.com/docs/id/build-with-claude/compaction-on-demand) masih dalam beta. Untuk menggunakannya, panggil InvokeModel API, bukan Converse API. Untuk model yang didukung, lihat entri untuk Amazon Bedrock (`bedrock-runtime`) di [Ketersediaan compaction sesuai permintaan](https://platform.claude.com/docs/id/build-with-claude/compaction-on-demand#feature-availability).
+
+Permintaan di [Mengirim beta melalui InvokeModel](https://platform.claude.com/docs/id/build-with-claude/claude-on-amazon-bedrock-legacy#send-a-beta-through-invoke-model) meminta ringkasan, dan respons berisi satu blok konten `compaction`. Kirim beta `compact-2026-09-04` dengan cara yang sama pada setiap permintaan berikutnya yang menyertakan blok tersebut. Untuk respons dan ke mana blok tersebut ditempatkan selanjutnya, lihat [Meminta ringkasan](https://platform.claude.com/docs/id/build-with-claude/compaction-on-demand#request-a-summary) dan [Melanjutkan dari ringkasan](https://platform.claude.com/docs/id/build-with-claude/compaction-on-demand#continue-from-the-summary) di halaman Compaction sesuai permintaan.
 
 ### Jendela konteks
 
@@ -932,15 +1275,28 @@ Untuk menggunakan endpoint global, tambahkan prefiks `global.` ke ID model dasar
 
 <Tabs>
   <Tab title="cURL">
-    Memanggil API `InvokeModel` dengan kredensial AWS memerlukan penandatanganan permintaan SigV4, yang ditangani SDK dan CLI `ant` untuk Anda. Untuk endpoint Bedrock yang dapat Anda panggil dengan perintah cURL mandiri, lihat [Membuat permintaan pertama Anda dengan Claude di Amazon Bedrock](https://platform.claude.com/docs/id/build-with-claude/claude-in-amazon-bedrock#making-your-first-request).
+    Untuk menetapkan variabel kredensial, lihat [Membuat permintaan](https://platform.claude.com/docs/id/build-with-claude/claude-on-amazon-bedrock-legacy#making-requests).
+
+    ```bash
+    curl https://bedrock-runtime.us-west-2.amazonaws.com/model/global.anthropic.claude-opus-5-6/invoke \
+      --aws-sigv4 "aws:amz:us-west-2:bedrock" \
+      -u "$AWS_ACCESS_KEY_ID:$AWS_SECRET_ACCESS_KEY" \
+      -H "x-amz-security-token: $AWS_SESSION_TOKEN" \
+      -H "content-type: application/json" \
+      -d '{
+        "anthropic_version": "bedrock-2023-05-31",
+        "max_tokens": 1024,
+        "messages": [{"role": "user", "content": "Hello, world"}]
+      }'
+    ```
   </Tab>
 
   <Tab title="CLI">
-    Untuk pengaturan yang perlu dibiarkan tidak ditetapkan dan model yang memerlukan SDK sebagai gantinya, lihat [Membuat permintaan](https://platform.claude.com/docs/id/build-with-claude/claude-on-amazon-bedrock-legacy#making-requests).
+    Untuk pengaturan yang perlu dibiarkan tidak ditetapkan dan model yang memerlukan versi API sebelumnya, lihat [Membuat permintaan](https://platform.claude.com/docs/id/build-with-claude/claude-on-amazon-bedrock-legacy#making-requests).
 
     ```bash
     ANTHROPIC_BEDROCK_REGION=us-west-2 ant messages create \
-      --model global.anthropic.claude-opus-5-5 \
+      --model global.anthropic.claude-opus-5-6 \
       --max-tokens 1024 \
       --message '{role: user, content: "Hello, world"}'
     ```
@@ -1116,15 +1472,28 @@ Untuk menggunakan endpoint regional, ganti prefiks `global.` dengan [prefiks reg
 
 <Tabs>
   <Tab title="cURL">
-    Memanggil API `InvokeModel` dengan kredensial AWS memerlukan penandatanganan permintaan SigV4, yang ditangani SDK dan CLI `ant` untuk Anda. Untuk endpoint Bedrock yang dapat Anda panggil dengan perintah cURL mandiri, lihat [Membuat permintaan pertama Anda dengan Claude di Amazon Bedrock](https://platform.claude.com/docs/id/build-with-claude/claude-in-amazon-bedrock#making-your-first-request).
+    Untuk menetapkan variabel kredensial, lihat [Membuat permintaan](https://platform.claude.com/docs/id/build-with-claude/claude-on-amazon-bedrock-legacy#making-requests).
+
+    ```bash
+    curl https://bedrock-runtime.us-west-2.amazonaws.com/model/us.anthropic.claude-opus-5-6/invoke \
+      --aws-sigv4 "aws:amz:us-west-2:bedrock" \
+      -u "$AWS_ACCESS_KEY_ID:$AWS_SECRET_ACCESS_KEY" \
+      -H "x-amz-security-token: $AWS_SESSION_TOKEN" \
+      -H "content-type: application/json" \
+      -d '{
+        "anthropic_version": "bedrock-2023-05-31",
+        "max_tokens": 1024,
+        "messages": [{"role": "user", "content": "Hello, world"}]
+      }'
+    ```
   </Tab>
 
   <Tab title="CLI">
-    Untuk pengaturan yang perlu dibiarkan tidak ditetapkan dan model yang memerlukan SDK sebagai gantinya, lihat [Membuat permintaan](https://platform.claude.com/docs/id/build-with-claude/claude-on-amazon-bedrock-legacy#making-requests).
+    Untuk pengaturan yang perlu dibiarkan tidak ditetapkan dan model yang memerlukan versi API sebelumnya, lihat [Membuat permintaan](https://platform.claude.com/docs/id/build-with-claude/claude-on-amazon-bedrock-legacy#making-requests).
 
     ```bash
     ANTHROPIC_BEDROCK_REGION=us-west-2 ant messages create \
-      --model us.anthropic.claude-opus-5-5 \
+      --model us.anthropic.claude-opus-5-6 \
       --max-tokens 1024 \
       --message '{role: user, content: "Hello, world"}'
     ```

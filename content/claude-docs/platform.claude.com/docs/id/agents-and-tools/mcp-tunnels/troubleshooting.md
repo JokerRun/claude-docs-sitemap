@@ -1,14 +1,14 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/agents-and-tools/mcp-tunnels/troubleshooting
-fetched_at: 2026-12-17T02:12:45.298633Z
-sha256: 258255dc2a19fd3bcecac3a6dff8307d3bf531beb2596851f7d8c3ef364c8309
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: 071e1d6a08c5614288130f11797a1ede7a528dc8b05786b1912584071c782d41
 ---
 
 ---
 title: Memecahkan masalah tunnel MCP di Claude Platform
 url: https://platform.claude.com/docs/id/agents-and-tools/mcp-tunnels/troubleshooting
-description: Mendiagnosis masalah konektivitas, TLS, validasi IP, dan perutean OAuth dalam stack tunnel.
+description: Mendiagnosis masalah konektivitas, TLS, validasi IP, dan perutean OAuth dalam tunnel stack.
 ---
 
 <Note>
@@ -101,7 +101,7 @@ cloudflared mungkin juga mencatat peringatan tentang ukuran buffer penerimaan UD
 
 ## Error sertifikat
 
-Ketika Anthropic menolak sertifikat proxy selama inner TLS, proxy mencatat log `tls handshake failed`. Verifikasi bahwa:
+Ketika Anthropic menolak sertifikat proxy selama TLS dalam, proxy mencatat log `tls handshake failed`. Verifikasi bahwa:
 
 * Sertifikat server belum kedaluwarsa.
 * Subject Alternative Name sertifikat cocok dengan `*.<tunnel-domain>`.

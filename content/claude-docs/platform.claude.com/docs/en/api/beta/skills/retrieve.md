@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/skills/retrieve
-fetched_at: 2026-12-19T02:10:55.234426Z
-sha256: a2faadb1613479eacca5fd1034094337edebaaa796b1052d8c46739020a26571
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: 87bc7aa77b21f5eea677fb39e5ab76bc9f1ec4fc5d58b8f5a4422a87573025da
 ---
 
 ---
@@ -145,6 +145,8 @@ Get Skill
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 

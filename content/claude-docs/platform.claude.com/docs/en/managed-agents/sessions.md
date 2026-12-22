@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/managed-agents/sessions
-fetched_at: 2026-12-19T02:10:55.234426Z
-sha256: 323c05497ee2fd8a0eeddc5cde9cecef18bcc1c873c0da51921b47ba213cad23
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: e9efc35e846dce1dd6f74b7eec7832551f657efac08bfbb5107368186761fc11
 ---
 
 ---
@@ -26,8 +26,10 @@ featureMetadata:
     - claude-fable-5
     - claude-mythos-5
     - claude-mythos-preview
+    - claude-opus-5-6
     - claude-opus-5-5
     - claude-opus-5
+    - claude-sonnet-5-6
     - claude-sonnet-5-5
     - claude-sonnet-5
     - claude-haiku-5-5
@@ -534,7 +536,7 @@ The following example starts a session that overrides the model and clears the s
       "agent": {
         "type": "agent_with_overrides",
         "id": "'"$AGENT_ID"'",
-        "model": {"id": "claude-sonnet-5-5"},
+        "model": {"id": "claude-sonnet-5-6"},
         "system": null
       },
       "environment_id": "'"$ENVIRONMENT_ID"'"
@@ -547,7 +549,7 @@ The following example starts a session that overrides the model and clears the s
     type: agent_with_overrides
     id: $AGENT_ID
     model:
-      id: claude-sonnet-5-5
+      id: claude-sonnet-5-6
     system: null
   environment_id: $ENVIRONMENT_ID
   YAML
@@ -558,7 +560,7 @@ The following example starts a session that overrides the model and clears the s
       agent={
           "type": "agent_with_overrides",
           "id": agent.id,
-          "model": {"id": "claude-sonnet-5-5"},
+          "model": {"id": "claude-sonnet-5-6"},
           "system": None,  # clear the agent's system prompt for this session
       },
       environment_id=environment.id,
@@ -573,7 +575,7 @@ The following example starts a session that overrides the model and clears the s
     agent: {
       type: "agent_with_overrides",
       id: agent.id,
-      model: { id: "claude-sonnet-5-5" },
+      model: { id: "claude-sonnet-5-6" },
       system: null // clear the agent's system prompt for this session
     },
     environment_id: environment.id
@@ -591,7 +593,7 @@ The following example starts a session that overrides the model and clears the s
           ID = agent.ID,
           Model = new BetaManagedAgentsModelConfigParams
           {
-              ID = BetaManagedAgentsModel.ClaudeSonnet5_5,
+              ID = BetaManagedAgentsModel.ClaudeSonnet5_6,
           },
           System = null, // clear the agent's system prompt for this session
       },
@@ -608,7 +610,7 @@ The following example starts a session that overrides the model and clears the s
   		OfBetaManagedAgentsAgentWithOverrides: &anthropic.BetaManagedAgentsAgentWithOverridesParams{
   			ID: agent.ID,
   			Model: anthropic.BetaManagedAgentsModelConfigParams{
-  				ID: anthropic.BetaManagedAgentsModelClaudeSonnet5_5,
+  				ID: anthropic.BetaManagedAgentsModelClaudeSonnet5_6,
   			},
   			// Clear the agent's system prompt for this session.
   			System: param.Null[string](),
@@ -629,7 +631,7 @@ The following example starts a session that overrides the model and clears the s
       .agent(BetaManagedAgentsAgentWithOverridesParams.builder()
           .id(agent.id())
           .model(BetaManagedAgentsModelConfigParams.builder()
-              .id(BetaManagedAgentsModel.CLAUDE_SONNET_5_5)
+              .id(BetaManagedAgentsModel.CLAUDE_SONNET_5_6)
               .build())
           .system((String) null) // clear the agent's system prompt for this session
           .build())
@@ -643,7 +645,7 @@ The following example starts a session that overrides the model and clears the s
   ```php PHP
   $overrides = BetaManagedAgentsAgentWithOverridesParams::with(
       id: $agent->id,
-      model: ['id' => BetaManagedAgentsModel::CLAUDE_SONNET_5_5],
+      model: ['id' => BetaManagedAgentsModel::CLAUDE_SONNET_5_6],
   );
   // Clear the system prompt for this session. Array access is required here:
   // create() strips nulls from raw arrays and ::with() treats null args as omitted.
@@ -665,7 +667,7 @@ The following example starts a session that overrides the model and clears the s
     agent: Anthropic::Beta::BetaManagedAgentsAgentWithOverridesParams.new(
       type: :agent_with_overrides,
       id: agent.id,
-      model: {id: Anthropic::Beta::BetaManagedAgentsModel::CLAUDE_SONNET_5_5},
+      model: {id: Anthropic::Beta::BetaManagedAgentsModel::CLAUDE_SONNET_5_6},
       system_: nil
     ),
     environment_id: environment.id
@@ -677,7 +679,7 @@ The following example starts a session that overrides the model and clears the s
 
   ```rust Rust
   let model =
-      BetaManagedAgentsModelConfigParams::new(BetaManagedAgentsModel::ClaudeSonnet5_5);
+      BetaManagedAgentsModelConfigParams::new(BetaManagedAgentsModel::ClaudeSonnet5_6);
   let overrides = BetaManagedAgentsAgentWithOverridesParams::new(&agent.id)
       .model(model)
       .system(Nullable::Null); // clear the agent's system prompt for this session
@@ -711,7 +713,7 @@ The following example starts a session from an agent whose model has no geo pin,
       "agent": {
         "type": "agent_with_overrides",
         "id": "'"$AGENT_ID"'",
-        "model": {"id": "claude-opus-5-5", "inference_geo": "us"}
+        "model": {"id": "claude-opus-5-6", "inference_geo": "us"}
       },
       "environment_id": "'"$ENVIRONMENT_ID"'"
     }'
@@ -724,7 +726,7 @@ The following example starts a session from an agent whose model has no geo pin,
     type: agent_with_overrides
     id: $AGENT_ID
     model:
-      id: claude-opus-5-5
+      id: claude-opus-5-6
       inference_geo: us
   environment_id: $ENVIRONMENT_ID
   YAML
@@ -736,7 +738,7 @@ The following example starts a session from an agent whose model has no geo pin,
           "type": "agent_with_overrides",
           "id": agent.id,
           # Replaces the agent's `model` in full: restate `id`, add `inference_geo` to pin.
-          "model": {"id": "claude-opus-5-5", "inference_geo": "us"},
+          "model": {"id": "claude-opus-5-6", "inference_geo": "us"},
       },
       environment_id=environment.id,
   )
@@ -749,7 +751,7 @@ The following example starts a session from an agent whose model has no geo pin,
       type: "agent_with_overrides",
       id: agent.id,
       // Replaces the agent's `model` in full: restate `id`, add `inference_geo` to pin.
-      model: { id: "claude-opus-5-5", inference_geo: "us" }
+      model: { id: "claude-opus-5-6", inference_geo: "us" }
     },
     environment_id: environment.id
   });
@@ -765,7 +767,7 @@ The following example starts a session from an agent whose model has no geo pin,
           // Replaces the agent's `model` in full: restate `id`, add `inference_geo` to pin.
           Model = new BetaManagedAgentsModelConfigParams
           {
-              ID = BetaManagedAgentsModel.ClaudeOpus5_5,
+              ID = BetaManagedAgentsModel.ClaudeOpus5_6,
               InferenceGeo = "us",
           },
       },
@@ -781,7 +783,7 @@ The following example starts a session from an agent whose model has no geo pin,
   			ID: agent.ID,
   			// Replaces the agent's `model` in full: restate `id`, add `inference_geo` to pin.
   			Model: anthropic.BetaManagedAgentsModelConfigParams{
-  				ID:           anthropic.BetaManagedAgentsModelClaudeOpus5_5,
+  				ID:           anthropic.BetaManagedAgentsModelClaudeOpus5_6,
   				InferenceGeo: anthropic.String("us"),
   			},
   		},
@@ -800,7 +802,7 @@ The following example starts a session from an agent whose model has no geo pin,
           .id(agent.id())
           // Replaces the agent's `model` in full: restate `id`, add `inference_geo` to pin.
           .model(BetaManagedAgentsModelConfigParams.builder()
-              .id(BetaManagedAgentsModel.CLAUDE_OPUS_5_5)
+              .id(BetaManagedAgentsModel.CLAUDE_OPUS_5_6)
               .inferenceGeo("us")
               .build())
           .build())
@@ -815,7 +817,7 @@ The following example starts a session from an agent whose model has no geo pin,
           id: $agent->id,
           // Replaces the agent's `model` in full: restate `id`, add `inference_geo` to pin.
           model: BetaManagedAgentsModelConfigParams::with(
-              id: 'claude-opus-5-5',
+              id: 'claude-opus-5-6',
               inferenceGeo: 'us',
           ),
       ),
@@ -830,7 +832,7 @@ The following example starts a session from an agent whose model has no geo pin,
       type: :agent_with_overrides,
       id: agent.id,
       # Replaces the agent's `model` in full: restate `id`, add `inference_geo` to pin.
-      model: {id: "claude-opus-5-5", inference_geo: "us"}
+      model: {id: "claude-opus-5-6", inference_geo: "us"}
     },
     environment_id: environment.id
   )
@@ -839,7 +841,7 @@ The following example starts a session from an agent whose model has no geo pin,
 
   ```rust Rust
   // Replaces the agent's `model` in full: restate `id`, add `inference_geo` to pin.
-  let model = BetaManagedAgentsModelConfigParams::new(BetaManagedAgentsModel::ClaudeOpus5_5)
+  let model = BetaManagedAgentsModelConfigParams::new(BetaManagedAgentsModel::ClaudeOpus5_6)
       .inference_geo("us");
   let params = SessionCreateParams::builder()
       .agent(BetaManagedAgentsAgentWithOverridesParams::new(&agent.id).model(model))

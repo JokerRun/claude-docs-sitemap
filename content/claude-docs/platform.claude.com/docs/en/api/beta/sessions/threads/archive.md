@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/sessions/threads/archive
-fetched_at: 2026-12-19T02:10:55.234426Z
-sha256: 188e0e5289d91c6d34646d97803184ee7daaf374e95476b36dfb4e907ef47ae4
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: 345e59c7845fab6b7c470270e0134a73f127538e4c1496a5da0df5aa8bf177b5
 ---
 
 ---
@@ -146,6 +146,8 @@ Archive Session Thread
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"thinking-display-titles-2026-12-01"`
+
   - `"user-profiles-billing-2026-10-01"`
 
 - `"anthropic-workspace-id": optional string`
@@ -217,6 +219,14 @@ Archive Session Thread
           The model that will power your agent.
 
           See [models](https://docs.anthropic.com/en/docs/models-overview) for additional details and options.
+
+          - `"claude-opus-5-6"`
+
+            Powerful intelligence for coding, knowledge work, and long-running agents
+
+          - `"claude-sonnet-5-6"`
+
+            Efficient model for coding and agents
 
           - `"claude-fable-5-2"`
 

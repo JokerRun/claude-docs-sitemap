@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/safety-cases-api-troubleshooting
-fetched_at: 2026-12-17T02:12:45.298633Z
-sha256: 7f36e23a6f345eccb4cff00ffc95afc215afb8bb102d5505f6c27e43701bfb74
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: 67f5d2a88d801119ad77c3e68cbe227a4b2025055a00e1eb8b6ed6bbc86ec167
 ---
 
 ---
@@ -38,7 +38,39 @@ Temukan `error.details.error_code` dalam daftar berikut, perbaiki penyebabnya, l
 
 Jika error terus berlanjut, [hubungi tim akun Anthropic Anda](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/flagged-cases#get-help).
 
+## Pembacaan pesan mengembalikan error 401
+
+Kredensial Anda tidak valid, kedaluwarsa, atau dicabut, jadi dapatkan kredensial baru.
+
+<Where cloud="claude" label="Claude Platform">
+
+Kredensial tersebut adalah [token akses untuk pesan yang ditandai](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/safety-cases-api#read-a-message). Hapus pengaturan `ANTHROPIC_AUTH_TOKEN` jika variabel tersebut berisi token lama.
+
+</Where>
+
+## Pembacaan pesan mengembalikan error 403
+
+<Where cloud="aws gcp" label="Claude Platform on AWS or Claude Models on Google Cloud (Anthropic managed)">
+
+Periksa penyiapan Anda terhadap setiap langkah di [Dapatkan akses](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/safety-cases-api#get-access).
+
+</Where>
+
+<Where cloud="claude" label="Claude Platform">
+
+Kirimkan [token akses untuk pesan yang ditandai](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/safety-cases-api#read-a-message). Token tersebut memerlukan scope `flagged_messages:read`, dan pengguna atau akun layanannya memerlukan peran admin. Hapus pengaturan `ANTHROPIC_API_KEY` dan `ANTHROPIC_AUTH_TOKEN` jika variabel tersebut berisi kredensial lain.
+
+Jika organisasi Anda memiliki [daftar izin IP](https://platform.claude.com/docs/id/manage-claude/ip-allowlist), kirimkan permintaan dari alamat yang ada di dalamnya.
+
+</Where>
+
 ## Setiap pembacaan pesan mengembalikan error 404
+
+<Where cloud="claude" label="Claude Platform">
+
+Kirimkan [token akses untuk pesan yang ditandai](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/safety-cases-api#read-a-message). Kunci API pengembang mengembalikan error ini. Hapus pengaturan `ANTHROPIC_API_KEY` dan `ANTHROPIC_AUTH_TOKEN` jika variabel tersebut berisi kredensial lain.
+
+</Where>
 
 Periksa permintaan Anda terhadap [batasan pembacaan pesan](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/safety-cases-api#read-limits), lalu coba lagi nanti. Jika error terus berlanjut, [hubungi tim akun Anthropic Anda](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/flagged-cases#get-help) mengenai kemungkinan penyebab berikut:
 
@@ -54,7 +86,8 @@ Kemungkinan penyebab error yang menetap meliputi hal-hal berikut:
 <Where cloud="claude" label="Claude Platform">
 
 * Pesan telah kedaluwarsa atau tidak lagi ditandai.
-* Anda mengirim pesan tersebut dengan [profil pengguna](https://platform.claude.com/docs/id/manage-claude/user-profiles), dan kunci Anda tidak dapat membaca pesan semacam itu.
+* Tidak ada satu pun Safety Cases Anda yang mencantumkan pesan tersebut.
+* Anda mengirim pesan tersebut dengan [profil pengguna](https://platform.claude.com/docs/id/manage-claude/user-profiles), dan kredensial Anda tidak dapat membaca pesan semacam itu.
 * Header `anthropic-user-profile-id` tidak cocok dengan pesan tersebut.
 
 </Where>

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/managed-agents/workload-authorization-grants
-fetched_at: 2026-12-20T02:11:22.297106Z
-sha256: b432b647d1c702df7745e3860a57b808a4acb0cdfb30b6f9fa7b4f67cc2e3952
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: d75feef27e2ba17edcb2ba4f6b4d4e60cae185a0873dac6b2baaaededc77b929
 ---
 
 ---
@@ -26,8 +26,10 @@ featureMetadata:
     - claude-fable-5
     - claude-mythos-5
     - claude-mythos-preview
+    - claude-opus-5-6
     - claude-opus-5-5
     - claude-opus-5
+    - claude-sonnet-5-6
     - claude-sonnet-5-5
     - claude-sonnet-5
     - claude-haiku-5-5

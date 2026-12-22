@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/claude_tag/slack_workspaces/retrieve
-fetched_at: 2026-12-19T02:10:55.234426Z
-sha256: 471ddd4bfb2ee36f0e3ed66ae13ceaec2de47ae45518f793c044879f9b53502c
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: 4a283fcabd1dadb7d47a892026ea2f0ef4ef51f857c28cc6fc38f932612e7bd9
 ---
 
 ---
@@ -149,6 +149,8 @@ Get one Slack workspace and its settings. By default `settings` holds what the w
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 

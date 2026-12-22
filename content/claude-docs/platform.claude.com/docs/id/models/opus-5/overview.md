@@ -1,19 +1,19 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/models/opus-5/overview
-fetched_at: 2026-12-19T02:10:55.234426Z
-sha256: 734507285ba75567f5da1e74c854fe5e269d821659d7b3c19423d49caf05d19b
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: 80f3c089490148a889d4f7e3c45183a50d6ac1524c04973b314bff330355b8df
 ---
 
 ---
 title: Claude Opus 5
 url: https://platform.claude.com/docs/id/models/opus-5/overview
-description: "Referensi Claude Opus 5: status siklus hidup, ID model di setiap platform, jendela konteks, batas output, harga, dan sumber daya migrasi. Claude Opus 5 adalah model lama (legacy); Claude Opus 5.5 adalah model Opus saat ini."
+description: "Referensi Claude Opus 5: status siklus hidup, ID model di setiap platform, jendela konteks, batas output, harga, dan sumber daya migrasi. Claude Opus 5 adalah model lama (legacy); Claude Opus 5.6 adalah model Opus saat ini."
 ---
 
 **Legacy.** Released July 24, 2026.
 
-Although Claude Opus 5 is still available, you should consider migrating to Claude Opus 5.5. [See Claude Opus 5.5](https://platform.claude.com/docs/id/models/opus-5-5/overview) · [Migrate to Claude Opus 5.5](https://platform.claude.com/docs/id/models/opus-5-5/migration-guide#migrating-from-claude-opus-5)
+Although Claude Opus 5 is still available, you should consider migrating to Claude Opus 5.6. [See Claude Opus 5.6](https://platform.claude.com/docs/id/models/opus-5-6/overview) · [Migrate to Claude Opus 5.6](https://platform.claude.com/docs/id/models/opus-5-6/migration-guide#migrating-from-claude-opus-5)
 
 Model ID: `claude-opus-5`
 
@@ -26,14 +26,14 @@ Context window: 1M tokens · Max output: 128K tokens · Input pricing: $5 / MTok
 | Model | Context | Max output | Price / MTok | Thinking | Default effort | Knowledge cutoff |
 | :---- | :---- | :---- | :---- | :---- | :---- | :---- |
 | [Claude Fable 5.2](https://platform.claude.com/docs/id/models/fable-5-2/overview) | 1M | 128K | $8 / $40 | Adaptive (always on) | `high` | Jun 2026 |
-| [Claude Opus 5.5](https://platform.claude.com/docs/id/models/opus-5-5/overview) | 1M | 128K | $4 / $20 | Adaptive (always on) | `medium` | Jun 2026 |
+| [Claude Opus 5.6](https://platform.claude.com/docs/id/models/opus-5-6/overview) | 1M | 128K | $4 / $20 | Adaptive (always on) | `medium` | Oct 2026 |
 | **Claude Opus 5** (this model) | 1M | 128K | $5 / $25 | Adaptive | `high` | May 2026 |
-| [Claude Sonnet 5.5](https://platform.claude.com/docs/id/models/sonnet-5-5/overview) | 1M | 128K | $2 / $10 | Adaptive | `high` | Jun 2026 |
+| [Claude Sonnet 5.6](https://platform.claude.com/docs/id/models/sonnet-5-6/overview) | 1M | 128K | $2 / $10 | Adaptive (always on) | `medium` | Oct 2026 |
 | [Claude Haiku 5.5](https://platform.claude.com/docs/id/models/haiku-5-5/overview) | 1M | 128K | From $0.10 / $0.50 | Adaptive | `medium` | Jun 2026 |
 
 * **Context:** 1M tokens is roughly 555k words or 2.5M Unicode characters on the current tokenizer (introduced with Claude Opus 4.7); models before it fit about 750k words in 1M tokens. 200k tokens is roughly 150k words.
 * **Max output:** Synchronous Messages API limit. On the Message Batches API, Claude Opus 5.5, Claude Opus 5, Claude Sonnet 5.5, Claude Sonnet 5, Claude Haiku 5.5, Claude Opus 4.8, Claude Opus 4.7, Claude Opus 4.6, and Claude Sonnet 4.6 support up to 300k output tokens with the output-300k-2026-03-24 beta header.
-* **Price / MTok:** Input / output, base price per million tokens. Batch API requests are 50% off; prompt caching reads cost 10% of the base input price (2.5% on Claude Fable 5.2, Claude Mythos 5.2, Claude Fable 5.1, and Claude Mythos 5.1, 5% on Claude Opus 5.5 and Claude Sonnet 5.5). See Pricing for the full list.
+* **Price / MTok:** Input / output, base price per million tokens. Batch API requests are 50% off; prompt caching reads cost 10% of the base input price (2.5% on Claude Fable 5.2, Claude Mythos 5.2, Claude Fable 5.1, and Claude Mythos 5.1, 5% on Claude Opus 5.6, Claude Opus 5.5, Claude Sonnet 5.6, and Claude Sonnet 5.5). See Pricing for the full list.
 * **Thinking:** Adaptive thinking lets the model decide how much to think, steered by effort. Extended thinking is the manual budget\_tokens mode on earlier models.
 * **Default effort:** The effort parameter’s default on the Claude API. Models without a value don’t support the parameter.
 * **Knowledge cutoff:** Reliable knowledge cutoff: the date through which the model’s knowledge is most extensive and reliable.
@@ -96,11 +96,11 @@ Context window: 1M tokens · Max output: 128K tokens · Input pricing: $5 / MTok
 ## Sumber daya
 
 <CardGroup cols={3}>
-  <Card title="Migrasi ke Claude Opus 5.5" icon="arrows-left-right" href="https://platform.claude.com/docs/id/models/opus-5-5/migration-guide#migrating-from-claude-opus-5">
-    Apa yang berubah saat beralih dari Claude Opus 5 ke Claude Opus 5.5.
+  <Card title="Migrasi ke Claude Opus 5.6" icon="arrows-left-right" href="https://platform.claude.com/docs/id/models/opus-5-6/migration-guide#migrating-from-claude-opus-5">
+    Apa yang berubah saat beralih dari Claude Opus 5 ke Claude Opus 5.6.
   </Card>
 
-  <Card title="Claude Opus 5.5" icon="arrow-right" href="https://platform.claude.com/docs/id/models/opus-5-5/overview">
+  <Card title="Claude Opus 5.6" icon="arrow-right" href="https://platform.claude.com/docs/id/models/opus-5-6/overview">
     Model Opus saat ini: ikhtisar, spesifikasi, dan sumber daya.
   </Card>
 

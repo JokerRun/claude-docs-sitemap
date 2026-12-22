@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/platforms-whole-application
-fetched_at: 2026-12-18T02:11:50.851957Z
-sha256: 728f3d43f6823f51b7cefde485b06ed4081ab5189684644ce3e1be3cf181f6f1
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: c4450fde7818cb5ee1adbb38c88091c239c1b7abadefd5e7aaeb59c66311ab47
 ---
 
 ---
@@ -17,12 +17,16 @@ Jalur ini untuk Claude Platform. Di [platform cloud](https://platform.claude.com
 
 ## 1. Dapatkan persetujuan untuk profil pengguna
 
-Pertama, [siapkan organisasi Anda](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/platforms-set-up). Anda memerlukan satu profil pengguna yang telah disetujui. Tetap gunakan profil yang sudah disetujui, meskipun penyiapan membuat profil lain.
+Jika Anda belum melakukannya, [siapkan organisasi Anda](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/platforms-set-up), dan gunakan Claude Console untuk langkah workspace-nya.
 
-Claude Console mungkin menanyakan tentang pengguna akhir Anda saat Anda [membuat workspace yang EFS-nya aktif](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/platforms-set-up#set-up-key-and-bucket) atau mengaktifkan EFS untuknya. Jika Anda belum memiliki profil pengguna yang disetujui, langkah berikutnya bergantung pada pertanyaan tersebut:
+Anda memerlukan satu profil pengguna yang telah disetujui untuk seluruh aplikasi Anda. Tetap gunakan profil pengguna mana pun yang sudah memiliki persetujuan tersebut, meskipun penyiapan membuat profil lain.
 
-* **Jika menanyakan:** Menjawab **Tidak** dengan EFS dipilih akan membuat atau memilih profil pengguna, yang [ditandai sebagai non-promptable](https://platform.claude.com/docs/id/manage-claude/user-profiles/promptable-offerings). Salin ID yang ditampilkan Console, lalu [tunggu persetujuan Anthropic](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/platforms-onboard#check-status).
-* **Jika tidak menanyakan, atau Anda menggunakan Admin API:** [Buat profil pengguna](https://platform.claude.com/docs/id/manage-claude/user-profiles/attribute-requests#send-the-create-request) dan mintalah persetujuan EFS kepada tim akun Anthropic Anda.
+Claude Console mungkin menanyakan tentang pengguna akhir Anda saat Anda [membuat workspace yang EFS-nya aktif](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/platforms-set-up#set-up-key-and-bucket) atau mengaktifkan EFS untuknya. Jika aplikasi Anda belum memiliki profil pengguna yang disetujui, langkah berikutnya bergantung pada apakah Console menanyakannya:
+
+* **Jika menanyakan:** Menjawab **Tidak** dengan EFS dipilih akan membuat atau memilih profil pengguna, yang [ditandai sebagai non-promptable](https://platform.claude.com/docs/id/manage-claude/user-profiles/promptable-offerings). Salin ID-nya dari halaman **Profil pengguna** di Console, lalu [tunggu persetujuan Anthropic](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/platforms-onboard#check-status).
+* **Jika tidak menanyakan, atau Anda mengaktifkan EFS dengan Admin API:** [Buat profil pengguna `application`](https://platform.claude.com/docs/id/manage-claude/user-profiles/attribute-requests#send-the-create-request) dan mintalah persetujuan EFS untuknya.
+
+Untuk meminta persetujuan atau menindaklanjutinya, hubungi tim akun Anthropic Anda. Jika Anda tidak memilikinya, hubungi [tim penjualan Anthropic](https://claude.com/contact-sales).
 
 ## 2. Kirim ID profil pengguna pada setiap permintaan
 

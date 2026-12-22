@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/human-review-and-access-transparency
-fetched_at: 2026-12-19T02:10:55.234426Z
-sha256: 07f5c61b94040272b1fe207aeb87236c3511d146baea5e2f8a620c6e81d9b1bc
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: dd2aa91fadd94f8115d519c83f39984d9ef5bbfa379f377761555044d5090cc6
 ---
 
 ---
@@ -52,7 +52,7 @@ Dengan Enterprise Frontier Safeguards atau Enterprise Data Controls, Access Tran
 
 * **Claude Platform atau Claude Models on Google Cloud (Anthropic managed):** Access Transparency menjadi aktif per workspace, saat Anda mengaktifkan EFS, melampirkan kunci yang dikelola pelanggan, atau menonaktifkan Anthropic Human Review untuk workspace tersebut.
 * **Claude Platform on AWS:** Access Transparency menjadi aktif per workspace, saat Anda mengaktifkan EFS untuk workspace tersebut atau melampirkan kunci yang dikelola pelanggan padanya.
-* **Salah satu dari platform ini, jika Anda menawarkan EFS kepada pelanggan Anda:** [Aturan Access Transparency yang berbeda](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/platforms-workspace-rules#when-it-turns-on) hanya berlaku di organisasi yang membawa lalu lintas pelanggan Anda, dan hanya setelah Anthropic menyiapkan organisasi tersebut.
+* **Salah satu dari platform ini, jika Anda menawarkan EFS kepada pelanggan Anda:** [Aturan Access Transparency yang berbeda](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/platforms-workspace-rules#when-it-turns-on) hanya berlaku di organisasi yang membawa lalu lintas pelanggan Anda.
 
 Workspace Anda yang lain tidak mendapatkan catatan kecuali Access Transparency aktif untuk seluruh organisasi Anda.
 

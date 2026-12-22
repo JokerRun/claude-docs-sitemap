@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/build-with-claude/preserved-thinking/change-tools-or-instructions
-fetched_at: 2026-12-21T02:13:29.159046Z
-sha256: c0dd0c8c00d6ca02cc3c681e4b3882e76d3743acb3b825eb46a1ac8c6712c091
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: 2bdce5b582054897453e3e2857e3c46eac5b1c626292869763506018a01dd54b
 ---
 
 ---
@@ -16,7 +16,9 @@ featureMetadata:
     - claude-mythos-5-2
     - claude-fable-5-1
     - claude-mythos-5-1
+    - claude-opus-5-6
     - claude-opus-5-5
+    - claude-sonnet-5-6
     - claude-sonnet-5-5
     - claude-haiku-5-5
   supportedPlatforms:
@@ -60,6 +62,8 @@ These cases have their own guidance:
 
 * **A reminder for one turn:** [Send a system message that clears itself](https://platform.claude.com/docs/en/build-with-claude/preserved-thinking/change-tools-or-instructions#per-turn-reminders).
 * **Words your user types during a tool loop:** [Add them to the user message](https://platform.claude.com/docs/en/build-with-claude/preserved-thinking/change-tools-or-instructions#user-words).
+* **A decision or handoff note after tool results on Claude Opus 5.6:** [Start with a line that introduces it](https://platform.claude.com/docs/en/build-with-claude/mid-conversation-system-messages#placement-after-tool-results), or the model might ignore it.
+* **A question that asks Claude Sonnet 5.6 for only a number:** [Put your instruction before the question](https://platform.claude.com/docs/en/build-with-claude/mid-conversation-system-messages#number-only-questions) in the user message, or the model might miscalculate.
 
 ## Text that other people can edit
 

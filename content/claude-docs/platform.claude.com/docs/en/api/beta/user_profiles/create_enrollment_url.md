@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/user_profiles/create_enrollment_url
-fetched_at: 2026-12-19T02:10:55.234426Z
-sha256: cdd4fa42c7d54fdcffdb9a5a790c089b92fcb4c9bf69de46ff831723b69c35fb
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: ad1e9601b8980787f732b737a63d3fcded57f6bf386a7b0dfa2c6524d8f70326
 ---
 
 ---
@@ -145,6 +145,8 @@ On the Claude API, create an action URL instead. See [Send an end customer a lin
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 

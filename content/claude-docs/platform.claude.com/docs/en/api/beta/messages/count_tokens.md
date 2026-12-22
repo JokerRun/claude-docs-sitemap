@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/messages/count_tokens
-fetched_at: 2026-12-19T02:10:55.234426Z
-sha256: a5ce3a1335068f58ef52d917d7303918bd250938dd9d51f0eeb534bc392b3e88
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: 91a8e646a7526871b177ad666f8eed7bd1e86623d4d8892d158319df061d6220
 ---
 
 ---
@@ -141,6 +141,8 @@ Learn more about token counting in our [user guide](https://platform.claude.com/
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 
@@ -3137,6 +3139,14 @@ Learn more about token counting in our [user guide](https://platform.claude.com/
 
                         See [models](https://docs.anthropic.com/en/docs/models-overview) for additional details and options.
 
+                        - `"claude-opus-5-6"`
+
+                          Powerful intelligence for coding, knowledge work, and long-running agents
+
+                        - `"claude-sonnet-5-6"`
+
+                          Efficient model for coding and agents
+
                         - `"claude-fable-5-2"`
 
                           Built for the most ambitious work in coding, enterprise workflows, and the sciences
@@ -3901,7 +3911,7 @@ Learn more about token counting in our [user guide](https://platform.claude.com/
 
         - `"drop_block"`
 
-    - `display: optional "summarized" or "omitted" or "updates" or null`
+    - `display: optional "summarized" or "omitted" or "updates" or "titles" or null`
 
       Controls how thinking content appears in the response. When set to `summarized`, thinking is returned normally. When set to `omitted`, thinking content is redacted but a signature is returned for multi-turn continuity. The default depends on the model; see [Controlling thinking display](https://platform.claude.com/docs/en/build-with-claude/thinking?sdk_languages=http#controlling-thinking-display).
 
@@ -3910,6 +3920,8 @@ Learn more about token counting in our [user guide](https://platform.claude.com/
       - `"omitted"`
 
       - `"updates"`
+
+      - `"titles"`
 
   - `BetaThinkingConfigDisabled object`
 
@@ -3927,7 +3939,7 @@ Learn more about token counting in our [user guide](https://platform.claude.com/
 
       Controls for block binding: what happens when a thinking block this request sends back fails the conversation check. `null`, absent or an empty object means every default.
 
-    - `display: optional "summarized" or "omitted" or "updates" or null`
+    - `display: optional "summarized" or "omitted" or "updates" or "titles" or null`
 
       Controls how thinking content appears in the response. When set to `summarized`, thinking is returned normally. When set to `omitted`, thinking content is redacted but a signature is returned for multi-turn continuity. The default depends on the model; see [Controlling thinking display](https://platform.claude.com/docs/en/build-with-claude/thinking?sdk_languages=http#controlling-thinking-display).
 
@@ -3936,6 +3948,8 @@ Learn more about token counting in our [user guide](https://platform.claude.com/
       - `"omitted"`
 
       - `"updates"`
+
+      - `"titles"`
 
 - `tool_choice: optional BetaToolChoice`
 

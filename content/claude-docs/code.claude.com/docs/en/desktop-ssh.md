@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/desktop-ssh
-fetched_at: 2026-12-20T02:11:22.297106Z
-sha256: 89433bca97b86b216bce75b48a7aed0076010f049bdc333d3f69c8fa38c2a11b
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: f36b096ce69857bbeed7b00775b2e9874a7e6213c5cd05c67dd2e964691149c9
 ---
 
 ---
@@ -53,7 +53,7 @@ To connect and start a session, follow these steps:
 
 **1. Open the Add SSH connection dialog**
 
-In Desktop's **Code** tab, open the [environment selector](https://code.claude.com/docs/en/desktop.md#start-a-session), whose tooltip reads **Runs on** or **Environment**.
+In Desktop's **Code** tab, open the [environment selector](https://code.claude.com/docs/en/desktop.md#start-a-session), whose tooltip reads **Runs on** or **Environment**. If the selector is hidden, open the folder menu, the first control under the prompt box, then the **Environments** submenu.
 
 Select **Add SSH connection**. If you don't see it, open the **Other machines** submenu first.
 

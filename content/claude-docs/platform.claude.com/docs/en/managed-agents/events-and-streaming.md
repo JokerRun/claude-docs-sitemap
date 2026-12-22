@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/managed-agents/events-and-streaming
-fetched_at: 2026-12-19T02:10:55.234426Z
-sha256: 840b35bcc2fed09cc85c26428233022b98f50d91e769f4fd806b53641072f026
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: bf47a7de958254d4c0474de59f620b0315a6ea0916a7ee2bc704a0089f0c9c91
 ---
 
 ---
@@ -26,8 +26,10 @@ featureMetadata:
     - claude-fable-5
     - claude-mythos-5
     - claude-mythos-preview
+    - claude-opus-5-6
     - claude-opus-5-5
     - claude-opus-5
+    - claude-sonnet-5-6
     - claude-sonnet-5-5
     - claude-sonnet-5
     - claude-haiku-5-5

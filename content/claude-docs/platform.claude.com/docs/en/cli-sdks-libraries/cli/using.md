@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/cli-sdks-libraries/cli/using
-fetched_at: 2026-12-15T02:16:10.680746Z
-sha256: 3c67a13136948a52281ba4b5f4ed899283d2f2949751fec09e2b9d53fe7f65ea
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: 1af7441444a1b464f0f42fbd05565b00a79916be9b2bc38c8eeefac1f97cb4db
 ---
 
 ---
@@ -27,7 +27,7 @@ Resources in beta (including agents, sessions, deployments, and environments) li
 
 ```bash
 ant models list
-ant messages create --model claude-opus-5-5 --max-tokens 1024 ...
+ant messages create --model claude-opus-5-6 --max-tokens 1024 ...
 ant beta:agents retrieve --agent-id agent_01...
 ant beta:sessions:events list --session-id session_01...
 ```
@@ -56,12 +56,12 @@ ant beta:sessions:events list --session-id session_01...
 Commands that create or modify resources default to `auto`. List and retrieve commands default to the [interactive explorer](https://platform.claude.com/docs/en/cli-sdks-libraries/cli/using#interactive-explorer) when writing to a terminal, and to indented JSON when piped. Override either default with `--format`:
 
 ```bash
-ant models retrieve --model-id claude-opus-5-5 --format yaml
+ant models retrieve --model-id claude-opus-5-6 --format yaml
 ```
 
 ```yaml Output
 type: model
-id: claude-opus-5-5
+id: claude-opus-5-6
 ...
 ```
 
@@ -84,9 +84,9 @@ ant beta:agents list --transform "{id,name,model}" --format jsonl
 ```
 
 ```jsonl Output
-{"id": "agent_011CYm1BLqPX...", "name": "Docs CLI Test Agent", "model": "claude-opus-5-5"}
-{"id": "agent_011CYkVwfaEt...", "name": "Coffee Making Assistant", "model": "claude-opus-5-5"}
-{"id": "agent_011CYixHhtUP...", "name": "Coding Assistant", "model": "claude-opus-5-5"}
+{"id": "agent_011CYm1BLqPX...", "name": "Docs CLI Test Agent", "model": "claude-opus-5-6"}
+{"id": "agent_011CYkVwfaEt...", "name": "Coffee Making Assistant", "model": "claude-opus-5-6"}
+{"id": "agent_011CYixHhtUP...", "name": "Coding Assistant", "model": "claude-opus-5-6"}
 ```
 
 What happens when the expression matches nothing depends on what it runs against:
@@ -101,7 +101,7 @@ To capture a single field as an unquoted string (for example, the ID of a newly 
 ```bash
 AGENT_ID=$(ant beta:agents create \
   --name "My Agent" \
-  --model '{id: claude-opus-5-5}' \
+  --model '{id: claude-opus-5-6}' \
   --transform id --raw-output)
 ```
 
@@ -129,7 +129,7 @@ Repeatable flags build arrays. Each `--tool` or `--event` appends one element:
 ```bash
 ant beta:agents create \
   --name "Research Agent" \
-  --model '{id: claude-opus-5-5}' \
+  --model '{id: claude-opus-5-6}' \
   --tool '{type: agent_toolset_20260401}' \
   --tool '{type: custom, name: search_docs, description: Search the documentation, input_schema: {type: object, properties: {query: {type: string}}}}'
 ```
@@ -141,7 +141,7 @@ To supply the full request body, pass a JSON or YAML document on stdin. The CLI 
 ```bash
 ant beta:agents create <<'YAML'
 name: Research Agent
-model: claude-opus-5-5
+model: claude-opus-5-6
 system: |
   You are a research assistant. Cite sources for every claim.
 tools:
@@ -169,7 +169,7 @@ To inline a file’s contents into a string-valued field of a stdin document, pr
 
 ```bash
 ant beta:agents create \
-  --name "Researcher" --model '{id: claude-opus-5-5}' <<'YAML'
+  --name "Researcher" --model '{id: claude-opus-5-6}' <<'YAML'
 system: "@./prompts/researcher.txt"
 YAML
 ```
@@ -178,7 +178,7 @@ Structured flag values work the same way. To send a PDF to the Messages API:
 
 ```bash
 ant messages create \
-  --model claude-opus-5-5 \
+  --model claude-opus-5-6 \
   --max-tokens 1024 \
   --message '{role: user, content: [
     {type: document, source: {type: base64, media_type: application/pdf, data: "@./scan.pdf"}},

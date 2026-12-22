@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/managed-agents/onboarding
-fetched_at: 2026-12-20T02:11:22.297106Z
-sha256: 46ac6a9247f2f0fa37ea7eaf34a6c36932c1e2c77d47982c7c6c3c66be7b0d1f
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: 2f677acffe440e03708e28243e255e8d71b8b69103c01f67eeb9f7a882dcaa92
 ---
 
 ---
@@ -26,8 +26,10 @@ featureMetadata:
     - claude-fable-5
     - claude-mythos-5
     - claude-mythos-preview
+    - claude-opus-5-6
     - claude-opus-5-5
     - claude-opus-5
+    - claude-sonnet-5-6
     - claude-sonnet-5-5
     - claude-sonnet-5
     - claude-haiku-5-5

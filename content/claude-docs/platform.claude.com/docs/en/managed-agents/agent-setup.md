@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/managed-agents/agent-setup
-fetched_at: 2026-12-20T02:11:22.297106Z
-sha256: 7faf27613acf82a553d1d9b8237cc97692b9a25016fb34de726bc0f16b22bf12
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: 021bafda9609061c9ba98091071fb107f2d578fb009e9313fd4cca674f67c380
 ---
 
 ---
@@ -26,8 +26,10 @@ featureMetadata:
     - claude-fable-5
     - claude-mythos-5
     - claude-mythos-preview
+    - claude-opus-5-6
     - claude-opus-5-5
     - claude-opus-5
+    - claude-sonnet-5-6
     - claude-sonnet-5-5
     - claude-sonnet-5
     - claude-haiku-5-5
@@ -55,7 +57,7 @@ On Amazon Bedrock, some of what this page describes works differently: see [Clau
 | Field | Description |
 | ----- | ----- |
 | `name` (csharp, go: `Name`) | Required. A human-readable name for the agent. |
-| `model` (csharp, go: `Model`) | Required. The Claude model that powers the agent (see [Models overview](https://platform.claude.com/docs/en/models/overview)). Accepts a model ID string (for example, `"claude-opus-5-5"`) or an object (for example, `{"id": "claude-opus-5-5", "speed": "standard", "effort": "high", "inference_geo": "global"}`). |
+| `model` (csharp, go: `Model`) | Required. The Claude model that powers the agent (see [Models overview](https://platform.claude.com/docs/en/models/overview)). Accepts a model ID string (for example, `"claude-opus-5-6"`) or an object (for example, `{"id": "claude-opus-5-6", "speed": "standard", "effort": "high", "inference_geo": "global"}`). |
 | `system` (csharp, go: `System`; ruby: `system_`) | A [system prompt](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices#give-claude-a-role) that defines the agent’s behavior and persona. The system prompt is distinct from [user messages](https://platform.claude.com/docs/en/managed-agents/reference#event-types), which should describe the work to be done. |
 | `tools` (csharp, go: `Tools`) | The tools available to the agent. Combines [pre-built agent tools](https://platform.claude.com/docs/en/managed-agents/tools), [MCP tools](https://platform.claude.com/docs/en/managed-agents/mcp-connector), and [custom tools](https://platform.claude.com/docs/en/managed-agents/tools#custom-tools). |
 | `mcp_servers` (java, php: `mcpServers`; csharp: `McpServers`; go: `MCPServers`) | [MCP servers](https://platform.claude.com/docs/en/managed-agents/mcp-connector) that provide standardized third-party capabilities. |
@@ -81,7 +83,7 @@ The examples use curl, the `ant` CLI, or the SDK. If you haven’t set one up, [
     -H "content-type: application/json" \
     -d '{
       "name": "Coding Assistant",
-      "model": "claude-opus-5-5",
+      "model": "claude-opus-5-6",
       "system": "You are a helpful coding agent.",
       "tools": [{"type": "agent_toolset_20260401"}]
     }'
@@ -96,7 +98,7 @@ The examples use curl, the `ant` CLI, or the SDK. If you haven’t set one up, [
       ```markdown
       ---
       name: Coding Assistant
-      model: claude-opus-5-5
+      model: claude-opus-5-6
       tools:
         - type: agent_toolset_20260401
       ---
@@ -111,7 +113,7 @@ The examples use curl, the `ant` CLI, or the SDK. If you haven’t set one up, [
   ```python Python
   agent = client.beta.agents.create(
       name="Coding Assistant",
-      model="claude-opus-5-5",
+      model="claude-opus-5-6",
       system="You are a helpful coding agent.",
       tools=[
           {"type": "agent_toolset_20260401"},
@@ -122,7 +124,7 @@ The examples use curl, the `ant` CLI, or the SDK. If you haven’t set one up, [
   ```typescript TypeScript
   const agent = await client.beta.agents.create({
     name: "Coding Assistant",
-    model: "claude-opus-5-5",
+    model: "claude-opus-5-6",
     system: "You are a helpful coding agent.",
     tools: [{ type: "agent_toolset_20260401" }]
   });
@@ -132,7 +134,7 @@ The examples use curl, the `ant` CLI, or the SDK. If you haven’t set one up, [
   var agent = await client.Beta.Agents.Create(new()
   {
       Name = "Coding Assistant",
-      Model = BetaManagedAgentsModel.ClaudeOpus5_5,
+      Model = BetaManagedAgentsModel.ClaudeOpus5_6,
       System = "You are a helpful coding agent.",
       Tools = [new BetaManagedAgentsAgentToolset20260401Params()],
   });
@@ -142,7 +144,7 @@ The examples use curl, the `ant` CLI, or the SDK. If you haven’t set one up, [
   agent, err := client.Beta.Agents.New(ctx, anthropic.BetaAgentNewParams{
   	Name: "Coding Assistant",
   	Model: anthropic.BetaManagedAgentsModelConfigParams{
-  		ID: anthropic.BetaManagedAgentsModelClaudeOpus5_5,
+  		ID: anthropic.BetaManagedAgentsModelClaudeOpus5_6,
   	},
   	System: anthropic.String("You are a helpful coding agent."),
   	Tools: []anthropic.BetaAgentNewParamsToolUnion{{
@@ -158,7 +160,7 @@ The examples use curl, the `ant` CLI, or the SDK. If you haven’t set one up, [
   var agent = client.beta().agents().create(
       AgentCreateParams.builder()
           .name("Coding Assistant")
-          .model(BetaManagedAgentsModel.CLAUDE_OPUS_5_5)
+          .model(BetaManagedAgentsModel.CLAUDE_OPUS_5_6)
           .system("You are a helpful coding agent.")
           .addTool(BetaManagedAgentsAgentToolset20260401Params.builder().build())
           .build()
@@ -168,7 +170,7 @@ The examples use curl, the `ant` CLI, or the SDK. If you haven’t set one up, [
   ```php PHP
   $agent = $client->beta->agents->create(
       name: 'Coding Assistant',
-      model: 'claude-opus-5-5',
+      model: 'claude-opus-5-6',
       system: 'You are a helpful coding agent.',
       tools: [
           BetaManagedAgentsAgentToolset20260401Params::with(),
@@ -179,7 +181,7 @@ The examples use curl, the `ant` CLI, or the SDK. If you haven’t set one up, [
   ```ruby Ruby
   agent = client.beta.agents.create(
     name: "Coding Assistant",
-    model: Anthropic::Beta::BetaManagedAgentsModel::CLAUDE_OPUS_5_5,
+    model: Anthropic::Beta::BetaManagedAgentsModel::CLAUDE_OPUS_5_6,
     system_: "You are a helpful coding agent.",
     tools: [{type: "agent_toolset_20260401"}]
   )
@@ -188,7 +190,7 @@ The examples use curl, the `ant` CLI, or the SDK. If you haven’t set one up, [
   ```rust Rust
   let params = AgentCreateParams::builder()
       .name("Coding Assistant")
-      .model(BetaManagedAgentsModel::ClaudeOpus5_5)
+      .model(BetaManagedAgentsModel::ClaudeOpus5_6)
       .system("You are a helpful coding agent.")
       .add_tool(BetaManagedAgentsAgentToolParams::agent_toolset_20260401())
       .build();
@@ -198,7 +200,7 @@ The examples use curl, the `ant` CLI, or the SDK. If you haven’t set one up, [
   ```hcl Terraform
   resource "anthropic_beta_agent" "coding_assistant" {
     name   = "Coding Assistant"
-    model  = { id = "claude-opus-5-5" }
+    model  = { id = "claude-opus-5-6" }
     system = "You are a helpful coding agent."
     tools = [
       { agent_toolset_20260401 = {} },
@@ -215,7 +217,7 @@ The response echoes your configuration and fills in defaults for the `model` fie
   "type": "agent",
   "name": "Coding Assistant",
   "model": {
-    "id": "claude-opus-5-5",
+    "id": "claude-opus-5-6",
     "effort": { "type": "medium" },
     "speed": "standard"
   },
@@ -244,7 +246,7 @@ The `default_config` on the toolset shows its default [permission policy](https:
 
 ### Set effort and speed
 
-To set the [effort level](https://platform.claude.com/docs/en/build-with-claude/effort#effort-levels), pass `model` (csharp, go: `Model`) as an object, such as `{"id": "claude-opus-5-5", "effort": "high"}`. The `effort` (csharp, go: `Effort`) field accepts a level string (`low`, `medium`, `high`, `xhigh`, or `max`) or an object such as `{"type": "high"}`.
+To set the [effort level](https://platform.claude.com/docs/en/build-with-claude/effort#effort-levels), pass `model` (csharp, go: `Model`) as an object, such as `{"id": "claude-opus-5-6", "effort": "high"}`. The `effort` (csharp, go: `Effort`) field accepts a level string (`low`, `medium`, `high`, `xhigh`, or `max`) or an object such as `{"type": "high"}`.
 
 To use [fast mode](https://platform.claude.com/docs/en/build-with-claude/fast-mode), choose a [model that supports it](https://platform.claude.com/docs/en/build-with-claude/fast-mode#feature-availability) on Claude Managed Agents. Then, set `speed` (csharp, go: `Speed`) in the model object, as in `{"id": "claude-opus-5-5", "speed": "fast"}`.
 
@@ -263,7 +265,7 @@ The following example pins an agent to US inference. The response carries the `i
     -H "content-type: application/json" \
     -d '{
       "name": "Geo-pinned assistant",
-      "model": {"id": "claude-opus-5-5", "inference_geo": "us"},
+      "model": {"id": "claude-opus-5-6", "inference_geo": "us"},
       "system": "You are a helpful assistant."
     }'
   ```
@@ -278,7 +280,7 @@ The following example pins an agent to US inference. The response carries the `i
       ---
       name: Geo-pinned assistant
       model:
-        id: claude-opus-5-5
+        id: claude-opus-5-6
         inference_geo: us
       ---
 
@@ -291,7 +293,7 @@ The following example pins an agent to US inference. The response carries the `i
   agent = client.beta.agents.create(
       name="Geo-pinned assistant",
       model={
-          "id": "claude-opus-5-5",
+          "id": "claude-opus-5-6",
           "inference_geo": "us",
       },
       system="You are a helpful assistant.",
@@ -303,7 +305,7 @@ The following example pins an agent to US inference. The response carries the `i
   ```typescript TypeScript
   const agent = await client.beta.agents.create({
     name: "Geo-pinned assistant",
-    model: { id: "claude-opus-5-5", inference_geo: "us" },
+    model: { id: "claude-opus-5-6", inference_geo: "us" },
     system: "You are a helpful assistant."
   });
 
@@ -316,7 +318,7 @@ The following example pins an agent to US inference. The response carries the `i
       Name = "Geo-pinned assistant",
       Model = new BetaManagedAgentsModelConfigParams
       {
-          ID = BetaManagedAgentsModel.ClaudeOpus5_5,
+          ID = BetaManagedAgentsModel.ClaudeOpus5_6,
           InferenceGeo = "us",
       },
       System = "You are a helpful assistant.",
@@ -329,7 +331,7 @@ The following example pins an agent to US inference. The response carries the `i
   agent, err := client.Beta.Agents.New(ctx, anthropic.BetaAgentNewParams{
   	Name: "Geo-pinned assistant",
   	Model: anthropic.BetaManagedAgentsModelConfigParams{
-  		ID:           anthropic.BetaManagedAgentsModelClaudeOpus5_5,
+  		ID:           anthropic.BetaManagedAgentsModelClaudeOpus5_6,
   		InferenceGeo: anthropic.String("us"),
   	},
   	System: anthropic.String("You are a helpful assistant."),
@@ -347,7 +349,7 @@ The following example pins an agent to US inference. The response carries the `i
           .name("Geo-pinned assistant")
           .model(
               BetaManagedAgentsModelConfigParams.builder()
-                  .id(BetaManagedAgentsModel.CLAUDE_OPUS_5_5)
+                  .id(BetaManagedAgentsModel.CLAUDE_OPUS_5_6)
                   .inferenceGeo("us")
                   .build()
           )
@@ -362,7 +364,7 @@ The following example pins an agent to US inference. The response carries the `i
   $agent = $client->beta->agents->create(
       name: 'Geo-pinned assistant',
       model: BetaManagedAgentsModelConfigParams::with(
-          id: 'claude-opus-5-5',
+          id: 'claude-opus-5-6',
           inferenceGeo: 'us',
       ),
       system: 'You are a helpful assistant.',
@@ -374,7 +376,7 @@ The following example pins an agent to US inference. The response carries the `i
   ```ruby Ruby
   agent = client.beta.agents.create(
     name: "Geo-pinned assistant",
-    model: {id: "claude-opus-5-5", inference_geo: "us"},
+    model: {id: "claude-opus-5-6", inference_geo: "us"},
     system_: "You are a helpful assistant."
   )
 
@@ -382,7 +384,7 @@ The following example pins an agent to US inference. The response carries the `i
   ```
 
   ```rust Rust
-  let model = BetaManagedAgentsModelConfigParams::new(BetaManagedAgentsModel::ClaudeOpus5_5)
+  let model = BetaManagedAgentsModelConfigParams::new(BetaManagedAgentsModel::ClaudeOpus5_6)
       .inference_geo("us");
   let params = AgentCreateParams::builder()
       .name("Geo-pinned assistant")
@@ -400,7 +402,7 @@ The following example pins an agent to US inference. The response carries the `i
   resource "anthropic_beta_agent" "geo_pinned_assistant" {
     name = "Geo-pinned assistant"
     model = {
-      id            = "claude-opus-5-5"
+      id            = "claude-opus-5-6"
       inference_geo = "us"
     }
     system = "You are a helpful assistant."
@@ -448,7 +450,7 @@ To move an agent off a retiring model, see [When a model is retired](https://pla
       ```markdown
       ---
       name: Coding Assistant
-      model: claude-opus-5-5
+      model: claude-opus-5-6
       tools:
         - type: agent_toolset_20260401
       ---
@@ -545,7 +547,7 @@ To move an agent off a retiring model, see [When a model is retired](https://pla
   ```hcl Terraform
   resource "anthropic_beta_agent" "coding_assistant" {
     name   = "Coding Assistant"
-    model  = { id = "claude-opus-5-5" }
+    model  = { id = "claude-opus-5-6" }
     system = "You are a helpful coding agent. Always write tests."
     tools = [
       { agent_toolset_20260401 = {} },
@@ -696,7 +698,7 @@ The following update clears the description, deletes the `team` key from `metada
       ```markdown
       ---
       name: Code Reviewer
-      model: claude-opus-5-5
+      model: claude-opus-5-6
       tools:
         - type: agent_toolset_20260401
       metadata:

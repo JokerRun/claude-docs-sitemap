@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/managed-agents/self-hosted/inference-provider
-fetched_at: 2026-12-19T02:10:55.234426Z
-sha256: 1e918b192858d7f3cd653534b883d22c43fa30f78a605b8957c999ba4374e5e4
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: 818fd03282a64cb216448ed10e34997358b3531a06f79bdd9c1aac0cb4951683
 ---
 
 ---
@@ -34,7 +34,7 @@ Pengaturan `inference.provider` menerima nilai-nilai ini:
 
 Untuk setiap nilai kecuali `anthropic`, server tidak memerlukan kunci API Claude. Server mengabaikan `ANTHROPIC_API_KEY`, `ANTHROPIC_AUTH_TOKEN`, dan `ANTHROPIC_BASE_URL`. Satu-satunya pengecualian adalah [model gateway](https://platform.claude.com/docs/id/managed-agents/self-hosted/inference-provider#model-gateway) yang kuncinya Anda minta untuk dibaca server dari salah satu variabel tersebut.
 
-Agen menamai model berdasarkan ID Claude API-nya, seperti `claude-opus-5-5`. Server menerjemahkan ID tersebut, sehingga definisi agen tetap berfungsi tanpa perubahan di bawah penyedia mana pun yang menyediakan model tersebut. Jika model tersebut lebih baru daripada rilis server Anda, Anda mungkin perlu [menambahkannya ke pengaturan server](https://platform.claude.com/docs/id/managed-agents/self-hosted/inference-provider#use-a-newer-model).
+Agen menamai model berdasarkan ID Claude API-nya, seperti `claude-opus-5-6`. Server menerjemahkan ID tersebut, sehingga definisi agen tetap berfungsi tanpa perubahan di bawah penyedia mana pun yang menyediakan model tersebut. Jika model tersebut lebih baru daripada rilis server Anda, Anda mungkin perlu [menambahkannya ke pengaturan server](https://platform.claude.com/docs/id/managed-agents/self-hosted/inference-provider#use-a-newer-model).
 
 Beberapa alat dan pengaturan agen bergantung pada penyedia. Sebelum Anda memilih salah satunya, periksa [Dukungan fitur berdasarkan penyedia inferensi](https://platform.claude.com/docs/id/managed-agents/self-hosted/inference-provider/feature-support).
 
@@ -53,7 +53,7 @@ inference:
   region: us-east-1
   #model_id_prefix: global.anthropic.
   #model_id_overrides:
-  #  claude-opus-5-5: us.anthropic.claude-opus-5-5
+  #  claude-opus-5-6: us.anthropic.claude-opus-5-6
 ```
 
 Server menandatangani panggilannya dengan kredensial apa pun yang ditemukan oleh rantai kredensial default AWS SDK di host. Kredensial tersebut dapat berupa task role atau pod identity. Di workstation, kredensial tersebut dapat berupa `AWS_PROFILE` atau `AWS_ACCESS_KEY_ID`.
@@ -88,7 +88,7 @@ inference:
   foundry:
     resource: my-resource
   #model_id_overrides:
-  #  claude-opus-5-5: team-a-opus
+  #  claude-opus-5-6: team-a-opus
 ```
 
 `resource` adalah nama resource Foundry Anda, bagian pertama dari hostname-nya: `<resource>.services.ai.azure.com`.
@@ -109,9 +109,21 @@ Akun cloud Anda dapat memiliki model dengan ID yang berbeda dari ID yang dikirim
 Pertama, periksa permintaan mana yang diterima oleh gateway Anda:
 
 * **Permintaan yang sama dengan Claude API, dengan satu kredensial berumur panjang:** Pertahankan penyedia default. Atur `ANTHROPIC_BASE_URL` ke alamat gateway, dan atur `ANTHROPIC_API_KEY` atau `ANTHROPIC_AUTH_TOKEN` ke kredensial yang diharapkan gateway.
+
+  * Jika Anda menggunakan `ANTHROPIC_AUTH_TOKEN`, hapus `ANTHROPIC_API_KEY` dalam perubahan yang sama. Jika tidak, server akan mengirim kunci tersebut ke gateway sebagai gantinya. Kunci tersebut ada di `.env` pada Docker Compose. Di Kubernetes, kunci tersebut ada di Secret `cma-server-upstream`. Jika file values server Anda memiliki `earlierNames: true`, temukan nama Secret tersebut di [Nama objek dan perintah sebelumnya](https://platform.claude.com/docs/id/managed-agents/self-hosted/upgrade/special-cases#object-names).
+  * Di Docker Compose, atur variabel-variabel ini di `.env`, bukan di shell Anda. Nilai dari shell Anda menimpa nilai di `.env`, jadi letakkan `env -u ANTHROPIC_BASE_URL -u ANTHROPIC_API_KEY -u ANTHROPIC_AUTH_TOKEN` di depan setiap perintah `docker compose`.
+
 * **Permintaan yang sama dengan Claude API, tetapi dengan token berumur pendek, kredensial di header lain, atau ID modelnya sendiri:** Atur `inference.provider` ke `gateway` dan `inference.gateway.format` ke `anthropic-messages`.
+
 * **Format InvokeModel milik Amazon Bedrock:** Atur `inference.provider` ke `gateway` dan `inference.gateway.format` ke `bedrock-invoke`.
+
 * **Format `rawPredict` milik Claude Models on Google Cloud (Google managed):** Atur `inference.provider` ke `gateway` dan `inference.gateway.format` ke `vertex-raw-predict`.
+
+Sebelum Anda memulai ulang server Anda, konfigurasikan gateway Anda untuk menangani panggilan model sebagai berikut:
+
+* **Thinking:** Dalam permintaan Claude API, teruskan seluruh header `anthropic-beta` dan field permintaan `thinking.block_binding`. Keduanya memungkinkan model mempertahankan [thinking sebelumnya](https://platform.claude.com/docs/id/managed-agents/self-hosted/configuration-reference#earlier-thinking).
+* **Streaming:** Teruskan balasan yang di-stream seiring kedatangannya, atau [balasan panjang dapat gagal](https://platform.claude.com/docs/id/managed-agents/self-hosted/troubleshooting#long-replies-fail).
+* **Caching:** Jangan tambahkan [breakpoint `cache_control`](https://platform.claude.com/docs/id/build-with-claude/prompt-caching) jika Anda mempertahankan penyedia default. Tambahkan paling banyak satu jika Anda menggunakan penyedia `gateway`. Jika gateway Anda menambahkan lebih banyak, beberapa giliran dapat gagal.
 
 Contoh ini mengatur `inference.provider` ke `gateway` dan `inference.gateway.format` ke `bedrock-invoke` untuk gateway yang menerima satu kunci berumur panjang. Letakkan kunci di variabel environment dan sebutkan nama variabelnya, jangan pernah nilainya:
 
@@ -123,7 +135,7 @@ inference:
     format: bedrock-invoke
     # Quote every model_map value.
     model_map:
-      claude-opus-5-5: "us.anthropic.claude-opus-5-5"
+      claude-opus-5-6: "us.anthropic.claude-opus-5-6"
       claude-sonnet-5: "us.anthropic.claude-sonnet-5"
   credentials:
     supplier: env
@@ -154,11 +166,13 @@ inference:
     format: anthropic-messages
     # Quote every model_map value.
     model_map:
-      claude-opus-5-5: "corp-claude-opus"
+      claude-opus-5-6: "corp-claude-opus"
       claude-sonnet-5: "corp-claude-sonnet"
 ```
 
 Di sini, `url` adalah URL lengkap dari rute Messages gateway, tanpa `{model}`.
+
+Untuk mempertahankan thinking sebelumnya dari suatu model dengan format ini, pertama periksa bahwa gateway Anda meneruskan `anthropic-beta` dan `thinking.block_binding`, atau giliran dapat gagal. Kemudian, atur `inference.thinking_binding` ke `true`.
 
 Untuk `format: vertex-raw-predict`, ganti blok `gateway` dengan blok ini:
 
@@ -169,7 +183,7 @@ inference:
     format: vertex-raw-predict
     # Quote every model_map value.
     model_map:
-      claude-opus-5-5: "claude-opus-5-5"
+      claude-opus-5-6: "claude-opus-5-6"
       claude-sonnet-5: "claude-sonnet-5"
 ```
 
@@ -196,9 +210,9 @@ inference:
 Server kemudian mendapatkan setiap token dalam dua langkah. Pertama, server memanggil callback HTTP yang Anda buat. Callback mengembalikan sebuah assertion, yaitu pernyataan bertanda tangan yang biasanya berupa “JSON Web Token” (token web JSON), atau JWT. Kemudian server menukar assertion tersebut di endpoint token OAuth Anda dengan access token yang dikirimkannya ke gateway.
 
 * `auth` adalah cara server melakukan autentikasi ke callback. Contoh ini menggunakan sertifikat klien. Untuk menggunakan bearer token yang dibaca server dari file, atur `auth: { type: bearer_file, token_file: /etc/callback/token }`.
-* `exchange` menyebutkan endpoint token OAuth Anda. Server hanya mengirim `grant_type` dan assertion ke endpoint tersebut, tanpa client ID atau secret.
-* Jika endpoint token Anda memerlukan lebih dari itu, hilangkan `exchange`. Minta callback Anda mendapatkan access token itu sendiri dan mengembalikannya di field `assertion`, yang kemudian dikirim server ke gateway.
-* Di Kubernetes, letakkan file sertifikat di sebuah Secret, sebutkan Secret tersebut di `server.extensionFiles.secretName` milik chart, dan arahkan `cert_file` dan `key_file` ke `/run/cma-server/extension-files/`.
+* `exchange` menyebutkan endpoint token OAuth Anda. Secara default, server hanya mengirim `grant_type` dan assertion ke endpoint tersebut. Jika endpoint memerlukan lebih banyak, tambahkan `client_id`, `scope`, `params`, atau `auth` ke `exchange`. Untuk nilai-nilainya, lihat [Token gateway berumur pendek](https://platform.claude.com/docs/id/managed-agents/self-hosted/configuration-reference#short-lived-gateway-tokens).
+* Jika field-field tersebut tidak cukup, hilangkan `exchange`. Minta callback Anda mendapatkan access token itu sendiri dan mengembalikannya di field `assertion`, yang kemudian dikirim server ke gateway.
+* Di Kubernetes, letakkan file sertifikat dan client secret apa pun di sebuah Secret, lalu sebutkan Secret tersebut di `server.extensionFiles.secretName` milik chart. Arahkan `cert_file`, `key_file`, dan `secret_file` ke path masing-masing di bawah `/run/cma-server/extension-files/`.
 
 Server mengirim permintaan `POST` ke callback dengan body ini:
 
@@ -262,7 +276,7 @@ level=INFO msg="upstream credential resolved" provider=bedrock
 
 Baris tersebut tidak membuktikan bahwa akun Anda telah mengaktifkan suatu model. Model yang tidak tersedia akan muncul sebagai `session.error` pada giliran pertama yang menggunakannya.
 
-Gateway yang Anda sebutkan di `ANTHROPIC_BASE_URL` mungkin menolak field atau header [fallback sisi server](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback#server-side-fallback). Jika setiap giliran gagal karena alasan tersebut, atur `inference.model_fallback` ke `false` di [file pengaturan](https://platform.claude.com/docs/id/managed-agents/self-hosted/configuration-reference#where-settings-go).
+Gateway yang Anda sebutkan di `ANTHROPIC_BASE_URL` mungkin menolak field atau header [fallback sisi server](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback/server-side-fallback). Jika setiap giliran gagal karena alasan tersebut, atur `inference.model_fallback` ke `false` di [file pengaturan](https://platform.claude.com/docs/id/managed-agents/self-hosted/configuration-reference#where-settings-go).
 
 ## Menggunakan model yang lebih baru
 

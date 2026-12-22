@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/thinking
-fetched_at: 2026-12-20T02:11:22.297106Z
-sha256: 45d2b5eb9c20dd9374057264db16f66e8e1088b43f568152098dcd8c65414822
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: 5bf7be9f76d1a8a427da7e88bc95dc0e7e2c01d814617ed0181b2b0b45a25c29
 ---
 
 ---
@@ -22,8 +22,10 @@ featureMetadata:
     - claude-fable-5
     - claude-mythos-5
     - claude-mythos-preview
+    - claude-opus-5-6
     - claude-opus-5-5
     - claude-opus-5
+    - claude-sonnet-5-6
     - claude-sonnet-5-5
     - claude-sonnet-5
     - claude-haiku-5-5
@@ -116,6 +118,8 @@ Pada sebagian besar model, pemikiran aktif secara default atau hanya memerlukan 
 
 | Model | Tanpa field `thinking` | `"adaptive"` | `"enabled"` dengan `budget_tokens` | `"between_tools"` | `"disabled"` |
 | ----- | ----- | ----- | ----- | ----- | ----- |
+| Opus 5.6 | Adaptif | Adaptif | Error 400 | Error 400 | Error 400 |
+| Sonnet 5.6 | Adaptif | Adaptif | Error 400 | Error 400 | Error 400 |
 | Opus 5.5 | Adaptif | Adaptif | Error 400 | Error 400 | Error 400 |
 | Sonnet 5.5 | Adaptif | Adaptif | Error 400 | Pemikiran di awal nonaktif pada effort `high` atau lebih rendah | Error 400 |
 | Haiku 5.5 | Adaptif | Adaptif | Error 400 | Error 400 | Nonaktif pada effort `high` atau lebih rendah |
@@ -147,7 +151,7 @@ Pada Claude 5 dan model yang lebih baru serta Claude Mythos Preview, pemikiran s
     -H "anthropic-version: 2026-10-21" \
     -H "content-type: application/json" \
     -d '{
-      "model": "claude-opus-5-5",
+      "model": "claude-opus-5-6",
       "max_tokens": 16000,
       "thinking": {
         "type": "adaptive",
@@ -164,7 +168,7 @@ Pada Claude 5 dan model yang lebih baru serta Claude Mythos Preview, pemikiran s
 
   ```bash CLI
   ant messages create \
-    --model claude-opus-5-5 \
+    --model claude-opus-5-6 \
     --max-tokens 16000 \
     --thinking '{type: adaptive, display: summarized}' \
     --message '{role: user, content: "Plan a no-downtime move of a 2 TB orders table."}'
@@ -174,7 +178,7 @@ Pada Claude 5 dan model yang lebih baru serta Claude Mythos Preview, pemikiran s
   client = anthropic.Anthropic()
 
   response = client.messages.create(
-      model="claude-opus-5-5",
+      model="claude-opus-5-6",
       max_tokens=16000,
       thinking={"type": "adaptive", "display": "summarized"},
       messages=[
@@ -197,7 +201,7 @@ Pada Claude 5 dan model yang lebih baru serta Claude Mythos Preview, pemikiran s
   const client = new Anthropic();
 
   const response = await client.messages.create({
-    model: "claude-opus-5-5",
+    model: "claude-opus-5-6",
     max_tokens: 16000,
     thinking: {
       type: "adaptive",
@@ -228,7 +232,7 @@ Pada Claude 5 dan model yang lebih baru serta Claude Mythos Preview, pemikiran s
 
   var parameters = new MessageCreateParams
   {
-      Model = Model.ClaudeOpus5_5,
+      Model = Model.ClaudeOpus5_6,
       MaxTokens = 16000,
       Thinking = new ThinkingConfigAdaptive { Display = Display.Summarized },
       Messages = [
@@ -255,7 +259,7 @@ Pada Claude 5 dan model yang lebih baru serta Claude Mythos Preview, pemikiran s
   client := anthropic.NewClient()
 
   response, err := client.Messages.New(context.TODO(), anthropic.MessageNewParams{
-  	Model:     anthropic.ModelClaudeOpus5_5,
+  	Model:     anthropic.ModelClaudeOpus5_6,
   	MaxTokens: 16000,
   	Thinking: anthropic.ThinkingConfigParamUnion{
   		OfAdaptive: &anthropic.ThinkingConfigAdaptiveParam{
@@ -287,7 +291,7 @@ Pada Claude 5 dan model yang lebih baru serta Claude Mythos Preview, pemikiran s
       AnthropicClient client = AnthropicOkHttpClient.fromEnv();
 
       MessageCreateParams params = MessageCreateParams.builder()
-          .model(Model.CLAUDE_OPUS_5_5)
+          .model(Model.CLAUDE_OPUS_5_6)
           .maxTokens(16000L)
           .thinking(ThinkingConfigAdaptive.builder()
               .display(ThinkingConfigAdaptive.Display.SUMMARIZED)
@@ -323,7 +327,7 @@ Pada Claude 5 dan model yang lebih baru serta Claude Mythos Preview, pemikiran s
               'content' => 'Plan a no-downtime move of a 2 TB orders table.'
           ]
       ],
-      model: Model::CLAUDE_OPUS_5_5,
+      model: Model::CLAUDE_OPUS_5_6,
       thinking: ['type' => 'adaptive', 'display' => 'summarized'],
   );
 
@@ -343,7 +347,7 @@ Pada Claude 5 dan model yang lebih baru serta Claude Mythos Preview, pemikiran s
   client = Anthropic::Client.new
 
   message = client.messages.create(
-    model: Anthropic::Model::CLAUDE_OPUS_5_5,
+    model: Anthropic::Model::CLAUDE_OPUS_5_6,
     max_tokens: 16000,
     thinking: {
       type: "adaptive",
@@ -374,7 +378,7 @@ Pada Claude 5 dan model yang lebih baru serta Claude Mythos Preview, pemikiran s
   let client = anthropic::Client::from_env()?;
 
   let question = MessageParam::user("Plan a no-downtime move of a 2 TB orders table.");
-  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 16_000)
+  let params = MessageCreateParams::new(Model::ClaudeOpus5_6, [question], 16_000)
       .thinking(ThinkingConfigAdaptive::new().display(ThinkingDisplayMode::Summarized));
   let response = client.messages().create(params).await?;
 
@@ -577,6 +581,7 @@ Field `display` (ruby: `display_`; csharp, go: `Display`) mengontrol teks yang A
 | `"summarized"` | [Ringkasan penalaran Claude](https://platform.claude.com/docs/id/build-with-claude/thinking#summarized-thinking) | Membaca atau menampilkan penalaran |
 | `"omitted"` | Tidak ada | Hanya menampilkan jawaban |
 | `"updates"` (beta) | Hanya [pembaruan progres](https://platform.claude.com/docs/id/build-with-claude/thinking#progress-updates) yang ditulis beberapa model | Menampilkan status di antara pemanggilan alat |
+| `"titles"` (beta) | [Judul pemikiran](https://platform.claude.com/docs/id/build-with-claude/thinking#thinking-titles) singkat, jika Anda melakukan streaming | Menampilkan status saat Claude berpikir |
 
 Default-nya adalah `"omitted"` pada Claude 4.7 dan model yang lebih baru serta [Claude Mythos Preview](https://anthropic.com/glasswing). Pada Claude 4.6 dan model-model sebelumnya, default-nya adalah `"summarized"`. Nilai yang masih dalam tahap beta memerlukan header beta yang disebutkan di bagian yang ditautkan.
 
@@ -612,7 +617,7 @@ Perhatikan hal-hal berikut saat bekerja dengan pemikiran yang diringkas:
 
 * **Biaya:** Token ringkasan tidak ditagih. Token pemikiran lengkaplah yang ditagih.
 * **Sumber:** Model yang berbeda menulis ringkasan, yang mempertahankan gagasan utama. Model pemikiran tidak menerimanya.
-* **Waktu:** Peringkasan menambah latensi minimal, sehingga ringkasan dapat di-stream saat tiba.
+* **Waktu:** Bergantung pada model, ringkasan di-stream saat Claude berpikir atau [tiba setelah penalaran berakhir](https://platform.claude.com/docs/id/build-with-claude/thinking#summaries-that-dont-stream).
 * **Detail:** Pada Claude 4.6 dan model-model sebelumnya, beberapa baris pertama lebih terperinci, yang membantu untuk rekayasa prompt. Claude Mythos Preview meringkas sejak token pertama, sehingga tidak memiliki pembukaan yang terperinci.
 
 Jangan meminta Claude menempatkan penalaran internalnya dalam teks respons. Jika Anda melakukannya, [model dengan pengklasifikasi keamanan](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback#feature-availability) mana pun mungkin [menolak permintaan tersebut](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback#refusal-response) dengan `stop_details.category: "reasoning_extraction"`. Untuk mengetahui apa yang sebaiknya diminta, lihat [Simpan penalaran di blok thinking](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback#keep-reasoning-in-thinking-blocks).
@@ -651,7 +656,7 @@ Contoh-contoh berikut men-stream respons dengan pemikiran adaptif, mencetak delt
     -H "anthropic-version: 2026-10-21" \
     -H "content-type: application/json" \
     -d '{
-      "model": "claude-opus-5-5",
+      "model": "claude-opus-5-6",
       "max_tokens": 16000,
       "stream": true,
       "thinking": {
@@ -669,7 +674,7 @@ Contoh-contoh berikut men-stream respons dengan pemikiran adaptif, mencetak delt
 
   ```bash CLI
   ant messages create \
-    --model claude-opus-5-5 \
+    --model claude-opus-5-6 \
     --max-tokens 16000 \
     --thinking '{type: adaptive, display: summarized}' \
     --message '{role: user, content: "Plan a no-downtime move of a 2 TB orders table."}' \
@@ -681,7 +686,7 @@ Contoh-contoh berikut men-stream respons dengan pemikiran adaptif, mencetak delt
   client = anthropic.Anthropic()
 
   with client.messages.stream(
-      model="claude-opus-5-5",
+      model="claude-opus-5-6",
       max_tokens=16000,
       thinking={"type": "adaptive", "display": "summarized"},
       messages=[
@@ -708,7 +713,7 @@ Contoh-contoh berikut men-stream respons dengan pemikiran adaptif, mencetak delt
   const client = new Anthropic();
 
   const stream = client.messages.stream({
-    model: "claude-opus-5-5",
+    model: "claude-opus-5-6",
     max_tokens: 16000,
     thinking: { type: "adaptive", display: "summarized" },
     messages: [{ role: "user", content: "Plan a no-downtime move of a 2 TB orders table." }]
@@ -738,7 +743,7 @@ Contoh-contoh berikut men-stream respons dengan pemikiran adaptif, mencetak delt
 
   var parameters = new MessageCreateParams
   {
-      Model = Model.ClaudeOpus5_5,
+      Model = Model.ClaudeOpus5_6,
       MaxTokens = 16000,
       Thinking = new ThinkingConfigAdaptive { Display = Display.Summarized },
       Messages = [new UserMessageParam { Content = "Plan a no-downtime move of a 2 TB orders table." }]
@@ -768,7 +773,7 @@ Contoh-contoh berikut men-stream respons dengan pemikiran adaptif, mencetak delt
   client := anthropic.NewClient()
 
   stream := client.Messages.NewStreaming(context.TODO(), anthropic.MessageNewParams{
-  	Model:     anthropic.ModelClaudeOpus5_5,
+  	Model:     anthropic.ModelClaudeOpus5_6,
   	MaxTokens: 16000,
   	Thinking: anthropic.ThinkingConfigParamUnion{
   		OfAdaptive: &anthropic.ThinkingConfigAdaptiveParam{
@@ -806,7 +811,7 @@ Contoh-contoh berikut men-stream respons dengan pemikiran adaptif, mencetak delt
       AnthropicClient client = AnthropicOkHttpClient.fromEnv();
 
       MessageCreateParams params = MessageCreateParams.builder()
-          .model(Model.CLAUDE_OPUS_5_5)
+          .model(Model.CLAUDE_OPUS_5_6)
           .maxTokens(16000L)
           .thinking(ThinkingConfigAdaptive.builder()
               .display(ThinkingConfigAdaptive.Display.SUMMARIZED)
@@ -854,7 +859,7 @@ Contoh-contoh berikut men-stream respons dengan pemikiran adaptif, mencetak delt
       messages: [
           ['role' => 'user', 'content' => 'Plan a no-downtime move of a 2 TB orders table.']
       ],
-      model: Model::CLAUDE_OPUS_5_5,
+      model: Model::CLAUDE_OPUS_5_6,
       thinking: ['type' => 'adaptive', 'display' => 'summarized'],
   );
 
@@ -881,7 +886,7 @@ Contoh-contoh berikut men-stream respons dengan pemikiran adaptif, mencetak delt
   client = Anthropic::Client.new
 
   stream = client.messages.stream(
-    model: Anthropic::Model::CLAUDE_OPUS_5_5,
+    model: Anthropic::Model::CLAUDE_OPUS_5_6,
     max_tokens: 16000,
     # Hash biasa seperti ini menggunakan display:. Kelas bertipe ThinkingConfigAdaptive
     # menuliskannya display_ (garis bawah di akhir) agar tidak membayangi Kernel#display milik Ruby.
@@ -906,7 +911,7 @@ Contoh-contoh berikut men-stream respons dengan pemikiran adaptif, mencetak delt
   let client = anthropic::Client::from_env()?;
 
   let question = MessageParam::user("Plan a no-downtime move of a 2 TB orders table.");
-  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 16_000)
+  let params = MessageCreateParams::new(Model::ClaudeOpus5_6, [question], 16_000)
       .thinking(ThinkingConfigAdaptive::new().display(ThinkingDisplayMode::Summarized));
 
   let mut stream = client.messages().create_stream(params).await?;
@@ -932,7 +937,7 @@ Untuk menyusun kembali blok pemikiran lengkap beserta signature-nya setelah stre
 <Accordion title="Jejak event streaming lengkap">
   ```sse Output
   event: message_start
-  data: {"type": "message_start", "message": {"id": "msg_01...", "type": "message", "role": "assistant", "content": [], "model": "claude-opus-5-5", "stop_reason": null, "stop_sequence": null}}
+  data: {"type": "message_start", "message": {"id": "msg_01...", "type": "message", "role": "assistant", "content": [], "model": "claude-opus-5-6", "stop_reason": null, "stop_sequence": null}}
 
   event: content_block_start
   data: {"type": "content_block_start", "index": 0, "content_block": {"type": "thinking", "thinking": "", "signature": ""}}
@@ -967,7 +972,7 @@ Untuk menyusun kembali blok pemikiran lengkap beserta signature-nya setelah stre
   ```
 </Accordion>
 
-Dengan `display: "summarized"`, seperti pada contoh-contoh sebelumnya, event `thinking_delta` membawa ringkasannya.
+Dengan `display: "summarized"`, seperti pada contoh-contoh sebelumnya, event `thinking_delta` membawa ringkasannya. Pada Claude Opus 5.6 dan Claude Sonnet 5.6, ringkasan [tiba setelah penalaran berakhir](https://platform.claude.com/docs/id/build-with-claude/thinking#summaries-that-dont-stream). Pada model lain, ringkasan di-stream saat Claude berpikir.
 
 Dengan `display: "omitted"`, blok memiliki satu atau lebih event `thinking_delta` kosong, lalu `signature_delta`-nya. Teks mulai di-stream segera setelah blok ditutup:
 
@@ -1009,7 +1014,344 @@ data: {"type":"content_block_start","index":2,"content_block":{"type":"tool_use"
 
 Di bawah `"updates"`, perlakukan sebuah blok sebagai pembaruan progres segera setelah salah satu event `thinking_delta`-nya membawa teks yang tidak kosong.
 
+Dengan `display: "titles"` (dalam tahap beta), setiap event `thinking_delta` yang membawa teks adalah satu [judul pemikiran](https://platform.claude.com/docs/id/build-with-claude/thinking#thinking-titles).
+
 API men-stream konten dalam batch, sehingga teks dapat tiba setelah jeda dan dalam potongan yang tidak merata, terutama dalam blok pemikiran. Untuk mekanisme streaming secara umum, lihat [Streaming pesan](https://platform.claude.com/docs/id/build-with-claude/streaming).
+
+### Ringkasan yang tidak di-stream
+
+Pada Claude Opus 5.6 dan Claude Sonnet 5.6, ringkasan setiap blok `thinking` tiba setelah penalaran dalam blok tersebut berakhir. Tidak ada pengaturan permintaan yang membuatnya di-stream saat Claude berpikir.
+
+Jika Anda melakukan streaming dengan `display: "summarized"`, akan ada jeda tanpa teks, lalu ringkasan dalam event `thinking_delta`. Sisa respons di-stream seperti biasa, termasuk [pembaruan progres](https://platform.claude.com/docs/id/build-with-claude/thinking#progress-updates).
+
+#### Menampilkan progres saat Claude berpikir
+
+Untuk menampilkan apa yang sedang dikerjakan Claude, minta [judul pemikiran](https://platform.claude.com/docs/id/build-with-claude/thinking#thinking-titles) sebagai pengganti ringkasan.
+
+Untuk menampilkan seberapa banyak Claude telah berpikir sejauh ini, stream perkiraan jumlah token (dalam tahap beta). Kirimkan header beta `thinking-token-count-2026-05-13` ([cara mengirimkannya di platform cloud](https://platform.claude.com/docs/id/api/beta-headers#beta-features-on-other-platforms)). Header ini menambahkan field `estimated_tokens` ke event `thinking_delta`:
+
+```sse Output wrap
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"","estimated_tokens":150}}
+```
+
+Setiap nilai adalah perkiraan jumlah token penalaran sejak perkiraan terakhir, atau `null` jika event tidak memiliki perkiraan. Jumlahkan nilai-nilainya untuk mendapatkan total berjalan. Untuk token yang ditagih, baca `usage` (csharp, go: `Usage`) sebagai gantinya. Jika Anda menyusun blok dari stream sendiri, perhitungkan event-event ini dalam blok `redacted_thinking`, yang tidak memiliki field teks.
+
+Perkiraan tiba pada interval yang tidak teratur, sehingga jeda tidak berarti respons macet. Pada Claude Opus 5.6 dan Claude Sonnet 5.6, Anda mendapatkannya dengan pengaturan display apa pun. Pada model lain, Anda mendapatkannya dengan pengaturan apa pun kecuali `"summarized"`.
+
+#### Menghindari timeout saat Claude berpikir
+
+Saat Claude berpikir, API menjaga stream tetap terbuka dengan event yang tidak membawa teks, seperti event `thinking_delta` kosong. Jika klien atau proxy Anda mengalami timeout saat menunggu teks, atur ulang timer-nya pada setiap event atau naikkan timeout-nya.
+
+Jika Anda menggunakan gateway LiteLLM, rute format OpenAI-nya, seperti `/chat/completions`, membuang event kosong tersebut. Pemikiran yang panjang kemudian dapat menyebabkan timeout, bahkan jika Anda tidak pernah menampilkan ringkasan. Untuk menghindarinya, lakukan salah satu hal berikut:
+
+* Naikkan timeout klien Anda.
+* Gunakan rute `/v1/messages` dari LiteLLM.
+* Pada proxy LiteLLM, tetapkan `sse_keepalive_ping_interval_seconds` ke `15` di bawah `litellm_settings` dalam file konfigurasinya.
+
+#### Menangani ringkasan yang hilang
+
+[Ringkasan yang tidak di-stream](https://platform.claude.com/docs/id/build-with-claude/thinking#summaries-that-dont-stream) tiba setelah penalaran berakhir. Jika penolakan, error, atau batas seperti `max_tokens` (java, php: `maxTokens`; csharp, go: `MaxTokens`) memotong penalaran, blok tersebut tidak memiliki ringkasan. Hal ini berlaku untuk permintaan streaming maupun non-streaming. Untuk menangani kasus-kasus tersebut, lihat [Alasan berhenti dan fallback](https://platform.claude.com/docs/id/build-with-claude/handling-stop-reasons) dan [Event error](https://platform.claude.com/docs/id/build-with-claude/streaming#error-events).
+
+Ringkasan juga dapat hilang dari respons yang berakhir secara normal, jadi selalu perhitungkan field `thinking` (csharp, go: `Thinking`) yang kosong. Jika blok memiliki signature, [kirimkan kembali](https://platform.claude.com/docs/id/build-with-claude/thinking#preserving-thinking-blocks) seperti biasa.
+
+### Judul pemikiran
+
+Judul pemikiran adalah baris status singkat yang menyatakan apa yang sedang dikerjakan Claude. Judul di-stream saat Claude berpikir, sehingga antarmuka Anda dapat menampilkan progres selama penalaran yang panjang. Sebuah permintaan mendapatkan judul atau [pemikiran yang diringkas](https://platform.claude.com/docs/id/build-with-claude/thinking#summarized-thinking), bukan keduanya.
+
+Judul tersedia dalam tahap beta pada Claude 4 dan model yang lebih baru, dengan [mode pemikiran](https://platform.claude.com/docs/id/build-with-claude/thinking#configuring-thinking) mana pun. Untuk menerimanya, stream permintaan dengan `display: "titles"` dan header beta `thinking-display-titles-2026-12-01`:
+
+<CodeGroup>
+  ```bash cURL
+  curl https://api.anthropic.com/v1/messages \
+    -H "x-api-key: $ANTHROPIC_API_KEY" \
+    -H "anthropic-version: 2026-10-21" \
+    -H "anthropic-beta: thinking-display-titles-2026-12-01" \
+    -H "content-type: application/json" \
+    -d '{
+      "model": "claude-opus-5-6",
+      "max_tokens": 16000,
+      "stream": true,
+      "thinking": {
+        "type": "adaptive",
+        "display": "titles"
+      },
+      "messages": [
+        {
+          "role": "user",
+          "content": "In five steps, plan a no-downtime move of a 2 TB orders table."
+        }
+      ]
+    }'
+  ```
+
+  ```bash CLI
+  ant beta:messages create \
+    --beta thinking-display-titles-2026-12-01 \
+    --model claude-opus-5-6 \
+    --max-tokens 16000 \
+    --thinking '{type: adaptive, display: titles}' \
+    --message '{role: user, content: "In five steps, plan a no-downtime move of a 2 TB orders table."}' \
+    --stream \
+    --format jsonl
+  ```
+
+  ```python Python
+  client = anthropic.Anthropic()
+
+  with client.beta.messages.stream(
+      model="claude-opus-5-6",
+      max_tokens=16000,
+      betas=["thinking-display-titles-2026-12-01"],
+      thinking={"type": "adaptive", "display": "titles"},
+      messages=[
+          {
+              "role": "user",
+              "content": "In five steps, plan a no-downtime move of a 2 TB orders table.",
+          }
+      ],
+  ) as stream:
+      for event in stream:
+          match event.type:
+              case "thinking":
+                  print(event.thinking, end="", flush=True)
+              case "text":
+                  print(event.text, end="", flush=True)
+  ```
+
+  ```typescript TypeScript
+  const client = new Anthropic();
+
+  const stream = client.beta.messages.stream({
+    model: "claude-opus-5-6",
+    max_tokens: 16000,
+    betas: ["thinking-display-titles-2026-12-01"],
+    thinking: { type: "adaptive", display: "titles" },
+    messages: [
+      { role: "user", content: "In five steps, plan a no-downtime move of a 2 TB orders table." }
+    ]
+  });
+
+  stream.on("thinking", (title) => process.stdout.write(title));
+  stream.on("text", (text) => process.stdout.write(text));
+  await stream.done();
+  ```
+
+  ```csharp C#
+  using Anthropic.Models.Beta.Messages;
+  using Model = Anthropic.Models.Messages.Model;
+
+  AnthropicClient client = new();
+
+  var parameters = new MessageCreateParams
+  {
+      Model = Model.ClaudeOpus5_6,
+      MaxTokens = 16000,
+      Betas = ["thinking-display-titles-2026-12-01"],
+      Thinking = new BetaThinkingConfigAdaptive { Display = Display.Titles },
+      Messages = [new BetaUserMessageParam { Content = "In five steps, plan a no-downtime move of a 2 TB orders table." }]
+  };
+
+  await foreach (var rawEvent in client.Beta.Messages.CreateStreaming(parameters))
+  {
+      if (rawEvent.TryPickContentBlockDelta(out var delta))
+      {
+          if (delta.Delta.TryPickThinking(out var thinkingDelta))
+          {
+              Console.Write(thinkingDelta.Thinking);
+          }
+          else if (delta.Delta.TryPickText(out var textDelta))
+          {
+              Console.Write(textDelta.Text);
+          }
+      }
+  }
+  ```
+
+  ```go Go
+  client := anthropic.NewClient()
+
+  stream := client.Beta.Messages.NewStreaming(context.TODO(), anthropic.BetaMessageNewParams{
+  	Model:     anthropic.ModelClaudeOpus5_6,
+  	MaxTokens: 16000,
+  	Betas:     []anthropic.AnthropicBeta{"thinking-display-titles-2026-12-01"},
+  	Thinking: anthropic.BetaThinkingConfigParamUnion{
+  		OfAdaptive: &anthropic.BetaThinkingConfigAdaptiveParam{
+  			Display: anthropic.BetaThinkingConfigAdaptiveDisplayTitles,
+  		},
+  	},
+  	Messages: []anthropic.BetaMessageParam{
+  		anthropic.NewBetaUserMessage(anthropic.NewBetaTextBlock("In five steps, plan a no-downtime move of a 2 TB orders table.")),
+  	},
+  })
+
+  for stream.Next() {
+  	if event, ok := stream.Current().AsAny().(anthropic.BetaRawContentBlockDeltaEvent); ok {
+  		switch delta := event.Delta.AsAny().(type) {
+  		case anthropic.BetaThinkingDelta:
+  			fmt.Print(delta.Thinking)
+  		case anthropic.BetaTextDelta:
+  			fmt.Print(delta.Text)
+  		}
+  	}
+  }
+  if err := stream.Err(); err != nil {
+  	log.Fatal(err)
+  }
+  ```
+
+  ```java Java
+  import com.anthropic.models.beta.messages.BetaThinkingConfigAdaptive;
+  import com.anthropic.models.beta.messages.MessageCreateParams;
+
+  void main() {
+      AnthropicClient client = AnthropicOkHttpClient.fromEnv();
+
+      MessageCreateParams params = MessageCreateParams.builder()
+          .model(Model.CLAUDE_OPUS_5_6)
+          .maxTokens(16000L)
+          .addBeta("thinking-display-titles-2026-12-01")
+          .thinking(BetaThinkingConfigAdaptive.builder()
+              .display(BetaThinkingConfigAdaptive.Display.TITLES)
+              .build())
+          .addUserMessage("In five steps, plan a no-downtime move of a 2 TB orders table.")
+          .build();
+
+      try (var streamResponse = client.beta().messages().createStreaming(params)) {
+          streamResponse.stream()
+              .flatMap(event -> event.contentBlockDelta().stream())
+              .forEach(event -> {
+                  event.delta().thinking().ifPresent(delta -> IO.print(delta.thinking()));
+                  event.delta().text().ifPresent(delta -> IO.print(delta.text()));
+              });
+      }
+  }
+  ```
+
+  ```php PHP
+  use Anthropic\Beta\Messages\BetaRawContentBlockDeltaEvent;
+  use Anthropic\Beta\Messages\BetaTextDelta;
+  use Anthropic\Beta\Messages\BetaThinkingDelta;
+  use Anthropic\Messages\Model;
+
+  $client = new Client();
+
+  $stream = $client->beta->messages->createStream(
+      model: Model::CLAUDE_OPUS_5_6,
+      maxTokens: 16000,
+      betas: ['thinking-display-titles-2026-12-01'],
+      thinking: ['type' => 'adaptive', 'display' => 'titles'],
+      messages: [
+          ['role' => 'user', 'content' => 'In five steps, plan a no-downtime move of a 2 TB orders table.']
+      ],
+  );
+
+  foreach ($stream as $event) {
+      if ($event instanceof BetaRawContentBlockDeltaEvent) {
+          echo match (true) {
+              $event->delta instanceof BetaThinkingDelta => $event->delta->thinking,
+              $event->delta instanceof BetaTextDelta => $event->delta->text,
+              default => '',
+          };
+      }
+  }
+  ```
+
+  ```ruby Ruby
+  client = Anthropic::Client.new
+
+  stream = client.beta.messages.stream(
+    model: Anthropic::Model::CLAUDE_OPUS_5_6,
+    max_tokens: 16000,
+    betas: ["thinking-display-titles-2026-12-01"],
+    thinking: { type: "adaptive", display: "titles" },
+    messages: [
+      { role: "user", content: "In five steps, plan a no-downtime move of a 2 TB orders table." }
+    ]
+  )
+
+  stream.each do |event|
+    case event
+    when Anthropic::Streaming::ThinkingEvent
+      print event.thinking
+    when Anthropic::Streaming::TextEvent
+      print event.text
+    end
+  end
+  ```
+
+  ```rust Rust
+  use std::io::{Write, stdout};
+
+  use anthropic::{
+      Client,
+      types::{
+          beta::{
+              AnthropicBeta,
+              messages::{
+                  BetaContentBlockDelta, BetaMessageParam, BetaMessageStreamEvent,
+                  BetaThinkingConfigAdaptive, BetaThinkingDisplayMode, MessageCreateParams,
+              },
+          },
+          messages::Model,
+      },
+  };
+
+  #[tokio::main]
+  async fn main() -> anthropic::Result<()> {
+      let client = Client::from_env()?;
+
+      let question =
+          BetaMessageParam::user("In five steps, plan a no-downtime move of a 2 TB orders table.");
+      let params = MessageCreateParams::builder()
+          .model(Model::ClaudeOpus5_6)
+          .max_tokens(16_000)
+          .messages([question])
+          .add_beta(AnthropicBeta::ThinkingDisplayTitles2026_12_01)
+          .thinking(BetaThinkingConfigAdaptive::new().display(BetaThinkingDisplayMode::Titles))
+          .build();
+
+      let mut stream = client.beta().messages().create_stream(params).await?;
+      while let Some(event) = stream.try_next().await? {
+          if let BetaMessageStreamEvent::ContentBlockDelta(event) = event {
+              match event.delta {
+                  BetaContentBlockDelta::Thinking(delta) => print!("{}", delta.thinking),
+                  BetaContentBlockDelta::Text(delta) => print!("{}", delta.text),
+                  _ => {}
+              }
+              stdout().flush()?;
+          }
+      }
+      Ok(())
+  }
+  ```
+</CodeGroup>
+
+Setiap judul tiba sebagai event `thinking_delta` tersendiri dan diakhiri dengan baris baru. Tampilkan judul terbaru, dan lewati event yang string `thinking`-nya kosong:
+
+```sse Output wrap
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"Outlining the provisioning and replication setup step.\n"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":""}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"Outlining the bulk copy and change capture step.\n"}}
+```
+
+Tangani judul sebagai berikut:
+
+* **Tampilkan indikator Anda sendiri hingga judul tiba:** Sebuah blok dapat memiliki beberapa judul atau tidak sama sekali.
+* **Jangan anggap jeda sebagai tanda respons macet:** Judul dapat berhenti sebelum penalaran berakhir. Untuk terus menampilkan progres, tambahkan [perkiraan jumlah token](https://platform.claude.com/docs/id/build-with-claude/thinking#showing-progress) ke stream yang sama.
+* **Jangan mem-parse judul:** Kata-kata, jumlah, dan bahasanya dapat berubah.
+* **Kirimkan kembali blok tanpa diubah:** Blok tersebut berfungsi seperti blok `thinking` lainnya, dan Anda dikenakan biaya untuk token pemikiran secara penuh.
+
+Jika suatu permintaan tidak dapat memperoleh judul, misalnya ketika tidak melakukan streaming, API memperlakukan `"titles"` sebagai `"omitted"`.
+
+Tanpa header beta-nya, `"titles"` mengembalikan error 400. Untuk mengirimkan header tersebut di platform cloud, lihat [Fitur beta di platform lain](https://platform.claude.com/docs/id/api/beta-headers#beta-features-on-other-platforms). Pada endpoint `bedrock-runtime` Amazon Bedrock, Claude 4.6 dan model-model sebelumnya mungkin menolak header tersebut dengan error 400. Jika demikian, hilangkan header tersebut dan gunakan pengaturan display lain.
+
+Judul tidak memenuhi syarat untuk [kesiapan HIPAA](https://platform.claude.com/docs/id/manage-claude/api-and-data-retention#hipaa-readiness). Jika organisasi Anda mengaktifkan HIPAA, setiap permintaan yang mengirimkan header beta judul mengembalikan error 400. Hilangkan header tersebut, dan gunakan pengaturan display selain `"titles"`.
 
 ## Pemikiran dan effort
 
@@ -1088,8 +1430,8 @@ Dengan [pemikiran adaptif](https://platform.claude.com/docs/id/build-with-claude
 
 * Claude Fable 5.2, Claude Fable 5.1, dan Claude Fable 5
 * Claude Mythos 5.2, Claude Mythos 5.1, Claude Mythos 5, dan Claude Mythos Preview
-* Claude Opus 5.5, Claude Opus 5, Claude Opus 4.8, dan Claude Opus 4.7
-* Claude Sonnet 5.5
+* Claude Opus 5.6, Claude Opus 5.5, Claude Opus 5, Claude Opus 4.8, dan Claude Opus 4.7
+* Claude Sonnet 5.6 dan Claude Sonnet 5.5
 
 Pada model yang menggunakan pemikiran diperpanjang manual, pemikiran berselang memerlukan header beta dan mengubah cara anggaran pemikiran dihitung. [Pemikiran berselang-seling dalam mode manual](https://platform.claude.com/docs/id/build-with-claude/extended-thinking#interleaved-thinking) membahas aturan per model dan perilaku header khusus platform.
 
@@ -1103,8 +1445,8 @@ Pembaruan progres adalah catatan untuk orang yang mengamati agen, terpisah dari 
 
 * Claude Fable 5.2, Claude Fable 5.1, dan Claude Fable 5
 * Claude Mythos 5.2 dan Claude Mythos 5.1
-* Claude Opus 5.5
-* Claude Sonnet 5.5
+* Claude Opus 5.6 dan Claude Opus 5.5
+* Claude Sonnet 5.6 dan Claude Sonnet 5.5
 
 Setiap pembaruan dikembalikan sebagai blok `thinking` tersendiri yang bertanda tangan, tepat sebelum blok `tool_use` atau `server_tool_use` yang diperkenalkannya. Pembaruan yang singkat dapat dikembalikan sebagai blok `text`. Isi blok pembaruan progres bergantung pada [pengaturan display](https://platform.claude.com/docs/id/build-with-claude/thinking#controlling-thinking-display):
 
@@ -1113,12 +1455,13 @@ Setiap pembaruan dikembalikan sebagai blok `thinking` tersendiri yang bertanda t
 | `"omitted"` (default pada model-model ini) | Field `thinking` kosong | Field `thinking` kosong |
 | `"updates"` (beta) | Field `thinking` kosong | Teks ringkasan |
 | `"summarized"` | Teks ringkasan | Teks ringkasan, tidak dapat dibedakan dari blok penalaran |
+| `"titles"` (beta) | Nol atau lebih [judul pemikiran](https://platform.claude.com/docs/id/build-with-claude/thinking#thinking-titles) | Paling banyak satu judul |
 
 Untuk menampilkan pembaruan progres dan tetap menyembunyikan penalaran, tetapkan `display: "updates"` dan kirimkan header beta `thinking-display-updates-2026-08-18`:
 
 ```json
 {
-  "model": "claude-opus-5-5",
+  "model": "claude-opus-5-6",
   "max_tokens": 16000,
   "thinking": { "type": "adaptive", "display": "updates" },
   "tools": [
@@ -1185,7 +1528,7 @@ Dengan [`"between_tools"` pada Claude Sonnet 5.5](https://platform.claude.com/do
 
 Respons mungkin berhenti karena `max_tokens`, `model_context_window_exceeded`, atau `stop_sequence` segera setelah pemanggilan alat atau hasil alat. Blok terakhirnya kemudian dapat berupa pembaruan progres yang menggantikan pekerjaan yang belum selesai, dan Anda dapat menampilkannya seperti pembaruan lainnya.
 
-Di bawah `"updates"` dan `"summarized"`, teksnya persis `This part of the response was interrupted before it finished.` Di bawah `"omitted"`, blok tersebut kosong.
+Di bawah `"updates"` dan `"summarized"`, teksnya persis `This part of the response was interrupted before it finished.` Di bawah `"titles"`, teksnya sama diikuti dengan baris baru. Di bawah `"omitted"`, blok tersebut kosong.
 
 Untuk melanjutkan, kirimkan kembali giliran asisten tanpa diubah dan tambahkan pesan `user` baru. Sertakan `tool_result` untuk setiap blok `tool_use` dalam giliran tersebut.
 
@@ -1424,12 +1767,14 @@ Setiap model menerima `max_tokens` hingga batas atas yang tercantum di sini. Pad
 | Claude Fable 5 | 128K | — |
 | Claude Mythos 5 | 128K | — |
 | Claude Mythos Preview | 128K | Not available |
+| Claude Opus 5.6 | 128K | Not available |
 | Claude Opus 5.5 | 128K | 300K |
 | Claude Opus 5 | 128K | 300K |
 | Claude Opus 4.8 | 128K | 300K |
 | Claude Opus 4.7 | 128K | 300K |
 | Claude Opus 4.6 | 128K | 300K |
 | Claude Opus 4.5 | 64K | Not available |
+| Claude Sonnet 5.6 | 128K | Not available |
 | Claude Sonnet 5.5 | 128K | 300K |
 | Claude Sonnet 5 | 128K | 300K |
 | Claude Sonnet 4.6 | 128K | 300K |
@@ -1495,6 +1840,7 @@ Pemikiran tersedia di semua model dan layak untuk retensi data nol dan kesiapan 
 | Item | Retensi data nol | HIPAA |
 | ----- | ----- | ----- |
 | Status | Layak (pembatasan berlaku untuk [Model yang dicakup](https://platform.claude.com/docs/id/manage-claude/api-and-data-retention#model-specific-data-retention-requirements)) | Layak |
+| Detail | — | Judul pemikiran tidak memiliki kelayakan HIPAA. Permintaan dari organisasi yang mengaktifkan HIPAA yang mengirim header beta `thinking-display-titles-2026-12-01` akan menghasilkan error 400. |
 
 Endpoint yang berlaku:
 

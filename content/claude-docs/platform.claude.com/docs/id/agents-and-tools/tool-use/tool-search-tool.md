@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/agents-and-tools/tool-use/tool-search-tool
-fetched_at: 2026-12-20T02:11:22.297106Z
-sha256: cc14d22c94eae0b3d116eb3710e03b0bc8f3ccf938ee0c7feb450d891eef470a
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: d7ae65da000f0b21648d65bce46095432180fa198b2c015ab7b18f0a05408b33
 ---
 
 ---
@@ -22,8 +22,10 @@ featureMetadata:
     - claude-fable-5
     - claude-mythos-5
     - claude-mythos-preview
+    - claude-opus-5-6
     - claude-opus-5-5
     - claude-opus-5
+    - claude-sonnet-5-6
     - claude-sonnet-5-5
     - claude-sonnet-5
     - claude-haiku-5-5
@@ -96,7 +98,7 @@ Contoh berikut menyertakan alat pencarian alat dan dua alat yang ditangguhkan:
     -H "anthropic-version: 2026-10-21" \
     -H "content-type: application/json" \
     -d '{
-      "model": "claude-opus-5-5",
+      "model": "claude-opus-5-6",
       "max_tokens": 2048,
       "messages": [
         {
@@ -147,7 +149,7 @@ Contoh berikut menyertakan alat pencarian alat dan dua alat yang ditangguhkan:
 
   ```bash CLI
   ant messages create <<'YAML'
-  model: claude-opus-5-5
+  model: claude-opus-5-6
   max_tokens: 2048
   messages:
     - role: user
@@ -187,7 +189,7 @@ Contoh berikut menyertakan alat pencarian alat dan dua alat yang ditangguhkan:
   client = anthropic.Anthropic()
 
   response = client.messages.create(
-      model="claude-opus-5-5",
+      model="claude-opus-5-6",
       max_tokens=2048,
       messages=[{"role": "user", "content": "What is the weather in San Francisco?"}],
       tools=[
@@ -228,7 +230,7 @@ Contoh berikut menyertakan alat pencarian alat dan dua alat yang ditangguhkan:
   const client = new Anthropic();
 
   const response = await client.messages.create({
-    model: "claude-opus-5-5",
+    model: "claude-opus-5-6",
     max_tokens: 2048,
     messages: [
       {
@@ -284,7 +286,7 @@ Contoh berikut menyertakan alat pencarian alat dan dua alat yang ditangguhkan:
 
   var parameters = new MessageCreateParams
   {
-      Model = Model.ClaudeOpus5_5,
+      Model = Model.ClaudeOpus5_6,
       MaxTokens = 2048,
       Messages = [new UserMessageParam { Content = "What is the weather in San Francisco?" }],
       Tools = [
@@ -333,7 +335,7 @@ Contoh berikut menyertakan alat pencarian alat dan dua alat yang ditangguhkan:
   client := anthropic.NewClient()
 
   response, err := client.Messages.New(context.TODO(), anthropic.MessageNewParams{
-  	Model:     anthropic.ModelClaudeOpus5_5,
+  	Model:     anthropic.ModelClaudeOpus5_6,
   	MaxTokens: 2048,
   	Messages: []anthropic.MessageParam{
   		anthropic.NewUserMessage(anthropic.NewTextBlock("What is the weather in San Francisco?")),
@@ -406,7 +408,7 @@ Contoh berikut menyertakan alat pencarian alat dan dua alat yang ditangguhkan:
           .build();
 
       MessageCreateParams params = MessageCreateParams.builder()
-          .model(Model.CLAUDE_OPUS_5_5)
+          .model(Model.CLAUDE_OPUS_5_6)
           .maxTokens(2048L)
           .addUserMessage("What is the weather in San Francisco?")
           .addTool(ToolSearchToolRegex20251119.builder()
@@ -439,7 +441,7 @@ Contoh berikut menyertakan alat pencarian alat dan dua alat yang ditangguhkan:
       messages: [
           ['role' => 'user', 'content' => 'What is the weather in San Francisco?'],
       ],
-      model: Model::CLAUDE_OPUS_5_5,
+      model: Model::CLAUDE_OPUS_5_6,
       tools: [
           [
               'type' => 'tool_search_tool_regex_20251119',
@@ -487,7 +489,7 @@ Contoh berikut menyertakan alat pencarian alat dan dua alat yang ditangguhkan:
   client = Anthropic::Client.new
 
   message = client.messages.create(
-    model: Anthropic::Model::CLAUDE_OPUS_5_5,
+    model: Anthropic::Model::CLAUDE_OPUS_5_6,
     max_tokens: 2048,
     messages: [
       { role: "user", content: "What is the weather in San Francisco?" }
@@ -574,7 +576,7 @@ Contoh berikut menyertakan alat pencarian alat dan dua alat yang ditangguhkan:
 
       let question = MessageParam::user("What is the weather in San Francisco?");
       let params = MessageCreateParams::builder()
-          .model(Model::ClaudeOpus5_5)
+          .model(Model::ClaudeOpus5_6)
           .max_tokens(2048)
           .messages([question])
           .add_tool(tool_search)
@@ -659,6 +661,8 @@ Toolset penggunaan komputer dan browser use (`computer_toolset_20260801` dan `br
 Kedua varian pencarian alat (`regex` dan `bm25`) mencari nama alat, deskripsi, nama argumen, dan deskripsi argumen.
 
 Secara internal, API mengecualikan alat yang ditangguhkan dari prefiks prompt sistem. Ketika Claude menemukan alat yang ditangguhkan melalui pencarian alat, API menambahkan blok `tool_reference` secara inline dalam percakapan, lalu memperluasnya menjadi definisi alat lengkap sebelum meneruskannya ke Claude. Grammar untuk [mode strict](https://platform.claude.com/docs/id/agents-and-tools/tool-use/strict-tool-use) dibangun dari daftar lengkap alat, sehingga penggunaan `defer_loading` dengan mode strict tidak membuat API mengompilasi ulang grammar.
+
+Apa yang dijelaskan bagian ini tentang grammar berlaku untuk Claude 5.5 dan model sebelumnya. Untuk model yang lebih baru, lihat [Ketika pemanggilan tidak sesuai](https://platform.claude.com/docs/id/agents-and-tools/tool-use/strict-tool-use#when-a-call-does-not-match) di Penggunaan alat ketat.
 
 ## Format respons
 

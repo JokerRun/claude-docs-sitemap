@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/users/sign_out
-fetched_at: 2026-12-19T02:10:55.234426Z
-sha256: d661b66f8feb21f339e8caaac7b63907e9a27a0312cbecca9636113e21dff3bb
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: 6cad775a6ef9bd7fcba909d65a8c48d5e5e0c32fb81b4686a32d03ea13eceb84
 ---
 
 ---
@@ -149,6 +149,8 @@ Every request must include the beta header `anthropic-beta: admin-user-sign-out-
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 

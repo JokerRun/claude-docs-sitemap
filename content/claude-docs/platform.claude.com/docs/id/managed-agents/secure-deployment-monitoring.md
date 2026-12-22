@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/managed-agents/secure-deployment-monitoring
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: 78e617df19a8d3b9110e1880b72c6326782ab4cfdb98bc39bbe8918b9c10440a
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: 2e74b43e5ac6a29cf8796b2bfbe4a810da13606d6589c4378db05dbbdce0d521
 ---
 
 ---
@@ -26,8 +26,10 @@ featureMetadata:
     - claude-fable-5
     - claude-mythos-5
     - claude-mythos-preview
+    - claude-opus-5-6
     - claude-opus-5-5
     - claude-opus-5
+    - claude-sonnet-5-6
     - claude-sonnet-5-5
     - claude-sonnet-5
     - claude-haiku-5-5

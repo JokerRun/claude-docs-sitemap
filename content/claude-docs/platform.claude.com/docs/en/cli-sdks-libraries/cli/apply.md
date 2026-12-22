@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/cli-sdks-libraries/cli/apply
-fetched_at: 2026-12-19T02:10:55.234426Z
-sha256: 487bec67c5f6aebb71c2aa672c2efb3d61188c5a0817525c869902f6c9df396a
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: 3e5000ead930b5d0b703a73ae14d871cc24cdbf3f1fff4198e19fc0fed01971c
 ---
 
 ---
@@ -29,7 +29,7 @@ Write the agent as a Markdown file under `agents/` and apply it:
       ```markdown
       ---
       name: Summarizer
-      model: claude-opus-5-5
+      model: claude-opus-5-6
       ---
 
       You are a helpful assistant that writes concise summaries.
@@ -121,7 +121,7 @@ Resources refer to each other by path. Wherever the API expects another resource
     ```markdown
     ---
     name: Code reviewer
-    model: claude-opus-5-5
+    model: claude-opus-5-6
     tools:
       - type: agent_toolset_20260401
         configs:
@@ -141,7 +141,7 @@ Resources refer to each other by path. Wherever the API expects another resource
     ```markdown
     ---
     name: Engineering lead
-    model: claude-opus-5-5
+    model: claude-opus-5-6
     multiagent:
       type: multiagent_20261001
       subagents:
@@ -225,7 +225,7 @@ A path can also be a glob. Under `skills`, a glob references every skill it matc
 ```markdown agents/reviewer.md
 ---
 name: Code reviewer
-model: claude-opus-5-5
+model: claude-opus-5-6
 tools:
   - type: agent_toolset_20260401
     configs:
@@ -324,7 +324,7 @@ jobs:
           ref: main # the tip of main, so a queued run has the previous run's lockfile commit
       - name: Install the ant CLI
         run: |
-          VERSION=2.22.0
+          VERSION=2.23.0
           curl -fsSL "https://github.com/anthropics/anthropic-cli/releases/download/v${VERSION}/ant_${VERSION}_linux_amd64.tar.gz" \
             | sudo tar -xz -C /usr/local/bin ant
       - name: Fetch GitHub OIDC token

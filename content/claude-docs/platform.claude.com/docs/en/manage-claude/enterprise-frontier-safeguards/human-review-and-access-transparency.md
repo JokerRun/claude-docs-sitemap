@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/human-review-and-access-transparency
-fetched_at: 2026-12-19T02:10:55.234426Z
-sha256: 0437b7517333cc63134b468ad59e8c5cde79118ebe22ae1cb841510425caa58a
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: 1a2df7672c475024382ae2d8f18d04b35eb0876b3b7baeaec7d8754334aa6e89
 ---
 
 ---
@@ -52,7 +52,7 @@ With Enterprise Frontier Safeguards or Enterprise Data Controls, Access Transpar
 
 * **Claude Platform or Claude Models on Google Cloud (Anthropic managed):** It turns on for one workspace at a time, when you turn on EFS, attach a customer-managed key, or turn off Anthropic Human Review for that workspace.
 * **Claude Platform on AWS:** It turns on for one workspace at a time, when you turn on EFS for the workspace or attach a customer-managed key to it.
-* **Any of these, if you offer EFS to your customers:** [Different Access Transparency rules](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/platforms-workspace-rules#when-it-turns-on) apply only in the organization that carries your customers’ traffic, and only after Anthropic sets up that organization.
+* **Any of these, if you offer EFS to your customers:** [Different Access Transparency rules](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/platforms-workspace-rules#when-it-turns-on) apply only in the organization that carries your customers’ traffic.
 
 Your other workspaces get no records unless Access Transparency is on for your entire organization.
 

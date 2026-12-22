@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/sessions/resources
-fetched_at: 2026-12-21T02:13:29.159046Z
-sha256: e4414c333d37ac2d30c976a98cfe2435b4497d1db7d209aa124238ebb329ed12
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: 94aa84124c79ad8ac1ff47f1f788d4cdf4b5efe6da4c570472f293357bdb1187
 ---
 
 ---
@@ -143,6 +143,8 @@ Add Session Resource
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 
@@ -363,6 +365,8 @@ List Session Resources
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 
@@ -659,6 +663,8 @@ Get Session Resource
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"thinking-display-titles-2026-12-01"`
+
   - `"user-profiles-billing-2026-10-01"`
 
 - `"anthropic-workspace-id": optional string`
@@ -932,6 +938,8 @@ Update Session Resource
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 
@@ -1218,6 +1226,8 @@ Delete Session Resource
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/preserved-thinking/change-tools-or-instructions
-fetched_at: 2026-12-19T02:10:55.234426Z
-sha256: a97d8b18db5b327604fc2904db20ba2b8d32c5c686d0715b6abf24b41e678c01
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: 014675614fd5bcba4037f6b5bfe0629cb97ce970a2dfd45eb7082f6b16506d11
 ---
 
 ---
@@ -16,7 +16,9 @@ featureMetadata:
     - claude-mythos-5-2
     - claude-fable-5-1
     - claude-mythos-5-1
+    - claude-opus-5-6
     - claude-opus-5-5
+    - claude-sonnet-5-6
     - claude-sonnet-5-5
     - claude-haiku-5-5
   supportedPlatforms:
@@ -60,6 +62,8 @@ Kasus-kasus berikut memiliki panduannya sendiri:
 
 * **Pengingat untuk satu giliran:** [Kirim pesan sistem yang membersihkan dirinya sendiri](https://platform.claude.com/docs/id/build-with-claude/preserved-thinking/change-tools-or-instructions#per-turn-reminders).
 * **Kata-kata yang diketik pengguna Anda selama loop alat:** [Tambahkan ke pesan pengguna](https://platform.claude.com/docs/id/build-with-claude/preserved-thinking/change-tools-or-instructions#user-words).
+* **Keputusan atau catatan serah terima setelah hasil alat pada Claude Opus 5.6:** [Awali dengan baris yang memperkenalkannya](https://platform.claude.com/docs/id/build-with-claude/mid-conversation-system-messages#placement-after-tool-results), atau model mungkin mengabaikannya.
+* **Pertanyaan yang meminta Claude Sonnet 5.6 hanya memberikan angka:** [Letakkan instruksi Anda sebelum pertanyaan tersebut](https://platform.claude.com/docs/id/build-with-claude/mid-conversation-system-messages#number-only-questions) dalam pesan pengguna, atau model mungkin salah menghitung.
 
 ## Teks yang dapat diedit orang lain
 

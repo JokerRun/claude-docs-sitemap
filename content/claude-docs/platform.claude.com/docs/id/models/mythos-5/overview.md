@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/models/mythos-5/overview
-fetched_at: 2026-12-11T02:15:53.901275Z
-sha256: bec5bb73d6f00ce13aba780b6d42f31bbebc39f875de0d528205d45fec6ae667
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: e020dc14acfee3fbdac58167c332803b413976131a076c2dcf0781c8b8a998a8
 ---
 
 ---
@@ -29,13 +29,13 @@ Claude Mythos 5 is available only to organizations verified through Anthropic’
 | :---- | :---- | :---- | :---- | :---- | :---- | :---- |
 | [Claude Fable 5.2](https://platform.claude.com/docs/id/models/fable-5-2/overview) | 1M | 128K | $8 / $40 | Adaptive (always on) | `high` | Jun 2026 |
 | **Claude Mythos 5** (this model) | 1M | 128K | $10 / $50 | Adaptive (always on) | `high` | Jan 2026 |
-| [Claude Opus 5.5](https://platform.claude.com/docs/id/models/opus-5-5/overview) | 1M | 128K | $4 / $20 | Adaptive (always on) | `medium` | Jun 2026 |
-| [Claude Sonnet 5.5](https://platform.claude.com/docs/id/models/sonnet-5-5/overview) | 1M | 128K | $2 / $10 | Adaptive | `high` | Jun 2026 |
+| [Claude Opus 5.6](https://platform.claude.com/docs/id/models/opus-5-6/overview) | 1M | 128K | $4 / $20 | Adaptive (always on) | `medium` | Oct 2026 |
+| [Claude Sonnet 5.6](https://platform.claude.com/docs/id/models/sonnet-5-6/overview) | 1M | 128K | $2 / $10 | Adaptive (always on) | `medium` | Oct 2026 |
 | [Claude Haiku 5.5](https://platform.claude.com/docs/id/models/haiku-5-5/overview) | 1M | 128K | From $0.10 / $0.50 | Adaptive | `medium` | Jun 2026 |
 
 * **Context:** 1M tokens is roughly 555k words or 2.5M Unicode characters on the current tokenizer (introduced with Claude Opus 4.7); models before it fit about 750k words in 1M tokens. 200k tokens is roughly 150k words.
 * **Max output:** Synchronous Messages API limit. On the Message Batches API, Claude Opus 5.5, Claude Opus 5, Claude Sonnet 5.5, Claude Sonnet 5, Claude Haiku 5.5, Claude Opus 4.8, Claude Opus 4.7, Claude Opus 4.6, and Claude Sonnet 4.6 support up to 300k output tokens with the output-300k-2026-03-24 beta header.
-* **Price / MTok:** Input / output, base price per million tokens. Batch API requests are 50% off; prompt caching reads cost 10% of the base input price (2.5% on Claude Fable 5.2, Claude Mythos 5.2, Claude Fable 5.1, and Claude Mythos 5.1, 5% on Claude Opus 5.5 and Claude Sonnet 5.5). See Pricing for the full list.
+* **Price / MTok:** Input / output, base price per million tokens. Batch API requests are 50% off; prompt caching reads cost 10% of the base input price (2.5% on Claude Fable 5.2, Claude Mythos 5.2, Claude Fable 5.1, and Claude Mythos 5.1, 5% on Claude Opus 5.6, Claude Opus 5.5, Claude Sonnet 5.6, and Claude Sonnet 5.5). See Pricing for the full list.
 * **Thinking:** Adaptive thinking lets the model decide how much to think, steered by effort. Extended thinking is the manual budget\_tokens mode on earlier models.
 * **Default effort:** The effort parameter’s default on the Claude API. Models without a value don’t support the parameter.
 * **Knowledge cutoff:** Reliable knowledge cutoff: the date through which the model’s knowledge is most extensive and reliable.

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/access-transparency
-fetched_at: 2026-12-19T02:10:55.234426Z
-sha256: eca02f9a19881bb4195b4ca108336bfac06615269dfa18dbdb290b3f39f4170b
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: 09ea746982e06ee5d198ca18996a5d4f9f4def56eadc069f15500c4be945a99a
 ---
 
 ---
@@ -80,7 +80,7 @@ Sebelum Anda melampirkan [kunci enkripsi yang dikelola pelanggan](https://platfo
 
 Melampirkan kunci dapat mengaktifkan Access Transparency. Kasus pertama yang sesuai dengan organisasi Anda menentukan di mana fitur ini aktif:
 
-* **Menawarkan Enterprise Frontier Safeguards kepada pelanggan Anda:** Setelah [penyiapan oleh Anthropic](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/platforms-set-up#anthropic-setup), kasus ini mencakup organisasi yang membawa lalu lintas pelanggan Anda. Melampirkan kunci tidak mengaktifkan Access Transparency untuk seluruh organisasi tersebut. Fitur ini menjadi aktif per workspace. Lihat [Kapan dan di mana Access Transparency aktif](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/platforms-workspace-rules#when-it-turns-on).
+* **Menawarkan Enterprise Frontier Safeguards kepada pelanggan Anda:** Kasus ini mencakup organisasi yang membawa lalu lintas pelanggan Anda. Melampirkan kunci tidak mengaktifkan Access Transparency untuk seluruh organisasi tersebut. Fitur ini menjadi aktif per workspace. Lihat [Kapan dan di mana Access Transparency aktif](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/platforms-workspace-rules#when-it-turns-on).
 * **Claude Platform, Claude Platform on AWS, atau Claude Models on Google Cloud (Anthropic managed):** Access Transparency hanya aktif untuk workspace tempat Anda melampirkan kunci.
 * **Claude Enterprise:** Access Transparency aktif untuk seluruh organisasi Anda, tetapi tidak mencakup konten di claude.ai. Lihat [Apa yang tidak dicakup Access Transparency](https://platform.claude.com/docs/id/manage-claude/access-transparency#what-access-transparency-does-not-cover).
 
@@ -118,7 +118,7 @@ Setiap aktivitas `anthropic_access` membawa field Activity standar ditambah yang
 | ----- | ----- | ----- |
 | `id` | string | Pengidentifikasi unik untuk aktivitas ini |
 | `accessed_at` | string RFC 3339 | Kapan akses terjadi. Mungkin lebih awal daripada saat aktivitas terlihat di feed Anda |
-| `created_at` | string RFC 3339 | Kapan Anthropic mencatat event. Event biasanya menjadi terlihat di feed Anda tidak lama setelahnya; lihat [Waktu](https://platform.claude.com/docs/id/manage-claude/access-transparency-log#timing) untuk kapan hal ini dapat tertunda |
+| `created_at` | string RFC 3339 | Kapan Anthropic mencatat event. Event biasanya menjadi terlihat di feed Anda tidak lama setelahnya; lihat [Waktu log transparansi](https://platform.claude.com/docs/id/manage-claude/access-transparency-log#timing) untuk kapan hal ini dapat tertunda |
 | `actor` | object | Selalu `{ "type": "anthropic_actor", "email_address": null }`. Identitas karyawan individual tidak diungkapkan |
 | `accessor_department` | string | Tim Anthropic yang melakukan akses (misalnya, `Safeguards`) |
 | `reason_code` | enum | Lihat [Kode alasan](https://platform.claude.com/docs/id/manage-claude/access-transparency#reason-codes) |
@@ -210,7 +210,7 @@ Tabel berikut mencantumkan permukaan mana yang dicakup oleh Access Transparency.
 | Claude Code (menggunakan kunci API) | Ya | Lalu lintas API dari Claude Code dicakup sebagai lalu lintas Claude API |
 | Claude Platform on AWS | Ya | Claude Platform on AWS menghasilkan event Access Transparency di dalam Compliance API (bukan AWS CloudTrail) |
 | Claude Models on Google Cloud (Anthropic managed) | Ya | Claude Models on Google Cloud (Anthropic managed) menghasilkan event Access Transparency di dalam Compliance API, yang Anda [baca dengan kredensial Google Cloud](https://platform.claude.com/docs/id/manage-claude/compliance-api-access#set-up-the-compliance-api) |
-| Claude API (`api.anthropic.com`) (Batch, Files) | Tidak | Batch API dan Files API pada Claude API tidak dicakup, sama seperti keduanya tidak dicakup oleh ZDR |
+| Message Batches API dan Files API (`api.anthropic.com`) | Tidak | Sama seperti ZDR, API ini tidak dicakup |
 | Claude for Enterprise (kursi claude.ai) | Tidak | Tidak dicakup |
 | Claude for Work | Tidak | Tidak dicakup |
 | Claude Free, Pro, Max, Ultra | Tidak | Paket konsumen tidak memenuhi syarat |

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/prompt-engineering/prompting-claude-opus-5-5
-fetched_at: 2026-12-19T02:10:55.234426Z
-sha256: 6e51baf8d59b5a58d7f2d3a9354f9c3c19bb93e0cd59f0e5f90df78f6141e8e0
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: 560b83bfb7da6e1e7872fbda7a01c4720751d01d8abb1ac92104b1bfd789babb
 ---
 
 ---
@@ -11,7 +11,7 @@ url: https://platform.claude.com/docs/id/build-with-claude/prompt-engineering/pr
 description: "Perbedaan perilaku dari Claude Opus 5 serta pola prompting dan harness yang mengatasinya: kalibrasi effort, perilaku thinking dalam integrasi API dan chat, pembaruan progres, tugas tanpa pengawasan dan multiagen, penolakan safeguard, desain frontend, input visual kompleks, alur kerja multiaplikasi, dan teks yang ditempelkan dalam pesan pengguna."
 ---
 
-Panduan ini membahas pola prompting yang khusus untuk Claude Opus 5.5. Untuk kemampuan model dan perubahan API, lihat [Yang baru di Claude Opus 5.5](https://platform.claude.com/docs/id/models/opus-5-5/whats-new-opus-5-5). Untuk teknik yang berlaku di semua model Claude saat ini, lihat [Praktik terbaik prompting](https://platform.claude.com/docs/id/build-with-claude/prompt-engineering/claude-prompting-best-practices).
+Panduan ini membahas pola prompting yang khusus untuk Claude Opus 5.5. Untuk spesifikasi model, lihat [Claude Opus 5.5](https://platform.claude.com/docs/id/models/opus-5-5/overview). Untuk teknik yang berlaku di semua model Claude saat ini, lihat [Praktik terbaik prompting](https://platform.claude.com/docs/id/build-with-claude/prompt-engineering/claude-prompting-best-practices).
 
 Claude Opus 5.5 menghasilkan token output lebih dari 30 persen lebih cepat daripada Claude Opus 5 dan cenderung menyelesaikan tugas yang sama dengan lebih sedikit token. Prompt Claude Opus 5 yang sudah ada seharusnya berkinerja baik tanpa perubahan, dan pola-pola dalam [Menulis prompt untuk Claude Opus 5](https://platform.claude.com/docs/id/build-with-claude/prompt-engineering/prompting-claude-opus-5) tetap menjadi titik awal yang wajar. Mulailah dengan bagian yang sesuai dengan apa yang Anda amati:
 
@@ -26,10 +26,6 @@ Claude Opus 5.5 menghasilkan token output lebih dari 30 persen lebih cepat darip
 * Model mengikuti instruksi yang datang di dalam teks yang ditempel oleh pengguna: [Tandai teks yang ditempel dalam pesan pengguna](https://platform.claude.com/docs/id/build-with-claude/prompt-engineering/prompting-claude-opus-5-5#mark-pasted-text-in-user-messages)
 * Jawaban tentang grafik, diagram, atau tangkapan layar yang padat melewatkan detail: [Alat untuk input visual yang kompleks](https://platform.claude.com/docs/id/build-with-claude/prompt-engineering/prompting-claude-opus-5-5#tools-for-complex-visual-inputs)
 * Output frontend terlihat generik: [Default desain frontend](https://platform.claude.com/docs/id/build-with-claude/prompt-engineering/prompting-claude-opus-5-5#frontend-design-defaults)
-
-<Note>
-  Untuk empat perubahan API yang merusak kompatibilitas saat bermigrasi dari Claude Opus 5, lihat [Panduan migrasi Claude Opus 5.5](https://platform.claude.com/docs/id/models/opus-5-5/migration-guide#migrating-from-claude-opus-5).
-</Note>
 
 ## Kemampuan yang relevan untuk prompting
 

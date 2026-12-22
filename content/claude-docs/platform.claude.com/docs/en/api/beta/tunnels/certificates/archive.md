@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/tunnels/certificates/archive
-fetched_at: 2026-12-19T02:10:55.234426Z
-sha256: 51c96ff65a956d727036d04ab592776495a2c12b82db2d95765040f448342348
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: 06a8b3bcb117c4d970226d2f7507edef16ecff0f008fcb3b74dce8c9b3ae9386
 ---
 
 ---
@@ -149,6 +149,8 @@ Archives a tunnel certificate, removing it from the set Anthropic trusts for the
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 

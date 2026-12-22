@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/apps/project_tag_keys/values/list
-fetched_at: 2026-12-19T02:10:55.234426Z
-sha256: cb66cf30125d7080a740c697f105cc834d20351947dc8ae4f750b9dad631afff
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: 8a2a45458cfc00343c7a7fb3a5b71a07253c5c98b93015f5dd4fc9cdbd1f7878
 ---
 
 ---
@@ -177,6 +177,8 @@ Every request must include the beta header `anthropic-beta: ce-project-tags-2026
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 

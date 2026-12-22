@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/sessions/resources/delete
-fetched_at: 2026-12-21T02:13:29.159046Z
-sha256: 9bcbda339a2a5b8587b20ff3d54073ec83a15b8e6097b103502b07ba5ee7d955
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: 3bb9f878231859f4137becfb45baa13324de573da6db738727cd9b3b083a6cce
 ---
 
 ---
@@ -143,6 +143,8 @@ Delete Session Resource
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 

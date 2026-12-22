@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/plugin_marketplaces/validate_archive
-fetched_at: 2026-12-19T02:10:55.234426Z
-sha256: 7d7ff04b134218ae932cfb9fe80a0302868f276f15a6bee0d13d6ebd94f683dc
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: 2839a0906eca4436af615cfdbd871ab9396bf201dc86b3aac471ff788aaf1413
 ---
 
 ---
@@ -158,6 +158,8 @@ The `anthropic-beta: ce-plugins-2026-09-01` header is accepted but not required.
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 

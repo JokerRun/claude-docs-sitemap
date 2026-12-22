@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/models/overview
-fetched_at: 2026-12-19T02:10:55.234426Z
-sha256: 92c6462ef810b0cb76eb2b108d68e1258ae903630c16b8263ba0e179b8a5aefa
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: c075fe7c2c20b0341bd38bdbd41d39e27207e0760fd29e995e2a6ee6ddb631b1
 ---
 
 ---
@@ -29,31 +29,31 @@ Claude adalah keluarga model bahasa besar mutakhir yang dikembangkan oleh Anthro
 
 ## Model terbaru
 
-Jika Anda tidak yakin model mana yang akan digunakan, mulailah dengan [Claude Opus 5.5](https://platform.claude.com/docs/id/models/opus-5-5/overview) untuk sebagian besar beban kerja. Gunakan [Claude Fable 5.2](https://platform.claude.com/docs/id/models/fable-5-2/overview) untuk penalaran yang menuntut dan pekerjaan agentik jangka panjang, atau ketika hasil evaluasi (evals) Anda pada Claude Opus 5.5 dengan tingkat effort yang lebih tinggi masih belum memadai. Semua model saat ini mendukung input teks dan gambar, output teks, kemampuan multibahasa, “vision” (penglihatan), dan “tool use” (penggunaan alat).
+Jika Anda tidak yakin model mana yang akan digunakan, mulailah dengan [Claude Opus 5.6](https://platform.claude.com/docs/id/models/opus-5-6/overview) untuk sebagian besar beban kerja. Gunakan [Claude Fable 5.2](https://platform.claude.com/docs/id/models/fable-5-2/overview) untuk penalaran yang menuntut dan pekerjaan agentik jangka panjang, atau ketika hasil evaluasi (evals) Anda pada Claude Opus 5.6 dengan tingkat effort yang lebih tinggi masih belum memadai. Semua model saat ini mendukung input teks dan gambar, output teks, kemampuan multibahasa, “vision” (penglihatan), dan “tool use” (penggunaan alat). Jika organisasi Anda menggunakan zero data retention, periksa [persyaratan retensi data](https://platform.claude.com/docs/id/manage-claude/api-and-data-retention#model-specific-data-retention-requirements) sebelum Anda memilih Claude Opus 5.6 atau Claude Fable 5.2.
 
-| Feature | Claude Fable 5.2 | Claude Opus 5.5 | Claude Sonnet 5.5 | Claude Haiku 5.5 |
+| Feature | Claude Fable 5.2 | Claude Opus 5.6 | Claude Sonnet 5.6 | Claude Haiku 5.5 |
 | :---- | :---- | :---- | :---- | :---- |
 | Description | For demanding reasoning and long-horizon agentic work | For long-running agentic coding and knowledge work | The best combination of speed and intelligence | For high-volume, latency-sensitive tasks such as classification, extraction, and routing |
-| Model page | [Claude Fable 5.2](https://platform.claude.com/docs/id/models/fable-5-2/overview) | [Claude Opus 5.5](https://platform.claude.com/docs/id/models/opus-5-5/overview) | [Claude Sonnet 5.5](https://platform.claude.com/docs/id/models/sonnet-5-5/overview) | [Claude Haiku 5.5](https://platform.claude.com/docs/id/models/haiku-5-5/overview) |
+| Model page | [Claude Fable 5.2](https://platform.claude.com/docs/id/models/fable-5-2/overview) | [Claude Opus 5.6](https://platform.claude.com/docs/id/models/opus-5-6/overview) | [Claude Sonnet 5.6](https://platform.claude.com/docs/id/models/sonnet-5-6/overview) | [Claude Haiku 5.5](https://platform.claude.com/docs/id/models/haiku-5-5/overview) |
 | Comparative latency | Moderate | Moderate | Fast | Fastest |
 | [Pricing](https://platform.claude.com/docs/id/about-claude/pricing) | $8 / input MTok, $40 / output MTok | $4 / input MTok, $20 / output MTok | $2 / input MTok, $10 / output MTok | From $0.10 / input MTok, From $0.50 / output MTok |
-| Claude API ID | `claude-fable-5-2` | `claude-opus-5-5` | `claude-sonnet-5-5` | `claude-haiku-5-5` |
-| [Thinking](https://platform.claude.com/docs/id/build-with-claude/thinking) | Adaptive (always on) | Adaptive (always on) | Adaptive | Adaptive |
-| [Default effort](https://platform.claude.com/docs/id/build-with-claude/effort) | `high` | `medium` | `high` | `medium` |
+| Claude API ID | `claude-fable-5-2` | `claude-opus-5-6` | `claude-sonnet-5-6` | `claude-haiku-5-5` |
+| [Thinking](https://platform.claude.com/docs/id/build-with-claude/thinking) | Adaptive (always on) | Adaptive (always on) | Adaptive (always on) | Adaptive |
+| [Default effort](https://platform.claude.com/docs/id/build-with-claude/effort) | `high` | `medium` | `medium` | `medium` |
 | [Context window](https://platform.claude.com/docs/id/build-with-claude/context-windows) | 1M tokens | 1M tokens | 1M tokens | 1M tokens |
 | Max output | 128K tokens | 128K tokens | 128K tokens | 128K tokens |
-| Reliable knowledge cutoff | Jun 2026 | Jun 2026 | Jun 2026 | Jun 2026 |
-| Training data cutoff | Jun 2026 | Jun 2026 | Jun 2026 | Jun 2026 |
-| [Retirement](https://platform.claude.com/docs/id/about-claude/model-deprecations) | Not sooner than November 9, 2027 | Not sooner than September 22, 2027 | Not sooner than September 28, 2027 | Not sooner than October 7, 2027 |
-| Claude API alias | `claude-fable-5-2` | `claude-opus-5-5` | `claude-sonnet-5-5` | `claude-haiku-5-5` |
-| [Amazon Bedrock ID](https://platform.claude.com/docs/id/build-with-claude/claude-in-amazon-bedrock) | `global.anthropic.claude-fable-5-2` | `anthropic.claude-opus-5-5` | `anthropic.claude-sonnet-5-5` | `anthropic.claude-haiku-5-5` |
-| [Claude Models on Google Cloud (Google managed) ID](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/google-managed) | `claude-fable-5-2` | `claude-opus-5-5` | `claude-sonnet-5-5` | `claude-haiku-5-5` |
-| [Microsoft Foundry ID](https://platform.claude.com/docs/id/build-with-claude/claude-in-microsoft-foundry) | `claude-fable-5-2` | `claude-opus-5-5` | `claude-sonnet-5-5` | `claude-haiku-5-5` |
-| [Claude Platform on AWS ID](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws) | `claude-fable-5-2` | `claude-opus-5-5` | `claude-sonnet-5-5` | `claude-haiku-5-5` |
-| [Claude Models on Google Cloud (Anthropic managed) ID](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed) | `claude-fable-5-2` | `claude-opus-5-5` | `claude-sonnet-5-5` | `claude-haiku-5-5` |
+| Reliable knowledge cutoff | Jun 2026 | Oct 2026 | Oct 2026 | Jun 2026 |
+| Training data cutoff | Jun 2026 | Oct 2026 | Oct 2026 | Jun 2026 |
+| [Retirement](https://platform.claude.com/docs/id/about-claude/model-deprecations) | Not sooner than November 9, 2027 | Not sooner than December 21, 2027 | Not sooner than December 21, 2027 | Not sooner than October 7, 2027 |
+| Claude API alias | `claude-fable-5-2` | `claude-opus-5-6` | `claude-sonnet-5-6` | `claude-haiku-5-5` |
+| [Amazon Bedrock ID](https://platform.claude.com/docs/id/build-with-claude/claude-in-amazon-bedrock) | `global.anthropic.claude-fable-5-2` | `global.anthropic.claude-opus-5-6` | `global.anthropic.claude-sonnet-5-6` | `anthropic.claude-haiku-5-5` |
+| [Claude Models on Google Cloud (Google managed) ID](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/google-managed) | `claude-fable-5-2` | `claude-opus-5-6` | `claude-sonnet-5-6` | `claude-haiku-5-5` |
+| [Microsoft Foundry ID](https://platform.claude.com/docs/id/build-with-claude/claude-in-microsoft-foundry) | `claude-fable-5-2` | `claude-opus-5-6` | `claude-sonnet-5-6` | `claude-haiku-5-5` |
+| [Claude Platform on AWS ID](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws) | `claude-fable-5-2` | `claude-opus-5-6` | `claude-sonnet-5-6` | `claude-haiku-5-5` |
+| [Claude Models on Google Cloud (Anthropic managed) ID](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed) | `claude-fable-5-2` | `claude-opus-5-6` | `claude-sonnet-5-6` | `claude-haiku-5-5` |
 
 * **Comparative latency:** Relative to the current lineup. Actual latency depends on prompt length, output length, and thinking effort.
-* **Pricing:** Base price per million tokens. Batch API requests are 50% off; prompt cache reads cost 10% of the base input price (2.5% on Claude Fable 5.2 and Claude Fable 5.1, 5% on Claude Opus 5.5 and Claude Sonnet 5.5). See Pricing for cache writes, long-context, and per-platform pricing.
+* **Pricing:** Base price per million tokens. Batch API requests are 50% off; prompt cache reads cost 10% of the base input price (2.5% on Claude Fable 5.2 and Claude Fable 5.1, 5% on Claude Opus 5.6, Claude Opus 5.5, Claude Sonnet 5.6, and Claude Sonnet 5.5). See Pricing for cache writes, long-context, and per-platform pricing.
 * **Claude API ID:** Every Claude model ID is a pinned snapshot, including the dateless IDs used from the 4.6 generation on.
 * **Thinking:** Adaptive thinking lets the model decide how much to think, steered by effort. Extended thinking is the manual thinking.type “enabled” + budget\_tokens mode on earlier models; it is deprecated on Claude Opus 4.6 and Claude Sonnet 4.6 and not accepted on later models.
 * **Default effort:** The effort parameter’s default on the Claude API. Set effort explicitly to use a different level.
@@ -78,14 +78,15 @@ Model yang lebih lama mungkin masih tersedia, tetapi jika memungkinkan, Anda seb
 | Model | Capabilities: Context window | Capabilities: Max output | Base tokens: Input | Base tokens: Output |
 | :---- | :---- | :---- | :---- | :---- |
 | [Claude Fable 5.2](https://platform.claude.com/docs/id/models/fable-5-2/overview) | 1M tokens | 128K tokens | $8 / MTok | $40 / MTok |
-| [Claude Opus 5.5](https://platform.claude.com/docs/id/models/opus-5-5/overview) | 1M tokens | 128K tokens | $4 / MTok | $20 / MTok |
-| [Claude Sonnet 5.5](https://platform.claude.com/docs/id/models/sonnet-5-5/overview) | 1M tokens | 128K tokens | $2 / MTok | $10 / MTok |
+| [Claude Opus 5.6](https://platform.claude.com/docs/id/models/opus-5-6/overview) | 1M tokens | 128K tokens | $4 / MTok | $20 / MTok |
+| [Claude Sonnet 5.6](https://platform.claude.com/docs/id/models/sonnet-5-6/overview) | 1M tokens | 128K tokens | $2 / MTok | $10 / MTok |
 | [Claude Haiku 5.5](https://platform.claude.com/docs/id/models/haiku-5-5/overview) | 1M tokens | 128K tokens | From $0.10 / MTok | From $0.50 / MTok |
 | [Claude Mythos 5.2](https://platform.claude.com/docs/id/models/mythos-5-2/overview) ([limited availability](https://support.claude.com/articles/14604842)) | 1M tokens | 128K tokens | $8 / MTok | $40 / MTok |
 | [Claude Fable 5.1](https://platform.claude.com/docs/id/models/fable-5-1/overview) | 1M tokens | 128K tokens | $10 / MTok | $50 / MTok |
 | [Claude Mythos 5.1](https://platform.claude.com/docs/id/models/mythos-5-1/overview) ([limited availability](https://support.claude.com/articles/14604842)) | 1M tokens | 128K tokens | $10 / MTok | $50 / MTok |
 | [Claude Fable 5](https://platform.claude.com/docs/id/models/fable-5/overview) | 1M tokens | 128K tokens | $10 / MTok | $50 / MTok |
 | [Claude Mythos 5](https://platform.claude.com/docs/id/models/mythos-5/overview) ([limited availability](https://support.claude.com/articles/14604842)) | 1M tokens | 128K tokens | $10 / MTok | $50 / MTok |
+| [Claude Opus 5.5](https://platform.claude.com/docs/id/models/opus-5-5/overview) | 1M tokens | 128K tokens | $4 / MTok | $20 / MTok |
 | [Claude Opus 5](https://platform.claude.com/docs/id/models/opus-5/overview) | 1M tokens | 128K tokens | $5 / MTok | $25 / MTok |
 | [Claude Opus 4.8](https://platform.claude.com/docs/id/models/opus-4-8/overview) | 1M tokens | 128K tokens | $5 / MTok | $25 / MTok |
 | [Claude Opus 4.7](https://platform.claude.com/docs/id/models/opus-4-7/overview) | 1M tokens | 128K tokens | $5 / MTok | $25 / MTok |
@@ -93,6 +94,7 @@ Model yang lebih lama mungkin masih tersedia, tetapi jika memungkinkan, Anda seb
 | [Claude Opus 4.5](https://platform.claude.com/docs/id/models/opus-4-5/overview) | 200K tokens | 64K tokens | $5 / MTok | $25 / MTok |
 | Claude Opus 4.1 ([retired, except on Claude Models on Google Cloud (Google managed) and Bedrock](https://platform.claude.com/docs/id/about-claude/model-deprecations)) | 200K tokens | 32K tokens | $15 / MTok | $75 / MTok |
 | Claude Opus 4 ([retired, except on Claude Models on Google Cloud (Google managed)](https://platform.claude.com/docs/id/about-claude/model-deprecations)) | 200K tokens | 32K tokens | $15 / MTok | $75 / MTok |
+| [Claude Sonnet 5.5](https://platform.claude.com/docs/id/models/sonnet-5-5/overview) | 1M tokens | 128K tokens | $2 / MTok | $10 / MTok |
 | [Claude Sonnet 5](https://platform.claude.com/docs/id/models/sonnet-5/overview) | 1M tokens | 128K tokens | $2 / MTok | $10 / MTok |
 | [Claude Sonnet 4.6](https://platform.claude.com/docs/id/models/sonnet-4-6/overview) | 1M tokens | 128K tokens | $3 / MTok | $15 / MTok |
 | Claude Sonnet 4.5 ([retired, except on Amazon Bedrock (bedrock-runtime)](https://platform.claude.com/docs/id/about-claude/model-deprecations)) | 200K tokens | 64K tokens | $3 / MTok | $15 / MTok |
@@ -128,8 +130,6 @@ Referensi API mencantumkan parameter dan respons lengkap dari endpoint Daftar Mo
 Model Claude terkini unggul dalam penalaran, pengodean, tugas multibahasa, penanganan konteks panjang, kejujuran, dan pemrosesan gambar. Untuk panduan prompting umum dan khusus model, lihat [Praktik terbaik prompting](https://platform.claude.com/docs/id/build-with-claude/prompt-engineering/claude-prompting-best-practices).
 
 Respons Claude yang menarik cocok untuk aplikasi yang membutuhkan interaksi yang kaya dan mirip manusia. Jika Anda lebih menyukai respons yang lebih singkat, gunakan [rekayasa prompt](https://platform.claude.com/docs/id/build-with-claude/prompt-engineering) untuk mengarahkan model ke panjang yang Anda inginkan.
-
-Saat bermigrasi dari generasi model sebelumnya, Anda mungkin melihat peningkatan yang lebih besar dalam kinerja secara keseluruhan. Jika Anda menggunakan Claude Opus 5 atau yang lebih lama, lihat [panduan migrasi Claude Opus 5.5](https://platform.claude.com/docs/id/models/opus-5-5/migration-guide).
 
 ## Mulai menggunakan Claude
 

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/agents-and-tools/tool-use/overview
-fetched_at: 2026-12-18T02:11:50.851957Z
-sha256: f2425b8a0db3237b6c1e4ddf5c58141d9b8ba33a6e9c2a7f94dc009c07040838
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: 72c39d2d03163e759a140d10c53ca0590967d28c538fb3003faac1f765090b54
 ---
 
 ---
@@ -22,7 +22,7 @@ Berikut contoh minimal menggunakan alat server, yaitu [alat pencarian web](https
     -H "anthropic-version: 2026-10-21" \
     -H "content-type: application/json" \
     -d '{
-      "model": "claude-opus-5-5",
+      "model": "claude-opus-5-6",
       "max_tokens": 4096,
       "tools": [{"type": "web_search_20260209", "name": "web_search"}],
       "messages": [{"role": "user", "content": "What is the latest on the Mars rover?"}]
@@ -31,7 +31,7 @@ Berikut contoh minimal menggunakan alat server, yaitu [alat pencarian web](https
 
   ```bash CLI
   ant messages create \
-    --model claude-opus-5-5 \
+    --model claude-opus-5-6 \
     --max-tokens 4096 \
     --tool '{type: web_search_20260209, name: web_search}' \
     --message '{role: user, content: "What is the latest on the Mars rover?"}'
@@ -40,7 +40,7 @@ Berikut contoh minimal menggunakan alat server, yaitu [alat pencarian web](https
   ```python Python
   client = anthropic.Anthropic()
   response = client.messages.create(
-      model="claude-opus-5-5",
+      model="claude-opus-5-6",
       max_tokens=4096,
       tools=[{"type": "web_search_20260209", "name": "web_search"}],
       messages=[{"role": "user", "content": "What is the latest on the Mars rover?"}],
@@ -51,7 +51,7 @@ Berikut contoh minimal menggunakan alat server, yaitu [alat pencarian web](https
   ```typescript TypeScript
   const client = new Anthropic();
   const response = await client.messages.create({
-    model: "claude-opus-5-5",
+    model: "claude-opus-5-6",
     max_tokens: 4096,
     tools: [{ type: "web_search_20260209", name: "web_search" }],
     messages: [{ role: "user", content: "What is the latest on the Mars rover?" }]
@@ -64,7 +64,7 @@ Berikut contoh minimal menggunakan alat server, yaitu [alat pencarian web](https
 
   var parameters = new MessageCreateParams
   {
-      Model = Model.ClaudeOpus5_5,
+      Model = Model.ClaudeOpus5_6,
       MaxTokens = 4096,
       Tools = [new ToolUnion(new WebSearchTool20260209())],
       Messages = [new UserMessageParam { Content = "What is the latest on the Mars rover?" }]
@@ -78,7 +78,7 @@ Berikut contoh minimal menggunakan alat server, yaitu [alat pencarian web](https
   client := anthropic.NewClient()
 
   response, err := client.Messages.New(context.TODO(), anthropic.MessageNewParams{
-  	Model:     anthropic.ModelClaudeOpus5_5,
+  	Model:     anthropic.ModelClaudeOpus5_6,
   	MaxTokens: 4096,
   	Tools: []anthropic.ToolUnionParam{
   		{OfWebSearchTool20260209: &anthropic.WebSearchTool20260209Param{}},
@@ -100,7 +100,7 @@ Berikut contoh minimal menggunakan alat server, yaitu [alat pencarian web](https
       AnthropicClient client = AnthropicOkHttpClient.fromEnv();
 
       MessageCreateParams params = MessageCreateParams.builder()
-          .model(Model.CLAUDE_OPUS_5_5)
+          .model(Model.CLAUDE_OPUS_5_6)
           .maxTokens(4096L)
           .addTool(WebSearchTool20260209.builder().build())
           .addUserMessage("What is the latest on the Mars rover?")
@@ -115,7 +115,7 @@ Berikut contoh minimal menggunakan alat server, yaitu [alat pencarian web](https
   $client = new Client();
 
   $message = $client->messages->create(
-      model: 'claude-opus-5-5',
+      model: 'claude-opus-5-6',
       maxTokens: 4096,
       tools: [
           ['type' => 'web_search_20260209', 'name' => 'web_search'],
@@ -132,7 +132,7 @@ Berikut contoh minimal menggunakan alat server, yaitu [alat pencarian web](https
   client = Anthropic::Client.new
 
   message = client.messages.create(
-    model: Anthropic::Model::CLAUDE_OPUS_5_5,
+    model: Anthropic::Model::CLAUDE_OPUS_5_6,
     max_tokens: 4096,
     tools: [{ type: "web_search_20260209", name: "web_search" }],
     messages: [{ role: "user", content: "What is the latest on the Mars rover?" }]
@@ -145,7 +145,7 @@ Berikut contoh minimal menggunakan alat server, yaitu [alat pencarian web](https
 
   let question = MessageParam::user("What is the latest on the Mars rover?");
   let params = MessageCreateParams::builder()
-      .model(Model::ClaudeOpus5_5)
+      .model(Model::ClaudeOpus5_6)
       .max_tokens(4096)
       .messages([question])
       .add_tool(WebSearchTool20260209::new())
@@ -195,7 +195,7 @@ Berikut adalah siklus bolak-balik tersebut secara lengkap untuk alat klien. Perm
 
   # Claude membalas dengan blok tool_use yang menyebutkan alat dan argumennya.
   response = client.messages.create(
-      model="claude-opus-5-5",
+      model="claude-opus-5-6",
       max_tokens=1024,
       tools=tools,
       # Minta paling banyak satu pemanggilan alat di setiap giliran.
@@ -217,7 +217,7 @@ Berikut adalah siklus bolak-balik tersebut secara lengkap untuk alat klien. Perm
       },
   ]
   followup = client.messages.create(
-      model="claude-opus-5-5",
+      model="claude-opus-5-6",
       max_tokens=1024,
       tools=tools,
       tool_choice={"type": "auto", "disable_parallel_tool_use": True},
@@ -251,7 +251,7 @@ Berikut adalah siklus bolak-balik tersebut secara lengkap untuk alat klien. Perm
 
   // Claude membalas dengan blok tool_use yang menyebutkan alat dan argumennya.
   const response = await client.messages.create({
-    model: "claude-opus-5-5",
+    model: "claude-opus-5-6",
     max_tokens: 1024,
     tools,
     // Minta paling banyak satu panggilan alat di setiap giliran.
@@ -271,7 +271,7 @@ Berikut adalah siklus bolak-balik tersebut secara lengkap untuk alat klien. Perm
     }
   );
   const followup = await client.messages.create({
-    model: "claude-opus-5-5",
+    model: "claude-opus-5-6",
     max_tokens: 1024,
     tools,
     tool_choice: { type: "auto", disable_parallel_tool_use: true },
@@ -315,7 +315,7 @@ Berikut adalah siklus bolak-balik tersebut secara lengkap untuk alat klien. Perm
   // Claude membalas dengan blok tool_use yang menyebutkan alat dan argumennya.
   var response = await client.Messages.Create(new MessageCreateParams
   {
-      Model = Model.ClaudeOpus5_5,
+      Model = Model.ClaudeOpus5_6,
       MaxTokens = 1024,
       Tools = tools,
       ToolChoice = toolChoice,
@@ -344,7 +344,7 @@ Berikut adalah siklus bolak-balik tersebut secara lengkap untuk alat klien. Perm
   ];
   var followup = await client.Messages.Create(new MessageCreateParams
   {
-      Model = Model.ClaudeOpus5_5,
+      Model = Model.ClaudeOpus5_6,
       MaxTokens = 1024,
       Tools = tools,
       ToolChoice = toolChoice,
@@ -395,7 +395,7 @@ Berikut adalah siklus bolak-balik tersebut secara lengkap untuk alat klien. Perm
 
   // Claude membalas dengan blok tool_use yang menyebutkan alat dan argumennya.
   response, err := client.Messages.New(ctx, anthropic.MessageNewParams{
-  	Model:      anthropic.ModelClaudeOpus5_5,
+  	Model:      anthropic.ModelClaudeOpus5_6,
   	MaxTokens:  1024,
   	Tools:      tools,
   	ToolChoice: toolChoice,
@@ -424,7 +424,7 @@ Berikut adalah siklus bolak-balik tersebut secara lengkap untuk alat klien. Perm
   	anthropic.NewUserMessage(anthropic.NewToolResultBlock(toolUse.ID, weather, false)),
   )
   followup, err := client.Messages.New(ctx, anthropic.MessageNewParams{
-  	Model:      anthropic.ModelClaudeOpus5_5,
+  	Model:      anthropic.ModelClaudeOpus5_6,
   	MaxTokens:  1024,
   	Tools:      tools,
   	ToolChoice: toolChoice,
@@ -479,7 +479,7 @@ Berikut adalah siklus bolak-balik tersebut secara lengkap untuk alat klien. Perm
 
       // Claude membalas dengan blok tool_use yang menyebutkan alat dan argumennya.
       Message response = client.messages().create(MessageCreateParams.builder()
-          .model(Model.CLAUDE_OPUS_5_5)
+          .model(Model.CLAUDE_OPUS_5_6)
           .maxTokens(1024L)
           .addTool(weatherTool)
           .toolChoice(toolChoice)
@@ -494,7 +494,7 @@ Berikut adalah siklus bolak-balik tersebut secara lengkap untuk alat klien. Perm
       // Jalankan alat, lalu kirim kembali hasilnya dalam blok tool_result.
       String weather = "15 degrees Celsius, partly cloudy";
       Message followup = client.messages().create(MessageCreateParams.builder()
-          .model(Model.CLAUDE_OPUS_5_5)
+          .model(Model.CLAUDE_OPUS_5_6)
           .maxTokens(1024L)
           .addTool(weatherTool)
           .toolChoice(toolChoice)
@@ -542,7 +542,7 @@ Berikut adalah siklus bolak-balik tersebut secara lengkap untuk alat klien. Perm
 
   // Claude membalas dengan blok tool_use yang menyebutkan alat dan argumennya.
   $response = $client->messages->create(
-      model: 'claude-opus-5-5',
+      model: 'claude-opus-5-6',
       maxTokens: 1024,
       tools: $tools,
       toolChoice: $toolChoice,
@@ -560,7 +560,7 @@ Berikut adalah siklus bolak-balik tersebut secara lengkap untuk alat klien. Perm
   // Jalankan alat, lalu kirim kembali hasilnya dalam blok tool_result.
   $weather = '15 degrees Celsius, partly cloudy';
   $followup = $client->messages->create(
-      model: 'claude-opus-5-5',
+      model: 'claude-opus-5-6',
       maxTokens: 1024,
       tools: $tools,
       toolChoice: $toolChoice,
@@ -608,7 +608,7 @@ Berikut adalah siklus bolak-balik tersebut secara lengkap untuk alat klien. Perm
 
   # Claude membalas dengan blok tool_use yang menyebutkan alat dan argumennya.
   response = client.messages.create(
-    model: Anthropic::Model::CLAUDE_OPUS_5_5,
+    model: Anthropic::Model::CLAUDE_OPUS_5_6,
     max_tokens: 1024,
     tools: tools,
     # Minta paling banyak satu pemanggilan alat di setiap giliran.
@@ -630,7 +630,7 @@ Berikut adalah siklus bolak-balik tersebut secara lengkap untuk alat klien. Perm
     }
   ]
   followup = client.messages.create(
-    model: Anthropic::Model::CLAUDE_OPUS_5_5,
+    model: Anthropic::Model::CLAUDE_OPUS_5_6,
     max_tokens: 1024,
     tools: tools,
     tool_choice: {type: "auto", disable_parallel_tool_use: true},
@@ -658,7 +658,7 @@ Berikut adalah siklus bolak-balik tersebut secara lengkap untuk alat klien. Perm
           .description("Get the current weather for a given location.");
       let question = MessageParam::user("What's the weather in San Francisco?");
       let params = MessageCreateParams::builder()
-          .model(Model::ClaudeOpus5_5)
+          .model(Model::ClaudeOpus5_6)
           .max_tokens(1024)
           .messages([question])
           .add_tool(tool)
@@ -708,9 +708,9 @@ Batas ini dapat diarahkan melalui prompt sistem Anda. Jika Claude tidak memanggi
 Untuk mewajibkan panggilan alat alih-alih mengandalkan prompting, atur [`tool_choice`](https://platform.claude.com/docs/id/agents-and-tools/tool-use/define-tools#forcing-tool-use).
 
 <Tip>
-  **Jamin kesesuaian skema dengan penggunaan alat ketat**
+  **Ikuti skema Anda dengan penggunaan alat ketat**
 
-  Tambahkan `strict: true` ke definisi alat kustom Anda untuk memastikan panggilan alat Claude selalu cocok dengan skema Anda secara tepat. Lihat [Penggunaan alat ketat](https://platform.claude.com/docs/id/agents-and-tools/tool-use/strict-tool-use).
+  Tambahkan `strict: true` ke definisi alat kustom Anda untuk membuat panggilan alat Claude mengikuti skema Anda. Lihat [Penggunaan alat ketat](https://platform.claude.com/docs/id/agents-and-tools/tool-use/strict-tool-use).
 </Tip>
 
 Halaman setiap alat server menjelaskan batas pemicunya sendiri secara lebih mendetail.
@@ -830,6 +830,7 @@ Saat Anda menggunakan `tools`, API juga secara otomatis menyertakan “system pr
 
 | Model | Tool use system prompt tokens: auto, none | Tool use system prompt tokens: any, tool |
 | :---- | :---- | :---- |
+| Claude Opus 5.6 | 285 tokens |  |
 | Claude Opus 5.5 | 286 tokens |  |
 | Claude Opus 5 | 286 tokens | 406 tokens |
 | Claude Opus 4.8 | 290 tokens | 410 tokens |
@@ -838,6 +839,7 @@ Saat Anda menggunakan `tools`, API juga secara otomatis menyertakan “system pr
 | Claude Opus 4.5 | 496 tokens | 588 tokens |
 | Claude Opus 4.1 ([retired, except on Claude Models on Google Cloud (Google managed) and Bedrock](https://platform.claude.com/docs/id/about-claude/model-deprecations)) | 313 tokens | 315 tokens |
 | Claude Opus 4 ([retired, except on Claude Models on Google Cloud (Google managed)](https://platform.claude.com/docs/id/about-claude/model-deprecations)) | 313 tokens | 315 tokens |
+| Claude Sonnet 5.6 | 285 tokens |  |
 | Claude Sonnet 5.5 | 286 tokens |  |
 | Claude Sonnet 5 | 354 tokens | 474 tokens |
 | Claude Sonnet 4.6 | 497 tokens | 589 tokens |

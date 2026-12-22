@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/files/download
-fetched_at: 2026-12-19T02:10:55.234426Z
-sha256: dd605418f03749035e7ef7da0902c6f4b014c5c2a511af7c86a63d331b0b4e9b
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: c88e24863c06379c3cb166c2b89cb87e18d24eed55467fc9299fd55e41eb407d
 ---
 
 ---
@@ -143,6 +143,8 @@ Download File
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 

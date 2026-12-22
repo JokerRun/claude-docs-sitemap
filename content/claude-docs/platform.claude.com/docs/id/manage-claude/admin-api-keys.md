@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/admin-api-keys
-fetched_at: 2026-12-19T02:10:55.234426Z
-sha256: 6dbd13471faec94cd15df83bbb52606b610d1ed623a05c1a20036629571c4dd2
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: 13e37bf9c5cb3d3a89568696f05c1159d2fa426e3c08c61d9283fe9b81d0badb
 ---
 
 ---
@@ -35,7 +35,7 @@ Kunci Admin API tidak dapat memanggil Claude. Claude Console menyebut kunci API 
 
 ## Organisasi Claude Console
 
-Akun Console individual tidak dapat membuat kunci Admin API. Untuk menggunakan Admin API, siapkan organisasi, sebagaimana dijelaskan di bagian [Ketersediaan](https://platform.claude.com/docs/id/manage-claude/admin-api#availability) pada halaman Admin API. Di dalam organisasi, gunakan salah satu dari dua kredensial untuk mengelola seluruh organisasi:
+Akun Console individual tidak dapat membuat kunci Admin API. Untuk menggunakan Admin API, siapkan organisasi, sebagaimana dijelaskan di bagian [Ketersediaan Admin API](https://platform.claude.com/docs/id/manage-claude/admin-api#availability) pada halaman Admin API. Di dalam organisasi, gunakan salah satu dari dua kredensial untuk mengelola seluruh organisasi:
 
 * **Kunci Admin API Console** cocok untuk pekerjaan otomatis tanpa “[identity provider](https://platform.claude.com/docs/id/manage-claude/authentication#workload-identity-federation)” (penyedia identitas) atau untuk alat yang hanya menerima kunci. Kunci ini adalah secret tersimpan yang dimiliki oleh organisasi, bukan oleh seseorang. Lihat [Membuat kunci untuk organisasi Claude Console](https://platform.claude.com/docs/id/manage-claude/admin-api-keys#create-a-key-for-a-claude-console-organization).
 * **Token dengan scope `org:admin`** cocok untuk seseorang di terminal atau pekerjaan otomatis yang platformnya memiliki penyedia identitas. Token ini berumur pendek dan bertindak sebagai seseorang atau “service account” (akun layanan). Dengan hanya scope ini, token tidak dapat memanggil Claude. Lihat [Mendapatkan token akses dengan scope `org:admin`](https://platform.claude.com/docs/id/manage-claude/admin-api-keys#get-a-token-with-the-org-admin-scope).
@@ -59,7 +59,7 @@ Sebelum Anda memulai:
 
   <Step title="Buat kunci">
     <Warning>
-      Kunci yang Anda buat selama [API Safety Cases](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/safety-cases-api#get-access) tersedia untuk organisasi Anda juga dapat membaca pesan yang ditandai milik organisasi tersebut dan merespons Safety Cases-nya. Anda tidak dapat mengecualikan akses ini, jadi batasi siapa yang dapat membuat dan memegang kunci.
+      Kunci yang Anda buat selama [API Safety Cases](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/safety-cases-api#get-access) tersedia untuk organisasi Anda juga dapat membaca dan merespons Safety Cases milik organisasi tersebut. Anda tidak dapat mengecualikan akses ini, jadi batasi siapa yang dapat membuat dan memegang kunci.
     </Warning>
 
     Klik **Buat kunci admin**, beri nama kunci, pilih [kedaluwarsa kunci](https://platform.claude.com/docs/id/manage-claude/api-keys#key-expiration), lalu klik **Tambahkan**.
@@ -82,10 +82,9 @@ Kunci Admin API Console mengelola organisasi Claude Console tempat kunci tersebu
 | [Rate Limits API](https://platform.claude.com/docs/id/manage-claude/rate-limits-api) | Membaca batas laju organisasi Anda dan menetapkan batas workspace |
 | [Claude Code Analytics API](https://platform.claude.com/docs/id/manage-claude/claude-code-analytics-api) | Melaporkan produktivitas Claude Code |
 | [Activity Feed Compliance API](https://platform.claude.com/docs/id/manage-claude/compliance-activity-feed) | Membaca peristiwa aktivitas di seluruh organisasi |
+| [API Safety Cases](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/safety-cases-api#get-access) | Membaca dan merespons Safety Cases jika Anda membuat kunci selama API tersebut tersedia |
 
 Kunci Admin API Console juga dapat membaca dan mengganti allowlist IP melalui endpoint yang masih dalam tahap beta. Lihat [Mengelola allowlist IP dengan Admin API](https://platform.claude.com/docs/id/manage-claude/ip-allowlist-api).
-
-Kunci yang Anda buat selama [API Safety Cases](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/safety-cases-api#get-access) tersedia untuk organisasi Anda juga menjangkau API tersebut.
 
 ## Mendapatkan token akses dengan scope `org:admin`
 

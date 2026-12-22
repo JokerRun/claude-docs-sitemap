@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/agents-and-tools/mcp-connector
-fetched_at: 2026-12-20T02:11:22.297106Z
-sha256: 3e82912f9f06199b14e1b350894de576107f65f61e0adad9385abac672106877
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: 6465abdb44e8e9399c690c98f983aa84316b5a19dfd4a4e1293a1d112e927e9c
 ---
 
 ---
@@ -23,8 +23,10 @@ featureMetadata:
     - claude-fable-5
     - claude-mythos-5
     - claude-mythos-preview
+    - claude-opus-5-6
     - claude-opus-5-5
     - claude-opus-5
+    - claude-sonnet-5-6
     - claude-sonnet-5-5
     - claude-sonnet-5
     - claude-haiku-5-5
@@ -94,7 +96,7 @@ Contoh ini mengaktifkan semua alat dari server MCP dengan konfigurasi default:
     -H "anthropic-version: 2026-10-21" \
     -H "anthropic-beta: mcp-client-2025-11-20" \
     -d '{
-      "model": "claude-opus-5-5",
+      "model": "claude-opus-5-6",
       "max_tokens": 1000,
       "messages": [{"role": "user", "content": "What tools do you have available?"}],
       "mcp_servers": [
@@ -116,7 +118,7 @@ Contoh ini mengaktifkan semua alat dari server MCP dengan konfigurasi default:
 
   ```bash CLI
   ant beta:messages create --beta mcp-client-2025-11-20 <<'YAML'
-  model: claude-opus-5-5
+  model: claude-opus-5-6
   max_tokens: 1000
   messages:
     - role: user
@@ -136,7 +138,7 @@ Contoh ini mengaktifkan semua alat dari server MCP dengan konfigurasi default:
   client = anthropic.Anthropic()
 
   response = client.beta.messages.create(
-      model="claude-opus-5-5",
+      model="claude-opus-5-6",
       max_tokens=1000,
       messages=[{"role": "user", "content": "What tools do you have available?"}],
       mcp_servers=[
@@ -158,7 +160,7 @@ Contoh ini mengaktifkan semua alat dari server MCP dengan konfigurasi default:
   const anthropic = new Anthropic();
 
   const response = await anthropic.beta.messages.create({
-    model: "claude-opus-5-5",
+    model: "claude-opus-5-6",
     max_tokens: 1000,
     messages: [
       {
@@ -193,7 +195,7 @@ Contoh ini mengaktifkan semua alat dari server MCP dengan konfigurasi default:
 
   var parameters = new MessageCreateParams
   {
-      Model = Messages::Model.ClaudeOpus5_5,
+      Model = Messages::Model.ClaudeOpus5_6,
       MaxTokens = 1000,
       Messages = new List<BetaMessageParam>
       {
@@ -223,7 +225,7 @@ Contoh ini mengaktifkan semua alat dari server MCP dengan konfigurasi default:
   client := anthropic.NewClient()
 
   response, err := client.Beta.Messages.New(context.TODO(), anthropic.BetaMessageNewParams{
-  	Model:     anthropic.ModelClaudeOpus5_5,
+  	Model:     anthropic.ModelClaudeOpus5_6,
   	MaxTokens: 1000,
   	Messages: []anthropic.BetaMessageParam{
   		anthropic.NewBetaUserMessage(anthropic.NewBetaTextBlock("What tools do you have available?")),
@@ -260,7 +262,7 @@ Contoh ini mengaktifkan semua alat dari server MCP dengan konfigurasi default:
       AnthropicClient client = AnthropicOkHttpClient.fromEnv();
 
       MessageCreateParams params = MessageCreateParams.builder()
-          .model(Model.CLAUDE_OPUS_5_5)
+          .model(Model.CLAUDE_OPUS_5_6)
           .maxTokens(1000L)
           .addUserMessage("What tools do you have available?")
           .addMcpServer(BetaRequestMcpServerUrlDefinition.builder()
@@ -287,7 +289,7 @@ Contoh ini mengaktifkan semua alat dari server MCP dengan konfigurasi default:
       messages: [
           ['role' => 'user', 'content' => 'What tools do you have available?']
       ],
-      model: 'claude-opus-5-5',
+      model: 'claude-opus-5-6',
       mcpServers: [
           [
               'type' => 'url',
@@ -312,7 +314,7 @@ Contoh ini mengaktifkan semua alat dari server MCP dengan konfigurasi default:
   client = Anthropic::Client.new
 
   response = client.beta.messages.create(
-    model: "claude-opus-5-5",
+    model: "claude-opus-5-6",
     max_tokens: 1000,
     messages: [
       { role: "user", content: "What tools do you have available?" }
@@ -363,7 +365,7 @@ Contoh ini mengaktifkan semua alat dari server MCP dengan konfigurasi default:
           .build();
       let question = BetaMessageParam::user("What tools do you have available?");
       let params = MessageCreateParams::builder()
-          .model(Model::ClaudeOpus5_5)
+          .model(Model::ClaudeOpus5_6)
           .max_tokens(1000)
           .messages([question])
           .add_mcp_server(server)
@@ -566,6 +568,10 @@ API menerapkan aturan validasi berikut:
 * **Server harus memiliki satu toolset:** Setiap server MCP yang didefinisikan dalam `mcp_servers` harus direferensikan oleh tepat satu MCPToolset.
 * **Nama alat yang tidak dikenal diperbolehkan:** API menerima nama alat dalam `configs` yang tidak ada di server MCP, karena alat suatu server dapat berubah.
 
+Pada Claude Opus 5.6 dan Claude Sonnet 5.6, API juga memeriksa nama server, termasuk yang ada dalam blok `mcp_tool_use` yang Anda kirimkan kembali. API menolak nama yang kosong, terlalu panjang, atau berisi karakter yang tidak didukung, seperti titik dua dalam `localhost:8080`. Respons 400 memiliki [kode error](https://platform.claude.com/docs/id/api/errors#error-codes) `mcp_server_name_invalid`, dan pesannya menyebutkan batasannya.
+
+Untuk menghindari error tersebut, gunakan nama pendek yang terdiri dari huruf ASCII, angka, tanda hubung, dan garis bawah, seperti `example-mcp`. Untuk mengganti nama server dalam percakapan yang sedang berjalan, ikuti [panduan migrasi Claude Opus 5.6](https://platform.claude.com/docs/id/models/opus-5-6/migration-guide#mcp-server-names) atau [panduan migrasi Claude Sonnet 5.6](https://platform.claude.com/docs/id/models/sonnet-5-6/migration-guide#mcp-server-names).
+
 ## Tipe konten respons
 
 Ketika Claude menggunakan alat MCP, respons menyertakan tipe blok konten berikut:
@@ -678,7 +684,7 @@ Contoh berikut mengirimkan satu permintaan dengan toolset yang tidak disematkan,
     -H "anthropic-version: 2026-10-21" \
     -H "anthropic-beta: mcp-client-2026-09-15" \
     -d '{
-      "model": "claude-opus-5-5",
+      "model": "claude-opus-5-6",
       "max_tokens": 1024,
       "mcp_servers": [
         {
@@ -711,7 +717,7 @@ Contoh berikut mengirimkan satu permintaan dengan toolset yang tidak disematkan,
     -H "anthropic-version: 2026-10-21" \
     -H "anthropic-beta: mcp-client-2026-09-15" \
     -d '{
-      "model": "claude-opus-5-5",
+      "model": "claude-opus-5-6",
       "max_tokens": 1024,
       "mcp_servers": [
         {
@@ -751,7 +757,7 @@ Contoh berikut mengirimkan satu permintaan dengan toolset yang tidak disematkan,
   # Permintaan pertama: toolset belum disematkan, jadi API meminta daftar
   # alat dari server dan respons diawali dengan blok mcp_tool_listing.
   ant beta:messages create --beta mcp-client-2026-09-15 <<'YAML'
-  model: claude-opus-5-5
+  model: claude-opus-5-6
   max_tokens: 1024
   mcp_servers:
     - type: url
@@ -770,7 +776,7 @@ Contoh berikut mengirimkan satu permintaan dengan toolset yang tidak disematkan,
   # API memakai persis entri ini dan tidak meminta daftar alat ke server
   # lagi, jadi respons tidak memiliki blok mcp_tool_listing.
   ant beta:messages create --beta mcp-client-2026-09-15 <<'YAML'
-  model: claude-opus-5-5
+  model: claude-opus-5-6
   max_tokens: 1024
   mcp_servers:
     - type: url
@@ -819,7 +825,7 @@ Contoh berikut mengirimkan satu permintaan dengan toolset yang tidak disematkan,
   # Permintaan pertama: toolset belum disematkan, jadi API meminta server untuk
   # mengirim daftar alatnya dan respons diawali dengan blok mcp_tool_listing.
   first = client.beta.messages.create(
-      model="claude-opus-5-5",
+      model="claude-opus-5-6",
       max_tokens=1024,
       betas=["mcp-client-2026-09-15"],
       mcp_servers=mcp_servers,
@@ -833,7 +839,7 @@ Contoh berikut mengirimkan satu permintaan dengan toolset yang tidak disematkan,
   # Sematkan daftarnya: salin tools dari blok tersebut ke toolset. API memakai
   # persis entri-entri ini dan tidak meminta ke server lagi.
   second = client.beta.messages.create(
-      model="claude-opus-5-5",
+      model="claude-opus-5-6",
       max_tokens=1024,
       betas=["mcp-client-2026-09-15"],
       mcp_servers=mcp_servers,
@@ -876,7 +882,7 @@ Contoh berikut mengirimkan satu permintaan dengan toolset yang tidak disematkan,
   // Permintaan pertama: toolset belum disematkan, jadi API meminta server untuk
   // daftar alatnya dan respons diawali dengan blok mcp_tool_listing.
   const first = await client.beta.messages.create({
-    model: "claude-opus-5-5",
+    model: "claude-opus-5-6",
     max_tokens: 1024,
     betas: ["mcp-client-2026-09-15"],
     mcp_servers: mcpServers,
@@ -893,7 +899,7 @@ Contoh berikut mengirimkan satu permintaan dengan toolset yang tidak disematkan,
   // Sematkan daftar: salin tools dari blok tersebut ke toolset. API menggunakan
   // persis entri-entri ini dan tidak meminta ke server lagi.
   const second = await client.beta.messages.create({
-    model: "claude-opus-5-5",
+    model: "claude-opus-5-6",
     max_tokens: 1024,
     betas: ["mcp-client-2026-09-15"],
     mcp_servers: mcpServers,
@@ -936,7 +942,7 @@ Contoh berikut mengirimkan satu permintaan dengan toolset yang tidak disematkan,
   // daftar alatnya dan respons diawali dengan blok mcp_tool_listing.
   var first = await client.Beta.Messages.Create(new MessageCreateParams
   {
-      Model = Messages::Model.ClaudeOpus5_5,
+      Model = Messages::Model.ClaudeOpus5_6,
       MaxTokens = 1024,
       Betas = [AnthropicBeta.McpClient2026_09_15],
       McpServers = mcpServers,
@@ -954,7 +960,7 @@ Contoh berikut mengirimkan satu permintaan dengan toolset yang tidak disematkan,
   // persis entri-entri ini dan tidak meminta ke server lagi.
   var second = await client.Beta.Messages.Create(new MessageCreateParams
   {
-      Model = Messages::Model.ClaudeOpus5_5,
+      Model = Messages::Model.ClaudeOpus5_6,
       MaxTokens = 1024,
       Betas = [AnthropicBeta.McpClient2026_09_15],
       McpServers = mcpServers,
@@ -997,7 +1003,7 @@ Contoh berikut mengirimkan satu permintaan dengan toolset yang tidak disematkan,
   // Permintaan pertama: toolset belum disematkan, jadi API meminta server untuk
   // daftar alatnya dan respons diawali dengan blok mcp_tool_listing.
   first, err := client.Beta.Messages.New(context.TODO(), anthropic.BetaMessageNewParams{
-  	Model:      anthropic.ModelClaudeOpus5_5,
+  	Model:      anthropic.ModelClaudeOpus5_6,
   	MaxTokens:  1024,
   	Betas:      []anthropic.AnthropicBeta{anthropic.AnthropicBetaMCPClient2026_09_15},
   	MCPServers: mcpServers,
@@ -1033,7 +1039,7 @@ Contoh berikut mengirimkan satu permintaan dengan toolset yang tidak disematkan,
   fmt.Println(toolNames)
 
   second, err := client.Beta.Messages.New(context.TODO(), anthropic.BetaMessageNewParams{
-  	Model:      anthropic.ModelClaudeOpus5_5,
+  	Model:      anthropic.ModelClaudeOpus5_6,
   	MaxTokens:  1024,
   	Betas:      []anthropic.AnthropicBeta{anthropic.AnthropicBetaMCPClient2026_09_15},
   	MCPServers: mcpServers,
@@ -1079,7 +1085,7 @@ Contoh berikut mengirimkan satu permintaan dengan toolset yang tidak disematkan,
       // Permintaan pertama: toolset belum disematkan, jadi API meminta server untuk
       // mengirim daftar alatnya dan respons diawali dengan blok mcp_tool_listing.
       BetaMessage first = client.beta().messages().create(MessageCreateParams.builder()
-          .model(Model.CLAUDE_OPUS_5_5)
+          .model(Model.CLAUDE_OPUS_5_6)
           .maxTokens(1024)
           .addBeta(AnthropicBeta.MCP_CLIENT_2026_09_15)
           .addMcpServer(mcpServer)
@@ -1098,7 +1104,7 @@ Contoh berikut mengirimkan satu permintaan dengan toolset yang tidak disematkan,
       // Sematkan daftarnya: salin tools dari blok tersebut ke toolset. API menggunakan
       // persis entri-entri ini dan tidak meminta ke server lagi.
       BetaMessage second = client.beta().messages().create(MessageCreateParams.builder()
-          .model(Model.CLAUDE_OPUS_5_5)
+          .model(Model.CLAUDE_OPUS_5_6)
           .maxTokens(1024)
           .addBeta(AnthropicBeta.MCP_CLIENT_2026_09_15)
           .addMcpServer(mcpServer)
@@ -1137,7 +1143,7 @@ Contoh berikut mengirimkan satu permintaan dengan toolset yang tidak disematkan,
   // Permintaan pertama: toolset belum disematkan, jadi API meminta server untuk
   // daftar alatnya dan respons diawali dengan blok mcp_tool_listing.
   $first = $client->beta->messages->create(
-      model: Model::CLAUDE_OPUS_5_5,
+      model: Model::CLAUDE_OPUS_5_6,
       maxTokens: 1024,
       betas: [AnthropicBeta::MCP_CLIENT_2026_09_15],
       mcpServers: $mcpServers,
@@ -1151,7 +1157,7 @@ Contoh berikut mengirimkan satu permintaan dengan toolset yang tidak disematkan,
   // Sematkan daftarnya: salin alat dari blok tersebut ke toolset. API memakai
   // persis entri ini dan tidak meminta ke server lagi.
   $second = $client->beta->messages->create(
-      model: Model::CLAUDE_OPUS_5_5,
+      model: Model::CLAUDE_OPUS_5_6,
       maxTokens: 1024,
       betas: [AnthropicBeta::MCP_CLIENT_2026_09_15],
       mcpServers: $mcpServers,
@@ -1192,7 +1198,7 @@ Contoh berikut mengirimkan satu permintaan dengan toolset yang tidak disematkan,
   # Permintaan pertama: toolset belum disematkan, jadi API meminta server untuk
   # mengirim daftar alatnya dan respons diawali dengan blok mcp_tool_listing.
   first = client.beta.messages.create(
-    model: Anthropic::Model::CLAUDE_OPUS_5_5,
+    model: Anthropic::Model::CLAUDE_OPUS_5_6,
     max_tokens: 1024,
     betas: [Anthropic::AnthropicBeta::MCP_CLIENT_2026_09_15],
     mcp_servers:,
@@ -1206,7 +1212,7 @@ Contoh berikut mengirimkan satu permintaan dengan toolset yang tidak disematkan,
   # Sematkan daftarnya: salin tools dari blok tersebut ke toolset. API memakai
   # persis entri-entri ini dan tidak meminta ke server lagi.
   second = client.beta.messages.create(
-    model: Anthropic::Model::CLAUDE_OPUS_5_5,
+    model: Anthropic::Model::CLAUDE_OPUS_5_6,
     max_tokens: 1024,
     betas: [Anthropic::AnthropicBeta::MCP_CLIENT_2026_09_15],
     mcp_servers:,
@@ -1250,7 +1256,7 @@ Contoh berikut mengirimkan satu permintaan dengan toolset yang tidak disematkan,
           .build();
       let question = BetaMessageParam::user("What tools do you have available?");
       let params = MessageCreateParams::builder()
-          .model(Model::ClaudeOpus5_5)
+          .model(Model::ClaudeOpus5_6)
           .max_tokens(1024)
           .messages([question])
           .add_beta(AnthropicBeta::McpClient2026_09_15)
@@ -1307,7 +1313,7 @@ Permintaan ini meminta sebuah grafik. Ganti URL dan token dengan milik server MC
     -H "anthropic-beta: mcp-client-2026-11-21" \
     -d @- <<'JSON'
   {
-    "model": "claude-opus-5-5",
+    "model": "claude-opus-5-6",
     "max_tokens": 4096,
     "messages": [{"role": "user", "content": "Chart our revenue by quarter."}],
     "mcp_servers": [
@@ -1330,7 +1336,7 @@ Permintaan ini meminta sebuah grafik. Ganti URL dan token dengan milik server MC
 
   ```bash CLI
   ant beta:messages create --beta mcp-client-2026-11-21 <<'YAML'
-  model: claude-opus-5-5
+  model: claude-opus-5-6
   max_tokens: 4096
   messages:
     - role: user
@@ -1350,7 +1356,7 @@ Permintaan ini meminta sebuah grafik. Ganti URL dan token dengan milik server MC
   client = anthropic.Anthropic()
 
   response = client.beta.messages.create(
-      model="claude-opus-5-5",
+      model="claude-opus-5-6",
       max_tokens=4096,
       messages=[{"role": "user", "content": "Chart our revenue by quarter."}],
       mcp_servers=[
@@ -1372,7 +1378,7 @@ Permintaan ini meminta sebuah grafik. Ganti URL dan token dengan milik server MC
   const client = new Anthropic();
 
   const response = await client.beta.messages.create({
-    model: "claude-opus-5-5",
+    model: "claude-opus-5-6",
     max_tokens: 4096,
     messages: [
       {
@@ -1409,7 +1415,7 @@ Permintaan ini meminta sebuah grafik. Ganti URL dan token dengan milik server MC
 
   var response = await client.Beta.Messages.Create(new MessageCreateParams
   {
-      Model = Messages::Model.ClaudeOpus5_5,
+      Model = Messages::Model.ClaudeOpus5_6,
       MaxTokens = 4096,
       Messages = [new BetaUserMessageParam { Content = "Chart our revenue by quarter." }],
       McpServers =
@@ -1432,7 +1438,7 @@ Permintaan ini meminta sebuah grafik. Ganti URL dan token dengan milik server MC
   client := anthropic.NewClient()
 
   response, err := client.Beta.Messages.New(context.TODO(), anthropic.BetaMessageNewParams{
-  	Model:     anthropic.ModelClaudeOpus5_5,
+  	Model:     anthropic.ModelClaudeOpus5_6,
   	MaxTokens: 4096,
   	Messages: []anthropic.BetaMessageParam{
   		anthropic.NewBetaUserMessage(anthropic.NewBetaTextBlock("Chart our revenue by quarter.")),
@@ -1468,7 +1474,7 @@ Permintaan ini meminta sebuah grafik. Ganti URL dan token dengan milik server MC
       AnthropicClient client = AnthropicOkHttpClient.fromEnv();
 
       MessageCreateParams params = MessageCreateParams.builder()
-          .model(Model.CLAUDE_OPUS_5_5)
+          .model(Model.CLAUDE_OPUS_5_6)
           .maxTokens(4096)
           .addUserMessage("Chart our revenue by quarter.")
           .addMcpServer(BetaRequestMcpServerUrlDefinition.builder()
@@ -1498,7 +1504,7 @@ Permintaan ini meminta sebuah grafik. Ganti URL dan token dengan milik server MC
       messages: [
           ['role' => 'user', 'content' => 'Chart our revenue by quarter.']
       ],
-      model: Model::CLAUDE_OPUS_5_5,
+      model: Model::CLAUDE_OPUS_5_6,
       mcpServers: [
           [
               'type' => 'url',
@@ -1523,7 +1529,7 @@ Permintaan ini meminta sebuah grafik. Ganti URL dan token dengan milik server MC
   client = Anthropic::Client.new
 
   response = client.beta.messages.create(
-    model: Anthropic::Model::CLAUDE_OPUS_5_5,
+    model: Anthropic::Model::CLAUDE_OPUS_5_6,
     max_tokens: 4096,
     messages: [
       { role: "user", content: "Chart our revenue by quarter." }
@@ -1574,7 +1580,7 @@ Permintaan ini meminta sebuah grafik. Ganti URL dan token dengan milik server MC
           .build();
       let question = BetaMessageParam::user("Chart our revenue by quarter.");
       let params = MessageCreateParams::builder()
-          .model(Model::ClaudeOpus5_5)
+          .model(Model::ClaudeOpus5_6)
           .max_tokens(4096)
           .messages([question])
           .add_mcp_server(server)
@@ -1644,7 +1650,7 @@ Anda dapat terhubung ke beberapa server MCP dengan menyertakan beberapa definisi
 
 ```json
 {
-  "model": "claude-opus-5-5",
+  "model": "claude-opus-5-6",
   "max_tokens": 1000,
   "messages": [
     {
@@ -1781,8 +1787,8 @@ Instal Anthropic SDK dan MCP SDK:
     <Tabs>
       <Tab title="Gradle">
         ```kotlin
-        implementation("com.anthropic:anthropic-java:3.25.0")
-        implementation("com.anthropic:anthropic-java-mcp:3.25.0")
+        implementation("com.anthropic:anthropic-java:3.26.0")
+        implementation("com.anthropic:anthropic-java-mcp:3.26.0")
         ```
       </Tab>
 
@@ -1791,12 +1797,12 @@ Instal Anthropic SDK dan MCP SDK:
         <dependency>
             <groupId>com.anthropic</groupId>
             <artifactId>anthropic-java</artifactId>
-            <version>3.25.0</version>
+            <version>3.26.0</version>
         </dependency>
         <dependency>
             <groupId>com.anthropic</groupId>
             <artifactId>anthropic-java-mcp</artifactId>
-            <version>3.25.0</version>
+            <version>3.26.0</version>
         </dependency>
         ```
       </Tab>
@@ -1908,7 +1914,7 @@ Konversi alat MCP untuk digunakan dengan [tool runner](https://platform.claude.c
               # Mendaftar alat dan mengonversinya untuk Claude API
               tools_result = await mcp_client.list_tools()
               runner = client.beta.messages.tool_runner(
-                  model="claude-opus-5-5",
+                  model="claude-opus-5-6",
                   max_tokens=1024,
                   messages=[
                       {"role": "user", "content": "What tools do you have available?"},
@@ -1949,7 +1955,7 @@ Konversi alat MCP untuk digunakan dengan [tool runner](https://platform.claude.c
   };
 
   const finalMessage = await anthropic.beta.messages.toolRunner({
-    model: "claude-opus-5-5",
+    model: "claude-opus-5-6",
     max_tokens: 1024,
     messages: [{ role: "user", content: "What tools do you have available?" }],
     tools: mcpTools(tools, mcpClientForTools)
@@ -1977,7 +1983,7 @@ Konversi alat MCP untuk digunakan dengan [tool runner](https://platform.claude.c
   var runner = anthropic.Beta.Messages.ToolRunner(
       new MessageCreateParams
       {
-          Model = Messages::Model.ClaudeOpus5_5,
+          Model = Messages::Model.ClaudeOpus5_6,
           MaxTokens = 1024,
           Messages = [new BetaUserMessageParam { Content = "What tools do you have available?" }],
       },
@@ -2021,7 +2027,7 @@ Konversi alat MCP untuk digunakan dengan [tool runner](https://platform.claude.c
 
   	runner := client.Beta.Messages.NewToolRunner(betaTools, anthropic.BetaToolRunnerParams{
   		BetaMessageNewParams: anthropic.BetaMessageNewParams{
-  			Model:     anthropic.ModelClaudeOpus5_5,
+  			Model:     anthropic.ModelClaudeOpus5_6,
   			MaxTokens: 1024,
   			Messages: []anthropic.BetaMessageParam{
   				anthropic.NewBetaUserMessage(anthropic.NewBetaTextBlock("What tools do you have available?")),
@@ -2069,7 +2075,7 @@ Konversi alat MCP untuk digunakan dengan [tool runner](https://platform.claude.c
           List<McpBetaTool> betaTools = BetaMcp.mcpTools(mcpClient.listTools().tools(), mcpClient);
 
           MessageCreateParams params = MessageCreateParams.builder()
-              .model(Model.CLAUDE_OPUS_5_5)
+              .model(Model.CLAUDE_OPUS_5_6)
               .maxTokens(1024L)
               .addUserMessage("What tools do you have available?")
               .addTools(betaTools)
@@ -2102,7 +2108,7 @@ Konversi alat MCP untuk digunakan dengan [tool runner](https://platform.claude.c
   $runner = $anthropic->beta->messages->toolRunner(
       maxTokens: 1024,
       messages: [['role' => 'user', 'content' => 'What tools do you have available?']],
-      model: 'claude-opus-5-5',
+      model: 'claude-opus-5-6',
       tools: BetaMcp::tools($mcp->listTools()->tools, $mcp),
   );
 
@@ -2121,7 +2127,7 @@ Konversi alat MCP untuk digunakan dengan [tool runner](https://platform.claude.c
 
   # Mendaftar alat dan mengonversinya untuk Claude API
   runner = anthropic.beta.messages.tool_runner(
-    model: "claude-opus-5-5",
+    model: "claude-opus-5-6",
     max_tokens: 1024,
     messages: [{ role: "user", content: "What tools do you have available?" }],
     tools: Anthropic::Mcp.tools(mcp_client.tools, mcp_client)
@@ -2146,7 +2152,7 @@ Konversi pesan prompt MCP ke format pesan Claude API:
 
   prompt = await mcp_client.get_prompt(name="my-prompt")
   response = await client.beta.messages.create(
-      model="claude-opus-5-5",
+      model="claude-opus-5-6",
       max_tokens=1024,
       messages=[mcp_message(message) for message in prompt.messages],
   )
@@ -2159,7 +2165,7 @@ Konversi pesan prompt MCP ke format pesan Claude API:
 
   const { messages } = await mcpClient.getPrompt({ name: "my-prompt" });
   const response = await anthropic.beta.messages.create({
-    model: "claude-opus-5-5",
+    model: "claude-opus-5-6",
     max_tokens: 1024,
     messages: mcpMessages(messages)
   });
@@ -2172,7 +2178,7 @@ Konversi pesan prompt MCP ke format pesan Claude API:
   var response = await anthropic.Beta.Messages.Create(
       new MessageCreateParams
       {
-          Model = Messages::Model.ClaudeOpus5_5,
+          Model = Messages::Model.ClaudeOpus5_6,
           MaxTokens = 1024,
           Messages = BetaMcp.Messages(prompt.Messages),
       }
@@ -2197,7 +2203,7 @@ Konversi pesan prompt MCP ke format pesan Claude API:
   }
 
   response, err := client.Beta.Messages.New(ctx, anthropic.BetaMessageNewParams{
-  	Model:     anthropic.ModelClaudeOpus5_5,
+  	Model:     anthropic.ModelClaudeOpus5_6,
   	MaxTokens: 1024,
   	Messages:  messages,
   })
@@ -2212,7 +2218,7 @@ Konversi pesan prompt MCP ke format pesan Claude API:
       new McpSchema.GetPromptRequest("my-prompt", Map.of()));
 
   BetaMessage response = anthropic.beta().messages().create(MessageCreateParams.builder()
-      .model(Model.CLAUDE_OPUS_5_5)
+      .model(Model.CLAUDE_OPUS_5_6)
       .maxTokens(1024L)
       .messages(BetaMcp.mcpMessages(prompt.messages()))
       .build());
@@ -2226,7 +2232,7 @@ Konversi pesan prompt MCP ke format pesan Claude API:
   $response = $anthropic->beta->messages->create(
       maxTokens: 1024,
       messages: array_map(BetaMcp::message(...), $prompt->messages),
-      model: 'claude-opus-5-5',
+      model: 'claude-opus-5-6',
   );
 
   echo $response, "\n";
@@ -2236,7 +2242,7 @@ Konversi pesan prompt MCP ke format pesan Claude API:
   prompt = mcp_client.get_prompt(name: "my-prompt")
 
   response = anthropic.beta.messages.create(
-    model: "claude-opus-5-5",
+    model: "claude-opus-5-6",
     max_tokens: 1024,
     messages: prompt["messages"].map { |message| Anthropic::Mcp.message(message) }
   )
@@ -2263,7 +2269,7 @@ Konversi resource MCP menjadi blok konten untuk disertakan dalam pesan, atau men
   # Sebagai blok konten dalam pesan
   resource = await mcp_client.read_resource(uri="file:///path/to/doc.txt")
   response = await client.beta.messages.create(
-      model="claude-opus-5-5",
+      model="claude-opus-5-6",
       max_tokens=1024,
       messages=[
           {
@@ -2293,7 +2299,7 @@ Konversi resource MCP menjadi blok konten untuk disertakan dalam pesan, atau men
   // Sebagai blok konten dalam pesan
   const resource = await mcpClient.readResource({ uri: "file:///path/to/doc.txt" });
   const response = await anthropic.beta.messages.create({
-    model: "claude-opus-5-5",
+    model: "claude-opus-5-6",
     max_tokens: 1024,
     messages: [
       {
@@ -2319,7 +2325,7 @@ Konversi resource MCP menjadi blok konten untuk disertakan dalam pesan, atau men
   var response = await anthropic.Beta.Messages.Create(
       new MessageCreateParams
       {
-          Model = Messages::Model.ClaudeOpus5_5,
+          Model = Messages::Model.ClaudeOpus5_6,
           MaxTokens = 1024,
           Messages =
           [
@@ -2366,7 +2372,7 @@ Konversi resource MCP menjadi blok konten untuk disertakan dalam pesan, atau men
   }
 
   response, err := client.Beta.Messages.New(ctx, anthropic.BetaMessageNewParams{
-  	Model:     anthropic.ModelClaudeOpus5_5,
+  	Model:     anthropic.ModelClaudeOpus5_6,
   	MaxTokens: 1024,
   	Messages: []anthropic.BetaMessageParam{
   		anthropic.NewBetaUserMessage(
@@ -2416,7 +2422,7 @@ Konversi resource MCP menjadi blok konten untuk disertakan dalam pesan, atau men
           .build()));
 
   BetaMessage response = anthropic.beta().messages().create(MessageCreateParams.builder()
-      .model(Model.CLAUDE_OPUS_5_5)
+      .model(Model.CLAUDE_OPUS_5_6)
       .maxTokens(1024L)
       .addUserMessageOfContentBlockParams(content)
       .build());
@@ -2458,7 +2464,7 @@ Konversi resource MCP menjadi blok konten untuk disertakan dalam pesan, atau men
               ],
           ],
       ],
-      model: 'claude-opus-5-5',
+      model: 'claude-opus-5-6',
   );
 
   echo $response, "\n";
@@ -2474,7 +2480,7 @@ Konversi resource MCP menjadi blok konten untuk disertakan dalam pesan, atau men
   resource = mcp_client.read_resource(uri: "file:///path/to/doc.txt")
 
   response = anthropic.beta.messages.create(
-    model: "claude-opus-5-5",
+    model: "claude-opus-5-6",
     max_tokens: 1024,
     messages: [
       {
@@ -2541,7 +2547,7 @@ Jika Anda menggunakan header beta `mcp-client-2025-04-04` yang sudah deprecated,
 
 ```json
 {
-  "model": "claude-opus-5-5",
+  "model": "claude-opus-5-6",
   "max_tokens": 1000,
   "messages": [
     // ...
@@ -2565,7 +2571,7 @@ Jika Anda menggunakan header beta `mcp-client-2025-04-04` yang sudah deprecated,
 
 ```json
 {
-  "model": "claude-opus-5-5",
+  "model": "claude-opus-5-6",
   "max_tokens": 1000,
   "messages": [
     // ...

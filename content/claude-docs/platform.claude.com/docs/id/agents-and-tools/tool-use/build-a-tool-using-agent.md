@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/agents-and-tools/tool-use/build-a-tool-using-agent
-fetched_at: 2026-12-18T02:11:50.851957Z
-sha256: a9fdcb07d547b5c3fe802f7a67d573136cb12288a3651510d77d30ce62fb023b
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: 1a6e5372f2a80a58dae80e4e0510688a5187d2e508a450700a0b0aff08afffcf
 ---
 
 ---
@@ -78,7 +78,7 @@ Permintaan mengirimkan array `tools` bersama pesan pengguna. Ketika Claude menen
   # Kirim permintaan pengguna beserta definisi alat. Claude menentukan
   # apakah akan memanggil alat berdasarkan permintaan dan deskripsi alat.
   response = client.messages.create(
-      model="claude-opus-5-5",
+      model="claude-opus-5-6",
       max_tokens=1024,
       tools=tools,
       tool_choice={"type": "auto", "disable_parallel_tool_use": True},
@@ -108,7 +108,7 @@ Permintaan mengirimkan array `tools` bersama pesan pengguna. Ketika Claude menen
   # tool_use_id-nya harus cocok dengan ID dari blok tool_use sebelumnya.
   # Respons assistant sebelumnya disertakan agar Claude memiliki riwayat lengkap.
   followup = client.messages.create(
-      model="claude-opus-5-5",
+      model="claude-opus-5-6",
       max_tokens=1024,
       tools=tools,
       tool_choice={"type": "auto", "disable_parallel_tool_use": True},
@@ -180,7 +180,7 @@ Permintaan mengirimkan array `tools` bersama pesan pengguna. Ketika Claude menen
   // Kirim permintaan pengguna beserta definisi alat. Claude menentukan
   // apakah akan memanggil alat berdasarkan permintaan dan deskripsi alat.
   const response = await client.messages.create({
-    model: "claude-opus-5-5",
+    model: "claude-opus-5-6",
     max_tokens: 1024,
     tools,
     tool_choice: { type: "auto", disable_parallel_tool_use: true },
@@ -211,7 +211,7 @@ Permintaan mengirimkan array `tools` bersama pesan pengguna. Ketika Claude menen
   // tool_use_id-nya harus cocok dengan ID dari blok tool_use sebelumnya.
   // Respons assistant sebelumnya disertakan agar Claude memiliki riwayat lengkap.
   const followup = await client.messages.create({
-    model: "claude-opus-5-5",
+    model: "claude-opus-5-6",
     max_tokens: 1024,
     tools,
     tool_choice: { type: "auto", disable_parallel_tool_use: true },
@@ -307,7 +307,7 @@ Permintaan mengirimkan array `tools` bersama pesan pengguna. Ketika Claude menen
   // apakah akan memanggil alat berdasarkan permintaan dan deskripsi alat.
   var response = await client.Messages.Create(new MessageCreateParams
   {
-      Model = Model.ClaudeOpus5_5,
+      Model = Model.ClaudeOpus5_6,
       MaxTokens = 1024,
       Tools = tools,
       ToolChoice = toolChoice,
@@ -350,7 +350,7 @@ Permintaan mengirimkan array `tools` bersama pesan pengguna. Ketika Claude menen
 
   var followup = await client.Messages.Create(new MessageCreateParams
   {
-      Model = Model.ClaudeOpus5_5,
+      Model = Model.ClaudeOpus5_6,
       MaxTokens = 1024,
       Tools = tools,
       ToolChoice = toolChoice,
@@ -435,7 +435,7 @@ Permintaan mengirimkan array `tools` bersama pesan pengguna. Ketika Claude menen
   	// Kirim permintaan pengguna beserta definisi alat. Claude menentukan
   	// apakah akan memanggil alat berdasarkan permintaan dan deskripsi alat.
   	response, err := client.Messages.New(ctx, anthropic.MessageNewParams{
-  		Model:      anthropic.ModelClaudeOpus5_5,
+  		Model:      anthropic.ModelClaudeOpus5_6,
   		MaxTokens:  1024,
   		Tools:      tools,
   		ToolChoice: toolChoice,
@@ -474,7 +474,7 @@ Permintaan mengirimkan array `tools` bersama pesan pengguna. Ketika Claude menen
   	}
 
   	followup, err := client.Messages.New(ctx, anthropic.MessageNewParams{
-  		Model:      anthropic.ModelClaudeOpus5_5,
+  		Model:      anthropic.ModelClaudeOpus5_6,
   		MaxTokens:  1024,
   		Tools:      tools,
   		ToolChoice: toolChoice,
@@ -561,7 +561,7 @@ Permintaan mengirimkan array `tools` bersama pesan pengguna. Ketika Claude menen
       // Kirim permintaan pengguna beserta definisi alat. Claude menentukan
       // apakah akan memanggil alat berdasarkan permintaan dan deskripsi alat.
       Message response = client.messages().create(MessageCreateParams.builder()
-          .model(Model.CLAUDE_OPUS_5_5)
+          .model(Model.CLAUDE_OPUS_5_6)
           .maxTokens(1024L)
           .addTool(calendarTool)
           .toolChoice(toolChoice)
@@ -589,7 +589,7 @@ Permintaan mengirimkan array `tools` bersama pesan pengguna. Ketika Claude menen
       // tool_use_id-nya harus cocok dengan ID dari blok tool_use sebelumnya.
       // Respons assistant sebelumnya disertakan agar Claude memiliki riwayat lengkap.
       Message followup = client.messages().create(MessageCreateParams.builder()
-          .model(Model.CLAUDE_OPUS_5_5)
+          .model(Model.CLAUDE_OPUS_5_6)
           .maxTokens(1024L)
           .addTool(calendarTool)
           .toolChoice(toolChoice)
@@ -667,7 +667,7 @@ Permintaan mengirimkan array `tools` bersama pesan pengguna. Ketika Claude menen
   // Kirim permintaan pengguna beserta definisi alat. Claude menentukan
   // apakah akan memanggil alat berdasarkan permintaan dan deskripsi alat.
   $response = $client->messages->create(
-      model: 'claude-opus-5-5',
+      model: 'claude-opus-5-6',
       maxTokens: 1024,
       tools: $tools,
       toolChoice: $toolChoice,
@@ -698,7 +698,7 @@ Permintaan mengirimkan array `tools` bersama pesan pengguna. Ketika Claude menen
   // tool_use_id-nya harus cocok dengan ID dari blok tool_use sebelumnya.
   // Respons assistant sebelumnya disertakan agar Claude memiliki riwayat lengkap.
   $followup = $client->messages->create(
-      model: 'claude-opus-5-5',
+      model: 'claude-opus-5-6',
       maxTokens: 1024,
       tools: $tools,
       toolChoice: $toolChoice,
@@ -779,7 +779,7 @@ Permintaan mengirimkan array `tools` bersama pesan pengguna. Ketika Claude menen
   # Kirim permintaan pengguna beserta definisi alat. Claude menentukan
   # apakah akan memanggil alat berdasarkan permintaan dan deskripsi alat.
   response = client.messages.create(
-    model: Anthropic::Model::CLAUDE_OPUS_5_5,
+    model: Anthropic::Model::CLAUDE_OPUS_5_6,
     max_tokens: 1024,
     tools: tools,
     tool_choice: tool_choice,
@@ -804,7 +804,7 @@ Permintaan mengirimkan array `tools` bersama pesan pengguna. Ketika Claude menen
   # tool_use_id-nya harus cocok dengan ID dari blok tool_use sebelumnya.
   # Respons assistant sebelumnya disertakan agar Claude memiliki riwayat lengkap.
   followup = client.messages.create(
-    model: Anthropic::Model::CLAUDE_OPUS_5_5,
+    model: Anthropic::Model::CLAUDE_OPUS_5_6,
     max_tokens: 1024,
     tools: tools,
     tool_choice: tool_choice,
@@ -889,7 +889,7 @@ Permintaan mengirimkan array `tools` bersama pesan pengguna. Ketika Claude menen
           Monday, March 30, 2026 at 10am.";
       let question = MessageParam::user(prompt);
       let params = MessageCreateParams::builder()
-          .model(Model::ClaudeOpus5_5)
+          .model(Model::ClaudeOpus5_6)
           .max_tokens(1024)
           .messages([question])
           .add_tool(create_event)
@@ -1015,7 +1015,7 @@ Perubahan lainnya adalah riwayat percakapan. Alih-alih membangun ulang array `me
   ]
 
   response = client.messages.create(
-      model="claude-opus-5-5",
+      model="claude-opus-5-6",
       max_tokens=1024,
       tools=tools,
       tool_choice={"type": "auto", "disable_parallel_tool_use": True},
@@ -1043,7 +1043,7 @@ Perubahan lainnya adalah riwayat percakapan. Alih-alih membangun ulang array `me
       )
 
       response = client.messages.create(
-          model="claude-opus-5-5",
+          model="claude-opus-5-6",
           max_tokens=1024,
           tools=tools,
           tool_choice={"type": "auto", "disable_parallel_tool_use": True},
@@ -1105,7 +1105,7 @@ Perubahan lainnya adalah riwayat percakapan. Alih-alih membangun ulang array `me
   ];
 
   let response = await client.messages.create({
-    model: "claude-opus-5-5",
+    model: "claude-opus-5-6",
     max_tokens: 1024,
     tools,
     tool_choice: { type: "auto", disable_parallel_tool_use: true },
@@ -1131,7 +1131,7 @@ Perubahan lainnya adalah riwayat percakapan. Alih-alih membangun ulang array `me
     });
 
     response = await client.messages.create({
-      model: "claude-opus-5-5",
+      model: "claude-opus-5-6",
       max_tokens: 1024,
       tools,
       tool_choice: { type: "auto", disable_parallel_tool_use: true },
@@ -1216,7 +1216,7 @@ Perubahan lainnya adalah riwayat percakapan. Alih-alih membangun ulang array `me
 
   var response = await client.Messages.Create(new MessageCreateParams
   {
-      Model = Model.ClaudeOpus5_5,
+      Model = Model.ClaudeOpus5_6,
       MaxTokens = 1024,
       Tools = tools,
       ToolChoice = toolChoice,
@@ -1252,7 +1252,7 @@ Perubahan lainnya adalah riwayat percakapan. Alih-alih membangun ulang array `me
 
       response = await client.Messages.Create(new MessageCreateParams
       {
-          Model = Model.ClaudeOpus5_5,
+          Model = Model.ClaudeOpus5_6,
           MaxTokens = 1024,
           Tools = tools,
           ToolChoice = toolChoice,
@@ -1333,7 +1333,7 @@ Perubahan lainnya adalah riwayat percakapan. Alih-alih membangun ulang array `me
   	}
 
   	response, err := client.Messages.New(ctx, anthropic.MessageNewParams{
-  		Model:      anthropic.ModelClaudeOpus5_5,
+  		Model:      anthropic.ModelClaudeOpus5_6,
   		MaxTokens:  1024,
   		Tools:      tools,
   		ToolChoice: toolChoice,
@@ -1370,7 +1370,7 @@ Perubahan lainnya adalah riwayat percakapan. Alih-alih membangun ulang array `me
   		))
 
   		response, err = client.Messages.New(ctx, anthropic.MessageNewParams{
-  			Model:      anthropic.ModelClaudeOpus5_5,
+  			Model:      anthropic.ModelClaudeOpus5_6,
   			MaxTokens:  1024,
   			Tools:      tools,
   			ToolChoice: toolChoice,
@@ -1457,7 +1457,7 @@ Perubahan lainnya adalah riwayat percakapan. Alih-alih membangun ulang array `me
           "Schedule a weekly team standup every Monday at 9am for the next 4 weeks, starting Monday, March 30, 2026. Invite the whole team: alice@example.com, bob@example.com, carol@example.com."));
 
       Message response = client.messages().create(MessageCreateParams.builder()
-          .model(Model.CLAUDE_OPUS_5_5)
+          .model(Model.CLAUDE_OPUS_5_6)
           .maxTokens(1024L)
           .addTool(calendarTool)
           .toolChoice(toolChoice)
@@ -1482,7 +1482,7 @@ Perubahan lainnya adalah riwayat percakapan. Alih-alih membangun ulang array `me
                   .build()))));
 
           response = client.messages().create(MessageCreateParams.builder()
-              .model(Model.CLAUDE_OPUS_5_5)
+              .model(Model.CLAUDE_OPUS_5_6)
               .maxTokens(1024L)
               .addTool(calendarTool)
               .toolChoice(toolChoice)
@@ -1559,7 +1559,7 @@ Perubahan lainnya adalah riwayat percakapan. Alih-alih membangun ulang array `me
   ];
 
   $response = $client->messages->create(
-      model: 'claude-opus-5-5',
+      model: 'claude-opus-5-6',
       maxTokens: 1024,
       tools: $tools,
       toolChoice: $toolChoice,
@@ -1592,7 +1592,7 @@ Perubahan lainnya adalah riwayat percakapan. Alih-alih membangun ulang array `me
       ];
 
       $response = $client->messages->create(
-          model: 'claude-opus-5-5',
+          model: 'claude-opus-5-6',
           maxTokens: 1024,
           tools: $tools,
           toolChoice: $toolChoice,
@@ -1661,7 +1661,7 @@ Perubahan lainnya adalah riwayat percakapan. Alih-alih membangun ulang array `me
   ]
 
   response = client.messages.create(
-    model: Anthropic::Model::CLAUDE_OPUS_5_5,
+    model: Anthropic::Model::CLAUDE_OPUS_5_6,
     max_tokens: 1024,
     tools: tools,
     tool_choice: tool_choice,
@@ -1687,7 +1687,7 @@ Perubahan lainnya adalah riwayat percakapan. Alih-alih membangun ulang array `me
     }
 
     response = client.messages.create(
-      model: Anthropic::Model::CLAUDE_OPUS_5_5,
+      model: Anthropic::Model::CLAUDE_OPUS_5_6,
       max_tokens: 1024,
       tools: tools,
       tool_choice: tool_choice,
@@ -1765,7 +1765,7 @@ Perubahan lainnya adalah riwayat percakapan. Alih-alih membangun ulang array `me
       let question = MessageParam::user(prompt);
       // Simpan seluruh riwayat percakapan di parameter agar setiap giliran melihat konteks sebelumnya.
       let mut params = MessageCreateParams::builder()
-          .model(Model::ClaudeOpus5_5)
+          .model(Model::ClaudeOpus5_6)
           .max_tokens(1024)
           .messages([question])
           .add_tool(create_event)
@@ -1884,7 +1884,7 @@ Ketika Claude memiliki beberapa panggilan alat independen untuk dilakukan, Claud
   ]
 
   response = client.messages.create(
-      model="claude-opus-5-5",
+      model="claude-opus-5-6",
       max_tokens=1024,
       tools=tools,
       messages=messages,
@@ -1909,7 +1909,7 @@ Ketika Claude memiliki beberapa panggilan alat independen untuk dilakukan, Claud
       messages.append({"role": "user", "content": tool_results})
 
       response = client.messages.create(
-          model="claude-opus-5-5",
+          model="claude-opus-5-6",
           max_tokens=1024,
           tools=tools,
           messages=messages,
@@ -1985,7 +1985,7 @@ Ketika Claude memiliki beberapa panggilan alat independen untuk dilakukan, Claud
   ];
 
   let response = await client.messages.create({
-    model: "claude-opus-5-5",
+    model: "claude-opus-5-6",
     max_tokens: 1024,
     tools,
     messages
@@ -2010,7 +2010,7 @@ Ketika Claude memiliki beberapa panggilan alat independen untuk dilakukan, Claud
     messages.push({ role: "user", content: toolResults });
 
     response = await client.messages.create({
-      model: "claude-opus-5-5",
+      model: "claude-opus-5-6",
       max_tokens: 1024,
       tools,
       messages
@@ -2107,7 +2107,7 @@ Ketika Claude memiliki beberapa panggilan alat independen untuk dilakukan, Claud
 
   var response = await client.Messages.Create(new MessageCreateParams
   {
-      Model = Model.ClaudeOpus5_5,
+      Model = Model.ClaudeOpus5_6,
       MaxTokens = 1024,
       Tools = tools,
       Messages = messages,
@@ -2138,7 +2138,7 @@ Ketika Claude memiliki beberapa panggilan alat independen untuk dilakukan, Claud
 
       response = await client.Messages.Create(new MessageCreateParams
       {
-          Model = Model.ClaudeOpus5_5,
+          Model = Model.ClaudeOpus5_6,
           MaxTokens = 1024,
           Tools = tools,
           Messages = messages,
@@ -2226,7 +2226,7 @@ Ketika Claude memiliki beberapa panggilan alat independen untuk dilakukan, Claud
   	}
 
   	response, err := client.Messages.New(ctx, anthropic.MessageNewParams{
-  		Model:     anthropic.ModelClaudeOpus5_5,
+  		Model:     anthropic.ModelClaudeOpus5_6,
   		MaxTokens: 1024,
   		Tools:     tools,
   		Messages:  messages,
@@ -2258,7 +2258,7 @@ Ketika Claude memiliki beberapa panggilan alat independen untuk dilakukan, Claud
   		messages = append(messages, anthropic.NewUserMessage(toolResults...))
 
   		response, err = client.Messages.New(ctx, anthropic.MessageNewParams{
-  			Model:     anthropic.ModelClaudeOpus5_5,
+  			Model:     anthropic.ModelClaudeOpus5_6,
   			MaxTokens: 1024,
   			Tools:     tools,
   			Messages:  messages,
@@ -2353,7 +2353,7 @@ Ketika Claude memiliki beberapa panggilan alat independen untuk dilakukan, Claud
           "Check what I have on Monday, March 30, 2026, then schedule a one-hour planning session that day that avoids any conflicts."));
 
       Message response = client.messages().create(MessageCreateParams.builder()
-          .model(Model.CLAUDE_OPUS_5_5)
+          .model(Model.CLAUDE_OPUS_5_6)
           .maxTokens(1024L)
           .addTool(calendarTool)
           .addTool(listTool)
@@ -2380,7 +2380,7 @@ Ketika Claude memiliki beberapa panggilan alat independen untuk dilakukan, Claud
           messages.add(MessageParam.ofUserOfContentBlockParams(toolResults));
 
           response = client.messages().create(MessageCreateParams.builder()
-              .model(Model.CLAUDE_OPUS_5_5)
+              .model(Model.CLAUDE_OPUS_5_6)
               .maxTokens(1024L)
               .addTool(calendarTool)
               .addTool(listTool)
@@ -2469,7 +2469,7 @@ Ketika Claude memiliki beberapa panggilan alat independen untuk dilakukan, Claud
   ];
 
   $response = $client->messages->create(
-      model: 'claude-opus-5-5',
+      model: 'claude-opus-5-6',
       maxTokens: 1024,
       tools: $tools,
       messages: $messages,
@@ -2493,7 +2493,7 @@ Ketika Claude memiliki beberapa panggilan alat independen untuk dilakukan, Claud
       $messages[] = ['role' => 'user', 'content' => $toolResults];
 
       $response = $client->messages->create(
-          model: 'claude-opus-5-5',
+          model: 'claude-opus-5-6',
           maxTokens: 1024,
           tools: $tools,
           messages: $messages,
@@ -2571,7 +2571,7 @@ Ketika Claude memiliki beberapa panggilan alat independen untuk dilakukan, Claud
   ]
 
   response = client.messages.create(
-    model: Anthropic::Model::CLAUDE_OPUS_5_5,
+    model: Anthropic::Model::CLAUDE_OPUS_5_6,
     max_tokens: 1024,
     tools: tools,
     messages: messages
@@ -2592,7 +2592,7 @@ Ketika Claude memiliki beberapa panggilan alat independen untuk dilakukan, Claud
     messages << {role: "user", content: tool_results}
 
     response = client.messages.create(
-      model: Anthropic::Model::CLAUDE_OPUS_5_5,
+      model: Anthropic::Model::CLAUDE_OPUS_5_6,
       max_tokens: 1024,
       tools: tools,
       messages: messages
@@ -2676,7 +2676,7 @@ Ketika Claude memiliki beberapa panggilan alat independen untuk dilakukan, Claud
           planning session that day that avoids any conflicts.";
       let question = MessageParam::user(prompt);
       let mut params = MessageCreateParams::builder()
-          .model(Model::ClaudeOpus5_5)
+          .model(Model::ClaudeOpus5_6)
           .max_tokens(1024)
           .messages([question])
           .tools([create_event, list_events])
@@ -2797,7 +2797,7 @@ Alat bisa gagal. API kalender mungkin menolak acara dengan terlalu banyak pesert
   ]
 
   response = client.messages.create(
-      model="claude-opus-5-5",
+      model="claude-opus-5-6",
       max_tokens=1024,
       tools=tools,
       messages=messages,
@@ -2831,7 +2831,7 @@ Alat bisa gagal. API kalender mungkin menolak acara dengan terlalu banyak pesert
       messages.append({"role": "user", "content": tool_results})
 
       response = client.messages.create(
-          model="claude-opus-5-5",
+          model="claude-opus-5-6",
           max_tokens=1024,
           tools=tools,
           messages=messages,
@@ -2911,7 +2911,7 @@ Alat bisa gagal. API kalender mungkin menolak acara dengan terlalu banyak pesert
   ];
 
   let response = await client.messages.create({
-    model: "claude-opus-5-5",
+    model: "claude-opus-5-6",
     max_tokens: 1024,
     tools,
     messages
@@ -2944,7 +2944,7 @@ Alat bisa gagal. API kalender mungkin menolak acara dengan terlalu banyak pesert
     messages.push({ role: "user", content: toolResults });
 
     response = await client.messages.create({
-      model: "claude-opus-5-5",
+      model: "claude-opus-5-6",
       max_tokens: 1024,
       tools,
       messages
@@ -3045,7 +3045,7 @@ Alat bisa gagal. API kalender mungkin menolak acara dengan terlalu banyak pesert
 
   var response = await client.Messages.Create(new MessageCreateParams
   {
-      Model = Model.ClaudeOpus5_5,
+      Model = Model.ClaudeOpus5_6,
       MaxTokens = 1024,
       Tools = tools,
       Messages = messages,
@@ -3085,7 +3085,7 @@ Alat bisa gagal. API kalender mungkin menolak acara dengan terlalu banyak pesert
 
       response = await client.Messages.Create(new MessageCreateParams
       {
-          Model = Model.ClaudeOpus5_5,
+          Model = Model.ClaudeOpus5_6,
           MaxTokens = 1024,
           Tools = tools,
           Messages = messages,
@@ -3182,7 +3182,7 @@ Alat bisa gagal. API kalender mungkin menolak acara dengan terlalu banyak pesert
   	}
 
   	response, err := client.Messages.New(ctx, anthropic.MessageNewParams{
-  		Model:     anthropic.ModelClaudeOpus5_5,
+  		Model:     anthropic.ModelClaudeOpus5_6,
   		MaxTokens: 1024,
   		Tools:     tools,
   		Messages:  messages,
@@ -3217,7 +3217,7 @@ Alat bisa gagal. API kalender mungkin menolak acara dengan terlalu banyak pesert
   		messages = append(messages, anthropic.NewUserMessage(toolResults...))
 
   		response, err = client.Messages.New(ctx, anthropic.MessageNewParams{
-  			Model:     anthropic.ModelClaudeOpus5_5,
+  			Model:     anthropic.ModelClaudeOpus5_6,
   			MaxTokens: 1024,
   			Tools:     tools,
   			Messages:  messages,
@@ -3325,7 +3325,7 @@ Alat bisa gagal. API kalender mungkin menolak acara dengan terlalu banyak pesert
           "Schedule a one-hour all-hands on Monday, March 30, 2026 at 10am with everyone: " + emails));
 
       Message response = client.messages().create(MessageCreateParams.builder()
-          .model(Model.CLAUDE_OPUS_5_5)
+          .model(Model.CLAUDE_OPUS_5_6)
           .maxTokens(1024L)
           .addTool(calendarTool)
           .addTool(listTool)
@@ -3354,7 +3354,7 @@ Alat bisa gagal. API kalender mungkin menolak acara dengan terlalu banyak pesert
           messages.add(MessageParam.ofUserOfContentBlockParams(toolResults));
 
           response = client.messages().create(MessageCreateParams.builder()
-              .model(Model.CLAUDE_OPUS_5_5)
+              .model(Model.CLAUDE_OPUS_5_6)
               .maxTokens(1024L)
               .addTool(calendarTool)
               .addTool(listTool)
@@ -3449,7 +3449,7 @@ Alat bisa gagal. API kalender mungkin menolak acara dengan terlalu banyak pesert
   ];
 
   $response = $client->messages->create(
-      model: 'claude-opus-5-5',
+      model: 'claude-opus-5-6',
       maxTokens: 1024,
       tools: $tools,
       messages: $messages,
@@ -3481,7 +3481,7 @@ Alat bisa gagal. API kalender mungkin menolak acara dengan terlalu banyak pesert
       $messages[] = ['role' => 'user', 'content' => $toolResults];
 
       $response = $client->messages->create(
-          model: 'claude-opus-5-5',
+          model: 'claude-opus-5-6',
           maxTokens: 1024,
           tools: $tools,
           messages: $messages,
@@ -3563,7 +3563,7 @@ Alat bisa gagal. API kalender mungkin menolak acara dengan terlalu banyak pesert
   ]
 
   response = client.messages.create(
-    model: Anthropic::Model::CLAUDE_OPUS_5_5,
+    model: Anthropic::Model::CLAUDE_OPUS_5_6,
     max_tokens: 1024,
     tools: tools,
     messages: messages
@@ -3592,7 +3592,7 @@ Alat bisa gagal. API kalender mungkin menolak acara dengan terlalu banyak pesert
     messages << {role: "user", content: tool_results}
 
     response = client.messages.create(
-      model: Anthropic::Model::CLAUDE_OPUS_5_5,
+      model: Anthropic::Model::CLAUDE_OPUS_5_6,
       max_tokens: 1024,
       tools: tools,
       messages: messages
@@ -3683,7 +3683,7 @@ Alat bisa gagal. API kalender mungkin menolak acara dengan terlalu banyak pesert
       );
       let question = MessageParam::user(prompt);
       let mut params = MessageCreateParams::builder()
-          .model(Model::ClaudeOpus5_5)
+          .model(Model::ClaudeOpus5_6)
           .max_tokens(1024)
           .messages([question])
           .tools([create_event, list_events])
@@ -3781,7 +3781,7 @@ SDK menyediakan helper yang mengubah fungsi biasa menjadi alat yang dapat dijala
 
 
   final_message = client.beta.messages.tool_runner(
-      model="claude-opus-5-5",
+      model="claude-opus-5-6",
       max_tokens=1024,
       tools=[create_calendar_event, list_calendar_events],
       messages=[
@@ -3847,7 +3847,7 @@ SDK menyediakan helper yang mengubah fungsi biasa menjadi alat yang dapat dijala
   });
 
   const finalMessage = await client.beta.messages.toolRunner({
-    model: "claude-opus-5-5",
+    model: "claude-opus-5-6",
     max_tokens: 1024,
     tools: [createCalendarEvent, listCalendarEvents],
     messages: [
@@ -3957,7 +3957,7 @@ SDK menyediakan helper yang mengubah fungsi biasa menjadi alat yang dapat dijala
   var runner = client.Beta.Messages.ToolRunner(
       new MessageCreateParams
       {
-          Model = Model.ClaudeOpus5_5,
+          Model = Model.ClaudeOpus5_6,
           MaxTokens = 1024,
           Messages =
           [
@@ -4063,7 +4063,7 @@ SDK menyediakan helper yang mengubah fungsi biasa menjadi alat yang dapat dijala
   		[]anthropic.BetaTool{createCalendarEvent, listCalendarEvents},
   		anthropic.BetaToolRunnerParams{
   			BetaMessageNewParams: anthropic.BetaMessageNewParams{
-  				Model:     anthropic.ModelClaudeOpus5_5,
+  				Model:     anthropic.ModelClaudeOpus5_6,
   				MaxTokens: 1024,
   				Messages: []anthropic.BetaMessageParam{
   					anthropic.NewBetaUserMessage(anthropic.NewBetaTextBlock(
@@ -4165,7 +4165,7 @@ SDK menyediakan helper yang mengubah fungsi biasa menjadi alat yang dapat dijala
       BetaToolRunner runner = client.beta()
           .messages()
           .toolRunner(MessageCreateParams.builder()
-              .model(Model.CLAUDE_OPUS_5_5)
+              .model(Model.CLAUDE_OPUS_5_6)
               .maxTokens(1024)
               .addUserMessage("Check what I have on Monday, March 30, 2026, then schedule a one-hour planning session that day that avoids any conflicts.")
               .addTool(CreateCalendarEvent.class)
@@ -4265,7 +4265,7 @@ SDK menyediakan helper yang mengubah fungsi biasa menjadi alat yang dapat dijala
               'content' => 'Check what I have on Monday, March 30, 2026, then schedule a one-hour planning session that day that avoids any conflicts.',
           ],
       ],
-      model: Model::CLAUDE_OPUS_5_5,
+      model: Model::CLAUDE_OPUS_5_6,
       tools: [$createCalendarEvent, $listCalendarEvents],
   );
 
@@ -4331,7 +4331,7 @@ SDK menyediakan helper yang mengubah fungsi biasa menjadi alat yang dapat dijala
   # Runner memanggil API, menjalankan alat yang diminta, dan mengirim hasilnya kembali
   # hingga Claude menghasilkan jawaban akhir.
   runner = client.beta.messages.tool_runner(
-    model: Anthropic::Model::CLAUDE_OPUS_5_5,
+    model: Anthropic::Model::CLAUDE_OPUS_5_6,
     max_tokens: 1024,
     tools: [CreateCalendarEvent.new, ListCalendarEvents.new],
     messages: [

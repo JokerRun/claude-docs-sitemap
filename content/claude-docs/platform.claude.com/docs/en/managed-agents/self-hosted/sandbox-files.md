@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/managed-agents/self-hosted/sandbox-files
-fetched_at: 2026-12-17T02:12:45.298633Z
-sha256: f0736d6a3de57ef5e5e699b28e114e9f0bce781f6b82bbccc4a612c81735ec13
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: 2c8d750b6bf51c0aa881abd0c4592f108b8979038b2599706b7780386c35bc55
 ---
 
 ---
@@ -41,8 +41,10 @@ On Kubernetes and Docker Compose, each session has its own `/workspace` volume. 
     | ----- | ----- |
     | Archived | Within about 1 hour |
     | Deleted | Within about 2 hours |
-    | Idle | 7 days after its last turn |
+    | Idle with no tool call waiting | 7 days after its last turn |
     | Ended by a failure, even if you archive it | 7 days after its last turn |
+
+    A session that’s [waiting for your client or a worker](https://platform.claude.com/docs/en/managed-agents/self-hosted/call-the-api#send-a-message-and-read-the-reply) to answer a tool call keeps its volume for as long as it waits.
 
     A session that continues without its volume gets new clones of its repositories and none of its other files.
 
@@ -56,6 +58,16 @@ On Kubernetes and Docker Compose, each session has its own `/workspace` volume. 
     A volume stays until its session ends or passes an idle limit that you set. To remove one or set that limit, follow [Free a session’s volume](https://platform.claude.com/docs/en/managed-agents/self-hosted/kubernetes#free-a-sessions-volume).
   </Tab>
 </Tabs>
+
+Deleting a session loses any [changes to memory stores](https://platform.claude.com/docs/en/managed-agents/self-hosted-sandboxes-memory#how-the-worker-handles-memory) that its sandbox hasn’t saved. [Archiving the session first](https://platform.claude.com/docs/en/managed-agents/self-hosted/troubleshooting#archive-before-deleting) gives the sandbox time to save them.
+
+## Disk space on Docker Compose
+
+Session volumes share the database’s disk and have no size limit, so they can fill it and stop the database. Watch that disk and [free space when it runs low](https://platform.claude.com/docs/en/managed-agents/self-hosted/troubleshooting#low-disk-space). The `docker system df -v` command shows each volume’s size.
+
+<Warning>
+  Never run `docker volume prune --all` on the Docker host. It deletes the files of live sessions that are between turns.
+</Warning>
 
 ## The 1-hour limit
 

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/thinking-troubleshooting
-fetched_at: 2026-12-21T02:13:29.159046Z
-sha256: d565c0e7e1cbc7fcc6f395eae78a87f023ee6523e6c1f0921199827cbd33d958
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: 2ab787203ad579fd6d89f8d5f2674a61064c4148fe72a08ce22034e3e50d1730
 ---
 
 ---
@@ -22,8 +22,10 @@ featureMetadata:
     - claude-fable-5
     - claude-mythos-5
     - claude-mythos-preview
+    - claude-opus-5-6
     - claude-opus-5-5
     - claude-opus-5
+    - claude-sonnet-5-6
     - claude-sonnet-5-5
     - claude-sonnet-5
     - claude-haiku-5-5
@@ -66,10 +68,12 @@ Tabel ini mencantumkan jenis thinking setiap model, nilai default-nya, dan nilai
 | Claude Fable 5 | Hanya adaptif | Selalu aktif | `"enabled"`, `"disabled"` |
 | Claude Mythos 5 | Hanya adaptif | Selalu aktif | `"enabled"`, `"disabled"` |
 | Claude Mythos Preview | Adaptif, diperpanjang | Selalu aktif | `"disabled"` |
+| Claude Opus 5.6 | Hanya adaptif | Selalu aktif | `"enabled"`, `"disabled"` |
 | Claude Opus 5.5 | Hanya adaptif | Selalu aktif | `"enabled"`, `"disabled"` |
 | Claude Opus 5 | Hanya adaptif | Aktif | `"enabled"`, `"disabled"`<sup>2</sup> |
 | Claude Opus 4.8 | Hanya adaptif | Nonaktif | `"enabled"` |
 | Claude Opus 4.7 | Hanya adaptif | Nonaktif | `"enabled"` |
+| Claude Sonnet 5.6 | Hanya adaptif | Selalu aktif | `"enabled"`, `"disabled"` |
 | Claude Sonnet 5.5 | Adaptif, `between_tools`<sup>2</sup> | Aktif | `"enabled"`, `"disabled"` |
 | Claude Sonnet 5 | Hanya adaptif | Aktif | `"enabled"` |
 | Claude Haiku 5.5 | Hanya adaptif | Aktif | `"enabled"`, `"disabled"`<sup>2</sup> |
@@ -102,7 +106,7 @@ Ubah permintaan ke `thinking: {type: "adaptive"}` dan arahkan kedalaman thinking
 
 Pesan error dan perbaikannya bergantung pada model.
 
-**[Model dengan thinking yang selalu aktif](https://platform.claude.com/docs/id/build-with-claude/thinking-troubleshooting#rejected-configurations)**, seperti Claude Opus 5.5, mengembalikan pesan ini:
+**[Model dengan thinking yang selalu aktif](https://platform.claude.com/docs/id/build-with-claude/thinking-troubleshooting#rejected-configurations)**, seperti Claude Opus 5.6 dan Claude Sonnet 5.6, mengembalikan pesan ini:
 
 ```text wrap
 "thinking.type.disabled" is not supported for this model. Use "thinking.type.adaptive" and to minimize thinking, set "output_config.effort" to "low".
@@ -135,6 +139,11 @@ Permintaan gagal dengan error 400 yang pesannya diawali dengan:
 ```
 
 Hilangkan field `thinking` (csharp, go: `Thinking`) atau kirim [nilai yang diterima model Anda](https://platform.claude.com/docs/id/build-with-claude/thinking#configuring-thinking). Hanya Claude Sonnet 5.5 yang menerima `"between_tools"`.
+
+Jika Anda beralih ke Claude Sonnet 5.6, antisipasi perubahan berikut:
+
+* **Thinking selalu aktif.** Untuk membatasi biaya dan latensi yang dapat ditambahkannya, [mulailah pada effort `low`](https://platform.claude.com/docs/id/models/sonnet-5-6/migration-guide#turn-off-up-front-thinking).
+* **Pembaruan progres yang lebih panjang dari satu atau dua kalimat disembunyikan secara default.** Pembaruan tersebut dikembalikan sebagai blok `thinking` kosong kecuali Anda [mengatur tampilan thinking untuk menampilkannya](https://platform.claude.com/docs/id/models/sonnet-5-6/migration-guide#show-thinking-text).
 
 ## Error 400 menyatakan level effort tidak didukung saat thinking dinonaktifkan
 
@@ -224,8 +233,19 @@ Ini memang diharapkan pada model Claude 4.7 dan yang lebih baru serta Claude Myt
 
 * `"summarized"` mengembalikan ringkasan penalaran Claude.
 * `"updates"` masih dalam beta dan hanya mengembalikan [pembaruan progres](https://platform.claude.com/docs/id/build-with-claude/thinking#progress-updates) yang ditulis beberapa model di antara pemanggilan alat.
+* `"titles"` masih dalam beta dan mengembalikan [judul pemikiran](https://platform.claude.com/docs/id/build-with-claude/thinking#thinking-titles) singkat. Hanya permintaan streaming yang mendapatkannya, dan tidak setiap blok mendapatkannya.
 
-Blok yang field `thinking` (csharp, go: `Thinking`)-nya kosong tetap lengkap: signature menyimpan penalarannya. Saat Anda [mengirim kembali giliran tersebut](https://platform.claude.com/docs/id/build-with-claude/preserved-thinking/change-tools-or-instructions#append-assistant-turns-exactly-as-returned), sertakan blok tersebut seperti blok lainnya.
+Dengan `"summarized"`, Claude Opus 5.6 dan Claude Sonnet 5.6 tetap dapat [mengembalikan blok kosong](https://platform.claude.com/docs/id/build-with-claude/thinking#missing-summary), bahkan dalam respons yang berakhir secara normal. Periksa alasan berhenti untuk melihat apakah [penolakan](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback) atau [batas token output](https://platform.claude.com/docs/id/build-with-claude/thinking-troubleshooting#stopped-at-max-tokens) yang memotong penalaran tersebut.
+
+Blok yang field `thinking` (csharp, go: `Thinking`)-nya kosong tetap valid jika memiliki signature. Saat Anda [mengirim kembali giliran tersebut](https://platform.claude.com/docs/id/build-with-claude/preserved-thinking/change-tools-or-instructions#append-assistant-turns-exactly-as-returned), sertakan blok tersebut seperti blok lainnya.
+
+## Teks thinking datang terlambat saat streaming
+
+Dengan `display: "summarized"`, blok `thinking` terbuka tetapi hanya men-stream delta kosong hingga Claude selesai bernalar.
+
+Ini memang diharapkan pada Claude Opus 5.6 dan Claude Sonnet 5.6, di mana [setiap ringkasan tiba setelah penalaran berakhir](https://platform.claude.com/docs/id/build-with-claude/thinking#summaries-that-dont-stream). Tidak ada pengaturan permintaan yang dapat mengubah hal tersebut.
+
+Biarkan stream tetap terbuka. Untuk menampilkan progres saat Claude berpikir, stream [perkiraan jumlah token](https://platform.claude.com/docs/id/build-with-claude/thinking#showing-progress), yang masih dalam beta. Untuk menampilkan apa yang sedang dikerjakan Claude, minta [judul pemikiran](https://platform.claude.com/docs/id/build-with-claude/thinking#thinking-titles), yang juga masih dalam beta, sebagai pengganti ringkasan.
 
 ## Tidak ada blok thinking yang muncul pada beberapa giliran
 

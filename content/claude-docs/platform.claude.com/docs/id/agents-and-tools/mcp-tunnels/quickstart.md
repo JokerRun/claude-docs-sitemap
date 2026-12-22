@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/agents-and-tools/mcp-tunnels/quickstart
-fetched_at: 2026-12-17T02:12:45.298633Z
-sha256: 69381bf04fd7c7dc1d401b78a1a68491f1c2e16761f81a5320e911355566f7de
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: dc1e45dab776acf8d81e4ccf0aadec593f082c4c33279d810f0eef94a7670db7
 ---
 
 ---
@@ -24,7 +24,7 @@ Sebuah [tunnel stack](https://platform.claude.com/docs/id/agents-and-tools/mcp-t
 ## Apa yang Anda butuhkan
 
 * [Docker dan Docker Compose](https://docs.docker.com/get-docker/) pada mesin dengan akses internet keluar.
-* Peran di [Claude Console](https://platform.claude.com/) yang dapat mengelola MCP tunnels. Lihat [prasyarat panduan Console](https://platform.claude.com/docs/id/agents-and-tools/mcp-tunnels/console#prerequisites).
+* Peran di [Claude Console](https://platform.claude.com/) yang dapat mengelola tunnel MCP. Lihat [prasyarat panduan Console](https://platform.claude.com/docs/id/agents-and-tools/mcp-tunnels/console#prerequisites).
 * [OpenSSL](https://openssl-library.org/source/) 1.1.1 atau lebih baru. Sudah terpasang di macOS dan sebagian besar distribusi Linux. Di Windows, instal secara terpisah (biner `openssl` harus ada di `PATH` Anda).
 
 <Steps>
@@ -268,7 +268,7 @@ Sebuah [tunnel stack](https://platform.claude.com/docs/id/agents-and-tools/mcp-t
   </Step>
 
   <Step title="Panggil dari Claude">
-    Di Console, buka halaman [Sesi](https://platform.claude.com/sessions) (`platform.claude.com/sessions`) dan klik **Buat sesi**. Dari menu dropdown **Agen**, pilih **Buat agen baru**, beri nama agen, dan pertahankan model yang sudah terisi. Di bawah **Server MCP**, klik **Server MCP**, pilih tunnel Anda, dan atur **Subdomain** ke `echo` dan **Jalur** ke `mcp`. Server contoh tidak memerlukan autentikasi, jadi abaikan **Hubungkan** atau **Needs vault** pada kartu. Pilih sebuah environment. Jika ada peringatan bahwa environment tersebut memblokir server MCP, lihat [Menggunakan tunnel dalam agen](https://platform.claude.com/docs/id/agents-and-tools/mcp-tunnels/console#use-the-tunnel-in-an-agent). Klik **Buat sesi**, lalu tanyakan:
+    Di Console, buka halaman [Sesi](https://platform.claude.com/sessions) (`platform.claude.com/sessions`) dan klik **Buat sesi**. Dari menu dropdown **Agen**, pilih **Buat agen baru**, beri nama agen, dan pertahankan model yang sudah terisi. Di bawah **Server MCP**, klik **Server MCP**, pilih tunnel Anda, dan atur **Subdomain** ke `echo` dan **Jalur** ke `mcp`. Server contoh tidak memerlukan autentikasi, jadi abaikan **Hubungkan** atau **Perlu brankas** pada kartu. Pilih sebuah environment. Jika ada peringatan bahwa environment tersebut memblokir server MCP, lihat [Menggunakan tunnel dalam agen](https://platform.claude.com/docs/id/agents-and-tools/mcp-tunnels/console#use-the-tunnel-in-an-agent). Klik **Buat sesi**, lalu tanyakan:
 
     > Use the hello tool to greet tunnel.
 
@@ -284,7 +284,7 @@ Untuk deployment produksi:
 
 <CardGroup cols={2}>
   <Card title="Deploy dengan Docker Compose" icon="cube" href="https://platform.claude.com/docs/id/agents-and-tools/mcp-tunnels/deploy-compose">
-    Deployment host tunggal yang diperkuat, dengan atau tanpa akses terprogram.
+    Deployment host tunggal yang diperkuat, dengan atau tanpa akses programatik.
   </Card>
 
   <Card title="Deploy dengan Helm" icon="stack" href="https://platform.claude.com/docs/id/agents-and-tools/mcp-tunnels/deploy-helm">

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/build-with-claude/mid-conversation-effort-example
-fetched_at: 2026-12-18T02:11:50.851957Z
-sha256: aff19ee21b90dace717675421d66720a427a1fb1aac21350d49e01ee6a34c03c
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: 4594006319e43461d4d4424e286d4c1c270d8f808e5515c7078f4b2a26f9e051
 ---
 
 ---
@@ -52,7 +52,7 @@ The example is a single file. The constants control the effort level, the fan-ou
 
   client = anthropic.Anthropic()
 
-  MODEL = "claude-opus-5-5"
+  MODEL = "claude-opus-5-6"
   EFFORT = "xhigh"
 
   SYSTEM_PROMPT = (
@@ -82,7 +82,7 @@ The example is a single file. The constants control the effort level, the fan-ou
 
   const client = new Anthropic();
 
-  const MODEL = "claude-opus-5-5";
+  const MODEL = "claude-opus-5-6";
   const EFFORT = "xhigh";
 
   const SYSTEM_PROMPT =
@@ -110,7 +110,7 @@ The example is a single file. The constants control the effort level, the fan-ou
 
   AnthropicClient client = new();
 
-  const Model model = Model.ClaudeOpus5_5;
+  const Model model = Model.ClaudeOpus5_6;
   var effort = Effort.Xhigh;
 
   const string systemPrompt = "You are a helpful general-purpose agent. Answer the user's request directly.";
@@ -153,7 +153,7 @@ The example is a single file. The constants control the effort level, the fan-ou
   var client = anthropic.NewClient()
 
   const (
-  	modelID = anthropic.ModelClaudeOpus5_5
+  	modelID = anthropic.ModelClaudeOpus5_6
   	effort  = anthropic.OutputConfigEffortXhigh
 
   	systemPrompt = "You are a helpful general-purpose agent. Answer the user's request directly."
@@ -212,7 +212,7 @@ The example is a single file. The constants control the effort level, the fan-ou
 
   AnthropicClient client = AnthropicOkHttpClient.fromEnv();
 
-  static final Model MODEL = Model.CLAUDE_OPUS_5_5;
+  static final Model MODEL = Model.CLAUDE_OPUS_5_6;
   static final boolean DOC_TEST_MODE =
       !Objects.requireNonNullElse(System.getenv("DOC_TEST_MODE"), "").isEmpty();
   static final OutputConfig.Effort EFFORT = OutputConfig.Effort.XHIGH;
@@ -243,7 +243,7 @@ The example is a single file. The constants control the effort level, the fan-ou
 
   $client = new Client();
 
-  const MODEL = 'claude-opus-5-5';
+  const MODEL = 'claude-opus-5-6';
   define('DOC_TEST_MODE', (string) getenv('DOC_TEST_MODE') !== '');
   const EFFORT = 'xhigh';
 
@@ -270,7 +270,7 @@ The example is a single file. The constants control the effort level, the fan-ou
 
   CLIENT = Anthropic::Client.new
 
-  MODEL = "claude-opus-5-5"
+  MODEL = "claude-opus-5-6"
   EFFORT = :xhigh
 
   SYSTEM_PROMPT = "You are a helpful general-purpose agent. Answer the user's request directly."
@@ -307,7 +307,7 @@ The example is a single file. The constants control the effort level, the fan-ou
   use tempfile::TempDir;
   use tokio::{process::Command, time::timeout};
 
-  const MODEL: Model = Model::ClaudeOpus5_5;
+  const MODEL: Model = Model::ClaudeOpus5_6;
   const EFFORT: EffortLevel = EffortLevel::XHigh;
 
   const SYSTEM_PROMPT: &str =
@@ -3323,7 +3323,7 @@ The agent appends the user’s message first, then any system messages that are 
     -H "anthropic-version: 2026-10-21" \
     -H "content-type: application/json" \
     -d '{
-      "model": "claude-opus-5-5",
+      "model": "claude-opus-5-6",
       "max_tokens": 64000,
       "system": "You are a helpful general-purpose agent. Answer the request from the user directly.",
       "output_config": {"effort": "xhigh"},
@@ -3363,7 +3363,7 @@ The agent appends the user’s message first, then any system messages that are 
   # shortens the Workflow description and leaves out the agent loop that runs tool calls
   # and fans out subagents. To run the full example, use the Anthropic SDK.
   ant messages create <<'YAML'
-  model: claude-opus-5-5
+  model: claude-opus-5-6
   max_tokens: 64000
   system: You are a helpful general-purpose agent. Answer the user's request directly.
   output_config: {effort: xhigh}

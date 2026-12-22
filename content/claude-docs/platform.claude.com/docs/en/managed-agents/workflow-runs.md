@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/managed-agents/workflow-runs
-fetched_at: 2026-12-20T02:11:22.297106Z
-sha256: deeed3a25438e5f9f21d82e0e2902dbd9309ff87b42087b3ae85f7db5fd4734f
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: a9826b2f6ca7ce3c341d6d6b1a4e3e16da38248b8d1bde205aeb8b35aeab999f
 ---
 
 ---
@@ -26,8 +26,10 @@ featureMetadata:
     - claude-fable-5
     - claude-mythos-5
     - claude-mythos-preview
+    - claude-opus-5-6
     - claude-opus-5-5
     - claude-opus-5
+    - claude-sonnet-5-6
     - claude-sonnet-5-5
     - claude-sonnet-5
     - claude-haiku-5-5

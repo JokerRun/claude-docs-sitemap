@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/bedrock/sessions/update
-fetched_at: 2026-12-19T02:10:55.234426Z
-sha256: 7cc801e7f6f291d70abcaef4825970f445aca5b24a5888c26fcab20e62434b31
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: 727de85947f49c94139bf80d47890b8bd182610125756cec4369ce33cde624c6
 ---
 
 ---
@@ -143,6 +143,8 @@ Update Session
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 
@@ -861,6 +863,14 @@ Update Session
         The model that will power your agent.
 
         See [models](https://docs.anthropic.com/en/docs/models-overview) for additional details and options.
+
+        - `"claude-opus-5-6"`
+
+          Powerful intelligence for coding, knowledge work, and long-running agents
+
+        - `"claude-sonnet-5-6"`
+
+          Efficient model for coding and agents
 
         - `"claude-fable-5-2"`
 

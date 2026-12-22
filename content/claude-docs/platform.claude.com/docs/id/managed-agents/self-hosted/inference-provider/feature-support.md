@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/managed-agents/self-hosted/inference-provider/feature-support
-fetched_at: 2026-12-17T02:12:45.298633Z
-sha256: 4be066c44c5643a174d857aa79be3c3e30422bb0681c880391c3c72003e24c50
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: 63e52f68830f1e5608f3aa7b888d7f3af9f973d6ba0a01558b4a411048b0b155
 ---
 
 ---
@@ -40,7 +40,7 @@ Dengan `anthropic`, agen dapat [menetapkan wilayah tempat inferensi dijalankan](
 
 ## Fallback model
 
-Dengan `anthropic`, model Claude lain dapat menjawab permintaan yang ditolak oleh pengklasifikasi keamanan. Server Anda meminta [fallback sisi server](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback#server-side-fallback) ini secara default, kecuali untuk agen yang menetapkan wilayah. Anthropic memilih model fallback, yang mungkin kurang mampu dibandingkan model milik agen itu sendiri.
+Dengan `anthropic`, model Claude lain dapat menjawab permintaan yang ditolak oleh pengklasifikasi keamanan. Server Anda meminta [fallback sisi server](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback/server-side-fallback) ini secara default, kecuali untuk agen yang menetapkan wilayah. Anthropic memilih model fallback, yang mungkin kurang mampu dibandingkan model milik agen itu sendiri.
 
 Tidak ada event yang melaporkan fallback. Jika model fallback menulis balasan terakhir, pengambilan sesi menampilkan ID model tersebut sebagai ganti ID model milik agen.
 

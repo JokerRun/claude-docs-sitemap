@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/agents-and-tools/tool-use/strict-tool-use
-fetched_at: 2026-12-20T02:11:22.297106Z
-sha256: 0e922710b8f43dee1d69ff8108870ec42fa2deaa7419c41707ff3ce4285a132e
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: f635ed79782d387a3be673a55f042b3f5c7e79857c899a212171d3b88b1e5dc7
 ---
 
 ---
@@ -22,8 +22,10 @@ featureMetadata:
     - claude-fable-5
     - claude-mythos-5
     - claude-mythos-preview
+    - claude-opus-5-6
     - claude-opus-5-5
     - claude-opus-5
+    - claude-sonnet-5-6
     - claude-sonnet-5-5
     - claude-sonnet-5
     - claude-haiku-5-5
@@ -43,9 +45,9 @@ featureMetadata:
     Microsoft Foundry: stable
 ---
 
-Mengatur `strict: true` pada definisi alat menjamin input alat Claude sesuai dengan JSON Schema Anda. Halaman ini membahas mengapa mode ketat penting bagi agen, cara mengaktifkannya, dan kasus penggunaan umum. Untuk subset JSON Schema yang didukung, lihat [Batasan JSON Schema](https://platform.claude.com/docs/id/build-with-claude/structured-outputs/schema-rules#json-schema-limitations). Untuk panduan skema non-ketat, lihat [Mendefinisikan alat](https://platform.claude.com/docs/id/agents-and-tools/tool-use/define-tools).
+Mengatur `strict: true` pada definisi alat membuat input alat Claude mengikuti JSON Schema Anda. Halaman ini membahas mengapa mode ketat penting bagi agen, cara mengaktifkannya, dan kasus penggunaan umum. Untuk subset JSON Schema yang didukung, lihat [Batasan JSON Schema](https://platform.claude.com/docs/id/build-with-claude/structured-outputs/schema-rules#json-schema-limitations). Untuk panduan skema non-ketat, lihat [Mendefinisikan alat](https://platform.claude.com/docs/id/agents-and-tools/tool-use/define-tools).
 
-Penggunaan alat ketat memvalidasi parameter alat, memastikan Claude memanggil fungsi Anda dengan argumen yang bertipe benar. Gunakan penggunaan alat ketat ketika Anda perlu:
+Penggunaan alat ketat memvalidasi parameter alat, sehingga fungsi Anda mendapatkan argumen yang bertipe benar. Gunakan penggunaan alat ketat ketika Anda perlu:
 
 * Memvalidasi parameter alat
 * Membangun alur kerja agentik
@@ -56,13 +58,15 @@ Penggunaan alat ketat memvalidasi parameter alat, memastikan Claude memanggil fu
 
 Membangun sistem agentik yang andal memerlukan kesesuaian skema yang terjamin. Tanpa mode ketat, Claude mungkin mengembalikan tipe yang tidak kompatibel (`"2"` alih-alih `2`) atau menghilangkan field wajib, sehingga merusak fungsi Anda dan menyebabkan error runtime.
 
-Penggunaan alat ketat menjamin parameter yang type-safe:
+Pada Claude 5.5 dan model sebelumnya, penggunaan alat ketat menjamin parameter yang type-safe:
 
 * Argumen fungsi yang bertipe benar setiap saat
 * Tidak perlu memvalidasi dan mencoba ulang pemanggilan alat
 * Agen siap produksi yang bekerja secara konsisten dalam skala besar
 
-Sebagai contoh, misalkan sistem pemesanan memerlukan `passengers: int`. Tanpa mode ketat, Claude mungkin memberikan `passengers: "two"` atau `passengers: "2"`. Dengan `strict: true`, respons selalu berisi `passengers: 2`.
+Sebagai contoh, misalkan sistem pemesanan memerlukan `passengers: int`. Tanpa mode ketat, Claude mungkin memberikan `passengers: "two"` atau `passengers: "2"`. Dengan `strict: true`, respons berisi `passengers: 2`.
+
+Untuk model yang lebih baru dari Claude 5.5, lihat [Ketika pemanggilan tidak sesuai](https://platform.claude.com/docs/id/agents-and-tools/tool-use/strict-tool-use#when-a-call-does-not-match).
 
 ## Mulai cepat
 
@@ -73,7 +77,7 @@ Sebagai contoh, misalkan sistem pemesanan memerlukan `passengers: int`. Tanpa mo
     -H "x-api-key: $ANTHROPIC_API_KEY" \
     -H "anthropic-version: 2026-10-21" \
     -d '{
-      "model": "claude-opus-5-5",
+      "model": "claude-opus-5-6",
       "max_tokens": 1024,
       "messages": [
         {"role": "user", "content": "What is the weather in San Francisco?"}
@@ -103,7 +107,7 @@ Sebagai contoh, misalkan sistem pemesanan memerlukan `passengers: int`. Tanpa mo
 
   ```bash CLI
   ant messages create <<'YAML'
-  model: claude-opus-5-5
+  model: claude-opus-5-6
   max_tokens: 1024
   messages:
     - role: user
@@ -130,7 +134,7 @@ Sebagai contoh, misalkan sistem pemesanan memerlukan `passengers: int`. Tanpa mo
   client = anthropic.Anthropic()
 
   response = client.messages.create(
-      model="claude-opus-5-5",
+      model="claude-opus-5-6",
       max_tokens=1024,
       messages=[{"role": "user", "content": "What's the weather like in San Francisco?"}],
       tools=[
@@ -166,7 +170,7 @@ Sebagai contoh, misalkan sistem pemesanan memerlukan `passengers: int`. Tanpa mo
   });
 
   const response = await client.messages.create({
-    model: "claude-opus-5-5",
+    model: "claude-opus-5-6",
     max_tokens: 1024,
     messages: [
       {
@@ -209,7 +213,7 @@ Sebagai contoh, misalkan sistem pemesanan memerlukan `passengers: int`. Tanpa mo
 
   var parameters = new MessageCreateParams
   {
-      Model = Model.ClaudeOpus5_5,
+      Model = Model.ClaudeOpus5_6,
       MaxTokens = 1024,
       Messages = [new UserMessageParam { Content = "What's the weather like in San Francisco?" }],
       Tools = [
@@ -240,7 +244,7 @@ Sebagai contoh, misalkan sistem pemesanan memerlukan `passengers: int`. Tanpa mo
   client := anthropic.NewClient()
 
   response, err := client.Messages.New(context.TODO(), anthropic.MessageNewParams{
-  	Model:     anthropic.ModelClaudeOpus5_5,
+  	Model:     anthropic.ModelClaudeOpus5_6,
   	MaxTokens: 1024,
   	Messages: []anthropic.MessageParam{
   		anthropic.NewUserMessage(anthropic.NewTextBlock("What's the weather like in San Francisco?")),
@@ -297,7 +301,7 @@ Sebagai contoh, misalkan sistem pemesanan memerlukan `passengers: int`. Tanpa mo
       .build();
 
   MessageCreateParams params = MessageCreateParams.builder()
-      .model(Model.CLAUDE_OPUS_5_5)
+      .model(Model.CLAUDE_OPUS_5_6)
       .maxTokens(1024L)
       .addUserMessage("What's the weather like in San Francisco?")
       .addTool(
@@ -322,7 +326,7 @@ Sebagai contoh, misalkan sistem pemesanan memerlukan `passengers: int`. Tanpa mo
       messages: [
           ['role' => 'user', 'content' => "What's the weather like in San Francisco?"]
       ],
-      model: 'claude-opus-5-5',
+      model: 'claude-opus-5-6',
       tools: [
           [
               'name' => 'get_weather',
@@ -354,7 +358,7 @@ Sebagai contoh, misalkan sistem pemesanan memerlukan `passengers: int`. Tanpa mo
   client = Anthropic::Client.new
 
   message = client.messages.create(
-    model: Anthropic::Model::CLAUDE_OPUS_5_5,
+    model: Anthropic::Model::CLAUDE_OPUS_5_6,
     max_tokens: 1024,
     messages: [
       { role: "user", content: "What's the weather like in San Francisco?" }
@@ -418,7 +422,7 @@ Sebagai contoh, misalkan sistem pemesanan memerlukan `passengers: int`. Tanpa mo
 
       let question = MessageParam::user("What's the weather like in San Francisco?");
       let params = MessageCreateParams::builder()
-          .model(Model::ClaudeOpus5_5)
+          .model(Model::ClaudeOpus5_6)
           .max_tokens(1024)
           .messages([question])
           .add_tool(get_weather)
@@ -442,7 +446,7 @@ Sebagai contoh, misalkan sistem pemesanan memerlukan `passengers: int`. Tanpa mo
 }
 ```
 
-**Jaminan:**
+**Jaminan ketika alasan berhenti adalah `tool_use`:**
 
 * `input` alat secara ketat mengikuti `input_schema`
 * `name` alat selalu valid (dari alat yang disediakan atau alat server)
@@ -459,11 +463,36 @@ Sebagai contoh, misalkan sistem pemesanan memerlukan `passengers: int`. Tanpa mo
   </Step>
 
   <Step title="Tangani pemanggilan alat">
-    Ketika Claude menggunakan alat, field `input` dalam blok `tool_use` secara ketat mengikuti `input_schema` Anda, dan `name` selalu valid.
+    Ketika alasan berhenti adalah `tool_use`, field `input` dalam blok `tool_use` secara ketat mengikuti `input_schema` Anda, dan `name` selalu valid.
   </Step>
 </Steps>
 
 Entri toolset [penggunaan komputer](https://platform.claude.com/docs/id/agents-and-tools/tool-use/computer-use-tool) dan [penggunaan browser](https://platform.claude.com/docs/id/agents-and-tools/tool-use/browser-use-tool) (`computer_toolset_20260801` dan `browser_toolset_20260801`) tidak menerima `strict: true`; permintaan yang mengaturnya pada salah satu entri tersebut akan ditolak.
+
+### Ketika pemanggilan tidak sesuai
+
+Pada [model yang lebih baru dari Claude 5.5](https://platform.claude.com/docs/id/build-with-claude/structured-outputs/later-models), Claude mungkin tidak menghasilkan pemanggilan alat ketat yang sesuai dengan skemanya. Dalam permintaan dengan alat ketat, pemanggilan ke alat klien yang tidak ada dalam permintaan juga dihitung sebagai pemanggilan yang tidak sesuai. Rencanakan untuk hasil-hasil berikut:
+
+* **Respons berhasil.** Respons dapat berisi lebih sedikit pemanggilan alat daripada yang Anda harapkan, tanpa error.
+* **Output tidak pernah sesuai.** Respons dapat berhenti dengan `stop_reason: "schema_enforcement_failed"`. Buang respons tersebut, dan jangan jalankan pemanggilan di dalamnya. Untuk langkah selanjutnya dan permintaan yang justru mendapatkan error, lihat [Menangani output yang tidak pernah cocok dengan skema](https://platform.claude.com/docs/id/build-with-claude/structured-outputs/output-that-never-matches).
+
+Pemanggilan yang tidak sesuai dapat mengubah sisa permintaan:
+
+* Pemikiran yang tidak dikembalikan oleh respons dapat dihitung terhadap batas token output Anda, dan respons mungkin tidak menyertakan blok pemikiran lagi. Lihat [Penagihan](https://platform.claude.com/docs/id/build-with-claude/structured-outputs/later-models#billing) di Output terstruktur pada model yang lebih baru.
+* [Compaction pada ambang batas token](https://platform.claude.com/docs/id/build-with-claude/compaction-threshold) dan [penghapusan hasil alat](https://platform.claude.com/docs/id/build-with-claude/context-editing) mungkin tidak berjalan lagi hingga permintaan Anda berikutnya.
+* Dalam permintaan yang diatur oleh [Inference hooks](https://platform.claude.com/docs/id/manage-claude/inference-hooks), respons dapat berhenti dengan `schema_enforcement_failed` alih-alih menjalankan alat server atau alat MCP.
+
+Alat server ketat hanya berjalan pada pemanggilan yang sesuai. Eksekusi kode adalah pengecualiannya.
+
+### Streaming pemanggilan alat ketat
+
+Pada model yang lebih baru dari Claude 5.5, input alat ketat dapat tiba sekaligus ketika pemanggilan berakhir atau satu parameter dalam satu waktu. Sebagai contoh, seluruh pemanggilan tiba di akhir dalam permintaan dengan [format output JSON](https://platform.claude.com/docs/id/build-with-claude/structured-outputs) dan dalam permintaan yang diatur oleh Inference hooks. Rencanakan untuk keduanya. Blok `tool_use` dimulai ketika input pertamanya siap.
+
+Pemanggilan dapat berakhir belum selesai setelah Anda menerima sebagiannya. Dalam hal ini, blok tetap terbuka: blok tidak mendapatkan event `content_block_stop`, inputnya terpotong, dan tidak ada blok yang mengikutinya. Stream berakhir dengan `stop_reason: "schema_enforcement_failed"`, penghentian dini seperti `max_tokens`, atau event `error`. Jangan kirim kembali blok yang terbuka tersebut dalam permintaan Anda berikutnya.
+
+<Warning>
+  Jalankan pemanggilan alat dalam respons hanya jika stream berakhir dengan `message_stop` dan alasan berhentinya adalah `tool_use`. Setelah penghentian lain apa pun atau event `error`, pemanggilan terakhir mungkin tidak lengkap, dan bahkan blok yang sudah tertutup pun tidak aman untuk dijalankan.
+</Warning>
 
 ## Kasus penggunaan umum
 
@@ -478,7 +507,7 @@ Entri toolset [penggunaan komputer](https://platform.claude.com/docs/id/agents-a
         -H "x-api-key: $ANTHROPIC_API_KEY" \
         -H "anthropic-version: 2026-10-21" \
         -d '{
-          "model": "claude-opus-5-5",
+          "model": "claude-opus-5-6",
           "max_tokens": 1024,
           "messages": [
             {"role": "user", "content": "Search for flights to Tokyo departing June 1, 2026"}
@@ -502,7 +531,7 @@ Entri toolset [penggunaan komputer](https://platform.claude.com/docs/id/agents-a
 
       ```bash CLI
       ant messages create <<'YAML'
-      model: claude-opus-5-5
+      model: claude-opus-5-6
       max_tokens: 1024
       messages:
         - role: user
@@ -529,7 +558,7 @@ Entri toolset [penggunaan komputer](https://platform.claude.com/docs/id/agents-a
       ```python Python
       client = Anthropic()
       response = client.messages.create(
-          model="claude-opus-5-5",
+          model="claude-opus-5-6",
           max_tokens=1024,
           messages=[
               {
@@ -580,7 +609,7 @@ Entri toolset [penggunaan komputer](https://platform.claude.com/docs/id/agents-a
       };
 
       const response = await client.messages.create({
-        model: "claude-opus-5-5",
+        model: "claude-opus-5-6",
         max_tokens: 1024,
         messages: [{ role: "user", content: "Search for flights to Tokyo departing June 1, 2026" }],
         tools: [searchFlightsTool]
@@ -598,7 +627,7 @@ Entri toolset [penggunaan komputer](https://platform.claude.com/docs/id/agents-a
 
       var parameters = new MessageCreateParams
       {
-          Model = Model.ClaudeOpus5_5,
+          Model = Model.ClaudeOpus5_6,
           MaxTokens = 1024,
           Messages = [new UserMessageParam { Content = "Search for flights to Tokyo departing June 1, 2026" }],
           Tools = [
@@ -629,7 +658,7 @@ Entri toolset [penggunaan komputer](https://platform.claude.com/docs/id/agents-a
       client := anthropic.NewClient()
 
       response, err := client.Messages.New(context.TODO(), anthropic.MessageNewParams{
-      	Model:     anthropic.ModelClaudeOpus5_5,
+      	Model:     anthropic.ModelClaudeOpus5_6,
       	MaxTokens: 1024,
       	Messages: []anthropic.MessageParam{
       		anthropic.NewUserMessage(anthropic.NewTextBlock("Search for flights to Tokyo departing June 1, 2026")),
@@ -686,7 +715,7 @@ Entri toolset [penggunaan komputer](https://platform.claude.com/docs/id/agents-a
           .build();
 
       MessageCreateParams params = MessageCreateParams.builder()
-          .model(Model.CLAUDE_OPUS_5_5)
+          .model(Model.CLAUDE_OPUS_5_6)
           .maxTokens(1024L)
           .addUserMessage("Search for flights to Tokyo departing June 1, 2026")
           .addTool(
@@ -710,7 +739,7 @@ Entri toolset [penggunaan komputer](https://platform.claude.com/docs/id/agents-a
           messages: [
               ['role' => 'user', 'content' => 'Search for flights to Tokyo departing June 1, 2026']
           ],
-          model: 'claude-opus-5-5',
+          model: 'claude-opus-5-6',
           tools: [
               [
                   'name' => 'search_flights',
@@ -739,7 +768,7 @@ Entri toolset [penggunaan komputer](https://platform.claude.com/docs/id/agents-a
       client = Anthropic::Client.new
 
       message = client.messages.create(
-        model: Anthropic::Model::CLAUDE_OPUS_5_5,
+        model: Anthropic::Model::CLAUDE_OPUS_5_6,
         max_tokens: 1024,
         messages: [
           { role: "user", content: "Search for flights to Tokyo departing June 1, 2026" }
@@ -792,7 +821,7 @@ Entri toolset [penggunaan komputer](https://platform.claude.com/docs/id/agents-a
 
           let question = MessageParam::user("Search for flights to Tokyo departing June 1, 2026");
           let params = MessageCreateParams::builder()
-              .model(Model::ClaudeOpus5_5)
+              .model(Model::ClaudeOpus5_6)
               .max_tokens(1024)
               .messages([question])
               .add_tool(search_flights)
@@ -815,7 +844,7 @@ Entri toolset [penggunaan komputer](https://platform.claude.com/docs/id/agents-a
         -H "x-api-key: $ANTHROPIC_API_KEY" \
         -H "anthropic-version: 2026-10-21" \
         -d '{
-          "model": "claude-opus-5-5",
+          "model": "claude-opus-5-6",
           "max_tokens": 1024,
           "messages": [
             {"role": "user", "content": "Help me plan a trip from New York to Paris for 2 people, departing June 1, 2026"}
@@ -856,7 +885,7 @@ Entri toolset [penggunaan komputer](https://platform.claude.com/docs/id/agents-a
 
       ```bash CLI
       ant messages create <<'YAML'
-      model: claude-opus-5-5
+      model: claude-opus-5-6
       max_tokens: 1024
       messages:
         - role: user
@@ -891,7 +920,7 @@ Entri toolset [penggunaan komputer](https://platform.claude.com/docs/id/agents-a
       ```python Python
       client = Anthropic()
       response = client.messages.create(
-          model="claude-opus-5-5",
+          model="claude-opus-5-6",
           max_tokens=1024,
           messages=[
               {
@@ -971,7 +1000,7 @@ Entri toolset [penggunaan komputer](https://platform.claude.com/docs/id/agents-a
       ];
 
       const response = await client.messages.create({
-        model: "claude-opus-5-5",
+        model: "claude-opus-5-6",
         max_tokens: 1024,
         messages: [
           {
@@ -995,7 +1024,7 @@ Entri toolset [penggunaan komputer](https://platform.claude.com/docs/id/agents-a
 
       var parameters = new MessageCreateParams
       {
-          Model = Model.ClaudeOpus5_5,
+          Model = Model.ClaudeOpus5_6,
           MaxTokens = 1024,
           Messages = [new UserMessageParam { Content = "Help me plan a trip from New York to Paris for 2 people, departing June 1, 2026" }],
           Tools = [
@@ -1043,7 +1072,7 @@ Entri toolset [penggunaan komputer](https://platform.claude.com/docs/id/agents-a
       client := anthropic.NewClient()
 
       response, err := client.Messages.New(context.TODO(), anthropic.MessageNewParams{
-      	Model:     anthropic.ModelClaudeOpus5_5,
+      	Model:     anthropic.ModelClaudeOpus5_6,
       	MaxTokens: 1024,
       	Messages: []anthropic.MessageParam{
       		anthropic.NewUserMessage(anthropic.NewTextBlock("Help me plan a trip from New York to Paris for 2 people, departing June 1, 2026")),
@@ -1119,7 +1148,7 @@ Entri toolset [penggunaan komputer](https://platform.claude.com/docs/id/agents-a
           .build();
 
       MessageCreateParams params = MessageCreateParams.builder()
-          .model(Model.CLAUDE_OPUS_5_5)
+          .model(Model.CLAUDE_OPUS_5_6)
           .maxTokens(1024L)
           .addUserMessage("Help me plan a trip from New York to Paris for 2 people, departing June 1, 2026")
           .addTool(
@@ -1150,7 +1179,7 @@ Entri toolset [penggunaan komputer](https://platform.claude.com/docs/id/agents-a
           messages: [
               ['role' => 'user', 'content' => 'Help me plan a trip from New York to Paris for 2 people, departing June 1, 2026']
           ],
-          model: 'claude-opus-5-5',
+          model: 'claude-opus-5-6',
           tools: [
               [
                   'name' => 'search_flights',
@@ -1191,7 +1220,7 @@ Entri toolset [penggunaan komputer](https://platform.claude.com/docs/id/agents-a
       client = Anthropic::Client.new
 
       message = client.messages.create(
-        model: Anthropic::Model::CLAUDE_OPUS_5_5,
+        model: Anthropic::Model::CLAUDE_OPUS_5_6,
         max_tokens: 1024,
         messages: [
           { role: "user", content: "Help me plan a trip from New York to Paris for 2 people, departing June 1, 2026" }
@@ -1270,7 +1299,7 @@ Entri toolset [penggunaan komputer](https://platform.claude.com/docs/id/agents-a
               "Help me plan a trip from New York to Paris for 2 people, departing June 1, 2026",
           );
           let params = MessageCreateParams::builder()
-              .model(Model::ClaudeOpus5_5)
+              .model(Model::ClaudeOpus5_6)
               .max_tokens(1024)
               .messages([question])
               .tools([search_flights, search_hotels])

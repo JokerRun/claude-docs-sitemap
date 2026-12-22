@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/typescript
-fetched_at: 2026-12-15T02:16:10.680746Z
-sha256: 5b215b289a4e37b9d06eebb01d45b543d19818f300b414491f9f0c832c762f58
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: 021390e8ef49e76c6a4a869ac27247b216a4be88f460db5c640c4ecdf2197b4f
 ---
 
 ---
@@ -52,7 +52,7 @@ const client = new Anthropic({
 const message = await client.messages.create({
   max_tokens: 1024,
   messages: [{ role: "user", content: "Hello, Claude" }],
-  model: "claude-opus-5-5"
+  model: "claude-opus-5-6"
 });
 
 for (const block of message.content) {
@@ -76,7 +76,7 @@ const client = new Anthropic({
 const params: Anthropic.MessageCreateParams = {
   max_tokens: 1024,
   messages: [{ role: "user", content: "Hello, Claude" }],
-  model: "claude-opus-5-5"
+  model: "claude-opus-5-6"
 };
 const message: Anthropic.Message = await client.messages.create(params);
 ```
@@ -91,7 +91,7 @@ You can see the exact usage for a given request through the `usage` response pro
 const message = await client.messages.create({
   max_tokens: 1024,
   messages: [{ role: "user", content: "Hello, Claude" }],
-  model: "claude-opus-5-5"
+  model: "claude-opus-5-6"
 });
 console.log(message.usage);
 // { input_tokens: 25, output_tokens: 13 }
@@ -107,7 +107,7 @@ const client = new Anthropic();
 const stream = await client.messages.create({
   max_tokens: 1024,
   messages: [{ role: "user", content: "Hello, Claude" }],
-  model: "claude-opus-5-5",
+  model: "claude-opus-5-6",
   stream: true
 });
 for await (const messageStreamEvent of stream) {
@@ -126,7 +126,7 @@ const anthropic = new Anthropic();
 
 const stream = anthropic.messages
   .stream({
-    model: "claude-opus-5-5",
+    model: "claude-opus-5-6",
     max_tokens: 1024,
     messages: [
       {
@@ -171,7 +171,7 @@ const weatherTool = betaZodTool({
 });
 
 const finalMessage = await anthropic.beta.messages.toolRunner({
-  model: "claude-opus-5-5",
+  model: "claude-opus-5-6",
   max_tokens: 1000,
   messages: [{ role: "user", content: "What is the weather in San Francisco?" }],
   tools: [weatherTool]
@@ -247,7 +247,7 @@ await mcpClient.connect(transport);
 // Use MCP prompts
 const { messages } = await mcpClient.getPrompt({ name: "my-prompt" });
 const response = await anthropic.beta.messages.create({
-  model: "claude-opus-5-5",
+  model: "claude-opus-5-6",
   max_tokens: 1024,
   messages: mcpMessages(messages)
 });
@@ -256,7 +256,7 @@ console.log(response.content);
 // Use MCP tools with toolRunner
 const { tools } = await mcpClient.listTools();
 const finalMessage = await anthropic.beta.messages.toolRunner({
-  model: "claude-opus-5-5",
+  model: "claude-opus-5-6",
   max_tokens: 1024,
   messages: [{ role: "user", content: "Use the available tools" }],
   tools: mcpTools(tools, mcpClient)
@@ -266,7 +266,7 @@ console.log(finalMessage.content);
 // Use MCP resources as content
 const resource = await mcpClient.readResource({ uri: "file:///path/to/doc.txt" });
 await anthropic.beta.messages.create({
-  model: "claude-opus-5-5",
+  model: "claude-opus-5-6",
   max_tokens: 1024,
   messages: [
     {
@@ -302,7 +302,7 @@ const batch = await client.messages.batches.create({
     {
       custom_id: "my-first-request",
       params: {
-        model: "claude-opus-5-5",
+        model: "claude-opus-5-6",
         max_tokens: 1024,
         messages: [{ role: "user", content: "Hello, world" }]
       }
@@ -310,7 +310,7 @@ const batch = await client.messages.batches.create({
     {
       custom_id: "my-second-request",
       params: {
-        model: "claude-opus-5-5",
+        model: "claude-opus-5-6",
         max_tokens: 1024,
         messages: [{ role: "user", content: "Hi again, friend" }]
       }
@@ -393,7 +393,7 @@ Most methods, such as `client.messages.create()`, return an object with a `_requ
 const message = await client.messages.create({
   max_tokens: 1024,
   messages: [{ role: "user", content: "Hello, Claude" }],
-  model: "claude-opus-5-5"
+  model: "claude-opus-5-6"
 });
 console.log(message._request_id); // req_018EeWyXxfu5pfWkrYcMdjWG
 ```
@@ -419,7 +419,7 @@ await client.messages.create(
   {
     max_tokens: 1024,
     messages: [{ role: "user", content: "Hello, Claude" }],
-    model: "claude-opus-5-5"
+    model: "claude-opus-5-6"
   },
   { maxRetries: 5 }
 );
@@ -440,7 +440,7 @@ await client.messages.create(
   {
     max_tokens: 1024,
     messages: [{ role: "user", content: "Hello, Claude" }],
-    model: "claude-opus-5-5"
+    model: "claude-opus-5-6"
   },
   { timeout: 120 * 1000 }
 );
@@ -527,7 +527,7 @@ const message = await client.messages.create(
   {
     max_tokens: 1024,
     messages: [{ role: "user", content: "Hello, Claude" }],
-    model: "claude-opus-5-5"
+    model: "claude-opus-5-6"
   },
   { headers: { "anthropic-version": "My-Custom-Value" } }
 );
@@ -549,7 +549,7 @@ const response = await client.messages
   .create({
     max_tokens: 1024,
     messages: [{ role: "user", content: "Hello, Claude" }],
-    model: "claude-opus-5-5"
+    model: "claude-opus-5-6"
   })
   .asResponse();
 console.log(response.headers.get("X-My-Header"));
@@ -559,7 +559,7 @@ const { data: message, response: raw } = await client.messages
   .create({
     max_tokens: 1024,
     messages: [{ role: "user", content: "Hello, Claude" }],
-    model: "claude-opus-5-5"
+    model: "claude-opus-5-6"
   })
   .withResponse();
 console.log(raw.headers.get("X-My-Header"));
@@ -761,7 +761,7 @@ For example, to enable [context editing](https://platform.claude.com/docs/en/bui
 ```typescript
 const client = new Anthropic();
 const response = await client.beta.messages.create({
-  model: "claude-opus-5-5",
+  model: "claude-opus-5-6",
   max_tokens: 1024,
   messages: [{ role: "user", content: "Hello, Claude" }],
   betas: ["context-management-2025-06-27"]

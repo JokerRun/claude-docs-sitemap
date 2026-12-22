@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/cli-sdks-libraries/sdks/python
-fetched_at: 2026-12-15T02:16:10.680746Z
-sha256: b8c9f0eebada7c21689d9841806fb2ff99aade749a619001bea092bfd00c6aff
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: f314dab959409d024eed192cfa456b06cdab71611c266e76fc2ed5ac2015c5af
 ---
 
 ---
@@ -66,7 +66,7 @@ message = client.messages.create(
             "content": "Hello, Claude",
         }
     ],
-    model="claude-opus-5-5",
+    model="claude-opus-5-6",
 )
 
 for block in message.content:
@@ -101,7 +101,7 @@ async def main() -> None:
                 "content": "Hello, Claude",
             }
         ],
-        model="claude-opus-5-5",
+        model="claude-opus-5-6",
     )
     print(message.content)
 
@@ -132,7 +132,7 @@ async def main() -> None:
                     "content": "Hello, Claude",
                 }
             ],
-            model="claude-opus-5-5",
+            model="claude-opus-5-6",
         )
         print(message.content)
 
@@ -155,7 +155,7 @@ stream = client.messages.create(
             "content": "Hello, Claude",
         }
     ],
-    model="claude-opus-5-5",
+    model="claude-opus-5-6",
     stream=True,
 )
 for event in stream:
@@ -175,7 +175,7 @@ stream = await client.messages.create(
             "content": "Hello, Claude",
         }
     ],
-    model="claude-opus-5-5",
+    model="claude-opus-5-6",
     stream=True,
 )
 async for event in stream:
@@ -196,7 +196,7 @@ async def main() -> None:
                 "content": "Say hello there!",
             }
         ],
-        model="claude-opus-5-5",
+        model="claude-opus-5-6",
     ) as stream:
         async for text in stream.text_stream:
             print(text, end="", flush=True)
@@ -227,7 +227,7 @@ Anda juga dapat menghitung token sebelum membuat permintaan:
 
 ```python
 count = client.messages.count_tokens(
-    model="claude-opus-5-5",
+    model="claude-opus-5-6",
     messages=[{"role": "user", "content": "Hello, world"}],
 )
 print(count.input_tokens)  # 10
@@ -269,7 +269,7 @@ def get_weather(location: str) -> str:
 # Gunakan tool_runner untuk menangani panggilan alat secara otomatis
 runner = client.beta.messages.tool_runner(
     max_tokens=1024,
-    model="claude-opus-5-5",
+    model="claude-opus-5-6",
     tools=[get_weather],
     messages=[
         {"role": "user", "content": "What is the weather in SF?"},
@@ -297,7 +297,7 @@ client.messages.batches.create(
         {
             "custom_id": "my-first-request",
             "params": {
-                "model": "claude-opus-5-5",
+                "model": "claude-opus-5-6",
                 "max_tokens": 1024,
                 "messages": [{"role": "user", "content": "Hello, world"}],
             },
@@ -305,7 +305,7 @@ client.messages.batches.create(
         {
             "custom_id": "my-second-request",
             "params": {
-                "model": "claude-opus-5-5",
+                "model": "claude-opus-5-6",
                 "max_tokens": 1024,
                 "messages": [{"role": "user", "content": "Hi again, friend"}],
             },
@@ -373,7 +373,7 @@ Sebagian besar metode, seperti `client.messages.create()`, mengembalikan objek d
 message = client.messages.create(
     max_tokens=1024,
     messages=[{"role": "user", "content": "Hello, Claude"}],
-    model="claude-opus-5-5",
+    model="claude-opus-5-6",
 )
 print(message._request_id)  # for example, req_018EeWyXxfu5pfWkrYcMdjWG
 ```
@@ -400,7 +400,7 @@ client = Anthropic(
 client.with_options(max_retries=5).messages.create(
     max_tokens=1024,
     messages=[{"role": "user", "content": "Hello, Claude"}],
-    model="claude-opus-5-5",
+    model="claude-opus-5-6",
 )
 ```
 
@@ -426,7 +426,7 @@ client = Anthropic(
 client.with_options(timeout=5.0).messages.create(
     max_tokens=1024,
     messages=[{"role": "user", "content": "Hello, Claude"}],
-    model="claude-opus-5-5",
+    model="claude-opus-5-6",
 )
 ```
 
@@ -524,7 +524,7 @@ client = Anthropic(
 client.messages.with_raw_response.create(
     max_tokens=1024,
     messages=[{"role": "user", "content": "Hello, Claude"}],
-    model="claude-opus-5-5",
+    model="claude-opus-5-6",
     extra_headers={"anthropic-version": "My-Custom-Value"},
 )
 ```
@@ -559,7 +559,7 @@ Field respons yang terdokumentasi bernilai `None` baik ketika bernilai `null` ma
 client = Anthropic()
 
 response = client.messages.create(
-    model="claude-opus-5-5",
+    model="claude-opus-5-6",
     max_tokens=1024,
     messages=[{"role": "user", "content": "Hello"}],
 )
@@ -582,7 +582,7 @@ client = Anthropic()
 response = client.messages.with_raw_response.create(
     max_tokens=1024,
     messages=[{"role": "user", "content": "Hello, Claude"}],
-    model="claude-opus-5-5",
+    model="claude-opus-5-6",
 )
 
 print(response.headers.get("request-id"))
@@ -602,7 +602,7 @@ Untuk melakukan streaming body respons sendiri, gunakan `.with_streaming_respons
 with client.messages.with_streaming_response.create(
     max_tokens=1024,
     messages=[{"role": "user", "content": "Hello, Claude"}],
-    model="claude-opus-5-5",
+    model="claude-opus-5-6",
 ) as response:
     print(response.headers.get("request-id"))
 
@@ -725,7 +725,7 @@ Misalnya, untuk mengaktifkan [pengeditan konteks](https://platform.claude.com/do
 client = Anthropic()
 
 response = client.beta.messages.create(
-    model="claude-opus-5-5",
+    model="claude-opus-5-6",
     max_tokens=1024,
     messages=[{"role": "user", "content": "Hello, Claude"}],
     betas=["context-management-2025-06-27"],

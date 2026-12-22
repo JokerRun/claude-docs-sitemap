@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/agents-and-tools/tool-use/advisor-tool
-fetched_at: 2026-12-20T02:11:22.297106Z
-sha256: 4ba09b20a20063bcabe6b1bb8f341b37e7da6a613ff6974458dd4852e3186140
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: 254e1cc9c301eb9155a08aec00e52ffbba95cd1d327754c7b11e03a089cc619f
 ---
 
 ---
@@ -23,8 +23,10 @@ featureMetadata:
     - claude-fable-5
     - claude-mythos-5
     - claude-mythos-preview
+    - claude-opus-5-6
     - claude-opus-5-5
     - claude-opus-5
+    - claude-sonnet-5-6
     - claude-sonnet-5-5
     - claude-sonnet-5
     - claude-haiku-5-5
@@ -98,7 +100,7 @@ Permintaan berikut memasangkan executor Claude Sonnet dengan advisor Claude Opus
         {
           "type": "advisor_20260301",
           "name": "advisor",
-          "model": "claude-opus-5-5"
+          "model": "claude-opus-5-6"
         }
       ],
       "messages": [{
@@ -115,7 +117,7 @@ Permintaan berikut memasangkan executor Claude Sonnet dengan advisor Claude Opus
   tools:
     - type: advisor_20260301
       name: advisor
-      model: claude-opus-5-5
+      model: claude-opus-5-6
   messages:
     - role: user
       content: Build a concurrent worker pool in Go with graceful shutdown. Keep it brief.
@@ -133,7 +135,7 @@ Permintaan berikut memasangkan executor Claude Sonnet dengan advisor Claude Opus
           {
               "type": "advisor_20260301",
               "name": "advisor",
-              "model": "claude-opus-5-5",
+              "model": "claude-opus-5-6",
           }
       ],
       messages=[
@@ -158,7 +160,7 @@ Permintaan berikut memasangkan executor Claude Sonnet dengan advisor Claude Opus
       {
         type: "advisor_20260301",
         name: "advisor",
-        model: "claude-opus-5-5"
+        model: "claude-opus-5-6"
       }
     ],
     messages: [
@@ -186,7 +188,7 @@ Permintaan berikut memasangkan executor Claude Sonnet dengan advisor Claude Opus
       {
           new BetaAdvisorTool20260301
           {
-              Model = Messages::Model.ClaudeOpus5_5
+              Model = Messages::Model.ClaudeOpus5_6
           }
       },
       Messages =
@@ -211,7 +213,7 @@ Permintaan berikut memasangkan executor Claude Sonnet dengan advisor Claude Opus
   	MaxTokens: 16000,
   	Tools: []anthropic.BetaToolUnionParam{
   		{OfAdvisorTool20260301: &anthropic.BetaAdvisorTool20260301Param{
-  			Model: anthropic.ModelClaudeOpus5_5,
+  			Model: anthropic.ModelClaudeOpus5_6,
   		}},
   	},
   	Messages: []anthropic.BetaMessageParam{
@@ -240,7 +242,7 @@ Permintaan berikut memasangkan executor Claude Sonnet dengan advisor Claude Opus
           .model(Model.CLAUDE_SONNET_5)
           .maxTokens(16000L)
           .addTool(BetaAdvisorTool20260301.builder()
-              .model(Model.CLAUDE_OPUS_5_5)
+              .model(Model.CLAUDE_OPUS_5_6)
               .build())
           .addUserMessage("Build a concurrent worker pool in Go with graceful shutdown. Keep it brief.")
           .addBeta("advisor-tool-2026-03-01")
@@ -267,7 +269,7 @@ Permintaan berikut memasangkan executor Claude Sonnet dengan advisor Claude Opus
           [
               'type' => 'advisor_20260301',
               'name' => 'advisor',
-              'model' => Model::CLAUDE_OPUS_5_5,
+              'model' => Model::CLAUDE_OPUS_5_6,
           ],
       ],
       betas: ['advisor-tool-2026-03-01'],
@@ -286,7 +288,7 @@ Permintaan berikut memasangkan executor Claude Sonnet dengan advisor Claude Opus
       {
         type: "advisor_20260301",
         name: "advisor",
-        model: Anthropic::Model::CLAUDE_OPUS_5_5
+        model: Anthropic::Model::CLAUDE_OPUS_5_6
       }
     ],
     messages: [
@@ -325,7 +327,7 @@ Permintaan berikut memasangkan executor Claude Sonnet dengan advisor Claude Opus
           .max_tokens(16000)
           .messages([question])
           .add_beta(AnthropicBeta::AdvisorTool2026_03_01)
-          .add_tool(BetaAdvisorTool20260301::new(Model::ClaudeOpus5_5))
+          .add_tool(BetaAdvisorTool20260301::new(Model::ClaudeOpus5_6))
           .build();
       let response = client.beta().messages().create(params).await?;
       println!("{response:#?}");
@@ -347,7 +349,7 @@ Saat Anda menambahkan alat advisor ke array `tools` Anda, model executor menentu
 
 Semua ini terjadi di dalam satu permintaan `/v1/messages`, tanpa round trip tambahan di sisi Anda. Pengecualiannya adalah giliran yang dijeda di tengah panggilan, yang Anda lanjutkan dengan permintaan lanjutan (lihat [Melanjutkan giliran yang dijeda](https://platform.claude.com/docs/id/agents-and-tools/tool-use/advisor-tool#resuming-a-paused-turn)).
 
-Transkrip yang dibaca advisor mencakup prompt sistem Anda, definisi alat, giliran sebelumnya dan hasil alat, serta teks executor sejauh ini dalam giliran ini.
+Transkrip yang dibaca advisor mencakup prompt sistem Anda, definisi alat, giliran sebelumnya dan hasil alat, serta teks executor sejauh ini dalam giliran ini. Jangan mengandalkan advisor untuk melihat blok pemikiran executor. Rencana yang hanya muncul dalam pemikiran mungkin tidak sampai ke advisor.
 
 Advisor berjalan di bawah prompt sistem miliknya sendiri yang disediakan Anthropic, tanpa alat dan tanpa manajemen konteks. Executor hanya menerima teks saran, bukan pemikiran advisor.
 
@@ -357,7 +359,7 @@ Advisor berjalan di bawah prompt sistem miliknya sendiri yang disediakan Anthrop
 | ----- | ----- | ----- | ----- |
 | `type` | string | *wajib* | Harus `"advisor_20260301"`. |
 | `name` | string | *wajib* | Harus `"advisor"`. |
-| `model` | string | *wajib* | ID model advisor, seperti `claude-opus-5-5`. Harus membentuk [pasangan yang valid](https://platform.claude.com/docs/id/agents-and-tools/tool-use/advisor-tool#model-compatibility) dengan executor. Panggilan advisor ditagih dengan tarif model ini. |
+| `model` | string | *wajib* | ID model advisor, seperti `claude-opus-5-6`. Harus membentuk [pasangan yang valid](https://platform.claude.com/docs/id/agents-and-tools/tool-use/advisor-tool#model-compatibility) dengan executor. Panggilan advisor ditagih dengan tarif model ini. |
 | `max_uses` | integer | tidak terbatas | Jumlah maksimum panggilan advisor yang diizinkan dalam satu giliran. Setelah executor mencapai batas ini, panggilan advisor berikutnya mengembalikan `advisor_tool_result_error` dengan `error_code: "max_uses_exceeded"` dan executor melanjutkan tanpa saran lebih lanjut. Lihat [Kontrol biaya](https://platform.claude.com/docs/id/agents-and-tools/tool-use/advisor-tool#cost-control) untuk batas tingkat percakapan. |
 | `max_tokens` | integer | batas output model advisor | Membatasi total output advisor (pemikiran ditambah teks) per panggilan. Minimum 1024. Lihat [Membatasi output advisor](https://platform.claude.com/docs/id/agents-and-tools/tool-use/advisor-tool#capping-advisor-output). |
 | `caching` | object \| null | `null` (mati) | Mengaktifkan [caching prompt](https://platform.claude.com/docs/id/build-with-claude/prompt-caching) untuk transkrip advisor sendiri di seluruh panggilan dalam satu percakapan. Lihat [Caching prompt advisor](https://platform.claude.com/docs/id/agents-and-tools/tool-use/advisor-tool#advisor-prompt-caching). |
@@ -430,7 +432,7 @@ Dengan `claude-opus-4-8` sebagai advisor, sarannya berupa plaintext:
 }
 ```
 
-Dengan `claude-opus-5-5` sebagai advisor, sarannya terenkripsi:
+Dengan `claude-opus-5-6` sebagai advisor, sarannya terenkripsi:
 
 ```json
 {
@@ -498,7 +500,7 @@ Kirimkan kembali konten asisten lengkap, termasuk blok `advisor_tool_result`, ke
       {
           "type": "advisor_20260301",
           "name": "advisor",
-          "model": "claude-opus-5-5",
+          "model": "claude-opus-5-6",
       }
   ]
 
@@ -539,7 +541,7 @@ Kirimkan kembali konten asisten lengkap, termasuk blok `advisor_tool_result`, ke
     {
       type: "advisor_20260301",
       name: "advisor",
-      model: "claude-opus-5-5"
+      model: "claude-opus-5-6"
     }
   ];
 
@@ -581,7 +583,7 @@ Kirimkan kembali konten asisten lengkap, termasuk blok `advisor_tool_result`, ke
 
   var tools = new BetaToolUnion[]
   {
-      new BetaAdvisorTool20260301 { Model = Messages::Model.ClaudeOpus5_5 }
+      new BetaAdvisorTool20260301 { Model = Messages::Model.ClaudeOpus5_6 }
   };
 
   var messages = new List<BetaMessageParam>
@@ -622,7 +624,7 @@ Kirimkan kembali konten asisten lengkap, termasuk blok `advisor_tool_result`, ke
 
   tools := []anthropic.BetaToolUnionParam{
   	{OfAdvisorTool20260301: &anthropic.BetaAdvisorTool20260301Param{
-  		Model: anthropic.ModelClaudeOpus5_5,
+  		Model: anthropic.ModelClaudeOpus5_6,
   	}},
   }
 
@@ -677,7 +679,7 @@ Kirimkan kembali konten asisten lengkap, termasuk blok `advisor_tool_result`, ke
       List<BetaToolUnion> tools = List.of(
           BetaToolUnion.ofAdvisorTool20260301(
               BetaAdvisorTool20260301.builder()
-                  .model(Model.CLAUDE_OPUS_5_5)
+                  .model(Model.CLAUDE_OPUS_5_6)
                   .build()));
 
       List<BetaMessageParam> messages = new ArrayList<>();
@@ -715,7 +717,7 @@ Kirimkan kembali konten asisten lengkap, termasuk blok `advisor_tool_result`, ke
       [
           'type' => 'advisor_20260301',
           'name' => 'advisor',
-          'model' => Model::CLAUDE_OPUS_5_5,
+          'model' => Model::CLAUDE_OPUS_5_6,
       ],
   ];
 
@@ -756,7 +758,7 @@ Kirimkan kembali konten asisten lengkap, termasuk blok `advisor_tool_result`, ke
     {
       type: "advisor_20260301",
       name: "advisor",
-      model: Anthropic::Model::CLAUDE_OPUS_5_5
+      model: Anthropic::Model::CLAUDE_OPUS_5_6
     }
   ]
 
@@ -814,7 +816,7 @@ Kirimkan kembali konten asisten lengkap, termasuk blok `advisor_tool_result`, ke
           .max_tokens(16000)
           .messages([question])
           .add_beta(AnthropicBeta::AdvisorTool2026_03_01)
-          .add_tool(BetaAdvisorTool20260301::new(Model::ClaudeOpus5_5))
+          .add_tool(BetaAdvisorTool20260301::new(Model::ClaudeOpus5_6))
           .build();
       let response = client.beta().messages().create(&params).await?;
 
@@ -897,7 +899,7 @@ Dengan `NUDGE_TURN` default bernilai 2, pengingat biasanya tiba setelah model me
       {
           "type": "advisor_20260301",
           "name": "advisor",
-          "model": "claude-opus-5-5",
+          "model": "claude-opus-5-6",
       },
       # ... alat Anda yang lain
   ]
@@ -957,7 +959,7 @@ Dengan `NUDGE_TURN` default bernilai 2, pengingat biasanya tiba setelah model me
   }
 
   const tools: Anthropic.Beta.Messages.BetaToolUnion[] = [
-    { type: "advisor_20260301", name: "advisor", model: "claude-opus-5-5" }
+    { type: "advisor_20260301", name: "advisor", model: "claude-opus-5-6" }
     // ... alat Anda yang lain
   ];
   const task = "Build a concurrent worker pool in Go with graceful shutdown.";
@@ -1031,7 +1033,7 @@ Dengan `NUDGE_TURN` default bernilai 2, pengingat biasanya tiba setelah model me
 
   var tools = new BetaToolUnion[]
   {
-      new BetaAdvisorTool20260301 { Model = Messages::Model.ClaudeOpus5_5 }
+      new BetaAdvisorTool20260301 { Model = Messages::Model.ClaudeOpus5_6 }
       // ... alat Anda yang lain
   };
   var task = "Build a concurrent worker pool in Go with graceful shutdown.";
@@ -1107,7 +1109,7 @@ Dengan `NUDGE_TURN` default bernilai 2, pengingat biasanya tiba setelah model me
 
   	tools := []anthropic.BetaToolUnionParam{
   		{OfAdvisorTool20260301: &anthropic.BetaAdvisorTool20260301Param{
-  			Model: anthropic.ModelClaudeOpus5_5,
+  			Model: anthropic.ModelClaudeOpus5_6,
   		}},
   		// ... alat Anda yang lain
   	}
@@ -1200,7 +1202,7 @@ Dengan `NUDGE_TURN` default bernilai 2, pengingat biasanya tiba setelah model me
       List<BetaToolUnion> tools = List.of(
           BetaToolUnion.ofAdvisorTool20260301(
               BetaAdvisorTool20260301.builder()
-                  .model(Model.CLAUDE_OPUS_5_5)
+                  .model(Model.CLAUDE_OPUS_5_6)
                   .build())
           // ... alat Anda yang lain
       );
@@ -1270,7 +1272,7 @@ Dengan `NUDGE_TURN` default bernilai 2, pengingat biasanya tiba setelah model me
   }
 
   $tools = [
-      ['type' => 'advisor_20260301', 'name' => 'advisor', 'model' => Model::CLAUDE_OPUS_5_5],
+      ['type' => 'advisor_20260301', 'name' => 'advisor', 'model' => Model::CLAUDE_OPUS_5_6],
       // ... alat-alat Anda yang lain
   ];
   $task = 'Build a concurrent worker pool in Go with graceful shutdown.';
@@ -1330,7 +1332,7 @@ Dengan `NUDGE_TURN` default bernilai 2, pengingat biasanya tiba setelah model me
   end
 
   tools = [
-    { type: "advisor_20260301", name: "advisor", model: Anthropic::Model::CLAUDE_OPUS_5_5 }
+    { type: "advisor_20260301", name: "advisor", model: Anthropic::Model::CLAUDE_OPUS_5_6 }
     # ... alat Anda yang lain
   ]
   task = "Build a concurrent worker pool in Go with graceful shutdown."
@@ -1401,7 +1403,7 @@ Dengan `NUDGE_TURN` default bernilai 2, pengingat biasanya tiba setelah model me
           .model(Model::ClaudeHaiku5_5)
           .max_tokens(4096)
           .messages([task])
-          .add_tool(BetaAdvisorTool20260301::new(Model::ClaudeOpus5_5))
+          .add_tool(BetaAdvisorTool20260301::new(Model::ClaudeOpus5_6))
           // ... alat Anda yang lain
           .add_beta(AnthropicBeta::AdvisorTool2026_03_01)
           .build();
@@ -1495,7 +1497,7 @@ Panggilan advisor berjalan sebagai sub-inferensi terpisah yang ditagih dengan ta
       },
       {
         "type": "advisor_message",
-        "model": "claude-opus-5-5",
+        "model": "claude-opus-5-6",
         "input_tokens": 823,
         "cache_read_input_tokens": 0,
         "cache_creation_input_tokens": 0,
@@ -1541,7 +1543,7 @@ Tetapkan `caching` pada definisi alat untuk mengaktifkan caching prompt untuk tr
       {
           "type": "advisor_20260301",
           "name": "advisor",
-          "model": "claude-opus-5-5",
+          "model": "claude-opus-5-6",
           "caching": {"type": "ephemeral", "ttl": "5m"},
       }
   ]
@@ -1552,7 +1554,7 @@ Tetapkan `caching` pada definisi alat untuk mengaktifkan caching prompt untuk tr
     {
       type: "advisor_20260301",
       name: "advisor",
-      model: "claude-opus-5-5",
+      model: "claude-opus-5-6",
       caching: { type: "ephemeral", ttl: "5m" }
     }
   ];
@@ -1566,7 +1568,7 @@ Tetapkan `caching` pada definisi alat untuk mengaktifkan caching prompt untuk tr
   {
       new BetaAdvisorTool20260301
       {
-          Model = Messages::Model.ClaudeOpus5_5,
+          Model = Messages::Model.ClaudeOpus5_6,
           Caching = new BetaCacheControlEphemeral { Ttl = Ttl.Ttl5m }
       }
   };
@@ -1575,7 +1577,7 @@ Tetapkan `caching` pada definisi alat untuk mengaktifkan caching prompt untuk tr
   ```go Go
   tools := []anthropic.BetaToolUnionParam{
   	{OfAdvisorTool20260301: &anthropic.BetaAdvisorTool20260301Param{
-  		Model:   anthropic.ModelClaudeOpus5_5,
+  		Model:   anthropic.ModelClaudeOpus5_6,
   		Caching: anthropic.BetaCacheControlEphemeralParam{TTL: anthropic.BetaCacheControlEphemeralTTLTTL5m},
   	}},
   }
@@ -1589,7 +1591,7 @@ Tetapkan `caching` pada definisi alat untuk mengaktifkan caching prompt untuk tr
 
   List<BetaToolUnion> tools = List.of(
       BetaToolUnion.ofAdvisorTool20260301(BetaAdvisorTool20260301.builder()
-          .model(Model.CLAUDE_OPUS_5_5)
+          .model(Model.CLAUDE_OPUS_5_6)
           .caching(BetaCacheControlEphemeral.builder()
               .ttl(BetaCacheControlEphemeral.Ttl.TTL_5M)
               .build())
@@ -1601,7 +1603,7 @@ Tetapkan `caching` pada definisi alat untuk mengaktifkan caching prompt untuk tr
       [
           'type' => 'advisor_20260301',
           'name' => 'advisor',
-          'model' => Model::CLAUDE_OPUS_5_5,
+          'model' => Model::CLAUDE_OPUS_5_6,
           'caching' => ['type' => 'ephemeral', 'ttl' => '5m'],
       ],
   ];
@@ -1612,7 +1614,7 @@ Tetapkan `caching` pada definisi alat untuk mengaktifkan caching prompt untuk tr
     {
       type: "advisor_20260301",
       name: "advisor",
-      model: Anthropic::Model::CLAUDE_OPUS_5_5,
+      model: Anthropic::Model::CLAUDE_OPUS_5_6,
       caching: { type: "ephemeral", ttl: "5m" }
     }
   ]
@@ -1628,7 +1630,7 @@ Tetapkan `caching` pada definisi alat untuk mengaktifkan caching prompt untuk tr
 
   #[tokio::main]
   async fn main() -> anthropic::Result<()> {
-      let advisor = BetaAdvisorTool20260301::new(Model::ClaudeOpus5_5)
+      let advisor = BetaAdvisorTool20260301::new(Model::ClaudeOpus5_6)
           .caching(BetaCacheControlEphemeral::new().ttl(BetaCacheControlEphemeralTtl::FiveMinutes));
       let tools = [advisor];
       Ok(())
@@ -1661,7 +1663,7 @@ Alat advisor dapat dikomposisikan dengan alat sisi server dan sisi klien lainnya
       {
           "type": "advisor_20260301",
           "name": "advisor",
-          "model": "claude-opus-5-5",
+          "model": "claude-opus-5-6",
       },
       {
           "name": "run_bash",
@@ -1684,7 +1686,7 @@ Alat advisor dapat dikomposisikan dengan alat sisi server dan sisi klien lainnya
     {
       type: "advisor_20260301",
       name: "advisor",
-      model: "claude-opus-5-5"
+      model: "claude-opus-5-6"
     },
     {
       name: "run_bash",
@@ -1705,7 +1707,7 @@ Alat advisor dapat dikomposisikan dengan alat sisi server dan sisi klien lainnya
   var tools = new BetaToolUnion[]
   {
       new BetaWebSearchTool20250305 { MaxUses = 5 },
-      new BetaAdvisorTool20260301 { Model = Messages::Model.ClaudeOpus5_5 },
+      new BetaAdvisorTool20260301 { Model = Messages::Model.ClaudeOpus5_6 },
       new BetaTool
       {
           Name = "run_bash",
@@ -1727,7 +1729,7 @@ Alat advisor dapat dikomposisikan dengan alat sisi server dan sisi klien lainnya
   		MaxUses: anthropic.Int(5),
   	}},
   	{OfAdvisorTool20260301: &anthropic.BetaAdvisorTool20260301Param{
-  		Model: anthropic.ModelClaudeOpus5_5,
+  		Model: anthropic.ModelClaudeOpus5_6,
   	}},
   	{OfTool: &anthropic.BetaToolParam{
   		Name:        "run_bash",
@@ -1754,7 +1756,7 @@ Alat advisor dapat dikomposisikan dengan alat sisi server dan sisi klien lainnya
           .maxUses(5L)
           .build()),
       BetaToolUnion.ofAdvisorTool20260301(BetaAdvisorTool20260301.builder()
-          .model(Model.CLAUDE_OPUS_5_5)
+          .model(Model.CLAUDE_OPUS_5_6)
           .build()),
       BetaToolUnion.ofBetaTool(BetaTool.builder()
           .name("run_bash")
@@ -1776,7 +1778,7 @@ Alat advisor dapat dikomposisikan dengan alat sisi server dan sisi klien lainnya
       [
           'type' => 'advisor_20260301',
           'name' => 'advisor',
-          'model' => Model::CLAUDE_OPUS_5_5,
+          'model' => Model::CLAUDE_OPUS_5_6,
       ],
       [
           'name' => 'run_bash',
@@ -1799,7 +1801,7 @@ Alat advisor dapat dikomposisikan dengan alat sisi server dan sisi klien lainnya
     {
       type: "advisor_20260301",
       name: "advisor",
-      model: Anthropic::Model::CLAUDE_OPUS_5_5
+      model: Anthropic::Model::CLAUDE_OPUS_5_6
     },
     {
       name: "run_bash",
@@ -1831,7 +1833,7 @@ Alat advisor dapat dikomposisikan dengan alat sisi server dan sisi klien lainnya
 
       let tools: Vec<BetaToolUnion> = vec![
           BetaWebSearchTool20250305::new().max_uses(5).into(),
-          BetaAdvisorTool20260301::new(Model::ClaudeOpus5_5).into(),
+          BetaAdvisorTool20260301::new(Model::ClaudeOpus5_6).into(),
           run_bash.into(),
       ];
       Ok(())
@@ -1957,7 +1959,7 @@ Atur `max_tokens` pada definisi alat untuk membatasi total output advisor (pemik
       {
           "type": "advisor_20260301",
           "name": "advisor",
-          "model": "claude-opus-5-5",
+          "model": "claude-opus-5-6",
           "max_tokens": 2048,
       }
   ]
@@ -1968,7 +1970,7 @@ Atur `max_tokens` pada definisi alat untuk membatasi total output advisor (pemik
     {
       type: "advisor_20260301",
       name: "advisor",
-      model: "claude-opus-5-5",
+      model: "claude-opus-5-6",
       max_tokens: 2048
     }
   ];
@@ -1982,7 +1984,7 @@ Atur `max_tokens` pada definisi alat untuk membatasi total output advisor (pemik
   {
       new BetaAdvisorTool20260301
       {
-          Model = Messages::Model.ClaudeOpus5_5,
+          Model = Messages::Model.ClaudeOpus5_6,
           MaxTokens = 2048
       }
   };
@@ -1991,7 +1993,7 @@ Atur `max_tokens` pada definisi alat untuk membatasi total output advisor (pemik
   ```go Go
   tools := []anthropic.BetaToolUnionParam{
   	{OfAdvisorTool20260301: &anthropic.BetaAdvisorTool20260301Param{
-  		Model:     anthropic.ModelClaudeOpus5_5,
+  		Model:     anthropic.ModelClaudeOpus5_6,
   		MaxTokens: anthropic.Int(2048),
   	}},
   }
@@ -2004,7 +2006,7 @@ Atur `max_tokens` pada definisi alat untuk membatasi total output advisor (pemik
 
   List<BetaToolUnion> tools = List.of(
       BetaToolUnion.ofAdvisorTool20260301(BetaAdvisorTool20260301.builder()
-          .model(Model.CLAUDE_OPUS_5_5)
+          .model(Model.CLAUDE_OPUS_5_6)
           .maxTokens(2048L)
           .build()));
   ```
@@ -2014,7 +2016,7 @@ Atur `max_tokens` pada definisi alat untuk membatasi total output advisor (pemik
       [
           'type' => 'advisor_20260301',
           'name' => 'advisor',
-          'model' => Model::CLAUDE_OPUS_5_5,
+          'model' => Model::CLAUDE_OPUS_5_6,
           'max_tokens' => 2048,
       ],
   ];
@@ -2025,7 +2027,7 @@ Atur `max_tokens` pada definisi alat untuk membatasi total output advisor (pemik
     {
       type: "advisor_20260301",
       name: "advisor",
-      model: Anthropic::Model::CLAUDE_OPUS_5_5,
+      model: Anthropic::Model::CLAUDE_OPUS_5_6,
       max_tokens: 2048
     }
   ]
@@ -2036,7 +2038,7 @@ Atur `max_tokens` pada definisi alat untuk membatasi total output advisor (pemik
 
   #[tokio::main]
   async fn main() -> anthropic::Result<()> {
-      let tools = [BetaAdvisorTool20260301::new(Model::ClaudeOpus5_5).max_tokens(2048)];
+      let tools = [BetaAdvisorTool20260301::new(Model::ClaudeOpus5_6).max_tokens(2048)];
       Ok(())
   }
   ```
@@ -2096,7 +2098,7 @@ Secara umum, advisor harus setidaknya sama mampunya dengan executor dan dengan C
 * [Claude Mythos 5.2](https://platform.claude.com/docs/id/models/mythos-5-2/overview) (claude-mythos-5-2)
 * [Claude Fable 5.2](https://platform.claude.com/docs/id/models/fable-5-2/overview) (claude-fable-5-2)
 
-**[Claude Opus 5.5](https://platform.claude.com/docs/id/models/opus-5-5/overview)** — *For long-running agentic coding and knowledge work*
+**[Claude Opus 5.6](https://platform.claude.com/docs/id/models/opus-5-6/overview)** — *For long-running agentic coding and knowledge work*
 
 **Model advisor yang didukung**
 
@@ -2106,10 +2108,11 @@ Secara umum, advisor harus setidaknya sama mampunya dengan executor dan dengan C
 * [Claude Fable 5.1](https://platform.claude.com/docs/id/models/fable-5-1/overview) (claude-fable-5-1)
 * [Claude Mythos 5](https://platform.claude.com/docs/id/models/mythos-5/overview) (claude-mythos-5)
 * [Claude Fable 5](https://platform.claude.com/docs/id/models/fable-5/overview) (claude-fable-5)
+* [Claude Opus 5.6](https://platform.claude.com/docs/id/models/opus-5-6/overview) (claude-opus-5-6)
 * [Claude Opus 5.5](https://platform.claude.com/docs/id/models/opus-5-5/overview) (claude-opus-5-5)
 * [Claude Opus 5](https://platform.claude.com/docs/id/models/opus-5/overview) (claude-opus-5)
 
-**[Claude Sonnet 5.5](https://platform.claude.com/docs/id/models/sonnet-5-5/overview)** — *The best combination of speed and intelligence*
+**[Claude Sonnet 5.6](https://platform.claude.com/docs/id/models/sonnet-5-6/overview)** — *The best combination of speed and intelligence*
 
 **Model advisor yang didukung**
 
@@ -2119,9 +2122,10 @@ Secara umum, advisor harus setidaknya sama mampunya dengan executor dan dengan C
 * [Claude Fable 5.1](https://platform.claude.com/docs/id/models/fable-5-1/overview) (claude-fable-5-1)
 * [Claude Mythos 5](https://platform.claude.com/docs/id/models/mythos-5/overview) (claude-mythos-5)
 * [Claude Fable 5](https://platform.claude.com/docs/id/models/fable-5/overview) (claude-fable-5)
+* [Claude Opus 5.6](https://platform.claude.com/docs/id/models/opus-5-6/overview) (claude-opus-5-6)
 * [Claude Opus 5.5](https://platform.claude.com/docs/id/models/opus-5-5/overview) (claude-opus-5-5)
 * [Claude Opus 5](https://platform.claude.com/docs/id/models/opus-5/overview) (claude-opus-5)
-* [Claude Sonnet 5.5](https://platform.claude.com/docs/id/models/sonnet-5-5/overview) (claude-sonnet-5-5)
+* [Claude Sonnet 5.6](https://platform.claude.com/docs/id/models/sonnet-5-6/overview) (claude-sonnet-5-6)
 
 **[Claude Haiku 5.5](https://platform.claude.com/docs/id/models/haiku-5-5/overview)** — *For high-volume, latency-sensitive tasks such as classification, extraction, and routing*
 
@@ -2133,10 +2137,12 @@ Secara umum, advisor harus setidaknya sama mampunya dengan executor dan dengan C
 * [Claude Fable 5.1](https://platform.claude.com/docs/id/models/fable-5-1/overview) (claude-fable-5-1)
 * [Claude Mythos 5](https://platform.claude.com/docs/id/models/mythos-5/overview) (claude-mythos-5)
 * [Claude Fable 5](https://platform.claude.com/docs/id/models/fable-5/overview) (claude-fable-5)
+* [Claude Opus 5.6](https://platform.claude.com/docs/id/models/opus-5-6/overview) (claude-opus-5-6)
 * [Claude Opus 5.5](https://platform.claude.com/docs/id/models/opus-5-5/overview) (claude-opus-5-5)
 * [Claude Opus 5](https://platform.claude.com/docs/id/models/opus-5/overview) (claude-opus-5)
 * [Claude Opus 4.8](https://platform.claude.com/docs/id/models/opus-4-8/overview) (claude-opus-4-8)
 * [Claude Opus 4.7](https://platform.claude.com/docs/id/models/opus-4-7/overview) (claude-opus-4-7)
+* [Claude Sonnet 5.6](https://platform.claude.com/docs/id/models/sonnet-5-6/overview) (claude-sonnet-5-6)
 * [Claude Sonnet 5.5](https://platform.claude.com/docs/id/models/sonnet-5-5/overview) (claude-sonnet-5-5)
 * [Claude Sonnet 5](https://platform.claude.com/docs/id/models/sonnet-5/overview) (claude-sonnet-5)
 * [Claude Haiku 5.5](https://platform.claude.com/docs/id/models/haiku-5-5/overview) (claude-haiku-5-5)
@@ -2160,6 +2166,21 @@ Secara umum, advisor harus setidaknya sama mampunya dengan executor dan dengan C
 * [Claude Fable 5.1](https://platform.claude.com/docs/id/models/fable-5-1/overview) (claude-fable-5-1)
 * [Claude Mythos 5](https://platform.claude.com/docs/id/models/mythos-5/overview) (claude-mythos-5)
 * [Claude Fable 5](https://platform.claude.com/docs/id/models/fable-5/overview) (claude-fable-5)
+* [Claude Opus 5.6](https://platform.claude.com/docs/id/models/opus-5-6/overview) (claude-opus-5-6)
+* [Claude Opus 5.5](https://platform.claude.com/docs/id/models/opus-5-5/overview) (claude-opus-5-5)
+* [Claude Opus 5](https://platform.claude.com/docs/id/models/opus-5/overview) (claude-opus-5)
+
+**[Claude Opus 5.5](https://platform.claude.com/docs/id/models/opus-5-5/overview)**
+
+**Model advisor yang didukung**
+
+* [Claude Mythos 5.2](https://platform.claude.com/docs/id/models/mythos-5-2/overview) (claude-mythos-5-2)
+* [Claude Fable 5.2](https://platform.claude.com/docs/id/models/fable-5-2/overview) (claude-fable-5-2)
+* [Claude Mythos 5.1](https://platform.claude.com/docs/id/models/mythos-5-1/overview) (claude-mythos-5-1)
+* [Claude Fable 5.1](https://platform.claude.com/docs/id/models/fable-5-1/overview) (claude-fable-5-1)
+* [Claude Mythos 5](https://platform.claude.com/docs/id/models/mythos-5/overview) (claude-mythos-5)
+* [Claude Fable 5](https://platform.claude.com/docs/id/models/fable-5/overview) (claude-fable-5)
+* [Claude Opus 5.6](https://platform.claude.com/docs/id/models/opus-5-6/overview) (claude-opus-5-6)
 * [Claude Opus 5.5](https://platform.claude.com/docs/id/models/opus-5-5/overview) (claude-opus-5-5)
 * [Claude Opus 5](https://platform.claude.com/docs/id/models/opus-5/overview) (claude-opus-5)
 
@@ -2173,6 +2194,7 @@ Secara umum, advisor harus setidaknya sama mampunya dengan executor dan dengan C
 * [Claude Fable 5.1](https://platform.claude.com/docs/id/models/fable-5-1/overview) (claude-fable-5-1)
 * [Claude Mythos 5](https://platform.claude.com/docs/id/models/mythos-5/overview) (claude-mythos-5)
 * [Claude Fable 5](https://platform.claude.com/docs/id/models/fable-5/overview) (claude-fable-5)
+* [Claude Opus 5.6](https://platform.claude.com/docs/id/models/opus-5-6/overview) (claude-opus-5-6)
 * [Claude Opus 5.5](https://platform.claude.com/docs/id/models/opus-5-5/overview) (claude-opus-5-5)
 * [Claude Opus 5](https://platform.claude.com/docs/id/models/opus-5/overview) (claude-opus-5)
 
@@ -2186,10 +2208,12 @@ Secara umum, advisor harus setidaknya sama mampunya dengan executor dan dengan C
 * [Claude Fable 5.1](https://platform.claude.com/docs/id/models/fable-5-1/overview) (claude-fable-5-1)
 * [Claude Mythos 5](https://platform.claude.com/docs/id/models/mythos-5/overview) (claude-mythos-5)
 * [Claude Fable 5](https://platform.claude.com/docs/id/models/fable-5/overview) (claude-fable-5)
+* [Claude Opus 5.6](https://platform.claude.com/docs/id/models/opus-5-6/overview) (claude-opus-5-6)
 * [Claude Opus 5.5](https://platform.claude.com/docs/id/models/opus-5-5/overview) (claude-opus-5-5)
 * [Claude Opus 5](https://platform.claude.com/docs/id/models/opus-5/overview) (claude-opus-5)
 * [Claude Opus 4.8](https://platform.claude.com/docs/id/models/opus-4-8/overview) (claude-opus-4-8)
 * [Claude Opus 4.7](https://platform.claude.com/docs/id/models/opus-4-7/overview) (claude-opus-4-7)
+* [Claude Sonnet 5.6](https://platform.claude.com/docs/id/models/sonnet-5-6/overview) (claude-sonnet-5-6)
 * [Claude Sonnet 5.5](https://platform.claude.com/docs/id/models/sonnet-5-5/overview) (claude-sonnet-5-5)
 
 **[Claude Opus 4.7](https://platform.claude.com/docs/id/models/opus-4-7/overview)**
@@ -2202,10 +2226,12 @@ Secara umum, advisor harus setidaknya sama mampunya dengan executor dan dengan C
 * [Claude Fable 5.1](https://platform.claude.com/docs/id/models/fable-5-1/overview) (claude-fable-5-1)
 * [Claude Mythos 5](https://platform.claude.com/docs/id/models/mythos-5/overview) (claude-mythos-5)
 * [Claude Fable 5](https://platform.claude.com/docs/id/models/fable-5/overview) (claude-fable-5)
+* [Claude Opus 5.6](https://platform.claude.com/docs/id/models/opus-5-6/overview) (claude-opus-5-6)
 * [Claude Opus 5.5](https://platform.claude.com/docs/id/models/opus-5-5/overview) (claude-opus-5-5)
 * [Claude Opus 5](https://platform.claude.com/docs/id/models/opus-5/overview) (claude-opus-5)
 * [Claude Opus 4.8](https://platform.claude.com/docs/id/models/opus-4-8/overview) (claude-opus-4-8)
 * [Claude Opus 4.7](https://platform.claude.com/docs/id/models/opus-4-7/overview) (claude-opus-4-7)
+* [Claude Sonnet 5.6](https://platform.claude.com/docs/id/models/sonnet-5-6/overview) (claude-sonnet-5-6)
 * [Claude Sonnet 5.5](https://platform.claude.com/docs/id/models/sonnet-5-5/overview) (claude-sonnet-5-5)
 
 **[Claude Opus 4.6](https://platform.claude.com/docs/id/models/opus-4-6/overview)**
@@ -2218,14 +2244,32 @@ Secara umum, advisor harus setidaknya sama mampunya dengan executor dan dengan C
 * [Claude Fable 5.1](https://platform.claude.com/docs/id/models/fable-5-1/overview) (claude-fable-5-1)
 * [Claude Mythos 5](https://platform.claude.com/docs/id/models/mythos-5/overview) (claude-mythos-5)
 * [Claude Fable 5](https://platform.claude.com/docs/id/models/fable-5/overview) (claude-fable-5)
+* [Claude Opus 5.6](https://platform.claude.com/docs/id/models/opus-5-6/overview) (claude-opus-5-6)
 * [Claude Opus 5.5](https://platform.claude.com/docs/id/models/opus-5-5/overview) (claude-opus-5-5)
 * [Claude Opus 5](https://platform.claude.com/docs/id/models/opus-5/overview) (claude-opus-5)
 * [Claude Opus 4.8](https://platform.claude.com/docs/id/models/opus-4-8/overview) (claude-opus-4-8)
 * [Claude Opus 4.7](https://platform.claude.com/docs/id/models/opus-4-7/overview) (claude-opus-4-7)
 * [Claude Opus 4.6](https://platform.claude.com/docs/id/models/opus-4-6/overview) (claude-opus-4-6)
+* [Claude Sonnet 5.6](https://platform.claude.com/docs/id/models/sonnet-5-6/overview) (claude-sonnet-5-6)
 * [Claude Sonnet 5.5](https://platform.claude.com/docs/id/models/sonnet-5-5/overview) (claude-sonnet-5-5)
 * [Claude Sonnet 5](https://platform.claude.com/docs/id/models/sonnet-5/overview) (claude-sonnet-5)
 * [Claude Haiku 5.5](https://platform.claude.com/docs/id/models/haiku-5-5/overview) (claude-haiku-5-5)
+
+**[Claude Sonnet 5.5](https://platform.claude.com/docs/id/models/sonnet-5-5/overview)**
+
+**Model advisor yang didukung**
+
+* [Claude Mythos 5.2](https://platform.claude.com/docs/id/models/mythos-5-2/overview) (claude-mythos-5-2)
+* [Claude Fable 5.2](https://platform.claude.com/docs/id/models/fable-5-2/overview) (claude-fable-5-2)
+* [Claude Mythos 5.1](https://platform.claude.com/docs/id/models/mythos-5-1/overview) (claude-mythos-5-1)
+* [Claude Fable 5.1](https://platform.claude.com/docs/id/models/fable-5-1/overview) (claude-fable-5-1)
+* [Claude Mythos 5](https://platform.claude.com/docs/id/models/mythos-5/overview) (claude-mythos-5)
+* [Claude Fable 5](https://platform.claude.com/docs/id/models/fable-5/overview) (claude-fable-5)
+* [Claude Opus 5.6](https://platform.claude.com/docs/id/models/opus-5-6/overview) (claude-opus-5-6)
+* [Claude Opus 5.5](https://platform.claude.com/docs/id/models/opus-5-5/overview) (claude-opus-5-5)
+* [Claude Opus 5](https://platform.claude.com/docs/id/models/opus-5/overview) (claude-opus-5)
+* [Claude Sonnet 5.6](https://platform.claude.com/docs/id/models/sonnet-5-6/overview) (claude-sonnet-5-6)
+* [Claude Sonnet 5.5](https://platform.claude.com/docs/id/models/sonnet-5-5/overview) (claude-sonnet-5-5)
 
 **[Claude Sonnet 5](https://platform.claude.com/docs/id/models/sonnet-5/overview)**
 
@@ -2237,10 +2281,12 @@ Secara umum, advisor harus setidaknya sama mampunya dengan executor dan dengan C
 * [Claude Fable 5.1](https://platform.claude.com/docs/id/models/fable-5-1/overview) (claude-fable-5-1)
 * [Claude Mythos 5](https://platform.claude.com/docs/id/models/mythos-5/overview) (claude-mythos-5)
 * [Claude Fable 5](https://platform.claude.com/docs/id/models/fable-5/overview) (claude-fable-5)
+* [Claude Opus 5.6](https://platform.claude.com/docs/id/models/opus-5-6/overview) (claude-opus-5-6)
 * [Claude Opus 5.5](https://platform.claude.com/docs/id/models/opus-5-5/overview) (claude-opus-5-5)
 * [Claude Opus 5](https://platform.claude.com/docs/id/models/opus-5/overview) (claude-opus-5)
 * [Claude Opus 4.8](https://platform.claude.com/docs/id/models/opus-4-8/overview) (claude-opus-4-8)
 * [Claude Opus 4.7](https://platform.claude.com/docs/id/models/opus-4-7/overview) (claude-opus-4-7)
+* [Claude Sonnet 5.6](https://platform.claude.com/docs/id/models/sonnet-5-6/overview) (claude-sonnet-5-6)
 * [Claude Sonnet 5.5](https://platform.claude.com/docs/id/models/sonnet-5-5/overview) (claude-sonnet-5-5)
 * [Claude Sonnet 5](https://platform.claude.com/docs/id/models/sonnet-5/overview) (claude-sonnet-5)
 * [Claude Haiku 5.5](https://platform.claude.com/docs/id/models/haiku-5-5/overview) (claude-haiku-5-5)
@@ -2255,11 +2301,13 @@ Secara umum, advisor harus setidaknya sama mampunya dengan executor dan dengan C
 * [Claude Fable 5.1](https://platform.claude.com/docs/id/models/fable-5-1/overview) (claude-fable-5-1)
 * [Claude Mythos 5](https://platform.claude.com/docs/id/models/mythos-5/overview) (claude-mythos-5)
 * [Claude Fable 5](https://platform.claude.com/docs/id/models/fable-5/overview) (claude-fable-5)
+* [Claude Opus 5.6](https://platform.claude.com/docs/id/models/opus-5-6/overview) (claude-opus-5-6)
 * [Claude Opus 5.5](https://platform.claude.com/docs/id/models/opus-5-5/overview) (claude-opus-5-5)
 * [Claude Opus 5](https://platform.claude.com/docs/id/models/opus-5/overview) (claude-opus-5)
 * [Claude Opus 4.8](https://platform.claude.com/docs/id/models/opus-4-8/overview) (claude-opus-4-8)
 * [Claude Opus 4.7](https://platform.claude.com/docs/id/models/opus-4-7/overview) (claude-opus-4-7)
 * [Claude Opus 4.6](https://platform.claude.com/docs/id/models/opus-4-6/overview) (claude-opus-4-6)
+* [Claude Sonnet 5.6](https://platform.claude.com/docs/id/models/sonnet-5-6/overview) (claude-sonnet-5-6)
 * [Claude Sonnet 5.5](https://platform.claude.com/docs/id/models/sonnet-5-5/overview) (claude-sonnet-5-5)
 * [Claude Sonnet 5](https://platform.claude.com/docs/id/models/sonnet-5/overview) (claude-sonnet-5)
 * [Claude Sonnet 4.6](https://platform.claude.com/docs/id/models/sonnet-4-6/overview) (claude-sonnet-4-6)
@@ -2275,15 +2323,23 @@ Secara umum, advisor harus setidaknya sama mampunya dengan executor dan dengan C
 * [Claude Fable 5.1](https://platform.claude.com/docs/id/models/fable-5-1/overview) (claude-fable-5-1)
 * [Claude Mythos 5](https://platform.claude.com/docs/id/models/mythos-5/overview) (claude-mythos-5)
 * [Claude Fable 5](https://platform.claude.com/docs/id/models/fable-5/overview) (claude-fable-5)
+* [Claude Opus 5.6](https://platform.claude.com/docs/id/models/opus-5-6/overview) (claude-opus-5-6)
 * [Claude Opus 5.5](https://platform.claude.com/docs/id/models/opus-5-5/overview) (claude-opus-5-5)
 * [Claude Opus 5](https://platform.claude.com/docs/id/models/opus-5/overview) (claude-opus-5)
 * [Claude Opus 4.8](https://platform.claude.com/docs/id/models/opus-4-8/overview) (claude-opus-4-8)
 * [Claude Opus 4.7](https://platform.claude.com/docs/id/models/opus-4-7/overview) (claude-opus-4-7)
 * [Claude Opus 4.6](https://platform.claude.com/docs/id/models/opus-4-6/overview) (claude-opus-4-6)
+* [Claude Sonnet 5.6](https://platform.claude.com/docs/id/models/sonnet-5-6/overview) (claude-sonnet-5-6)
 * [Claude Sonnet 5.5](https://platform.claude.com/docs/id/models/sonnet-5-5/overview) (claude-sonnet-5-5)
 * [Claude Sonnet 5](https://platform.claude.com/docs/id/models/sonnet-5/overview) (claude-sonnet-5)
 * [Claude Sonnet 4.6](https://platform.claude.com/docs/id/models/sonnet-4-6/overview) (claude-sonnet-4-6)
 * [Claude Haiku 5.5](https://platform.claude.com/docs/id/models/haiku-5-5/overview) (claude-haiku-5-5)
+
+### Persyaratan retensi data advisor
+
+[Covered Models](https://platform.claude.com/docs/id/manage-claude/api-and-data-retention#model-specific-data-retention-requirements) (model yang tercakup), seperti Claude Opus 5.6, memerlukan retensi data 30 hari kecuali organisasi Anda memenuhi syarat untuk menggunakannya dengan “zero data retention” (retensi data nol). Persyaratan ini juga berlaku ketika Covered Model menjadi advisor. Jika organisasi atau workspace Anda tidak memenuhinya, permintaan akan gagal. Untuk error tersebut dan opsi Anda, lihat [Retensi data diperlukan](https://platform.claude.com/docs/id/api/errors#data-retention-required).
+
+Jika Anda tidak dapat memenuhi persyaratan untuk Claude Opus 5.6, gunakan Claude Opus 5.5. Model tersebut bukan Covered Model, dan dapat memberi saran kepada executor yang sama.
 
 ### Ketersediaan platform
 
@@ -2326,21 +2382,21 @@ Alat advisor dalam versi beta di model tertentu dan layak untuk retensi data nol
 
 | API | Status | Model |
 | ----- | ----- | ----- |
-| [Messages API](https://platform.claude.com/docs/id/build-with-claude/working-with-messages) | Beta | [Claude Fable 5.2](https://platform.claude.com/docs/id/models/fable-5-2/overview), [Claude Mythos 5.2](https://platform.claude.com/docs/id/models/mythos-5-2/overview), [Claude Fable 5.1](https://platform.claude.com/docs/id/models/fable-5-1/overview), [Claude Mythos 5.1](https://platform.claude.com/docs/id/models/mythos-5-1/overview), [Claude Fable 5](https://platform.claude.com/docs/id/models/fable-5/overview), [Claude Mythos 5](https://platform.claude.com/docs/id/models/mythos-5/overview), Claude Mythos Preview, [Claude Opus 5.5](https://platform.claude.com/docs/id/models/opus-5-5/overview), [Claude Opus 5](https://platform.claude.com/docs/id/models/opus-5/overview), [Claude Opus 4.8](https://platform.claude.com/docs/id/models/opus-4-8/overview), [Claude Opus 4.7](https://platform.claude.com/docs/id/models/opus-4-7/overview), [Claude Opus 4.6](https://platform.claude.com/docs/id/models/opus-4-6/overview), [Claude Sonnet 5.5](https://platform.claude.com/docs/id/models/sonnet-5-5/overview), [Claude Sonnet 5](https://platform.claude.com/docs/id/models/sonnet-5/overview), [Claude Sonnet 4.6](https://platform.claude.com/docs/id/models/sonnet-4-6/overview), [Claude Haiku 5.5](https://platform.claude.com/docs/id/models/haiku-5-5/overview), [Claude Haiku 4.5](https://platform.claude.com/docs/id/models/haiku-4-5/overview) |
-| [Managed Agents](https://platform.claude.com/docs/id/managed-agents/overview) | Beta | Claude Fable 5.2, Claude Mythos 5.2, Claude Fable 5.1, Claude Mythos 5.1, Claude Fable 5, Claude Mythos 5, Claude Mythos Preview, Claude Opus 5.5, Claude Opus 5, Claude Opus 4.8, Claude Opus 4.7, Claude Opus 4.6, Claude Sonnet 5.5, Claude Sonnet 5, Claude Sonnet 4.6, Claude Haiku 5.5, Claude Haiku 4.5 |
+| [Messages API](https://platform.claude.com/docs/id/build-with-claude/working-with-messages) | Beta | [Claude Fable 5.2](https://platform.claude.com/docs/id/models/fable-5-2/overview), [Claude Mythos 5.2](https://platform.claude.com/docs/id/models/mythos-5-2/overview), [Claude Fable 5.1](https://platform.claude.com/docs/id/models/fable-5-1/overview), [Claude Mythos 5.1](https://platform.claude.com/docs/id/models/mythos-5-1/overview), [Claude Fable 5](https://platform.claude.com/docs/id/models/fable-5/overview), [Claude Mythos 5](https://platform.claude.com/docs/id/models/mythos-5/overview), Claude Mythos Preview, [Claude Opus 5.6](https://platform.claude.com/docs/id/models/opus-5-6/overview), [Claude Opus 5.5](https://platform.claude.com/docs/id/models/opus-5-5/overview), [Claude Opus 5](https://platform.claude.com/docs/id/models/opus-5/overview), [Claude Opus 4.8](https://platform.claude.com/docs/id/models/opus-4-8/overview), [Claude Opus 4.7](https://platform.claude.com/docs/id/models/opus-4-7/overview), [Claude Opus 4.6](https://platform.claude.com/docs/id/models/opus-4-6/overview), [Claude Sonnet 5.6](https://platform.claude.com/docs/id/models/sonnet-5-6/overview), [Claude Sonnet 5.5](https://platform.claude.com/docs/id/models/sonnet-5-5/overview), [Claude Sonnet 5](https://platform.claude.com/docs/id/models/sonnet-5/overview), [Claude Sonnet 4.6](https://platform.claude.com/docs/id/models/sonnet-4-6/overview), [Claude Haiku 5.5](https://platform.claude.com/docs/id/models/haiku-5-5/overview), [Claude Haiku 4.5](https://platform.claude.com/docs/id/models/haiku-4-5/overview) |
+| [Managed Agents](https://platform.claude.com/docs/id/managed-agents/overview) | Beta | Claude Fable 5.2, Claude Mythos 5.2, Claude Fable 5.1, Claude Mythos 5.1, Claude Fable 5, Claude Mythos 5, Claude Mythos Preview, Claude Opus 5.6, Claude Opus 5.5, Claude Opus 5, Claude Opus 4.8, Claude Opus 4.7, Claude Opus 4.6, Claude Sonnet 5.6, Claude Sonnet 5.5, Claude Sonnet 5, Claude Sonnet 4.6, Claude Haiku 5.5, Claude Haiku 4.5 |
 
 #### [Claude Platform on AWS](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws)
 
 | API | Status | Model |
 | ----- | ----- | ----- |
-| [Messages API](https://platform.claude.com/docs/id/build-with-claude/working-with-messages) | Beta | Claude Fable 5.2, Claude Fable 5.1, Claude Fable 5, Claude Opus 5.5, Claude Opus 5, Claude Opus 4.8, Claude Opus 4.7, Claude Opus 4.6, Claude Sonnet 5.5, Claude Sonnet 5, Claude Sonnet 4.6, Claude Haiku 5.5, Claude Haiku 4.5 |
-| [Managed Agents](https://platform.claude.com/docs/id/managed-agents/overview) | Beta | Claude Fable 5.2, Claude Fable 5.1, Claude Fable 5, Claude Opus 5.5, Claude Opus 5, Claude Opus 4.8, Claude Opus 4.7, Claude Opus 4.6, Claude Sonnet 5.5, Claude Sonnet 5, Claude Sonnet 4.6, Claude Haiku 5.5, Claude Haiku 4.5 |
+| [Messages API](https://platform.claude.com/docs/id/build-with-claude/working-with-messages) | Beta | Claude Fable 5.2, Claude Fable 5.1, Claude Fable 5, Claude Opus 5.6, Claude Opus 5.5, Claude Opus 5, Claude Opus 4.8, Claude Opus 4.7, Claude Opus 4.6, Claude Sonnet 5.6, Claude Sonnet 5.5, Claude Sonnet 5, Claude Sonnet 4.6, Claude Haiku 5.5, Claude Haiku 4.5 |
+| [Managed Agents](https://platform.claude.com/docs/id/managed-agents/overview) | Beta | Claude Fable 5.2, Claude Fable 5.1, Claude Fable 5, Claude Opus 5.6, Claude Opus 5.5, Claude Opus 5, Claude Opus 4.8, Claude Opus 4.7, Claude Opus 4.6, Claude Sonnet 5.6, Claude Sonnet 5.5, Claude Sonnet 5, Claude Sonnet 4.6, Claude Haiku 5.5, Claude Haiku 4.5 |
 
 #### [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed)
 
 | API | Status | Model |
 | ----- | ----- | ----- |
-| [Messages API](https://platform.claude.com/docs/id/build-with-claude/working-with-messages) | Beta | Claude Fable 5.2, Claude Mythos 5.2, Claude Fable 5.1, Claude Mythos 5.1, Claude Fable 5, Claude Mythos 5, Claude Opus 5.5, Claude Opus 5, Claude Opus 4.8, Claude Opus 4.7, Claude Opus 4.6, Claude Sonnet 5.5, Claude Sonnet 5, Claude Sonnet 4.6, Claude Haiku 5.5, Claude Haiku 4.5 |
+| [Messages API](https://platform.claude.com/docs/id/build-with-claude/working-with-messages) | Beta | Claude Fable 5.2, Claude Mythos 5.2, Claude Fable 5.1, Claude Mythos 5.1, Claude Fable 5, Claude Mythos 5, Claude Opus 5.6, Claude Opus 5.5, Claude Opus 5, Claude Opus 4.8, Claude Opus 4.7, Claude Opus 4.6, Claude Sonnet 5.6, Claude Sonnet 5.5, Claude Sonnet 5, Claude Sonnet 4.6, Claude Haiku 5.5, Claude Haiku 4.5 |
 
 ### Header beta yang diperlukan
 

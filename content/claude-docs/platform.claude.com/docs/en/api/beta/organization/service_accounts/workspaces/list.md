@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/service_accounts/workspaces/list
-fetched_at: 2026-12-19T02:10:55.234426Z
-sha256: 8fde6a304f896291e3ae9d4706697e32f3e1cb6ecf9804885de48a3abb72c9c2
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: 62d0e7f605aaf4cbb1d2ff9ac0b24e5555a8a58d6db917bc139aef4e014a1f88
 ---
 
 ---
@@ -171,6 +171,8 @@ page to recover.
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/client-side-fallback/reference
-fetched_at: 2026-12-21T02:13:29.159046Z
-sha256: 2addd01d78e451f9e35cb46fd18b98f83b6d731909cefcc13def364388675e11
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: 3bf184fddb4854097b1150e6f4ae087a98681bf6a2ddc2847047a0075e95b532
 ---
 
 ---
@@ -18,8 +18,10 @@ featureMetadata:
     - claude-mythos-5-1
     - claude-fable-5
     - claude-mythos-5
+    - claude-opus-5-6
     - claude-opus-5-5
     - claude-opus-5
+    - claude-sonnet-5-6
     - claude-sonnet-5-5
     - claude-haiku-5-5
   supportedPlatforms:

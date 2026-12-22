@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/external_storage/update
-fetched_at: 2026-12-19T02:10:55.234426Z
-sha256: ddf2ad8c270897c71cf4ff6283b7cc088e984643ca4630804c9f2e2d819f3ee9
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: b2e205b7dc36b4a2933b0b33ce7387c10a28ef37d08bd44f2516160fe43773b5
 ---
 
 ---
@@ -143,6 +143,8 @@ Rename External Storage or clear its name, in any status.
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 

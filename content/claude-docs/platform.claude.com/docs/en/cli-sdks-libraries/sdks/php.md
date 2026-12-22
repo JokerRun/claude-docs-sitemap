@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/php
-fetched_at: 2026-12-12T02:15:17.858909Z
-sha256: 85bda38d2f761002a6139c4e7aa82e0df5fedc28ab0340d4e27a7d6f736ce585
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: fd2403136ff5a87cfb94682cc858c769dff2fda08c452174095b60230d2ecbff
 ---
 
 ---
@@ -39,7 +39,7 @@ $client = new Client();
 $message = $client->messages->create(
     maxTokens: 1024,
     messages: [['role' => 'user', 'content' => 'Hello, Claude']],
-    model: 'claude-opus-5-5',
+    model: 'claude-opus-5-6',
 );
 
 $textBlock = array_find($message->content, static fn ($block): bool => $block->type === 'text');
@@ -64,7 +64,7 @@ $client = new Client();
 $stream = $client->messages->createStream(
     maxTokens: 1024,
     messages: [['role' => 'user', 'content' => 'Hello, Claude']],
-    model: Model::CLAUDE_OPUS_5_5,
+    model: Model::CLAUDE_OPUS_5_6,
 );
 
 foreach ($stream as $event) {
@@ -109,7 +109,7 @@ $client = new Client(requestOptions: RequestOptions::with(maxRetries: 0));
 $result = $client->messages->create(
     maxTokens: 1024,
     messages: [['role' => 'user', 'content' => 'Hello, Claude']],
-    model: Model::CLAUDE_OPUS_5_5,
+    model: Model::CLAUDE_OPUS_5_6,
     requestOptions: RequestOptions::with(maxRetries: 5),
 );
 ```
@@ -129,7 +129,7 @@ $client = new Client(requestOptions: RequestOptions::with(timeout: 20));
 $result = $client->messages->create(
     maxTokens: 1024,
     messages: [['role' => 'user', 'content' => 'Hello, Claude']],
-    model: Model::CLAUDE_OPUS_5_5,
+    model: Model::CLAUDE_OPUS_5_6,
     requestOptions: RequestOptions::with(timeout: 60),
 );
 ```
@@ -177,7 +177,7 @@ use Anthropic\RequestOptions;
 $message = $client->messages->create(
     maxTokens: 1024,
     messages: [['role' => 'user', 'content' => 'Hello, Claude']],
-    model: 'claude-opus-5-5',
+    model: 'claude-opus-5-6',
     requestOptions: RequestOptions::with(
         extraQueryParams: ['my_query_parameter' => 'value'],
         extraBodyParams: ['my_body_parameter' => 'value'],

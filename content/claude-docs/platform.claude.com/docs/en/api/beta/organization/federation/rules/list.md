@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/federation/rules/list
-fetched_at: 2026-12-19T02:10:55.234426Z
-sha256: 4d4d62f598b4d1c912b9dc47e95690ca806352047625fa0c14ba90749e1dc251
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: f43e3f202416cb1c24a042c955959fe21afb39670d951d698f48a1a9a7325c0b
 ---
 
 ---
@@ -164,6 +164,8 @@ unless `include_archived=true`.
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 

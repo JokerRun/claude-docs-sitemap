@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/approvals-troubleshooting
-fetched_at: 2026-12-19T02:10:55.234426Z
-sha256: 8a5acf8aa334fad8b7509ae8623a086b4a11c6203a9c2b4f772aa8addbb24e73
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: 52f600daa2b6cc87d368c44434b0a1e19281292068ae511f62c0e1e5a00b425b
 ---
 
 ---
@@ -121,7 +121,7 @@ These next steps apply to titles about a classifier:
 | **A classifier definition is not valid**, or **This change breaks a policy file** where a policy file names the classifier | Fix the definition in this pull request. The refusal messages are under **Policy files in this change** |
 | **A classifier's definition cannot be used** | Fix the definition on the default branch. A pull request that changes it shows why it's refused |
 | **Cannot evaluate: classifier outside advisory** | With a policy file in a subdirectory, some custom classifiers [belong only under `advisory`](https://code.claude.com/docs/en/approvals-policy#policy-files-in-subdirectories). Move the classifier there |
-| **repo/change\_risk reached its run limit**, with your classifier's name, or **A classifier reached its run limit** | Push a change to the diff. Or comment `@claude approvals rerun` for one more run, which can drop every classifier's result, passing ones too |
+| **repo/change\_risk reached its run limit**, with your classifier's name, or **A classifier reached its run limit** | Push a change to the diff, or comment `@claude approvals rerun` to try again. A rerun can discard every classifier's result, passing ones too |
 
 ## Related resources
 

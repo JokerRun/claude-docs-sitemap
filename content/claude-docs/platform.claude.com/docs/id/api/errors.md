@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/api/errors
-fetched_at: 2026-12-19T02:10:55.234426Z
-sha256: 8850e52a6b35c5619a2b3ba31dc714249659694cea186aee8513bffb5e3dfe77
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: 7e2078b7835a336e53c28ff6bed38f22cdeec3542e6125e633e6c6ce3832a088
 ---
 
 ---
@@ -18,6 +18,8 @@ Untuk mengetahui error SDK yang dihasilkan oleh suatu error API, lihat [Tipe err
 API mengikuti format kode error HTTP yang dapat diprediksi:
 
 * 400 - `invalid_request_error`: Terdapat masalah pada format atau konten permintaan Anda. API mungkin juga menggunakan tipe error ini untuk kode status 4XX lain yang tidak tercantum di bagian ini. API juga mengembalikan 400 ketika penggunaan mencapai [batas pengeluaran yang Anda tetapkan](https://platform.claude.com/docs/id/api/rate-limits#setting-your-own-spend-limit) untuk organisasi atau workspace. Batas pada [workspace Claude Code](https://platform.claude.com/docs/id/manage-claude/workspaces#claude-code-workspace) merupakan pengecualian: batas tersebut dapat mengembalikan 429 sebagai gantinya. Jika pesannya menyebutkan masalah pada permintaan Anda, cari masalah tersebut di [Error validasi umum](https://platform.claude.com/docs/id/api/errors#common-validation-errors).
+
+  Pada [model yang lebih baru dari Claude 5.5](https://platform.claude.com/docs/id/build-with-claude/structured-outputs/later-models), output yang tidak pernah cocok dengan skema Anda biasanya mengembalikan 200 dengan `stop_reason: "schema_enforcement_failed"`. Beberapa permintaan mengembalikan error sebagai gantinya. Lihat [Di mana hasilnya berbeda](https://platform.claude.com/docs/id/build-with-claude/structured-outputs/output-that-never-matches#where-the-result-differs).
 
 * 401 - `authentication_error`: Terdapat masalah pada kredensial Anda (misalnya, kunci API yang formatnya salah, telah dicabut, atau kedaluwarsa; lihat [Kedaluwarsa kunci](https://platform.claude.com/docs/id/manage-claude/api-keys#key-expiration)). Di Claude Platform on AWS, ini juga dapat menunjukkan masalah pada kredensial AWS atau tanda tangan SigV4 Anda. Untuk kredensial yang dapat Anda kirim, lihat [Autentikasi](https://platform.claude.com/docs/id/manage-claude/authentication). Untuk membuat kunci, lihat [Dapatkan kunci API Claude Anda](https://platform.claude.com/docs/id/get-api-key).
 
@@ -45,6 +47,8 @@ API mengikuti format kode error HTTP yang dapat diprediksi:
 
   Untuk membedakan batas pengeluaran dari batas laju dalam kode, periksa [kode error](https://platform.claude.com/docs/id/api/errors#error-codes).
 
+  Pada model yang lebih baru dari Claude 5.5, error 429 dapat memiliki kode error `schema_compilation_rate_limit_exceeded`. Ini berarti organisasi Anda telah menghabiskan jatah waktunya untuk mengompilasi skema output JSON. Coba ulang nanti, atau kirim lebih sedikit skema yang berbeda. Lihat [Kompilasi skema](https://platform.claude.com/docs/id/build-with-claude/structured-outputs/later-models#schema-compilation) di Output terstruktur pada model yang lebih baru.
+
 * 500 - `api_error`: Terjadi error tak terduga di dalam sistem Anthropic. Jangan coba ulang jika header `x-should-retry` pada respons bernilai `false` (lihat [Percobaan ulang](https://platform.claude.com/docs/id/api/errors#retries)). Jika error berlanjut, hubungi dukungan dengan menyertakan [ID permintaan](https://platform.claude.com/docs/id/api/errors#request-id). Jika tipe error-nya justru `timeout_error`, lihat entri 504.
 
 * 504 - `timeout_error`: Permintaan mengalami timeout saat diproses. API juga mengembalikan `timeout_error` dengan kode status lain, seperti 500 ketika permintaan mencapai batas waktu server sebelum respons dimulai. Untuk permintaan Messages API yang berjalan lama, gunakan [Messages API dengan streaming](https://platform.claude.com/docs/id/build-with-claude/streaming). Lihat [Permintaan panjang](https://platform.claude.com/docs/id/api/errors#long-requests) untuk opsi lainnya.
@@ -54,6 +58,8 @@ API mengikuti format kode error HTTP yang dapat diprediksi:
   <Warning>
     Error 529 dapat terjadi ketika API mengalami lalu lintas tinggi di seluruh pengguna.
   </Warning>
+
+  Pada model yang lebih baru dari Claude 5.5, error 529 juga dapat berarti bahwa API tidak dapat mengompilasi skema output JSON Anda saat ini. Coba ulang nanti. Lihat [Kompilasi skema](https://platform.claude.com/docs/id/build-with-claude/structured-outputs/later-models#schema-compilation) di Output terstruktur pada model yang lebih baru.
 
 Saat menerima respons [streaming](https://platform.claude.com/docs/id/build-with-claude/streaming) melalui “server-sent events” (peristiwa yang dikirim server), atau SSE, error dapat terjadi setelah API mengembalikan respons 200. Dalam kasus tersebut, penanganan error tidak mengikuti mekanisme standar ini. Lihat [Event error](https://platform.claude.com/docs/id/build-with-claude/streaming#error-events) untuk bentuk error di tengah stream.
 
@@ -499,7 +505,7 @@ SDK Python, TypeScript, dan Rust menyediakan ID permintaan pada objek respons ti
   client = AnthropicAWS(aws_region="us-west-2")
 
   response = client.messages.with_raw_response.create(
-      model="claude-opus-5-5",
+      model="claude-opus-5-6",
       max_tokens=1024,
       messages=[{"role": "user", "content": "Hello, Claude"}],
   )
@@ -515,7 +521,7 @@ SDK Python, TypeScript, dan Rust menyediakan ID permintaan pada objek respons ti
 
   const { response: raw, request_id } = await client.messages
     .create({
-      model: "claude-opus-5-5",
+      model: "claude-opus-5-6",
       max_tokens: 1024,
       messages: [{ role: "user", content: "Hello, Claude" }]
     })
@@ -763,7 +769,7 @@ Model Claude 4.7 dan yang lebih baru tidak mendukung “extended thinking” (pe
 "thinking.type.enabled" is not supported for this model. Use "thinking.type.adaptive" and "output_config.effort" to control thinking behavior.
 ```
 
-Sebagai gantinya, gunakan [pemikiran adaptif](https://platform.claude.com/docs/id/build-with-claude/thinking). Untuk pemetaan parameternya, lihat [Migrasi ke pemikiran adaptif](https://platform.claude.com/docs/id/build-with-claude/extended-thinking#migrating-to-adaptive-thinking). Untuk memperbaiki error berdasarkan gejalanya, lihat [Error 400 menyatakan `"thinking.type.enabled"` tidak didukung](https://platform.claude.com/docs/id/build-with-claude/thinking-troubleshooting#error-thinking-type-enabled).
+Sebagai gantinya, gunakan [pemikiran adaptif](https://platform.claude.com/docs/id/build-with-claude/thinking/adaptive). Untuk pemetaan parameternya, lihat [Migrasi pemikiran diperpanjang](https://platform.claude.com/docs/id/build-with-claude/extended-thinking/migration). Untuk memperbaiki error berdasarkan gejalanya, lihat [Pemikiran diperpanjang tidak didukung](https://platform.claude.com/docs/id/build-with-claude/extended-thinking/troubleshooting#extended-thinking-not-supported) di Pemecahan masalah pemikiran diperpanjang.
 
 ### Pemikiran adaptif tidak didukung
 
@@ -777,13 +783,13 @@ Gunakan `thinking: {"type": "enabled", "budget_tokens": N}` pada model-model ini
 
 ### Thinking tidak dapat dinonaktifkan
 
-Mengirim `thinking: {"type": "disabled"}` ke [model dengan thinking yang selalu aktif](https://platform.claude.com/docs/id/build-with-claude/thinking-troubleshooting#rejected-configurations) akan mengembalikan 400 `invalid_request_error`:
+Mengirim `thinking: {"type": "disabled"}` ke [model dengan thinking yang selalu aktif](https://platform.claude.com/docs/id/build-with-claude/thinking/reference/configuration#thinking-types-by-model) akan mengembalikan 400 `invalid_request_error`:
 
 ```text wrap
 "thinking.type.disabled" is not supported for this model. Use "thinking.type.adaptive" and to minimize thinking, set "output_config.effort" to "low".
 ```
 
-Hilangkan field `thinking` (csharp, go: `Thinking`) untuk menggunakan pemikiran adaptif. Untuk mengurangi biaya atau latensi, turunkan level [effort](https://platform.claude.com/docs/id/build-with-claude/effort). Jika tujuan Anda adalah menyembunyikan teks thinking, model dengan thinking yang selalu aktif sudah [menghilangkannya secara default](https://platform.claude.com/docs/id/build-with-claude/thinking#controlling-thinking-display).
+Hilangkan field `thinking` (csharp, go: `Thinking`) untuk menggunakan pemikiran adaptif. Untuk mengurangi biaya atau latensi, turunkan level [effort](https://platform.claude.com/docs/id/build-with-claude/effort). Jika tujuan Anda adalah menyembunyikan teks thinking, model dengan thinking yang selalu aktif sudah [menghilangkannya secara default](https://platform.claude.com/docs/id/build-with-claude/thinking/reference/configuration#display-defaults-by-model).
 
 Pada [Claude Mythos Preview](https://anthropic.com/glasswing), satu-satunya model dengan thinking yang selalu aktif yang menerima pemikiran diperpanjang, perbaikannya sama, tetapi pesannya berbunyi:
 
@@ -801,13 +807,13 @@ Untuk menonaktifkan thinking di awal pada Claude Sonnet 5.5, kirim `thinking: {"
 
 ### Effort tidak didukung saat thinking dinonaktifkan
 
-[Beberapa model membatasi effort](https://platform.claude.com/docs/id/build-with-claude/thinking-troubleshooting#error-effort-thinking-disabled) saat Anda menonaktifkan thinking dengan `"disabled"` atau `"between_tools"`. Mengatur [effort](https://platform.claude.com/docs/id/build-with-claude/effort) ke `xhigh` atau `max` kemudian akan mengembalikan 400 `invalid_request_error`:
+[Beberapa model membatasi effort](https://platform.claude.com/docs/id/build-with-claude/thinking/turn-off/troubleshooting#effort-too-high) saat Anda menonaktifkan thinking dengan `"disabled"` atau `"between_tools"`. Mengatur [effort](https://platform.claude.com/docs/id/build-with-claude/effort) ke `xhigh` atau `max` kemudian akan mengembalikan 400 `invalid_request_error`:
 
 ```text wrap
 output_config.effort 'xhigh' is not supported when thinking is disabled on this model. Use effort 'high' or below, or enable thinking.
 ```
 
-Pada model-model ini, [mengubah effort di tengah percakapan](https://platform.claude.com/docs/id/build-with-claude/thinking-troubleshooting#error-effort-cannot-change) saat thinking dinonaktifkan juga akan mengembalikan error 400. Error tersebut menyebutkan posisi pesan yang menetapkan level baru:
+Pada model-model ini, [mengubah effort di tengah percakapan](https://platform.claude.com/docs/id/build-with-claude/thinking/turn-off/troubleshooting#effort-changed-during-the-conversation) saat thinking dinonaktifkan juga akan mengembalikan error 400. Error tersebut menyebutkan posisi pesan yang menetapkan level baru:
 
 ```text wrap
 messages.N: output_config.effort 'low' differs from the 'high' in effect before it; effort cannot change when thinking is disabled on this model. Use effort 'high', or enable thinking.
@@ -826,7 +832,7 @@ Mengirim `thinking: {"type": "between_tools"}` ke model apa pun selain Claude So
 "thinking.type.between_tools" is not supported for this model.
 ```
 
-Hilangkan field `thinking` (csharp, go: `Thinking`) atau kirim [nilai yang diterima oleh model Anda](https://platform.claude.com/docs/id/build-with-claude/thinking#configuring-thinking). Untuk meminimalkan thinking pada model dengan thinking yang selalu aktif, atur [effort](https://platform.claude.com/docs/id/build-with-claude/effort) ke `low`.
+Hilangkan field `thinking` (csharp, go: `Thinking`) atau kirim [nilai yang diterima oleh model Anda](https://platform.claude.com/docs/id/build-with-claude/thinking/reference/configuration#thinking-types-by-model). Untuk meminimalkan thinking pada model dengan thinking yang selalu aktif, atur [effort](https://platform.claude.com/docs/id/build-with-claude/effort) ke `low`. Jika Anda beralih ke Claude Sonnet 5.6, lihat [error `between_tools`](https://platform.claude.com/docs/id/build-with-claude/thinking/turn-off/troubleshooting#between-tools-not-supported) di Pemecahan masalah menonaktifkan thinking.
 
 ### Penggunaan alat paksa tidak didukung
 
@@ -880,6 +886,24 @@ block_binding: Extra inputs are not permitted
 
 Tambahkan header tersebut, aktifkan thinking, atau hapus field-nya.
 
+### Retensi data diperlukan
+
+Beberapa [model memerlukan retensi data 30 hari](https://platform.claude.com/docs/id/manage-claude/api-and-data-retention#model-specific-data-retention-requirements). Jika pengaturan [legacy zero data retention (Legacy ZDR)](https://platform.claude.com/docs/id/manage-claude/api-and-data-retention#zero-data-retention-zdr-scope) Anda tidak mencakup model yang Anda panggil, Claude API akan mengembalikan 400 `invalid_request_error`:
+
+```text wrap
+In order to access this model, your organization or workspace must have data retention enabled.
+```
+
+Untuk model Claude Mythos, error-nya adalah 404 `not_found_error` sebagai gantinya. Error 404 juga dapat berarti Anda tidak memiliki akses ke model tersebut, jadi minta tim akun Anda untuk mengonfirmasi akses Anda sebelum Anda mengaktifkan retensi.
+
+Untuk menggunakan model dengan retensi data, panggil model tersebut dari [workspace dengan retensi 30 hari yang diaktifkan](https://platform.claude.com/docs/id/manage-claude/api-and-data-retention#enable-30-day-retention-for-a-workspace). Pengaturan tersebut mencakup permintaan workspace ke setiap model.
+
+Untuk mempertahankan retensi data nol, lakukan salah satu dari berikut ini:
+
+* Gunakan [Enterprise Frontier Safeguards](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/overview), jika organisasi Anda memenuhi syarat untuknya.
+* Untuk Claude Opus 5.6, periksa apakah organisasi Anda dapat [memenuhi syarat berdasarkan Legacy ZDR](https://platform.claude.com/docs/id/manage-claude/api-and-data-retention#legacy-zdr-eligibility).
+* Gunakan model yang tidak memerlukan retensi data, seperti Claude Opus 5.5.
+
 ### Outbound web identity federation dinonaktifkan (Claude Platform on AWS)
 
 Jika setiap permintaan ke [Claude Platform on AWS](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws) mengembalikan `"Outbound web identity federation is disabled for your account"`, jalankan `aws iam enable-outbound-web-identity-federation` satu kali untuk setiap akun AWS. Lihat [Mengaktifkan outbound web identity federation](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws#enable-outbound-web-identity-federation) untuk detailnya.
@@ -892,11 +916,13 @@ Sertifikat untuk `api.anthropic.com`, `platform.claude.com`, dan `claude.ai` sed
 
 Kirim permintaan ke `https://code.claude.com/docs`, yang menggunakan P-384, dengan klien, proxy, dan pengaturan TLS yang sama dengan yang Anda gunakan untuk Claude. Jika handshake gagal dengan error seperti `wrong curve`, aktifkan TLS 1.3 (direkomendasikan) atau kurva P-384 (`secp384r1`). Claude API akan mewajibkan TLS 1.3 di masa mendatang.
 
+Pada proxy atau gateway, terapkan salah satu perbaikan tersebut pada koneksi keluarnya. Tetap aktifkan versi TLS dan kurva yang sudah ada, karena menonaktifkannya dapat memutus koneksi.
+
 ## Langkah selanjutnya
 
 <CardGroup cols={3}>
   <Card title="Pemecahan masalah thinking" icon="wrench" href="https://platform.claude.com/docs/id/build-with-claude/thinking-troubleshooting">
-    Perbaikan berbasis gejala untuk error 400 konfigurasi thinking, blok thinking kosong, dan penghentian `max_tokens`.
+    Perbaiki blok thinking yang kosong atau hilang, jawaban yang terpotong, cache hit yang hilang, dan error terkait blok thinking.
   </Card>
 
   <Card title="Batas laju" icon="gauge" href="https://platform.claude.com/docs/id/api/rate-limits">

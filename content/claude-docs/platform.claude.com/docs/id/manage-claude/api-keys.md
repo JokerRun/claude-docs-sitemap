@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/api-keys
-fetched_at: 2026-12-18T02:11:50.851957Z
-sha256: 41093906bb964dcabe6049b611ec983a23dd1d3c97877cbaab14438ad31803eb
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: ec97764a0671f2b49fa1f3919cc19cc83dbc7126988532748a50436da6e4107e
 ---
 
 ---
@@ -100,7 +100,7 @@ Contoh berikut menunjukkan cara setiap alat menerima kunci:
     -H "anthropic-version: 2026-10-21" \
     -H "content-type: application/json" \
     -d '{
-      "model": "claude-opus-5-5",
+      "model": "claude-opus-5-6",
       "max_tokens": 1024,
       "messages": [{"role": "user", "content": "Hello, Claude"}]
     }'
@@ -194,7 +194,7 @@ Contoh berikut mengatur header pada satu permintaan. Dengan SDK, Anda juga dapat
     -H "anthropic-workspace-id: wrkspc_01AbCdEfGhJkLmNpQrStUvWx" \
     -H "content-type: application/json" \
     -d '{
-      "model": "claude-opus-5-5",
+      "model": "claude-opus-5-6",
       "max_tokens": 1024,
       "messages": [{"role": "user", "content": "Hello, Claude"}]
     }'
@@ -205,7 +205,7 @@ Contoh berikut mengatur header pada satu permintaan. Dengan SDK, Anda juga dapat
   # Hilangkan --workspace-id untuk kunci yang cakupannya satu workspace.
   ant messages create \
     --workspace-id wrkspc_01AbCdEfGhJkLmNpQrStUvWx \
-    --model claude-opus-5-5 \
+    --model claude-opus-5-6 \
     --max-tokens 1024 \
     --message '{role: user, content: "Hello, Claude"}'
   ```
@@ -216,7 +216,7 @@ Contoh berikut mengatur header pada satu permintaan. Dengan SDK, Anda juga dapat
   # Wajib pada setiap permintaan Claude API untuk kunci yang cakupannya organisasi.
   # Hilangkan extra_headers untuk kunci yang cakupannya satu workspace.
   message = client.messages.create(
-      model="claude-opus-5-5",
+      model="claude-opus-5-6",
       max_tokens=1024,
       messages=[{"role": "user", "content": "Hello, Claude"}],
       extra_headers={"anthropic-workspace-id": "wrkspc_01AbCdEfGhJkLmNpQrStUvWx"},
@@ -236,7 +236,7 @@ Contoh berikut mengatur header pada satu permintaan. Dengan SDK, Anda juga dapat
   // Hilangkan argumen kedua untuk kunci yang cakupannya satu workspace.
   const message = await client.messages.create(
     {
-      model: "claude-opus-5-5",
+      model: "claude-opus-5-6",
       max_tokens: 1024,
       messages: [{ role: "user", content: "Hello, Claude" }]
     },
@@ -255,7 +255,7 @@ Contoh berikut mengatur header pada satu permintaan. Dengan SDK, Anda juga dapat
 
   MessageCreateParams parameters = new()
   {
-      Model = Model.ClaudeOpus5_5,
+      Model = Model.ClaudeOpus5_6,
       MaxTokens = 1024,
       Messages = [new UserMessageParam { Content = "Hello, Claude" }],
   };
@@ -291,7 +291,7 @@ Contoh berikut mengatur header pada satu permintaan. Dengan SDK, Anda juga dapat
   // Wajib di setiap permintaan Claude API untuk kunci dengan cakupan organisasi.
   // Hilangkan opsi ini untuk kunci dengan cakupan satu workspace.
   message, err := client.Messages.New(context.TODO(), anthropic.MessageNewParams{
-  	Model:     anthropic.ModelClaudeOpus5_5,
+  	Model:     anthropic.ModelClaudeOpus5_6,
   	MaxTokens: 1024,
   	Messages: []anthropic.MessageParam{
   		anthropic.NewUserMessage(anthropic.NewTextBlock("Hello, Claude")),
@@ -314,7 +314,7 @@ Contoh berikut mengatur header pada satu permintaan. Dengan SDK, Anda juga dapat
   // Wajib di setiap permintaan Claude API untuk kunci yang dicakup ke organisasi.
   // Hilangkan putAdditionalHeader untuk kunci yang dicakup ke satu workspace.
   Message message = client.messages().create(MessageCreateParams.builder()
-      .model(Model.CLAUDE_OPUS_5_5)
+      .model(Model.CLAUDE_OPUS_5_6)
       .maxTokens(1024)
       .addUserMessage("Hello, Claude")
       .putAdditionalHeader("anthropic-workspace-id", "wrkspc_01AbCdEfGhJkLmNpQrStUvWx")
@@ -338,7 +338,7 @@ Contoh berikut mengatur header pada satu permintaan. Dengan SDK, Anda juga dapat
   // Wajib di setiap permintaan Claude API untuk kunci yang cakupannya organisasi.
   // Hilangkan workspaceID untuk kunci yang cakupannya satu workspace.
   $message = $client->messages->create(
-      model: Model::CLAUDE_OPUS_5_5,
+      model: Model::CLAUDE_OPUS_5_6,
       maxTokens: 1024,
       messages: [['role' => 'user', 'content' => 'Hello, Claude']],
       workspaceID: 'wrkspc_01AbCdEfGhJkLmNpQrStUvWx',
@@ -364,7 +364,7 @@ Contoh berikut mengatur header pada satu permintaan. Dengan SDK, Anda juga dapat
   # Wajib pada setiap permintaan Claude API untuk kunci yang cakupannya organisasi.
   # Hilangkan workspace_id untuk kunci yang cakupannya satu workspace.
   message = client.messages.create(
-    model: Anthropic::Model::CLAUDE_OPUS_5_5,
+    model: Anthropic::Model::CLAUDE_OPUS_5_6,
     max_tokens: 1024,
     messages: [{ role: "user", content: "Hello, Claude" }],
     workspace_id: "wrkspc_01AbCdEfGhJkLmNpQrStUvWx"
@@ -386,7 +386,7 @@ Contoh berikut mengatur header pada satu permintaan. Dengan SDK, Anda juga dapat
 
   let question = MessageParam::user("Hello, Claude");
   let params = MessageCreateParams::builder()
-      .model(Model::ClaudeOpus5_5)
+      .model(Model::ClaudeOpus5_6)
       .max_tokens(1024)
       .messages([question])
       .build();

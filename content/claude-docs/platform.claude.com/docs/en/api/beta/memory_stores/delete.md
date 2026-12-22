@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/memory_stores/delete
-fetched_at: 2026-12-19T02:10:55.234426Z
-sha256: 576768f4f06f2860f300c69dc32bf3524d410f02fa251715b177e95e65e2321c
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: d88586fd6e3efe6b767ae6f8ad7b901ba7bfd762938369de301d8f787ebed98f
 ---
 
 ---
@@ -147,6 +147,8 @@ Delete a Memory Store
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 

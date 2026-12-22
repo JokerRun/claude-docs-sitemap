@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/environments/retrieve
-fetched_at: 2026-12-19T02:10:55.234426Z
-sha256: fe9be0b829193ebb9bf2bf01d71669418c2c8ddbfc920845560b17248fe4b46b
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: d55c88f9270d2e4d46fd4a276d97d0dc4b31df87584e770ebddc5f79b2b20e2c
 ---
 
 ---
@@ -141,6 +141,8 @@ Retrieve a specific environment by ID.
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 

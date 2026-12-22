@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/structured-outputs
-fetched_at: 2026-12-20T02:11:22.297106Z
-sha256: 8309d376eefe9fbdd2d0b45f6c9b50811a9c98f886e5c3d99dd4295d655180a0
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: cb6eb8bb10e0d9b7c482cd38e6b3b6c41c6a60d6373b33aa6b97355a00babe3e
 ---
 
 ---
@@ -22,8 +22,10 @@ featureMetadata:
     - claude-fable-5
     - claude-mythos-5
     - claude-mythos-preview
+    - claude-opus-5-6
     - claude-opus-5-5
     - claude-opus-5
+    - claude-sonnet-5-6
     - claude-sonnet-5-5
     - claude-sonnet-5
     - claude-haiku-5-5
@@ -43,7 +45,7 @@ featureMetadata:
     Microsoft Foundry: stable
 ---
 
-Jika kode Anda mem-parse jawaban Claude, satu bidang yang hilang dapat merusak langkah berikutnya. Output terstruktur membuat respons Claude mengikuti skema tertentu, sehingga memastikan output yang valid dan dapat di-parse untuk pemrosesan hilir. Output terstruktur mencakup dua fitur: output JSON (`output_config.format`), yang menetapkan format respons Claude, dan penggunaan alat ketat. Halaman ini membahas output JSON.
+Jika kode Anda mem-parse jawaban Claude, satu bidang yang hilang dapat merusak langkah berikutnya. Output terstruktur membuat respons Claude mengikuti skema tertentu, sehingga kode Anda dapat mem-parse-nya. Output terstruktur mencakup dua fitur: output JSON (`output_config.format`), yang menetapkan format respons Claude, dan penggunaan alat ketat. Halaman ini membahas output JSON.
 
 ## Kapan menggunakan output terstruktur
 
@@ -58,13 +60,15 @@ Jika input alat yang tidak valid merusak aplikasi Anda, gunakan [penggunaan alat
 
 ## Cara kerja output terstruktur
 
-Untuk mengambil nama dan alamat email dari email penjualan, Anda menjelaskan kedua bidang tersebut, dan jawaban Claude berupa JSON dengan bidang-bidang tersebut. Anda menjelaskan struktur sebagai skema JSON atau sebagai tipe dalam bahasa pemrograman Anda, lalu mengirimkannya bersama permintaan. Claude mengembalikan JSON valid yang cocok dengan skema Anda di blok konten teks respons.
+Untuk mengambil nama dan alamat email dari email penjualan, Anda menjelaskan kedua bidang tersebut, dan jawaban Claude berupa JSON dengan bidang-bidang tersebut. Anda menjelaskan struktur sebagai skema JSON atau sebagai tipe dalam bahasa pemrograman Anda, lalu mengirimkannya bersama permintaan. Claude mengembalikan JSON yang mengikuti skema Anda di blok konten teks respons.
 
-Output terstruktur menjamin respons yang sesuai skema:
+Pada Claude 5.5 dan model sebelumnya, output terstruktur menjamin respons yang sesuai skema:
 
 * **Selalu valid:** Tidak ada kesalahan parsing JSON
 * **Aman tipe:** Tipe bidang dan bidang wajib terjamin
 * **Andal:** Tidak perlu percobaan ulang karena pelanggaran skema
+
+Pada model yang lebih baru dari Claude 5.5, output mungkin tidak pernah cocok dengan skema Anda, dan streaming, aturan skema, serta penagihan berbeda. Lihat [Output terstruktur pada model yang lebih baru](https://platform.claude.com/docs/id/build-with-claude/structured-outputs/later-models).
 
 Untuk kasus di mana respons tidak cocok dengan skema Anda, lihat [Pemecahan masalah output terstruktur](https://platform.claude.com/docs/id/build-with-claude/structured-outputs/troubleshooting).
 
@@ -84,7 +88,7 @@ Kirim skema Anda dalam `output_config.format` dengan `type: "json_schema"`, lalu
       -H "Authorization: Bearer $(ant auth print-credentials --access-token)" \
       -H "anthropic-version: 2026-10-21" \
       -d '{
-        "model": "claude-opus-5-5",
+        "model": "claude-opus-5-6",
         "max_tokens": 1024,
         "messages": [
           {
@@ -126,7 +130,7 @@ Kirim skema Anda dalam `output_config.format` dengan `type: "json_schema"`, lalu
   <Tab title="CLI">
     ```bash
     ant messages create <<'YAML'
-    model: claude-opus-5-5
+    model: claude-opus-5-6
     max_tokens: 1024
     messages:
       - role: user
@@ -177,7 +181,7 @@ Kirim skema Anda dalam `output_config.format` dengan `type: "json_schema"`, lalu
     client = Anthropic()
 
     response = client.messages.parse(
-        model="claude-opus-5-5",
+        model="claude-opus-5-6",
         max_tokens=1024,
         messages=[
             {
@@ -219,7 +223,7 @@ Kirim skema Anda dalam `output_config.format` dengan `type: "json_schema"`, lalu
     const client = new Anthropic();
 
     const response = await client.messages.parse({
-      model: "claude-opus-5-5",
+      model: "claude-opus-5-6",
       max_tokens: 1024,
       messages: [
         {
@@ -261,7 +265,7 @@ Kirim skema Anda dalam `output_config.format` dengan `type: "json_schema"`, lalu
 
     var response = await client.Messages.Create<ContactInfo>(new MessageCreateParams
     {
-        Model = Model.ClaudeOpus5_5,
+        Model = Model.ClaudeOpus5_6,
         MaxTokens = 1024,
         Messages = [
             new UserMessageParam
@@ -310,7 +314,7 @@ Kirim skema Anda dalam `output_config.format` dengan `type: "json_schema"`, lalu
 
     	var contact ContactInfo
     	_, err := client.Beta.Messages.New(context.Background(), anthropic.BetaMessageNewParams{
-    		Model:     anthropic.ModelClaudeOpus5_5,
+    		Model:     anthropic.ModelClaudeOpus5_6,
     		MaxTokens: 1024,
     		Messages: []anthropic.BetaMessageParam{
     			anthropic.NewBetaUserMessage(anthropic.NewBetaTextBlock(
@@ -353,7 +357,7 @@ Kirim skema Anda dalam `output_config.format` dengan `type: "json_schema"`, lalu
         AnthropicClient client = AnthropicOkHttpClient.fromEnv();
 
         StructuredMessageCreateParams<ContactInfo> params = MessageCreateParams.builder()
-            .model(Model.CLAUDE_OPUS_5_5)
+            .model(Model.CLAUDE_OPUS_5_6)
             .maxTokens(1024)
             .addUserMessage("Extract the key information from this email: "
                 + "John Smith (john@example.com) is interested in our Enterprise plan "
@@ -407,7 +411,7 @@ Kirim skema Anda dalam `output_config.format` dengan `type: "json_schema"`, lalu
                     . 'and wants to schedule a demo for next Tuesday at 2pm.',
             ],
         ],
-        model: 'claude-opus-5-5',
+        model: 'claude-opus-5-6',
         outputConfig: ['format' => ContactInfo::class],
     );
 
@@ -451,7 +455,7 @@ Kirim skema Anda dalam `output_config.format` dengan `type: "json_schema"`, lalu
     end
 
     message = client.messages.create(
-      model: Anthropic::Model::CLAUDE_OPUS_5_5,
+      model: Anthropic::Model::CLAUDE_OPUS_5_6,
       max_tokens: 1024,
       messages: [{
         role: "user",
@@ -504,7 +508,7 @@ Kirim skema Anda dalam `output_config.format` dengan `type: "json_schema"`, lalu
             and wants to schedule a demo for next Tuesday at 2pm.";
         let question = MessageParam::user(prompt);
         let params = MessageCreateParams::builder()
-            .model(Model::ClaudeOpus5_5)
+            .model(Model::ClaudeOpus5_6)
             .max_tokens(1024)
             .messages([question])
             .build();
@@ -528,9 +532,9 @@ Cantumkan setiap kunci sebuah objek dalam skema Anda, karena tipe map, dictionar
 
 ## Pertimbangan
 
-* **Output tidak valid:** Parse output JSON hanya ketika alasan berhenti adalah `end_turn`. Penolakan atau batas `max_tokens` dapat mengakhiri respons yang tidak cocok dengan skema Anda. Nilai `enum` atau `const` juga dapat dikembalikan dengan [kapitalisasi yang berbeda](https://platform.claude.com/docs/id/build-with-claude/structured-outputs/troubleshooting#enum-value-casing), tanpa kesalahan.
+* **Output tidak valid:** Parse output JSON hanya ketika alasan berhenti adalah `end_turn`. Penolakan atau batas `max_tokens` dapat mengakhiri respons yang tidak cocok dengan skema Anda. Pada model yang lebih baru dari Claude 5.5, output juga mungkin [tidak pernah cocok dengan skema Anda](https://platform.claude.com/docs/id/build-with-claude/structured-outputs/output-that-never-matches). Pada Claude 5.5 dan model sebelumnya, nilai `enum` atau `const` juga dapat dikembalikan dengan [kapitalisasi yang berbeda](https://platform.claude.com/docs/id/build-with-claude/structured-outputs/troubleshooting#enum-value-casing), tanpa kesalahan.
 * **Dukungan skema:** Output terstruktur mendukung JSON Schema standar, dengan tunduk pada [batasan JSON Schema](https://platform.claude.com/docs/id/build-with-claude/structured-outputs/schema-rules#json-schema-limitations) dan [batas kompleksitas](https://platform.claude.com/docs/id/build-with-claude/structured-outputs/schema-rules#schema-complexity-limits).
-* **Latensi:** Permintaan pertama dengan suatu skema membutuhkan waktu lebih lama karena [kompilasi grammar](https://platform.claude.com/docs/id/build-with-claude/structured-outputs/schema-rules#grammar-compilation-and-caching).
+* **Latensi:** Permintaan pertama dengan suatu skema membutuhkan waktu lebih lama karena [kompilasi grammar](https://platform.claude.com/docs/id/build-with-claude/structured-outputs/schema-rules#grammar-compilation-and-caching). Model yang lebih baru dari Claude 5.5 [mengompilasi skema secara berbeda](https://platform.claude.com/docs/id/build-with-claude/structured-outputs/later-models#schema-compilation).
 * **Biaya token:** Claude secara otomatis menerima prompt sistem tambahan yang menjelaskan format output. Hal ini sedikit meningkatkan jumlah token input Anda, dan membebankan token seperti prompt sistem lainnya. Untuk tarif token, lihat [Harga](https://platform.claude.com/docs/id/about-claude/pricing).
 * **Caching prompt:** Mengubah `output_config.format` menginvalidasi [cache prompt](https://platform.claude.com/docs/id/build-with-claude/prompt-caching) apa pun untuk thread percakapan tersebut.
 
@@ -540,7 +544,7 @@ Output terstruktur berfungsi dengan fitur-fitur berikut:
 
 * **[Pemrosesan batch](https://platform.claude.com/docs/id/build-with-claude/batch-processing):** Proses output terstruktur dalam skala besar dengan diskon 50 persen
 * **[Penghitungan token](https://platform.claude.com/docs/id/build-with-claude/token-counting):** Hitung token tanpa mengompilasi skema
-* **[Streaming](https://platform.claude.com/docs/id/build-with-claude/streaming):** Streaming output terstruktur seperti respons normal
+* **[Streaming](https://platform.claude.com/docs/id/build-with-claude/streaming):** Streaming output terstruktur (dalam [potongan yang lebih besar](https://platform.claude.com/docs/id/build-with-claude/structured-outputs/later-models#streaming-structured-outputs) pada model yang lebih baru dari Claude 5.5)
 
 Output JSON tidak kompatibel dengan fitur-fitur berikut:
 

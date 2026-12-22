@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/setup-amazon-bedrock
-fetched_at: 2026-12-18T02:11:50.851957Z
-sha256: 85ad374ce61f060b0a730a4cfaea9fd81da20b2155b0a73bec397b16aacec488
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: 823f282ebdfbc48c11fc6afb6eef9e6f50dd07cf16b1a6d37837184b283a2252
 ---
 
 ---
@@ -20,6 +20,8 @@ Jangan gunakan EFS untuk lalu lintas yang mencakup “protected health informati
 <Warning>
   EFS baru aktif setelah Anda menghubungkan bucket Amazon S3 milik Anda sendiri, meskipun Bedrock sudah menampilkan EFS sebagai `enabled`. Sampai saat itu, Bedrock menyimpan salinan prompt dan respons Anda di penyimpanan yang dikelola AWS, dan penyiapan tersebut bukan EFS.
 </Warning>
+
+Sebelum Anda menyiapkan EFS untuk Claude Opus 5.6, periksa [cara kerja retensi data untuk model tersebut di Bedrock](https://platform.claude.com/docs/id/build-with-claude/claude-on-amazon-bedrock-legacy#data-retention). Jika AWS mengonfirmasi bahwa retensi data nol aktif untuk model tersebut, Anda tidak memerlukan bucket untuk model itu. Jangan berasumsi bahwa hal ini berlaku untuk model lain. Tanyakan kepada AWS sebelum Anda menggunakan model lain tanpa bucket.
 
 Untuk menyiapkan EFS, ikuti [panduan penyiapan dari AWS](https://docs.aws.amazon.com/bedrock/latest/userguide/anthropic-efs-enterprise-data-controls.html). Gunakan panduan tersebut juga untuk penyimpanan, kunci, dan Safety Cases, karena halaman-halaman lain dalam panduan ini menjelaskan Claude Console.
 

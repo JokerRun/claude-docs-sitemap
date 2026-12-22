@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/about-claude/model-deprecations
-fetched_at: 2026-12-19T02:10:55.234426Z
-sha256: c8233c602fa570c9bcc4a057c06ad1f13b1064963420dc66cd7e14d2b7994ead
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: 01df89b1a13d128e4298558703c8c984285323571045023379d9b60dac31e982
 ---
 
 ---
@@ -82,6 +82,7 @@ Model saat ini dan yang baru saja dipensiunkan tercantum dalam tabel berikut bes
 | claude-fable-5 | Active | N/A | Not sooner than June 9, 2027 |
 | claude-mythos-5 | Active | N/A | Not sooner than June 9, 2027 |
 | claude-mythos-preview | Deprecated | June 9, 2026 | To be announced |
+| claude-opus-5-6 | Active | N/A | Not sooner than December 21, 2027 |
 | claude-opus-5-5 | Active | N/A | Not sooner than September 22, 2027 |
 | claude-opus-5 | Active | N/A | Not sooner than July 24, 2027 |
 | claude-opus-4-8 | Active | N/A | Not sooner than May 28, 2027 |
@@ -90,6 +91,7 @@ Model saat ini dan yang baru saja dipensiunkan tercantum dalam tabel berikut bes
 | claude-opus-4-5-20251101 | Deprecated | November 23, 2026 | January 22, 2027 |
 | claude-opus-4-1-20250805 | Retired | June 5, 2026 | August 5, 2026 |
 | claude-opus-4-20250514 | Retired | April 14, 2026 | June 15, 2026 |
+| claude-sonnet-5-6 | Active | N/A | Not sooner than December 21, 2027 |
 | claude-sonnet-5-5 | Active | N/A | Not sooner than September 28, 2027 |
 | claude-sonnet-5 | Active | N/A | Not sooner than June 30, 2027 |
 | claude-sonnet-4-6 | Active | N/A | Not sooner than February 17, 2027 |
@@ -111,11 +113,11 @@ Pada 23 November 2026, Anthropic memberi tahu developer yang menggunakan Claude 
 
 | Tanggal pensiun | Model yang dihentikan | Pengganti yang direkomendasikan |
 | ----- | ----- | ----- |
-| 22 Januari 2027 | `claude-opus-4-5-20251101` | `claude-opus-5-5` |
+| 22 Januari 2027 | `claude-opus-4-5-20251101` | `claude-opus-5-6` atau `claude-opus-5-5` |
 
 Pensiun ini mencakup `claude-opus-4-5`, yaitu ID model yang sama tanpa tanggal.
 
-Untuk bermigrasi, lihat [Migrasi dari Claude Opus 4.5 atau sebelumnya](https://platform.claude.com/docs/id/models/opus-5-5/migration-guide#migrating-from-claude-opus-45) dalam panduan migrasi Claude Opus 5.5.
+Beralihlah ke Claude Opus 5.6. Jika organisasi Anda tidak dapat memenuhi [persyaratan retensi data](https://platform.claude.com/docs/id/models/opus-5-6/migration-guide?from-model=opus-4-5#data-retention) model tersebut, beralihlah ke [Claude Opus 5.5](https://platform.claude.com/docs/id/models/opus-5-5/overview) sebagai gantinya. [Panduan migrasi Claude Opus 5.6](https://platform.claude.com/docs/id/models/opus-5-6/migration-guide#migrating-from-claude-opus-45) mencantumkan apa yang perlu diubah. Sebagian besar perubahan tersebut juga berlaku untuk Claude Opus 5.5. Untuk mengetahui perbedaan keduanya, lihat [Yang baru di Claude Opus 5.6](https://platform.claude.com/docs/id/models/opus-5-6/whats-new-opus-5-6).
 
 Jika Anda menggunakan platform selain Claude API, lihat [tanggal pensiun mana yang berlaku](https://platform.claude.com/docs/id/about-claude/model-deprecations#overview).
 
@@ -129,11 +131,11 @@ Pada 30 September 2026, Anthropic memberi tahu developer yang menggunakan Claude
 
 | Tanggal pensiun | Model yang dihentikan | Pengganti yang direkomendasikan |
 | ----- | ----- | ----- |
-| 30 November 2026 | `claude-sonnet-4-5-20250929` | `claude-sonnet-5-5` |
+| 30 November 2026 | `claude-sonnet-4-5-20250929` | `claude-sonnet-5-6` |
 
 Pensiun ini mencakup `claude-sonnet-4-5`, yaitu ID model yang sama tanpa tanggal.
 
-Untuk bermigrasi, lihat [Migrasi dari Claude Sonnet 4.5 atau sebelumnya](https://platform.claude.com/docs/id/models/sonnet-5-5/migration-guide#migrating-from-sonnet-45) dalam panduan migrasi Claude Sonnet 5.5.
+Untuk bermigrasi, lihat [panduan migrasi Claude Sonnet 5.6](https://platform.claude.com/docs/id/models/sonnet-5-6/migration-guide#migrating-from-sonnet-45).
 
 Jika Anda menggunakan platform selain Claude API, lihat [tanggal pensiun mana yang berlaku](https://platform.claude.com/docs/id/about-claude/model-deprecations#overview).
 

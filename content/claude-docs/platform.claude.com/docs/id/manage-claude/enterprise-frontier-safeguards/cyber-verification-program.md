@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/cyber-verification-program
-fetched_at: 2026-12-17T02:12:45.298633Z
-sha256: 57c82d9b137ca1dec1a67820a8bc4e4e93768469a52354a0cc1276824b61045e
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: 3805cd71925ecb4b9f3e8f74a79a59b279c0b8847510b50af9bcdcbc96015e5c
 ---
 
 ---
@@ -37,6 +37,8 @@ Saat ini, untuk program ini, pengecualian Anda tidak mencakup permintaan yang di
 Tanpa pengecualian yang mencakup program tersebut, workspace yang menggunakan Legacy ZDR tidak mendapatkan akses program, bahkan jika Anda memindahkannya ke sana dari EFS. Permintaannya mendapatkan perlindungan siber standar, dan model Claude Mythos yang disertakan dengan program tersebut tidak tersedia.
 
 Sebagai gantinya, kirim permintaan yang membutuhkan program ini dari workspace yang telah mengaktifkannya dan menggunakan EFS atau [penyimpanan yang dikelola Anthropic](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/faq#glossary).
+
+Jika Anda tidak memiliki pengecualian yang mencakup program tersebut, hubungi tim akun Anthropic Anda untuk membahas opsi Anda. Jika Anda tidak memiliki tim akun, hubungi [tim penjualan Anthropic](https://claude.com/contact-sales).
 
 ## Jika Anda menggunakan Amazon Bedrock
 

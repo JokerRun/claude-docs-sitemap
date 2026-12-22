@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/platforms-workspace-rules
-fetched_at: 2026-12-19T02:10:55.234426Z
-sha256: 5b68bf94e8b8d1863925d42a370d732a17ff4ab6d56d4d81426a90c2f3e44009
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: 6206ae2079ccfdf81d67e89cd9e1a0ca9e12c3642d7fab2fce3018bf8dbb9e59
 ---
 
 ---
@@ -35,11 +35,11 @@ Permintaan Messages API melewati workspace tempat kredensialnya bertindak. Permi
 
 Access Transparency adalah catatan Compliance API tentang akses ke data Anda oleh personel Anthropic, untuk [semua yang dicakup Access Transparency](https://platform.claude.com/docs/id/manage-claude/access-transparency#what-access-transparency-covers). Jika terdapat perbedaan, aturan di bagian ini menggantikan aturan di halaman [Access Transparency](https://platform.claude.com/docs/id/manage-claude/access-transparency) dan di bagian [Periksa Access Transparency](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/human-review-and-access-transparency#check-access-transparency) dalam panduan EFS.
 
-Aturan ini berlaku di Claude Platform, Claude Platform on AWS, dan Claude Models on Google Cloud (Anthropic managed). Setelah [penyiapan oleh Anthropic](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/platforms-set-up#anthropic-setup), Access Transparency aktif secara permanen untuk satu workspace dalam satu waktu di organisasi yang membawa lalu lintas pelanggan Anda:
+Aturan ini berlaku di Claude Platform, Claude Platform on AWS, dan Claude Models on Google Cloud (Anthropic managed). Access Transparency aktif secara permanen, satu per satu untuk setiap workspace, di organisasi yang membawa lalu lintas pelanggan Anda:
 
 | Topik | Aturan |
 | ----- | ----- |
-| Yang mengaktifkannya | Mengaktifkan EFS atau menonaktifkan [Anthropic Human Review](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/human-review-and-access-transparency#turn-off-anthropic-human-review) untuk sebuah workspace, baik baru maupun yang sudah ada. Mendaftarkan bucket tidak mengaktifkan apa pun. |
+| Yang mengaktifkannya | Mengaktifkan EFS atau menonaktifkan [Anthropic Human Review](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/human-review-and-access-transparency#turn-off-anthropic-human-review) untuk sebuah workspace, baik baru maupun yang sudah ada.<br />Melampirkan bucket atau kunci yang dikelola pelanggan. Anthropic dapat menolak keduanya selama Human Review aktif.<br />Access Transparency tidak aktif jika Anda hanya mendaftarkan bucket. |
 | Di mana aktif | Hanya di workspace tersebut. Workspace Anda yang lain tidak mendapatkan catatan kecuali Access Transparency sudah aktif untuk seluruh organisasi Anda. |
 | Kapan mulai mencatat | Hingga 2 jam setelah diaktifkan, termasuk di workspace baru. Akses selama jam-jam tersebut mungkin tidak tercatat. |
 | Workspace baru | Workspace yang Anda buat dengan EFS aktif sudah memiliki Access Transparency aktif sebelum permintaan pertamanya, tetapi pencatatan tetap dapat dimulai hingga 2 jam kemudian. |
@@ -82,11 +82,11 @@ Di Claude Models on Google Cloud (Anthropic managed) dan Claude Platform on AWS,
 
 <Steps>
   <Step title="Terima ketentuan">
-    Sebagai admin, buka halaman [Program](https://platform.claude.com/settings/programs) di Console dan klik **Buka Portal Verifikasi**. Kemudian, ikuti [Terima ketentuan di Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/setup-claude-models-on-google-cloud-anthropic-managed#accept-the-terms) atau [Terima ketentuan di Claude Platform on AWS](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/setup-claude-platform-on-aws#accept-the-terms).
+    Sebagai admin, buka halaman [Hibah atau Program](https://platform.claude.com/settings/grants) di Console dan klik **Buka Portal Verifikasi**. Kemudian, ikuti [Terima ketentuan di Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/setup-claude-models-on-google-cloud-anthropic-managed#accept-the-terms) atau [Terima ketentuan di Claude Platform on AWS](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/setup-claude-platform-on-aws#accept-the-terms).
   </Step>
 
-  <Step title="Tunggu tim akun Anda">
-    Hubungi tim akun Anthropic Anda untuk langkah penyiapan berikutnya. Jangan memulainya sampai tim tersebut mengonfirmasi [penyiapan oleh Anthropic](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/platforms-set-up#anthropic-setup).
+  <Step title="Hubungi tim akun Anda">
+    Tanyakan langkah penyiapan selanjutnya kepada tim akun Anthropic Anda. Mulai langkah-langkah tersebut hanya setelah tim tersebut mengonfirmasi bahwa organisasi Anda dapat menawarkan EFS kepada pelanggan Anda.
   </Step>
 </Steps>
 

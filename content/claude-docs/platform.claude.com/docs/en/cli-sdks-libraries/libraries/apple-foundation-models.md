@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/cli-sdks-libraries/libraries/apple-foundation-models
-fetched_at: 2026-12-20T02:11:22.297106Z
-sha256: 290331bdc1fee2cb3c35aa1d3a029e28f6bb0ed2cdc8aac6ded8fe977de985e4
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: 471f022319f754fb01684b2043df8f28c092effb6be1571035d611488fa8329d
 ---
 
 ---
@@ -19,8 +19,10 @@ featureMetadata:
     - claude-fable-5
     - claude-mythos-5
     - claude-mythos-preview
+    - claude-opus-5-6
     - claude-opus-5-5
     - claude-opus-5
+    - claude-sonnet-5-6
     - claude-sonnet-5-5
     - claude-sonnet-5
     - claude-haiku-5-5

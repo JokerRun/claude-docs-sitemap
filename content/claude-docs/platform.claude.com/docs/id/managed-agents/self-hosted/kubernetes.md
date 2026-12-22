@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/managed-agents/self-hosted/kubernetes
-fetched_at: 2026-12-17T02:12:45.298633Z
-sha256: 3a277a55d37c2a35a30b0632536e89c54261a02a9516bb636515976c6a8dceab
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: 0a66968bbdcf8bbe242f9dc0d2593e486c8255ddad69b455d09dd4513b067ee3
 ---
 
 ---
@@ -26,7 +26,7 @@ Database PostgreSQL Anda tetap berada di luar keduanya. Pada jenis klaster lain,
 
 * **Sebuah klaster:** Kubernetes 1.30 atau lebih baru, dengan:
 
-  * Controller Agent Sandbox (di GKE, add-on Agent Sandbox; rilis 0.16.0 memerlukan GKE 1.35, seperti yang dijelaskan di [Menyiapkan add-on di GKE](https://platform.claude.com/docs/id/managed-agents/self-hosted/kubernetes#set-up-the-add-on-on-gke))
+  * Controller Agent Sandbox (di GKE, [add-on Agent Sandbox](https://platform.claude.com/docs/id/managed-agents/self-hosted/kubernetes#set-up-the-add-on-on-gke))
   * Node yang menjalankan gVisor (di GKE, [node pool GKE Sandbox](https://docs.cloud.google.com/kubernetes-engine/docs/how-to/sandbox-pods))
   * Plugin jaringan yang menerapkan NetworkPolicy (di GKE, Dataplane V2 atau Calico)
 
@@ -190,6 +190,8 @@ Database PostgreSQL Anda tetap berada di luar keduanya. Pada jenis klaster lain,
     * **Cloud DNS for GKE, yang digunakan oleh klaster Autopilot:** `gke: {dns: cloudDns}`
     * **NodeLocal DNSCache:** `gke: {dns: nodeLocalCache, kubeDnsUpstreamIP: <address>}`. Untuk mencetak alamat tersebut, jalankan `kubectl -n kube-system get svc kube-dns-upstream -o jsonpath='{.spec.clusterIP}'`.
 
+    Secara default, sandbox tidak dapat dimulai saat registry Anda tidak aktif. Untuk menggunakan image yang sudah ada di node, atur `image.pullPolicy` ke `IfNotPresent`. Dengan kebijakan tersebut, jangan pernah menggunakan ulang sebuah tag, atau node akan terus menjalankan image lama.
+
     Kemudian instal chart tersebut:
 
     ```bash
@@ -207,8 +209,10 @@ Langkah-langkah ini menggunakan nama dari instalasi baru. Jika file values serve
     Di satu terminal, teruskan port server ke mesin Anda:
 
     ```bash
-    kubectl -n cma-server port-forward svc/cma-server 8400:8400
+    kubectl -n cma-server port-forward --address 127.0.0.1 svc/cma-server 8400:8400
     ```
+
+    Dengan `--address 127.0.0.1`, perintah tersebut gagal jika program lain sudah menggunakan port tersebut. Dalam hal itu, bebaskan port tersebut dan jalankan perintah lagi sebelum Anda melanjutkan, karena program tersebut dapat membaca kunci yang Anda kirim ke sana. Gunakan `127.0.0.1`, bukan `localhost`, untuk menjangkau server.
   </Step>
 
   <Step title="Mengarahkan CLI ke server Anda">
@@ -286,33 +290,88 @@ Untuk menguji klaster Anda dan memblokir ping, ikuti langkah-langkah berikut:
 
 5. Ulangi ping dan pastikan ping tersebut melaporkan `100% packet loss`.
 
+### Mencegah sandbox menjangkau DNS klaster
+
+Kebijakan jaringan yang memberi semua pod akses ke DNS klaster juga memungkinkan sandbox mengirim data keluar melalui lookup. Dalam mode `closed` dan `gateway`, kecualikan pod berlabel `anthropic.com/role: sandbox` dari kebijakan seperti itu.
+
+[Pemeriksaan saat startup](https://platform.claude.com/docs/id/managed-agents/self-hosted/kubernetes#startup-checks) dapat gagal mendeteksi akses tersebut. Jalankan pemeriksaan DNS dalam [dokumentasi di arsip rilis Anda](https://platform.claude.com/docs/id/managed-agents/self-hosted#where-to-start) saat Anda menginstal dan setiap kali kebijakan Anda berubah.
+
+### Pemeriksaan saat startup
+
+Sandbox tidak dimulai jika dapat terhubung ke alamat yang seharusnya diblokir. Dalam setiap mode, sandbox menguji Service API klaster dan layanan metadata cloud. Dalam mode `closed` dan `gateway`, sandbox juga menguji alamat-alamat ini:
+
+| Tujuan | Alamat | Port TCP |
+| ----- | ----- | ----- |
+| Internet | `1.1.1.1`, `2606:4700:4700::1111` | 53, 80, 443 |
+| DNS klaster (hanya `closed`) | Server di `/etc/resolv.conf` milik pod | 53 |
+| NodeLocal DNSCache | `169.254.20.10` | 53 |
+| DNS Google Cloud | `169.254.169.254` | 53 |
+| DNS Amazon VPC | `169.254.169.253`, `fd00:ec2::253` | 53 |
+| LocalDNS di Azure Kubernetes Service (AKS) | `169.254.10.10`, `169.254.10.11` | 53 |
+| DNS Azure | `168.63.129.16` | 53 |
+
+Ketika pemeriksaan gagal, container `worker` milik sandbox mencatat `refusing to start: this pod can still reach`, diikuti sebuah alamat. Penyebab umum meliputi hal berikut:
+
+* **Kebijakan tidak diterapkan:** Plugin jaringan Anda harus menerapkannya untuk versi IP alamat tersebut, termasuk IPv6.
+* **Aturan Anda sendiri membuka alamat tersebut:** Kecualikan sandbox dari kebijakan jaringan atau aturan firewall host tersebut.
+* **Alamat tersebut adalah server DNS milik node:** Nonaktifkan [LocalDNS di AKS](https://platform.claude.com/docs/id/managed-agents/self-hosted/kubernetes#aks-localdns) atau [NodeLocal DNSCache](https://docs.cloud.google.com/kubernetes-engine/docs/how-to/nodelocal-dns-cache), yang juga dapat menjawab di alamat DNS klaster. Perbarui nilai `gke.dns` apa pun di `cma-values.yaml` agar sesuai.
+
+#### Menjalankan pemeriksaan sendiri
+
+Sebelum Anda meningkatkan versi dalam mode `closed` atau `gateway`, uji alamat-alamat dalam tabel untuk mode Anda. Pilih pod sandbox seperti pada langkah 1 dan 2 dari [pemeriksaan ping](https://platform.claude.com/docs/id/managed-agents/self-hosted/kubernetes#check-pings). Selama pod berjalan, gunakan perintah ini untuk setiap alamat dan port:
+
+```bash
+kubectl -n cma exec <pod-name> -c worker -- nc -z -w 3 <address> <port> && echo reachable
+```
+
+Jika perintah tersebut mencetak `reachable`, pemeriksaan saat startup akan gagal. Untuk alamat yang diblokir, `kubectl` hanya melaporkan kode keluar. Error tentang pod atau `nc` itu sendiri berarti pengujian tidak berjalan.
+
 ## Menyiapkan add-on di GKE
 
-Rilis 0.16.0 memerlukan klaster pada GKE 1.35 dan API `v1alpha1` milik add-on Agent Sandbox. GKE tidak dapat memindahkan klaster kembali ke versi minor yang lebih lama. Jika klaster Anda berada pada 1.36 atau lebih baru, buat klaster baru. Klaster baru tidak memiliki volume `/workspace` dari sesi-sesi Anda yang sudah ada, jadi salin file apa pun yang Anda perlukan sebelum Anda menghapus klaster lama.
+Add-on Agent Sandbox memerlukan setidaknya GKE 1.35.2-gke.1269000. Sebelum 1.36.3-gke.1767000, instalasi menggunakan API `v1alpha1` milik add-on, dan peningkatan GKE otomatis dapat merusak sandbox Anda.
 
-Mulai dari GKE 1.36.3-gke.1767000, add-on tersebut beralih ke `v1beta1`, dan [workload `v1alpha1` yang sudah ada dapat gagal](https://docs.cloud.google.com/kubernetes-engine/docs/troubleshooting/known-issues#agentsandbox-v1alpha1-workload-failures) ketika klaster ditingkatkan ke versi tersebut atau yang lebih baru.
+Jika Anda menginstal rilis 0.16.0, tetaplah di GKE 1.35 dan [tahan peningkatan otomatis](https://platform.claude.com/docs/id/managed-agents/self-hosted/kubernetes#hold-upgrades), karena GKE tidak dapat memindahkan klaster kembali ke versi minor yang lebih lama.
 
-1. Aktifkan add-on dengan `gcloud beta container clusters update <cluster> --enable-agent-sandbox`.
-2. Pastikan bahwa `kubectl api-versions | grep agents.x-k8s.io` mencantumkan `agents.x-k8s.io/v1alpha1`. Versi GKE yang lebih baru juga dapat mencantumkannya, jadi pastikan juga bahwa klaster berada pada 1.35.
-3. Tambahkan [pengecualian pemeliharaan](https://docs.cloud.google.com/kubernetes-engine/docs/how-to/maintenance-windows-and-exclusions#configuring_a_maintenance_exclusion) dengan cakupan `no_minor_upgrades`, karena GKE meningkatkan klaster secara otomatis.
+Untuk menyiapkan add-on bagi instalasi baru rilis terbaru, ikuti langkah-langkah berikut:
+
+1. Jika memungkinkan, tingkatkan klaster ke 1.36.3-gke.1767000 atau yang lebih baru.
+2. Aktifkan add-on dengan `gcloud beta container clusters update <cluster> --enable-agent-sandbox`. Jika add-on sudah aktif sebelumnya, [periksa apakah Anda perlu bermigrasi](https://platform.claude.com/docs/id/managed-agents/self-hosted/kubernetes#choose-your-path), bahkan jika Anda tidak memiliki sandbox.
+3. Jika klaster masih berada pada versi yang lebih lama, [tahan peningkatan otomatis](https://platform.claude.com/docs/id/managed-agents/self-hosted/kubernetes#hold-upgrades). Setelah Anda menginstal, [migrasikan sandbox Anda](https://platform.claude.com/docs/id/managed-agents/self-hosted/kubernetes#upgrade-gke) sebelum penahanan berakhir.
+
+Di GKE 1.36.3-gke.1767000 atau yang lebih baru, hindari Helm 4.0.0 hingga 4.1.0. Dengan versi-versi tersebut, chart sandbox berhasil diinstal tetapi dapat menolak `helm upgrade` berikutnya.
 
 ## Klaster lain
 
 Atur `platform` di `cma-values.yaml` ke `eks` untuk Amazon EKS, ke `aks` untuk Azure Kubernetes Service (AKS), atau ke `generic` untuk klaster lain mana pun. Ketiganya memerlukan controller Agent Sandbox upstream beserta ekstensinya, dan plugin jaringan yang menerapkan NetworkPolicy. Semuanya juga memerlukan:
 
 * **Amazon EKS:** Node group dengan `runsc` milik gVisor yang terdaftar sebagai handler containerd bernama `runsc`. Beri label pada node dengan `cma.anthropic.com/sandbox-node=true`, dan beri taint dengan `cma.anthropic.com/sandbox-node=true:NoSchedule`. Chart mendaftarkan RuntimeClass `gvisor` terhadap handler tersebut.
-* **AKS:** Node pool dengan Pod Sandboxing, dengan label dan taint yang sama seperti di Amazon EKS. Masukkan nama mesin kebijakan jaringan klaster (`cilium`, `calico`, atau `azure`) di `aks.networkPolicy`. Pertahankan `egress.mode: publicInternet`, satu-satunya mode yang diterima chart di AKS. Ujilah chart ini di klaster Anda sebelum agen melakukan pekerjaan nyata di sana.
+* **AKS:** Node pool dengan Pod Sandboxing, dengan label dan taint yang sama seperti di Amazon EKS. Masukkan nama mesin kebijakan jaringan klaster (`cilium`, `calico`, atau `azure`) di `aks.networkPolicy`. Ujilah chart ini di klaster Anda sebelum agen melakukan pekerjaan nyata di sana.
 * **Klaster lain mana pun:** Sebuah RuntimeClass untuk gVisor atau runtime tersandbox lainnya. Masukkan namanya di `runtimeClass.name`.
+
+Di AKS, mode `closed` dan `gateway` memerlukan mesin `cilium`, [LocalDNS yang dinonaktifkan](https://platform.claude.com/docs/id/managed-agents/self-hosted/kubernetes#aks-localdns), dan penyiapan tambahan dari [dokumentasi di arsip rilis Anda](https://platform.claude.com/docs/id/managed-agents/self-hosted#where-to-start). Dengan mesin lain, pertahankan `egress.mode: publicInternet`.
 
 Jika node dari salah satu klaster ini tidak dapat menjalankan gVisor atau Kata, Anda dapat [menjalankan sandbox di bawah `runc`](https://platform.claude.com/docs/id/managed-agents/self-hosted/kubernetes/runc). Sandbox kemudian berbagi kernel dengan node-nya, sehingga isolasinya lebih lemah.
 
-Folder `kubernetes/chart/examples/` di dalam arsip berisi file values lengkap untuk setiap jenis klaster.
+Folder `kubernetes/chart/examples/` di dalam arsip berisi file values lengkap untuk setiap jenis klaster. Contoh Amazon EKS [menghapus file sesi setelah 7 hari idle](https://platform.claude.com/docs/id/managed-agents/self-hosted/kubernetes#free-a-sessions-volume).
+
+### Menonaktifkan LocalDNS di AKS
+
+LocalDNS adalah proxy DNS di setiap node, dan AKS mungkin mengaktifkannya secara otomatis. Dalam [mode egress](https://platform.claude.com/docs/id/managed-agents/self-hosted/kubernetes#what-sandboxes-can-reach) `closed` dan `gateway`, sandbox yang dapat menjangkaunya tidak dimulai. Untuk mode-mode tersebut, nonaktifkan LocalDNS di setiap pool yang dapat menjalankan sandbox atau egress gateway.
+
+Simpan [template konfigurasi LocalDNS](https://learn.microsoft.com/azure/aks/localdns-custom) milik Microsoft sebagai `localdns.json` dan atur `mode` tingkat teratasnya ke `Disabled`. Untuk pool baru, berikan `--localdns-config ./localdns.json` ke `az aks nodepool add`.
+
+Memperbarui pool yang sudah ada akan melakukan reimage pada node-nya, yang menghentikan perintah yang sedang berjalan tetapi mempertahankan file `/workspace`. Jika pengujian di [dokumentasi di arsip rilis Anda](https://platform.claude.com/docs/id/managed-agents/self-hosted#where-to-start) menunjukkan bahwa LocalDNS aktif, perbarui pool tersebut:
+
+```bash
+az aks nodepool update --resource-group my-group --cluster-name my-cluster --name mypool \
+  --localdns-config ./localdns.json
+```
 
 ## Membebaskan volume sesi
 
 Dengan default chart, setiap sesi memiliki volume 10 GiB untuk `/workspace`. Volume tersebut tetap ada setelah pod sesi hilang, sehingga pesan berikutnya dari sesi tersebut menemukan file-filenya. Jika sebuah error mengakhiri sesi, dispatcher biasanya menghapus volume sesi tersebut dalam sekitar 5 menit.
 
-Dengan `dispatcher.retentionDays` diatur, dispatcher dapat menghapus volume setelah sandbox sesinya berhenti selama jumlah hari tersebut. Sandbox berikutnya dari sesi tersebut kemudian dimulai tanpa file-file sesi di `/workspace`, kecuali clone baru dari repositorinya. Dispatcher dapat menyimpan volume lebih lama, jadi arsipkan sesi yang file-filenya harus dihapus.
+Dengan `dispatcher.retentionDays` diatur, dispatcher dapat menghapus volume setelah sandbox sesinya berhenti selama jumlah hari tersebut. Sandbox berikutnya dari sesi tersebut kemudian dimulai tanpa file-file sesi di `/workspace`, kecuali clone baru dari repositorinya. Pilih jumlah hari yang lebih banyak daripada waktu tunggu terlama sebuah sesi untuk pesan ditambah gangguan layanan terlama Anda. Dispatcher dapat menyimpan volume lebih lama, jadi arsipkan sesi yang file-filenya harus dihapus.
 
 | Untuk membebaskan | Lakukan ini |
 | ----- | ----- |
@@ -321,7 +380,9 @@ Dengan `dispatcher.retentionDays` diatur, dispatcher dapat menghapus volume sete
 
 Menghapus sesi juga membebaskan volumenya, biasanya dalam 20 menit. Dispatcher tidak membebaskan volume apa pun selama tidak dapat menjangkau server Anda atau selama server menolak kunci environment-nya.
 
-Beberapa rilis sebelumnya menyimpan [volume sesi yang telah dihapus](https://platform.claude.com/docs/id/managed-agents/self-hosted/upgrade/special-cases#deleted-sessions-volumes). Meningkatkan dari salah satu rilis tersebut akan menghapus volume tersebut secara permanen, jadi salin terlebih dahulu file apa pun yang Anda perlukan.
+Jika reclaim policy storage class Anda adalah `Retain`, disk volume dan file-filenya tetap ada setelah penghapusan apa pun, bahkan setelah penghapusan instalasi.
+
+Beberapa rilis sebelumnya menyimpan [volume dari sesi yang dihapus](https://platform.claude.com/docs/id/managed-agents/self-hosted/upgrade/special-cases#deleted-sessions-volumes). Meningkatkan dari salah satu rilis tersebut akan menghapus volume tersebut secara permanen, jadi salin terlebih dahulu file apa pun yang Anda perlukan.
 
 Perintah-perintah di bagian ini ditujukan untuk GKE. Di klaster lain, gunakan `sandboxclaims` sebagai pengganti `sandboxes`.
 
@@ -338,7 +399,7 @@ Jika Anda menghapus sesi tanpa mengarsipkannya dan volumenya tetap ada, bebaskan
 
 2. Pastikan bahwa sesi tersebut telah dihapus. Dengan port yang di-forward dan `ANTHROPIC_API_KEY` yang diatur seperti di [Menjalankan sesi](https://platform.claude.com/docs/id/managed-agents/self-hosted/kubernetes#run-a-session), jalankan `ant --base-url http://127.0.0.1:8400 beta:sessions retrieve --session-id <session-id>`. Lanjutkan hanya jika jawabannya adalah `404 Not Found` dengan `Session not found`. Jika perintah tersebut mencetak sebuah sesi, berhenti: sesi tersebut belum dihapus.
 
-3. Hapus objek Kubernetes yang memiliki volume tersebut. File-file sesi ikut terhapus bersamanya:
+3. Hapus objek Kubernetes yang memiliki volume tersebut. Kecuali reclaim policy-nya adalah `Retain`, file-file sesi ikut terhapus bersamanya:
 
    ```bash
    kubectl -n cma delete sandboxes -l anthropic.com/session-id=<session-id>
@@ -400,19 +461,237 @@ Jalankan perintah-perintah tersebut di terminal kedua dari [Menjalankan sesi](ht
   </Step>
 </Steps>
 
+## Memigrasikan sandbox untuk peningkatan GKE
+
+Peningkatan otomatis GKE mengganti API `v1alpha1` milik add-on Agent Sandbox dengan `v1beta1`, sehingga sandbox Anda juga perlu dipindahkan.
+
+### Siapa yang perlu bermigrasi
+
+Lakukan migrasi jika klaster Anda atau instalasi chart sandbox mana pun masih menggunakan `v1alpha1`. Untuk memeriksa klaster, cetak versi tersimpannya:
+
+```bash
+kubectl get crd sandboxes.agents.x-k8s.io -o jsonpath='{.status.storedVersions}'
+```
+
+Ulangi untuk `sandboxclaims`, `sandboxtemplates`, dan `sandboxwarmpools`, masing-masing diikuti oleh `.extensions.agents.x-k8s.io`.
+
+Untuk memeriksa instalasi setiap environment, jalankan `helm get manifest cma --namespace cma` dengan rilis Helm dan namespace milik environment tersebut. Kemudian, baca versi API dari objek `SandboxTemplate`.
+
+Jika salah satu pemeriksaan menunjukkan `v1alpha1`, jalur Anda bergantung pada versi GKE Anda:
+
+| Versi GKE | API | Yang harus dilakukan |
+| ----- | ----- | ----- |
+| Sebelum 1.36.3-gke.1767000 | GKE menyajikan `v1alpha1`. | [Tahan peningkatan](https://platform.claude.com/docs/id/managed-agents/self-hosted/kubernetes#hold-upgrades) lalu [pindah ke `v1beta1`](https://platform.claude.com/docs/id/managed-agents/self-hosted/kubernetes#move-to-v1beta1). |
+| 1.36.3-gke.1767000 atau lebih baru, tetapi sebelum 1.37.2-gke.1325000 | GKE menyajikan keduanya, dan [sandbox yang belum dipindahkan dapat rusak](https://docs.cloud.google.com/kubernetes-engine/docs/troubleshooting/known-issues#agentsandbox-v1alpha1-workload-failures). | Tahan peningkatan dan segera pindah. |
+| 1.37.2-gke.1325000 atau lebih baru | GKE menghapus `v1alpha1`. Tanpa perpindahan, tidak ada sandbox yang dimulai. | [Pulihkan klaster](https://platform.claude.com/docs/id/managed-agents/self-hosted/kubernetes#recover). Jangan mulai dengan perpindahan. |
+
+Jika perpindahan sebelumnya berhenti di tengah jalan dan tidak ada pemeriksaan yang menunjukkan `v1alpha1`, jalankan [langkah 6 dari perpindahan](https://platform.claude.com/docs/id/managed-agents/self-hosted/kubernetes#move-to-v1beta1), yang aman untuk diulang.
+
+### Menahan peningkatan otomatis
+
+[Konfigurasikan pengecualian pemeliharaan](https://docs.cloud.google.com/kubernetes-engine/docs/how-to/maintenance-windows-and-exclusions#configuring_a_maintenance_exclusion) untuk versi Anda dan selesaikan perpindahan sebelum pengecualian tersebut berakhir:
+
+| Versi GKE | Pengecualian |
+| ----- | ----- |
+| 1.35 atau patch 1.36 mulai dari 1.36.3-gke.1767000 | `no_minor_upgrades` |
+| Patch 1.36 yang lebih lama atau 1.37 | `no_upgrades`, yang durasinya dibatasi oleh GKE |
+
+### Pindah ke `v1beta1`
+
+Anda memerlukan hal-hal berikut:
+
+* Server yang sudah menjalankan [rilis terbaru](https://platform.claude.com/docs/id/managed-agents/self-hosted/upgrade)
+* Arsip rilis tersebut, dengan image-nya sudah didorong
+* Helm 3 atau Helm 4.1.1 atau yang lebih baru
+* Hak administrator klaster
+* Sinkronisasi otomatis apa pun, seperti milik Argo CD, dinonaktifkan hingga sumbernya sesuai dengan perubahan Anda
+
+Jika Anda juga meningkatkan Claude Managed Agents yang di-host sendiri, urutannya bergantung pada versi GKE Anda:
+
+* **Sebelum 1.36.3-gke.1767000:** Selesaikan peningkatan tersebut terlebih dahulu dan pindah setelah Anda yakin akan mempertahankan rilis baru.
+* **1.36.3-gke.1767000 atau lebih baru:** Tingkatkan chart server lalu ikuti [jalur untuk versi GKE Anda](https://platform.claude.com/docs/id/managed-agents/self-hosted/kubernetes#choose-your-path) sebagai pengganti `helm upgrade` untuk chart sandbox yang ada di panduan peningkatan.
+
+Sandbox dapat berhenti berfungsi sejak peningkatan klaster hingga perpindahan selesai. Lakukan uji coba terlebih dahulu di klaster staging, lalu lakukan perpindahan saat hanya sedikit sesi yang berjalan.
+
+<Steps>
+  <Step title="Membuat GKE menyajikan kedua API">
+    <Warning>
+      GKE tidak dapat kembali ke 1.35, yang Anda perlukan untuk melakukan rollback ke rilis 0.16.0 atau yang lebih lama.
+    </Warning>
+
+    Jika klaster Anda lebih lama dari 1.36.3-gke.1767000, tingkatkan ke versi tersebut atau versi 1.36 yang lebih baru. Lanjutkan segera setelah perintah ini tidak mengembalikan error:
+
+    ```bash
+    kubectl -n cma get sandboxes.v1beta1.agents.x-k8s.io,sandboxclaims.v1beta1.extensions.agents.x-k8s.io,sandboxtemplates.v1beta1.extensions.agents.x-k8s.io,sandboxwarmpools.v1beta1.extensions.agents.x-k8s.io
+    ```
+
+    Jika Anda mendapatkan error `conversion webhook` dalam beberapa menit pertama, coba lagi.
+  </Step>
+
+  <Step title="Mengedit setiap file values sandbox">
+    Di file values sandbox setiap environment (`cma-values.yaml`), hapus `gke.sandboxAPIVersion` jika Anda mengaturnya. Pastikan bahwa `image.tag` atau `image.references` apa pun sesuai dengan rilis server Anda.
+  </Step>
+
+  <Step title="Mengalihkan setiap environment">
+    Dari direktori teratas arsip rilis server Anda, hapus warm pool, tingkatkan chart, lalu mulai ulang dispatcher dan egress gateway apa pun. Gunakan namespace, rilis Helm, file values, dan opsi `--set` milik setiap environment:
+
+    ```bash
+    kubectl -n cma delete sandboxwarmpools --all
+    helm upgrade cma kubernetes/chart --namespace cma -f cma-values.yaml --wait
+    kubectl -n cma rollout restart deployment
+    ```
+
+    Lanjutkan hanya setelah peningkatan berhasil. Jika gagal hanya dengan [konflik pada `.spec.replicas`](https://platform.claude.com/docs/id/managed-agents/self-hosted/troubleshooting#replicas-conflict), ulangi langkah ini dengan menambahkan `--force-conflicts` ke `helm upgrade`.
+  </Step>
+
+  <Step title="Menyimpan setiap objek sebagai v1beta1">
+    Jika aplikasi lain menggunakan Agent Sandbox, [migrasikan objek milik aplikasi tersebut](https://agent-sandbox.sigs.k8s.io/docs/getting_started/api-migration-guide/) terlebih dahulu. Kemudian, jalankan loop ini, yang mencakup seluruh klaster:
+
+    ```bash
+    for type in sandboxes.agents.x-k8s.io sandboxclaims.extensions.agents.x-k8s.io \
+      sandboxtemplates.extensions.agents.x-k8s.io \
+      sandboxwarmpools.extensions.agents.x-k8s.io; do
+      kubectl get "$type" -A \
+        -o jsonpath='{range .items[*]}{.metadata.namespace} {.metadata.name}{"\n"}{end}' |
+        while read -r namespace name; do
+          kubectl -n "$namespace" patch "$type" "$name" --type=merge -p '{}'
+        done
+    done
+    ```
+
+    Perbaiki penyebab setiap patch yang ditolak, dan ulangi loop hingga setiap baris diakhiri dengan `patched (no change)`.
+  </Step>
+
+  <Step title="Mencatat v1beta1 sebagai satu-satunya versi tersimpan">
+    <Warning>
+      Selesaikan langkah 4 terlebih dahulu, karena Kubernetes tidak memeriksa apakah Anda telah melakukannya. Setelah `v1alpha1` hilang, Anda tidak dapat membaca atau menghapus objek yang terlewat.
+    </Warning>
+
+    Jalankan perintah-perintah ini sekali untuk klaster, atau versi GKE yang lebih baru akan menolak sandbox baru:
+
+    ```bash
+    kubectl patch crd sandboxes.agents.x-k8s.io --subresource=status \
+      --type=merge -p '{"status":{"storedVersions":["v1beta1"]}}'
+    kubectl patch crd sandboxclaims.extensions.agents.x-k8s.io --subresource=status \
+      --type=merge -p '{"status":{"storedVersions":["v1beta1"]}}'
+    kubectl patch crd sandboxtemplates.extensions.agents.x-k8s.io --subresource=status \
+      --type=merge -p '{"status":{"storedVersions":["v1beta1"]}}'
+    kubectl patch crd sandboxwarmpools.extensions.agents.x-k8s.io --subresource=status \
+      --type=merge -p '{"status":{"storedVersions":["v1beta1"]}}'
+    ```
+  </Step>
+
+  <Step title="Memperbarui owner reference">
+    Jalankan loop ini untuk namespace setiap environment, agar sandbox yang dihapus tidak meninggalkan volume dan Secret:
+
+    ```bash
+    for object in $(kubectl -n cma get pvc,secrets,pods,services -o jsonpath='{range .items[?(@.metadata.ownerReferences[0].apiVersion=="agents.x-k8s.io/v1alpha1")]}{.kind}/{.metadata.name} {end}'); do
+      kubectl -n cma patch "$object" --type=json -p '[{"op":"replace","path":"/metadata/ownerReferences/0/apiVersion","value":"agents.x-k8s.io/v1beta1"}]'
+    done
+    ```
+
+    Jika kebijakan admission menolak pengeditan Secret, [keluarkan Secret dari loop](https://platform.claude.com/docs/id/managed-agents/self-hosted/kubernetes#secrets-refused).
+  </Step>
+</Steps>
+
+Kemudian, [periksa migrasi](https://platform.claude.com/docs/id/managed-agents/self-hosted/kubernetes#check-the-result).
+
+#### Jika kebijakan admission menolak pengeditan Secret
+
+Hilangkan `secrets,` dari loop di langkah 6. Kemudian, setiap kali sandbox dari sebelum perpindahan dihapus, hapus Secret yang namanya diawali `<sandbox-name>-nonce`. Jika tidak, sesinya tidak dapat memperoleh sandbox baru.
+
+### Memulihkan klaster yang ditingkatkan lebih dulu
+
+Jika klaster Anda mencapai 1.37.2-gke.1325000 sebelum Anda menyelesaikan perpindahan, tampilkan daftar versi API-nya:
+
+```bash
+kubectl api-versions | grep agents.x-k8s.io
+```
+
+Perbaikannya bergantung pada versi mana yang muncul:
+
+* **Kedua versi:** [Perbaiki versi tersimpan](https://platform.claude.com/docs/id/managed-agents/self-hosted/kubernetes#failed-to-convert).
+* **Hanya `v1beta1`:** [Instal ulang chart sandbox](https://platform.claude.com/docs/id/managed-agents/self-hosted/kubernetes#no-matches-for-kind) untuk setiap environment yang [instalasinya masih menggunakan `v1alpha1`](https://platform.claude.com/docs/id/managed-agents/self-hosted/kubernetes#choose-your-path). Untuk yang lainnya, jalankan [langkah 6 dari perpindahan](https://platform.claude.com/docs/id/managed-agents/self-hosted/kubernetes#move-to-v1beta1).
+
+Kemudian, [periksa migrasi](https://platform.claude.com/docs/id/managed-agents/self-hosted/kubernetes#check-the-result).
+
+#### Memperbaiki versi tersimpan
+
+Selama suatu jenis resource masih mencatat `v1alpha1`, tidak ada sandbox yang dimulai atau dilanjutkan, dan dispatcher mencatat `failed to convert object version`.
+
+<Warning>
+  Perbaikan ini dapat membuat setiap objek dari suatu jenis tidak dapat dibaca. Tanyakan kepada dukungan Google Cloud terlebih dahulu, kecuali langkah 4 dari perpindahan telah mem-patch setiap objek pada 1.36.3-gke.1767000 atau versi 1.36 yang lebih baru.
+</Warning>
+
+Untuk memperbaiki catatan tersebut, ikuti langkah-langkah berikut:
+
+1. Jalankan [langkah 5 dari perpindahan](https://platform.claude.com/docs/id/managed-agents/self-hosted/kubernetes#move-to-v1beta1).
+2. [Tampilkan daftar versi API](https://platform.claude.com/docs/id/managed-agents/self-hosted/kubernetes#recover) hingga hanya `v1beta1` yang muncul.
+3. Ikuti perbaikan untuk hasil tersebut.
+
+#### Menginstal ulang chart sandbox
+
+Jika GKE menghapus `v1alpha1` sebelum Anda mengalihkan sebuah environment, `helm upgrade` gagal dengan `no matches for kind "SandboxTemplate"`. Instal ulang hanya setelah klaster berhenti mencantumkan `v1alpha1`. Penuhi [persyaratan perpindahan](https://platform.claude.com/docs/id/managed-agents/self-hosted/kubernetes#move-to-v1beta1) dan, jika memungkinkan, lakukan uji coba terlebih dahulu di klaster staging.
+
+Menginstal ulang menghapus riwayat Helm tetapi mempertahankan sandbox, volume, dan kebijakan jaringan. Tidak ada sesi yang mendapatkan sandbox hingga proses ini selesai.
+
+<Steps>
+  <Step title="Mengedit file values sandbox">
+    Hapus `gke.sandboxAPIVersion` jika Anda mengaturnya. Pastikan bahwa `image.tag` atau `image.references` apa pun sesuai dengan rilis server Anda. Jangan ubah nilai `egress` atau `gke` lainnya, karena menginstal ulang tidak menghapus kebijakan lama.
+  </Step>
+
+  <Step title="Menginstal ulang chart">
+    Jika Anda menggunakan Helm 4 dan pertama kali menginstal dari overlay Kustomize di arsip, tambahkan `--server-side=false` ke `helm install` pada langkah ini.
+
+    Perintah-perintah ini menghapus riwayat Helm dan objek yang tidak dapat diperbarui oleh Helm. Kemudian, perintah tersebut menginstal ulang chart. Jalankan dari direktori teratas arsip rilis server Anda. Gunakan namespace, rilis Helm (juga di `name=cma`), file values, dan opsi `--set` milik environment tersebut:
+
+    ```bash
+    kubectl -n cma delete sandboxtemplates,sandboxwarmpools --all
+    kubectl -n cma delete secret -l owner=helm,name=cma
+    helm install cma kubernetes/chart --namespace cma -f cma-values.yaml --wait
+    kubectl -n cma rollout restart deployment
+    ```
+
+    Jika instalasi gagal, jangan jalankan `helm uninstall`, yang menghapus kebijakan jaringan sandbox. Perbaiki penyebabnya dan ulangi langkah ini, dengan menambahkan `--force-conflicts` ke `helm install` jika hanya `.spec.replicas` yang berkonflik.
+  </Step>
+
+  <Step title="Memperbarui owner reference">
+    Jalankan [langkah 6 dari perpindahan](https://platform.claude.com/docs/id/managed-agents/self-hosted/kubernetes#move-to-v1beta1).
+  </Step>
+
+  <Step title="Menghapus volume sisa">
+    <Warning>
+      Menghapus volume akan menghapus file-filenya secara permanen.
+    </Warning>
+
+    Sandbox yang dihapus sebelum langkah 3 meninggalkan volumenya. Bandingkan `kubectl -n cma get pvc` dengan `kubectl -n cma get sandboxes`. Hapus hanya volume `workspace-<sandbox-name>` yang sandbox-nya tidak tercantum.
+  </Step>
+</Steps>
+
+### Memeriksa migrasi
+
+Jika Anda sedang berada di tengah peningkatan Managed Agents yang di-host sendiri, selesaikan terlebih dahulu [Menjalankan rilis baru](https://platform.claude.com/docs/id/managed-agents/self-hosted/upgrade#start-the-new-release). Jalankan `helm upgrade`-nya untuk chart sandbox apa pun yang tidak Anda alihkan atau instal ulang.
+
+Pastikan bahwa [sesi baru](https://platform.claude.com/docs/id/managed-agents/self-hosted/kubernetes#run-a-session) dan sesi yang lebih lama masing-masing dapat menjalankan perintah. Jika tidak, baca log dispatcher dengan `kubectl -n cma logs deployment/cma-dispatcher`. Hapus pengecualian pemeliharaan apa pun hanya ketika keduanya berfungsi dan [tidak ada pemeriksaan versi](https://platform.claude.com/docs/id/managed-agents/self-hosted/kubernetes#choose-your-path) yang menunjukkan `v1alpha1`.
+
 ## Menghapus instalasi stack
+
+Langkah-langkah ini menghapus namespace `cma` dan `cma-server` beserta semua isinya, termasuk Secret, volume `/workspace` milik sesi, dan database apa pun. Langkah-langkah ini tidak menyentuh database di luar namespace tersebut. Sebelum Anda mulai, simpan apa yang Anda perlukan:
+
+* [Salin file yang Anda perlukan](https://platform.claude.com/docs/id/managed-agents/self-hosted/restore-a-backup#copy-files), lalu kembali ke halaman ini. Setiap sesi kehilangan file-filenya, berapa pun usianya.
+* Untuk menggunakan database luar lagi, salin kata sandinya, kunci enkripsi, dan kunci sebelumnya apa pun di `CMA_STORE__CREDENTIALS_ENCRYPTION_KEYS_RETIRING`. Semuanya ada di Secret `cma-server-db` dan `cma-server-keys`. Jika file values server Anda memiliki `earlierNames: true`, temukan nama Secret tersebut di [Nama objek dan perintah sebelumnya](https://platform.claude.com/docs/id/managed-agents/self-hosted/upgrade/special-cases#object-names).
 
 Jika alat seperti Argo CD mengelola deployment Anda, nonaktifkan sinkronisasi otomatisnya secara permanen.
 
-Hapus sandbox terlebih dahulu. `helm uninstall` menghapus kebijakan jaringan yang membatasi sandbox, tetapi sandbox yang dibuat oleh dispatcher untuk sesi tetap berjalan.
+Hapus sandbox sebelum Anda menghapus instalasi chart. `helm uninstall` tidak menghentikan sandbox yang dibuat oleh dispatcher untuk sesi, dan sandbox tersebut kehilangan akses jaringannya.
 
-Langkah-langkah ini tidak menyentuh database Anda, tetapi menghapus Secret. Untuk menggunakan database lagi, Anda memerlukan salinan kunci enkripsi Anda.
+Jika reclaim policy storage class Anda adalah `Retain`, disk di balik volume yang dihapus tetap ada hingga Anda menghapusnya.
 
 <Steps>
   <Step title="Menghentikan dispatcher dan menghapus sandbox">
     ```bash
     kubectl -n cma scale deployment/cma-dispatcher --replicas=0
-    kubectl -n cma delete sandboxwarmpool cma-sandbox
+    kubectl -n cma delete sandboxwarmpools --all
     kubectl -n cma delete sandboxclaims --all
     ```
 
@@ -429,6 +708,8 @@ Langkah-langkah ini tidak menyentuh database Anda, tetapi menghapus Secret. Untu
     ```bash
     kubectl -n cma get sandboxes,pods,pvc
     ```
+
+    Pod `cma-egress` apa pun tetap ada hingga langkah berikutnya.
   </Step>
 
   <Step title="Menghapus instalasi chart dan menghapus namespace">

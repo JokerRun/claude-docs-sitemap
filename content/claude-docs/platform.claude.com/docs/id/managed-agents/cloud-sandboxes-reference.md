@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/managed-agents/cloud-sandboxes-reference
-fetched_at: 2026-12-03T02:18:59.576933Z
-sha256: c1bc535718a46cd5f5d79bb17d0d38c024d2ad137db91f94a133cd80c481d365
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: 0731ff9b748bc7387ae62de08053c11f3946d222d21e58cf4820db48d6ed699f
 ---
 
 ---
@@ -26,8 +26,10 @@ featureMetadata:
     - claude-fable-5
     - claude-mythos-5
     - claude-mythos-preview
+    - claude-opus-5-6
     - claude-opus-5-5
     - claude-opus-5
+    - claude-sonnet-5-6
     - claude-sonnet-5-5
     - claude-sonnet-5
     - claude-haiku-5-5

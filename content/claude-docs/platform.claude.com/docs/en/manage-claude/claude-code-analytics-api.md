@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/manage-claude/claude-code-analytics-api
-fetched_at: 2026-12-04T02:15:15.330594Z
-sha256: 2bd08bd37e913b0b13cebe175e0030aeac783741e1ef01e48dc4c79eb539daec
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: a17439df8086ae3cdd05ad8174d63643391c1df77af26927dcbe677b6f88a29f
 ---
 
 ---
@@ -203,7 +203,7 @@ The API returns data in the following format:
       },
       "model_breakdown": [
         {
-          "model": "claude-opus-5-5",
+          "model": "claude-opus-5-6",
           "tokens": {
             "input": 100000,
             "output": 35000,

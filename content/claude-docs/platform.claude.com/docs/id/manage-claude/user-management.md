@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/user-management
-fetched_at: 2026-12-18T02:11:50.851957Z
-sha256: 0f61dd2907229fc57bb3037f546b42ea67f90982d7ae7fafee27035400edbb0f
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: 8096447a3c36091e7ddbbb2aeeb4733d889555f07983ac210816978e583bc97f
 ---
 
 ---
@@ -32,6 +32,7 @@ Admin API adalah satu set endpoint di bawah `https://api.anthropic.com/v1/organi
 | [Grup](https://platform.claude.com/docs/id/manage-claude/user-management#groups) | Tidak tersedia | Tersedia (halaman ini) |
 | [Peran kustom](https://platform.claude.com/docs/id/manage-claude/user-management#custom-roles) | Tidak tersedia | Tersedia, hanya-baca (halaman ini) |
 | [Plugin](https://platform.claude.com/docs/id/manage-claude/plugins-api), [tag proyek](https://platform.claude.com/docs/id/manage-claude/project-tags), dan [Claude Tag](https://platform.claude.com/docs/id/manage-claude/claude-tag-api) | Tidak tersedia | Tersedia. Tag proyek dan Claude Tag dalam beta. |
+| [Pendaftaran Claude Academy](https://platform.claude.com/docs/id/manage-claude/academy-enrollments) | Tidak tersedia | Tersedia, kecuali untuk organisasi yang mengaktifkan kesiapan HIPAA |
 | [Allowlist IP](https://platform.claude.com/docs/id/manage-claude/ip-allowlist-api) | Tersedia dalam beta | Tersedia dalam beta |
 | [Batas pengeluaran](https://platform.claude.com/docs/id/manage-claude/spend-limits-api) | Tidak tersedia | Tersedia |
 | Laporan penggunaan dan biaya | Tersedia melalui [Usage and Cost Analytics API](https://platform.claude.com/docs/id/manage-claude/usage-cost-analytics-api) | Tersedia melalui [Usage and Cost Analytics API](https://platform.claude.com/docs/id/manage-claude/usage-cost-analytics-api) dan [Claude Enterprise Analytics API](https://platform.claude.com/docs/id/manage-claude/analytics-api#get-access-to-the-claude-enterprise-analytics-api) |

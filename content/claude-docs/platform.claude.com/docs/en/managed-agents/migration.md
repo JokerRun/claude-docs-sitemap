@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/managed-agents/migration
-fetched_at: 2026-12-21T02:13:29.159046Z
-sha256: 4ea2c3c6247646cc7670acbaab6fddb8b4440702b17d67ed37a7dae3f0a5a8bf
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: 3697a8e9eacf5cd76ffbcb7ff935f59493cbae000d9705aad831d10c7cd312c6
 ---
 
 ---
@@ -26,8 +26,10 @@ featureMetadata:
     - claude-fable-5
     - claude-mythos-5
     - claude-mythos-preview
+    - claude-opus-5-6
     - claude-opus-5-5
     - claude-opus-5
+    - claude-sonnet-5-6
     - claude-sonnet-5-5
     - claude-sonnet-5
     - claude-haiku-5-5
@@ -78,7 +80,7 @@ If you built an agent by calling `client.messages.create()` (csharp: `client.Mes
   messages = [{"role": "user", "content": task}]
   while True:
       response = client.messages.create(
-          model="claude-opus-5-5",
+          model="claude-opus-5-6",
           max_tokens=1024,
           messages=messages,
           tools=tools,
@@ -107,7 +109,7 @@ If you built an agent by calling `client.messages.create()` (csharp: `client.Mes
   const messages: Anthropic.MessageParam[] = [{ role: "user", content: task }];
   while (true) {
     const response = await client.messages.create({
-      model: "claude-opus-5-5",
+      model: "claude-opus-5-6",
       max_tokens: 1024,
       messages,
       tools
@@ -140,7 +142,7 @@ If you built an agent by calling `client.messages.create()` (csharp: `client.Mes
   {
       var response = await client.Messages.Create(new()
       {
-          Model = Model.ClaudeOpus5_5,
+          Model = Model.ClaudeOpus5_6,
           MaxTokens = 1024,
           Messages = messages,
           Tools = tools,
@@ -173,7 +175,7 @@ If you built an agent by calling `client.messages.create()` (csharp: `client.Mes
   }
   for {
   	response, err := client.Messages.New(ctx, anthropic.MessageNewParams{
-  		Model:     anthropic.ModelClaudeOpus5_5,
+  		Model:     anthropic.ModelClaudeOpus5_6,
   		MaxTokens: 1024,
   		Messages:  messages,
   		Tools:     tools,
@@ -201,7 +203,7 @@ If you built an agent by calling `client.messages.create()` (csharp: `client.Mes
   messages.add(MessageParam.ofUser(task));
   while (true) {
       var response = client.messages().create(MessageCreateParams.builder()
-          .model(Model.CLAUDE_OPUS_5_5)
+          .model(Model.CLAUDE_OPUS_5_6)
           .maxTokens(1024)
           .messages(messages)
           .tools(tools)
@@ -227,7 +229,7 @@ If you built an agent by calling `client.messages.create()` (csharp: `client.Mes
   $messages = [['role' => 'user', 'content' => $task]];
   while (true) {
       $response = $client->messages->create(
-          model: 'claude-opus-5-5',
+          model: 'claude-opus-5-6',
           maxTokens: 1024,
           messages: $messages,
           tools: $tools,
@@ -258,7 +260,7 @@ If you built an agent by calling `client.messages.create()` (csharp: `client.Mes
   messages = [{ role: "user", content: task }]
   loop do
     response = client.messages.create(
-      model: "claude-opus-5-5",
+      model: "claude-opus-5-6",
       max_tokens: 1024,
       messages: messages,
       tools: tools
@@ -284,7 +286,7 @@ If you built an agent by calling `client.messages.create()` (csharp: `client.Mes
 
   ```rust Rust
   let mut params = MessageCreateParams::builder()
-      .model(Model::ClaudeOpus5_5)
+      .model(Model::ClaudeOpus5_6)
       .max_tokens(1024)
       .messages([MessageParam::user(task)])
       .tools(tools)
@@ -319,7 +321,7 @@ If you built an agent by calling `client.messages.create()` (csharp: `client.Mes
   ```python Python
   agent = client.beta.agents.create(
       name="Task Runner",
-      model="claude-opus-5-5",
+      model="claude-opus-5-6",
       tools=[{"type": "agent_toolset_20260401"}],
   )
 
@@ -341,7 +343,7 @@ If you built an agent by calling `client.messages.create()` (csharp: `client.Mes
   ```typescript TypeScript
   const agent = await client.beta.agents.create({
     name: "Task Runner",
-    model: "claude-opus-5-5",
+    model: "claude-opus-5-6",
     tools: [{ type: "agent_toolset_20260401" }]
   });
 
@@ -372,7 +374,7 @@ If you built an agent by calling `client.messages.create()` (csharp: `client.Mes
   var agent = await client.Beta.Agents.Create(new()
   {
       Name = "Task Runner",
-      Model = BetaManagedAgentsModel.ClaudeOpus5_5,
+      Model = BetaManagedAgentsModel.ClaudeOpus5_6,
       Tools = [new BetaManagedAgentsAgentToolset20260401Params()],
   });
 
@@ -412,7 +414,7 @@ If you built an agent by calling `client.messages.create()` (csharp: `client.Mes
   	agent, err := client.Beta.Agents.New(ctx, anthropic.BetaAgentNewParams{
   		Name: "Task Runner",
   		Model: anthropic.BetaManagedAgentsModelConfigParams{
-  			ID: anthropic.BetaManagedAgentsModelClaudeOpus5_5,
+  			ID: anthropic.BetaManagedAgentsModelClaudeOpus5_6,
   		},
   		Tools: []anthropic.BetaAgentNewParamsToolUnion{{
   			OfAgentToolset20260401: &anthropic.BetaManagedAgentsAgentToolset20260401Params{},
@@ -468,7 +470,7 @@ If you built an agent by calling `client.messages.create()` (csharp: `client.Mes
       var agent = client.beta().agents().create(
           AgentCreateParams.builder()
               .name("Task Runner")
-              .model(BetaManagedAgentsModel.CLAUDE_OPUS_5_5)
+              .model(BetaManagedAgentsModel.CLAUDE_OPUS_5_6)
               .addTool(BetaManagedAgentsAgentToolset20260401Params.builder().build())
               .build()
       );
@@ -505,7 +507,7 @@ If you built an agent by calling `client.messages.create()` (csharp: `client.Mes
   ```php PHP
   $agent = $client->beta->agents->create(
       name: 'Task Runner',
-      model: 'claude-opus-5-5',
+      model: 'claude-opus-5-6',
       tools: [
           BetaManagedAgentsAgentToolset20260401Params::with(),
       ],
@@ -541,7 +543,7 @@ If you built an agent by calling `client.messages.create()` (csharp: `client.Mes
   ```ruby Ruby
   agent = client.beta.agents.create(
     name: "Task Runner",
-    model: "claude-opus-5-5",
+    model: "claude-opus-5-6",
     tools: [{type: "agent_toolset_20260401"}]
   )
 
@@ -563,7 +565,7 @@ If you built an agent by calling `client.messages.create()` (csharp: `client.Mes
   ```rust Rust
   let params = AgentCreateParams::builder()
       .name("Task Runner")
-      .model(BetaManagedAgentsModel::ClaudeOpus5_5)
+      .model(BetaManagedAgentsModel::ClaudeOpus5_6)
       .add_tool(BetaManagedAgentsAgentToolParams::agent_toolset_20260401())
       .build();
   let agent = client.beta().agents().create(params).await?;
@@ -633,7 +635,7 @@ If you built with the [Claude Agent SDK](https://code.claude.com/docs/en/agent-s
 
 
   options = ClaudeAgentOptions(
-      model="claude-opus-5-5",
+      model="claude-opus-5-6",
       system_prompt="You are a concise weather assistant.",
       mcp_servers={
           "weather": create_sdk_mcp_server("weather", "1.0", tools=[get_weather])
@@ -662,7 +664,7 @@ If you built with the [Claude Agent SDK](https://code.claude.com/docs/en/agent-s
   for await (const message of query({
     prompt: "What's the weather in Tokyo?",
     options: {
-      model: "claude-opus-5-5",
+      model: "claude-opus-5-6",
       systemPrompt: "You are a concise weather assistant.",
       mcpServers: {
         weather: createSdkMcpServer({ name: "weather", version: "1.0", tools: [getWeather] })
@@ -692,7 +694,7 @@ If you built with the [Claude Agent SDK](https://code.claude.com/docs/en/agent-s
 
   agent = client.beta.agents.create(
       name="weather-agent",
-      model="claude-opus-5-5",
+      model="claude-opus-5-6",
       system="You are a concise weather assistant.",
       tools=[
           {
@@ -767,7 +769,7 @@ If you built with the [Claude Agent SDK](https://code.claude.com/docs/en/agent-s
 
   const agent = await client.beta.agents.create({
     name: "weather-agent",
-    model: "claude-opus-5-5",
+    model: "claude-opus-5-6",
     system: "You are a concise weather assistant.",
     tools: [
       {
@@ -854,7 +856,7 @@ If you built with the [Claude Agent SDK](https://code.claude.com/docs/en/agent-s
   var agent = await client.Beta.Agents.Create(new()
   {
       Name = "weather-agent",
-      Model = BetaManagedAgentsModel.ClaudeOpus5_5,
+      Model = BetaManagedAgentsModel.ClaudeOpus5_6,
       System = "You are a concise weather assistant.",
       Tools =
       [
@@ -945,7 +947,7 @@ If you built with the [Claude Agent SDK](https://code.claude.com/docs/en/agent-s
   agent, err := client.Beta.Agents.New(ctx, anthropic.BetaAgentNewParams{
   	Name: "weather-agent",
   	Model: anthropic.BetaManagedAgentsModelConfigParams{
-  		ID: anthropic.BetaManagedAgentsModelClaudeOpus5_5,
+  		ID: anthropic.BetaManagedAgentsModelClaudeOpus5_6,
   	},
   	System: anthropic.String("You are a concise weather assistant."),
   	Tools: []anthropic.BetaAgentNewParamsToolUnion{{
@@ -1075,7 +1077,7 @@ If you built with the [Claude Agent SDK](https://code.claude.com/docs/en/agent-s
 
   var agent = client.beta().agents().create(AgentCreateParams.builder()
       .name("weather-agent")
-      .model(BetaManagedAgentsModel.CLAUDE_OPUS_5_5)
+      .model(BetaManagedAgentsModel.CLAUDE_OPUS_5_6)
       .system("You are a concise weather assistant.")
       .addTool(BetaManagedAgentsCustomToolParams.builder()
           .name("get_weather")
@@ -1162,7 +1164,7 @@ If you built with the [Claude Agent SDK](https://code.claude.com/docs/en/agent-s
 
   $agent = $client->beta->agents->create(
       name: 'weather-agent',
-      model: 'claude-opus-5-5',
+      model: 'claude-opus-5-6',
       system: 'You are a concise weather assistant.',
       tools: [
           BetaManagedAgentsCustomToolParams::with(
@@ -1247,7 +1249,7 @@ If you built with the [Claude Agent SDK](https://code.claude.com/docs/en/agent-s
 
   agent = client.beta.agents.create(
     name: "weather-agent",
-    model: Anthropic::Beta::BetaManagedAgentsModel::CLAUDE_OPUS_5_5,
+    model: Anthropic::Beta::BetaManagedAgentsModel::CLAUDE_OPUS_5_6,
     system_: "You are a concise weather assistant.",
     tools: [
       {
@@ -1353,7 +1355,7 @@ If you built with the [Claude Agent SDK](https://code.claude.com/docs/en/agent-s
           .build();
       let params = AgentCreateParams::builder()
           .name("weather-agent")
-          .model(BetaManagedAgentsModel::ClaudeOpus5_5)
+          .model(BetaManagedAgentsModel::ClaudeOpus5_6)
           .system("You are a concise weather assistant.")
           .add_tool(tool)
           .build();
@@ -1489,7 +1491,7 @@ The following samples update the agent that you retrieved, with an effort level 
     -d '{
       "version": '"$AGENT_VERSION"',
       "model": {
-        "id": "claude-opus-5-5",
+        "id": "claude-opus-5-6",
         "effort": "medium",
         "inference_geo": "us"
       }
@@ -1506,7 +1508,7 @@ The following samples update the agent that you retrieved, with an effort level 
       ---
       name: Task Runner
       model:
-        id: claude-opus-5-5
+        id: claude-opus-5-6
         effort: medium
         inference_geo: us
       tools:
@@ -1525,7 +1527,7 @@ The following samples update the agent that you retrieved, with an effort level 
       agent.id,
       version=agent.version,
       model={
-          "id": "claude-opus-5-5",
+          "id": "claude-opus-5-6",
           "effort": "medium",
           "inference_geo": "us",
       },
@@ -1538,7 +1540,7 @@ The following samples update the agent that you retrieved, with an effort level 
   const updatedAgent = await client.beta.agents.update(agent.id, {
     version: agent.version,
     model: {
-      id: "claude-opus-5-5",
+      id: "claude-opus-5-6",
       effort: "medium",
       inference_geo: "us"
     }
@@ -1553,7 +1555,7 @@ The following samples update the agent that you retrieved, with an effort level 
       Version = agent.Version,
       Model = new BetaManagedAgentsModelConfigParams
       {
-          ID = BetaManagedAgentsModel.ClaudeOpus5_5,
+          ID = BetaManagedAgentsModel.ClaudeOpus5_6,
           Effort = BetaManagedAgentsEffortLevel.Medium,
           InferenceGeo = "us",
       },
@@ -1566,7 +1568,7 @@ The following samples update the agent that you retrieved, with an effort level 
   updatedAgent, err := client.Beta.Agents.Update(ctx, agent.ID, anthropic.BetaAgentUpdateParams{
   	Version: anthropic.Int(agent.Version),
   	Model: anthropic.BetaManagedAgentsModelConfigParams{
-  		ID: anthropic.BetaManagedAgentsModelClaudeOpus5_5,
+  		ID: anthropic.BetaManagedAgentsModelClaudeOpus5_6,
   		Effort: anthropic.BetaManagedAgentsModelConfigParamsEffortUnion{
   			OfBetaManagedAgentsEffortMedium: &anthropic.BetaManagedAgentsEffortMediumParam{},
   		},
@@ -1587,7 +1589,7 @@ The following samples update the agent that you retrieved, with an effort level 
           .version(agent.version())
           .model(
               BetaManagedAgentsModelConfigParams.builder()
-                  .id(BetaManagedAgentsModel.CLAUDE_OPUS_5_5)
+                  .id(BetaManagedAgentsModel.CLAUDE_OPUS_5_6)
                   .effort(
                       BetaManagedAgentsModelConfigParams.Effort.BetaManagedAgentsEffortLevel.MEDIUM
                   )
@@ -1605,7 +1607,7 @@ The following samples update the agent that you retrieved, with an effort level 
       $agent->id,
       version: $agent->version,
       model: BetaManagedAgentsModelConfigParams::with(
-          id: BetaManagedAgentsModel::CLAUDE_OPUS_5_5,
+          id: BetaManagedAgentsModel::CLAUDE_OPUS_5_6,
           effort: 'medium',
           inferenceGeo: 'us',
       ),
@@ -1619,7 +1621,7 @@ The following samples update the agent that you retrieved, with an effort level 
     agent.id,
     version: agent.version,
     model: {
-      id: Anthropic::Beta::BetaManagedAgentsModel::CLAUDE_OPUS_5_5,
+      id: Anthropic::Beta::BetaManagedAgentsModel::CLAUDE_OPUS_5_6,
       effort: "medium",
       inference_geo: "us"
     }
@@ -1629,7 +1631,7 @@ The following samples update the agent that you retrieved, with an effort level 
   ```
 
   ```rust Rust
-  let model = BetaManagedAgentsModelConfigParams::new(BetaManagedAgentsModel::ClaudeOpus5_5)
+  let model = BetaManagedAgentsModelConfigParams::new(BetaManagedAgentsModel::ClaudeOpus5_6)
       .effort(BetaManagedAgentsEffortLevel::Medium)
       .inference_geo("us");
   let params = AgentUpdateParams::new(&agent.id)
@@ -1642,7 +1644,7 @@ The following samples update the agent that you retrieved, with an effort level 
 
   ```hcl Terraform
   model = {
-    id            = "claude-opus-5-5"
+    id            = "claude-opus-5-6"
     effort        = { medium = {} }
     inference_geo = "us"
   }

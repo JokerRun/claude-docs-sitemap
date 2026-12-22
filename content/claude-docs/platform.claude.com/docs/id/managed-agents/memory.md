@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/managed-agents/memory
-fetched_at: 2026-12-20T02:11:22.297106Z
-sha256: eaf1858586126cf6095a9a46a3e8552b1904c757d1059f9f1a40b755c3244b86
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: 0af33f0ef8e89e3d2b68b8861c3d5538b1032dc6790584f76feabd54ef492898
 ---
 
 ---
@@ -22,8 +22,10 @@ featureMetadata:
     - claude-fable-5
     - claude-mythos-5
     - claude-mythos-preview
+    - claude-opus-5-6
     - claude-opus-5-5
     - claude-opus-5
+    - claude-sonnet-5-6
     - claude-sonnet-5-5
     - claude-sonnet-5
     - claude-haiku-5-5

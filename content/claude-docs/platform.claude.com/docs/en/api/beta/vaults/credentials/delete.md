@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/vaults/credentials/delete
-fetched_at: 2026-12-21T02:13:29.159046Z
-sha256: af4598a6d093fba1736e0451de14d65ab2a718974658103fb818c23c2abe0fc9
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: 86007b95f74802f7b790302fa889d9c1c8dc263c9b6bf2668470f9c43eba9533
 ---
 
 ---
@@ -147,6 +147,8 @@ Delete a Credential
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 

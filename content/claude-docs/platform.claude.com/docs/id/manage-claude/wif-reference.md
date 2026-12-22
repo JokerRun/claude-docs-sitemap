@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/wif-reference
-fetched_at: 2026-12-11T02:15:53.901275Z
-sha256: 39003de472b5191d9da2c5563a76baddc3904f2cc8067bc57ca5f885e0fd01b1
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: dbadb0da7c8e479bac3d91ead7f7b07a6075dff98cdd961491dac43d4b26c2bb
 ---
 
 ---
@@ -140,8 +140,9 @@ Jika Anda menghilangkan `authentication.identity_token`, SDK beralih ke `ANTHROP
 | `workspace:inference` | Endpoint inferensi di workspace aturan: [Messages](https://platform.claude.com/docs/id/api/messages) (termasuk streaming dan penghitungan token), [Models](https://platform.claude.com/docs/id/api/models/list), dan [endpoint chat yang kompatibel dengan OpenAI](https://platform.claude.com/docs/id/cli-sdks-libraries/libraries/openai-sdk). Gunakan ini untuk workload yang hanya perlu memanggil Claude dan tidak pernah perlu mengelola Files, Skills, atau sumber daya lainnya. |
 | `workspace:manage_tunnels` | [API tunnel MCP](https://platform.claude.com/docs/id/agents-and-tools/mcp-tunnels/reference#tunnels-api): membuat, mencantumkan, dan mendapatkan tunnel, mendaftarkan dan mengarsipkan sertifikat CA, menampilkan dan merotasi token tunnel, serta mengarsipkan tunnel. Jendela modal pembuatan tunnel di Console mengunci scope ini ketika Anda membuat aturan darinya. |
 | `org:admin` | Akses penuh ke [Admin API](https://platform.claude.com/docs/id/manage-claude/admin-api) (anggota organisasi, undangan, workspace, kunci API, dan lainnya). Token OAuth `org:admin` hanya dapat membuat atau memodifikasi aturan dengan scope `workspace:developer` atau `workspace:inference`. Token tersebut tidak dapat memperbarui issuer yang mendukung aturan dengan scope lain. Lihat [Izin dan batasan](https://platform.claude.com/docs/id/manage-claude/wif-admin-api#permissions-and-constraints). |
+| `flagged_messages:read` | [Endpoint API Safety Cases yang membaca pesan yang ditandai](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/safety-cases-api#read-a-message) dari workspace mana pun di organisasi. |
 
-Permintaan ke endpoint di luar scope token mengembalikan HTTP 403. Scope yang lebih terperinci (berdasarkan sumber daya, atau baca versus tulis) tidak tersedia.
+Permintaan ke endpoint di luar scope token mengembalikan HTTP 403.
 
 ### Batas izin
 
@@ -151,6 +152,12 @@ Permintaan ke endpoint di luar scope token mengembalikan HTTP 403. Scope yang le
 | ----- | ----- | ----- |
 | `workspace:developer` | `admin` | Akses Claude API hanya di workspace aturan. Scope membatasi token di bawah peran. |
 | `org:admin` | `admin` | Akses penuh Admin API (anggota organisasi, undangan, workspace, kunci API, dan lainnya), dikurangi pengecualian untuk pemanggil OAuth. Lihat [Izin dan batasan](https://platform.claude.com/docs/id/manage-claude/wif-admin-api#permissions-and-constraints). |
+
+Aturan dengan `flagged_messages:read` memiliki persyaratan berikut:
+
+* Akun layanannya memerlukan peran organisasi `admin`.
+* Admin organisasi harus membuatnya di Claude Console.
+* Hanya admin organisasi yang dapat mengeditnya atau mengubah kunci penandatanganan issuer-nya.
 
 ## Aturan validasi
 

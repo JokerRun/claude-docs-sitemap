@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/mcp_tunnels/tunnel_certificates
-fetched_at: 2026-12-19T02:10:55.234426Z
-sha256: c017fde89279d8570fad275846b779acf7d4b64418a8a92adef36ea1b1a60ec5
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: 6eb5de9171b731d3aa56282df1bd5ab8f8ea1d2a5853203847833b33101efe1f
 ---
 
 ---
@@ -154,6 +154,8 @@ holds at most two non-archived certificates.
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 
@@ -405,6 +407,8 @@ Archived certificates are excluded unless `include_archived` is set.
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"thinking-display-titles-2026-12-01"`
+
   - `"user-profiles-billing-2026-10-01"`
 
 ### Returns
@@ -623,6 +627,8 @@ Retrieve a single certificate registered on a tunnel by ID.
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"thinking-display-titles-2026-12-01"`
+
   - `"user-profiles-billing-2026-10-01"`
 
 ### Returns
@@ -835,6 +841,8 @@ certificate is added.
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 

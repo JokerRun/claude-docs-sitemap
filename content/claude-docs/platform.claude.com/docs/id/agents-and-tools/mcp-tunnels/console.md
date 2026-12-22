@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/agents-and-tools/mcp-tunnels/console
-fetched_at: 2026-12-17T02:12:45.298633Z
-sha256: e683bc824ccdce5b6f218446974d041a57d9c8c592e58d13424a9f2f76ff552d
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: 0eca683477929555496918729b9a0351e1ba8dc2278f22a0f98d114f1c22cf67
 ---
 
 ---
@@ -15,7 +15,7 @@ description: Buat tunnel, daftarkan sertifikat CA, ambil token tunnel, dan lampi
   Tunnel MCP di Claude Platform sedang dalam pratinjau riset. [Minta akses](https://claude.com/form/mcp-tunnels) untuk mencobanya. Untuk Claude Enterprise, lihat [Tunnel MCP di Claude Enterprise](https://platform.claude.com/docs/id/agents-and-tools/mcp-tunnels/claude-enterprise/overview).
 </Note>
 
-Halaman ini membahas sisi Console dari deployment MCP tunnels: membuat tunnel, mendaftarkan sertifikat CA Anda, mengambil token tunnel, dan melampirkan [server MCP upstream](https://platform.claude.com/docs/id/agents-and-tools/mcp-tunnels/concepts#components) ke agen. [Menerapkan MCP tunnel dengan Helm](https://platform.claude.com/docs/id/agents-and-tools/mcp-tunnels/deploy-helm) dan [Menerapkan MCP tunnel dengan Docker Compose](https://platform.claude.com/docs/id/agents-and-tools/mcp-tunnels/deploy-compose) membahas cara menjalankan [tunnel stack](https://platform.claude.com/docs/id/agents-and-tools/mcp-tunnels/concepts#components) di dalam jaringan Anda.
+Halaman ini membahas sisi Console dari deployment tunnel MCP: membuat tunnel, mendaftarkan sertifikat CA Anda, mengambil token tunnel, dan melampirkan [server MCP upstream](https://platform.claude.com/docs/id/agents-and-tools/mcp-tunnels/concepts#components) ke agen. [Menerapkan tunnel MCP dengan Helm](https://platform.claude.com/docs/id/agents-and-tools/mcp-tunnels/deploy-helm) dan [Menerapkan tunnel MCP dengan Docker Compose](https://platform.claude.com/docs/id/agents-and-tools/mcp-tunnels/deploy-compose) membahas cara menjalankan [tunnel stack](https://platform.claude.com/docs/id/agents-and-tools/mcp-tunnels/concepts#components) di dalam jaringan Anda.
 
 ## Prasyarat
 
@@ -48,7 +48,7 @@ Halaman ini membahas sisi Console dari deployment MCP tunnels: membuat tunnel, m
     2. **Aturan federasi dengan cakupan `workspace:manage_tunnels`.** Mengaktifkan toggle akan menampilkan pemilih **Aturan federasi**. Pilih aturan yang sudah ada dengan cakupan tersebut, atau klik **Buat aturan federasi** untuk membuatnya secara inline.
     3. **Akun layanan dari aturan tersebut ditambahkan ke workspace ini.** Tunnels API melakukan otorisasi berdasarkan keanggotaan workspace akun layanan. Jika Anda membuat tunnel di workspace selain workspace default organisasi, [tambahkan akun layanan ke workspace tersebut](https://platform.claude.com/docs/id/manage-claude/workspaces#role-inheritance) dan berikan ID workspace saat deploy (`api.wif.workspaceId` untuk Helm, `ANTHROPIC_WORKSPACE_ID` untuk Compose).
 
-    Melewati langkah ini didukung sepenuhnya; kedua panduan deploy memiliki tab **Tanpa akses terprogram**.
+    Melewati langkah ini didukung sepenuhnya; kedua panduan deploy memiliki tab **Tanpa akses programatik**.
   </Step>
 
   <Step title="Buat tunnel">
@@ -143,7 +143,7 @@ Setelah stack Anda berjalan, tambahkan server MCP yang di-tunnel ke agen saat An
   </Step>
 
   <Step title="Tambahkan kredensial jika server MCP memerlukannya">
-    Tunnel membawa lalu lintas ke server MCP upstream tetapi tidak melakukan autentikasi ke server tersebut. Jika server memerlukan OAuth atau bearer token, klik **Hubungkan** pada kartu dan simpan kredensial di vault. Jika kartu menampilkan **Needs vault** sebagai gantinya, buka **Brankas kredensial** dan tambahkan vault yang menyimpan kredensial untuk URL **Mengarah ke**. Jika server tidak memerlukan autentikasi, abaikan **Hubungkan** atau **Needs vault** pada kartu. Untuk mempelajari cara kerja vault, lihat [Autentikasi dengan vault](https://platform.claude.com/docs/id/managed-agents/vaults).
+    Tunnel membawa lalu lintas ke server MCP upstream tetapi tidak melakukan autentikasi ke server tersebut. Jika server memerlukan OAuth atau bearer token, klik **Hubungkan** pada kartu dan simpan kredensial di vault. Jika kartu menampilkan **Perlu brankas** sebagai gantinya, buka **Brankas kredensial** dan tambahkan vault yang menyimpan kredensial untuk URL **Mengarah ke**. Jika server tidak memerlukan autentikasi, abaikan **Hubungkan** atau **Perlu brankas** pada kartu. Untuk mempelajari cara kerja vault, lihat [Autentikasi dengan vault](https://platform.claude.com/docs/id/managed-agents/vaults).
   </Step>
 
   <Step title="Pilih environment">

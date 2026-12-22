@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/self-hosted-agent-proxy-credentials
-fetched_at: 2026-12-20T02:11:22.297106Z
-sha256: e113ced3d12c292ea7000b1e9e4ff53294993cd468f041a309794ab2258b1849
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: 796ec1e465f19e23cc64ff353fbcd608238b7f6622a3e748f7950859585d4135
 ---
 
 ---
@@ -259,7 +259,7 @@ A person allowed to edit credentials saved in your organization's settings can m
 
 ## Where a secret reference works
 
-A secret reference works only in some fields and sessions, and only some people can save one:
+A secret reference works only in some fields and sessions, and you need a specific permission to save one:
 
 * **Fields**: a bearer header value, a basic password, an OAuth 2.0 client credentials client secret or private key, or an OAuth 2.0 JWT bearer private key. A reference also works for an AWS SigV4 secret access key, and for a Google Cloud service account key and any additional header values saved with it.
 * **Other fields and kinds of reference**: Anthropic refuses a reference in any other field, and any other kind of reference such as `file:<path>`, when you save the credential.

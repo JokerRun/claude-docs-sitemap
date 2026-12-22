@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/resources/overview
-fetched_at: 2026-11-10T02:13:26.049428Z
-sha256: f5250203a640bb11aebaafb7d4d7e4fdd753df08a434fe7ff2ef7836b583b2f7
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: bea68a593a0899fb15fdfcfe921c022ec791fbd40269670090b83c80174ce507
 ---
 
 ---
@@ -12,6 +12,10 @@ description: Kartu model dengan dokumentasi terperinci untuk model-model Claude.
 ---
 
 <CardGroup cols={3}>
+  <Card title="Kartu Sistem Claude Opus 5.6 dan Sonnet 5.6" icon="file" href="https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card">
+    Dokumentasi terperinci tentang Claude Opus 5.6 dan Claude Sonnet 5.6.
+  </Card>
+
   <Card title="Kartu Sistem Claude Fable 5.2 dan Mythos 5.2" icon="file" href="https://www.anthropic.com/document/claude-fable-5-2-mythos-5-2-system-card">
     Dokumentasi terperinci tentang Claude Fable 5.2 dan Claude Mythos 5.2.
   </Card>

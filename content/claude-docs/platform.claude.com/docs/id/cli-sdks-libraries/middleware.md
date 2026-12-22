@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/cli-sdks-libraries/middleware
-fetched_at: 2026-12-20T02:11:22.297106Z
-sha256: d2f199535f2829989d2d0ae9dcc15132183cdeb9eec6bc8278d8ed58e96c6af9
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: de2b15705a93ec1749cf954a08b6333a5c68d4866ff6608b4661dedddc9e45e8
 ---
 
 ---
@@ -18,8 +18,10 @@ featureMetadata:
     - claude-fable-5
     - claude-mythos-5
     - claude-mythos-preview
+    - claude-opus-5-6
     - claude-opus-5-5
     - claude-opus-5
+    - claude-sonnet-5-6
     - claude-sonnet-5-5
     - claude-sonnet-5
     - claude-haiku-5-5
@@ -287,7 +289,7 @@ Anda dapat menambahkan middleware ke satu permintaan tanpa mengubah klien. Dalam
   # Dalam salinan, middleware milik klien berada di urutan pertama dan middleware tambahan di urutan terakhir.
   # Salinan berbagi klien HTTP milik klien, jadi jangan tutup salinan tersebut.
   message = client.with_middleware(timing_middleware).messages.create(
-      model="claude-opus-5-5",
+      model="claude-opus-5-6",
       max_tokens=1024,
       messages=[{"role": "user", "content": "Hello, Claude"}],
   )
@@ -300,7 +302,7 @@ Anda dapat menambahkan middleware ke satu permintaan tanpa mengubah klien. Dalam
   // klien. SDK tidak mengganti middleware klien.
   const message = await client.messages.create(
     {
-      model: "claude-opus-5-5",
+      model: "claude-opus-5-6",
       max_tokens: 1024,
       messages: [{ role: "user", content: "Hello, Claude" }]
     },
@@ -320,7 +322,7 @@ Anda dapat menambahkan middleware ke satu permintaan tanpa mengubah klien. Dalam
         )
         .Messages.Create(new MessageCreateParams
         {
-            Model = Model.ClaudeOpus5_5,
+            Model = Model.ClaudeOpus5_6,
             MaxTokens = 1024,
             Messages = [new UserMessageParam { Content = "Hello, Claude" }],
         });
@@ -338,7 +340,7 @@ Anda dapat menambahkan middleware ke satu permintaan tanpa mengubah klien. Dalam
     // Untuk permintaan ini, SDK menambahkan timingMiddleware ke akhir daftar middleware
     // klien. SDK tidak mengganti middleware klien.
     message, err := client.Messages.New(context.TODO(), anthropic.MessageNewParams{
-    	Model:     anthropic.ModelClaudeOpus5_5,
+    	Model:     anthropic.ModelClaudeOpus5_6,
     	MaxTokens: 1024,
     	Messages: []anthropic.MessageParam{
     		anthropic.NewUserMessage(anthropic.NewTextBlock("Hello, Claude")),
@@ -365,7 +367,7 @@ Anda dapat menambahkan middleware ke satu permintaan tanpa mengubah klien. Dalam
       .build();
 
   MessageCreateParams params = MessageCreateParams.builder()
-      .model(Model.CLAUDE_OPUS_5_5)
+      .model(Model.CLAUDE_OPUS_5_6)
       .maxTokens(1024)
       .addUserMessage("Hello, Claude")
       .build();
@@ -387,7 +389,7 @@ Anda dapat menambahkan middleware ke satu permintaan tanpa mengubah klien. Dalam
   $message = $client->messages->create(
       maxTokens: 1024,
       messages: [['role' => 'user', 'content' => 'Hello, Claude']],
-      model: Model::CLAUDE_OPUS_5_5,
+      model: Model::CLAUDE_OPUS_5_6,
       requestOptions: ['middleware' => [$timingMiddleware]],
   );
   ```
@@ -398,7 +400,7 @@ Anda dapat menambahkan middleware ke satu permintaan tanpa mengubah klien. Dalam
   # Untuk permintaan ini, SDK menambahkan timing_middleware ke akhir daftar middleware
   # klien. SDK tidak mengganti middleware klien.
   message = client.messages.create(
-    model: Anthropic::Model::CLAUDE_OPUS_5_5,
+    model: Anthropic::Model::CLAUDE_OPUS_5_6,
     max_tokens: 1024,
     messages: [{ role: "user", content: "Hello, Claude" }],
     request_options: { middleware: [timing_middleware] }
@@ -410,7 +412,7 @@ Anda dapat menambahkan middleware ke satu permintaan tanpa mengubah klien. Dalam
 
   let question = MessageParam::user("Hello, Claude");
   let params = MessageCreateParams::builder()
-      .model(Model::ClaudeOpus5_5)
+      .model(Model::ClaudeOpus5_6)
       .max_tokens(1024)
       .messages([question])
       .build();

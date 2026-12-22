@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/handle-streaming-refusals
-fetched_at: 2026-12-21T02:13:29.159046Z
-sha256: fa80f20d5538a87a285b1800e8abdfa640a7f1cac7f0f59b1ad3540d2a2b43d9
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: e15c1fa94e3d89494a85cce3141fa6a6d7a99616670cb19c7435eca4ab5bf3fd
 ---
 
 ---
@@ -18,8 +18,10 @@ featureMetadata:
     - claude-fable-5
     - claude-mythos-5
     - claude-mythos-preview
+    - claude-opus-5-6
     - claude-opus-5-5
     - claude-opus-5
+    - claude-sonnet-5-6
     - claude-sonnet-5-5
     - claude-sonnet-5
     - claude-haiku-5-5
@@ -88,7 +90,7 @@ Check the stop reason when the stream ends. On a refusal, replace the partial te
   ]
 
   with client.messages.stream(
-      model="claude-opus-5-5",
+      model="claude-opus-5-6",
       max_tokens=1024,
       messages=messages,
   ) as stream:
@@ -110,7 +112,7 @@ Check the stop reason when the stream ends. On a refusal, replace the partial te
   ];
 
   const stream = client.messages
-    .stream({ model: "claude-opus-5-5", max_tokens: 1024, messages })
+    .stream({ model: "claude-opus-5-6", max_tokens: 1024, messages })
     .on("text", (text) => process.stdout.write(text));
   const response = await stream.finalMessage();
 
@@ -136,7 +138,7 @@ Check the stop reason when the stream ends. On a refusal, replace the partial te
   var events = client.Messages.CreateStreaming(
       new()
       {
-          Model = Model.ClaudeOpus5_5,
+          Model = Model.ClaudeOpus5_6,
           MaxTokens = 1024,
           Messages = messages,
       }
@@ -179,7 +181,7 @@ Check the stop reason when the stream ends. On a refusal, replace the partial te
   }
 
   params := anthropic.MessageNewParams{
-  	Model:     anthropic.ModelClaudeOpus5_5,
+  	Model:     anthropic.ModelClaudeOpus5_6,
   	MaxTokens: 1024,
   	Messages:  messages,
   }
@@ -214,7 +216,7 @@ Check the stop reason when the stream ends. On a refusal, replace the partial te
       .build()));
 
   MessageCreateParams params = MessageCreateParams.builder()
-      .model(Model.CLAUDE_OPUS_5_5)
+      .model(Model.CLAUDE_OPUS_5_6)
       .maxTokens(1024)
       .messages(messages)
       .build();
@@ -245,7 +247,7 @@ Check the stop reason when the stream ends. On a refusal, replace the partial te
   ];
 
   $stream = $client->messages->createStream(
-      model: Model::CLAUDE_OPUS_5_5,
+      model: Model::CLAUDE_OPUS_5_6,
       maxTokens: 1024,
       messages: $messages,
   );
@@ -274,7 +276,7 @@ Check the stop reason when the stream ends. On a refusal, replace the partial te
   messages = [{role: "user", content: "How do I prevent buffer overflows in C?"}]
 
   stream = client.messages.stream(
-    model: Anthropic::Model::CLAUDE_OPUS_5_5,
+    model: Anthropic::Model::CLAUDE_OPUS_5_6,
     max_tokens: 1024,
     messages: messages
   )
@@ -296,7 +298,7 @@ Check the stop reason when the stream ends. On a refusal, replace the partial te
   )];
 
   let params = MessageCreateParams::builder()
-      .model(Model::ClaudeOpus5_5)
+      .model(Model::ClaudeOpus5_6)
       .max_tokens(1024)
       .messages(messages.clone())
       .build();

@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/managed-mcp
-fetched_at: 2026-12-17T02:12:45.298633Z
-sha256: 78f27fe606b015241750f39718a6bed4cd1059f7e64a55a2a139845fe074d959
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: ff927ad51ca35bfe01056280f0864f18f1d546ad7035ab77c8b66962e8c42c4a
 ---
 
 ---
@@ -267,7 +267,7 @@ To make the allowlist authoritative, set `allowedMcpServers` and `allowManagedMc
 
 > [!NOTE]
 >
-> `allowManagedMcpServersOnly` is separate from `allowManagedPermissionRulesOnly`, which locks down [permission rules](https://code.claude.com/docs/en/permissions.md#managed-settings) only. Setting that flag does not enforce the MCP allowlist.
+> Setting the `allowManagedPermissionRulesOnly` key, which governs [permission rules](https://code.claude.com/docs/en/permissions.md#managed-settings), doesn't enforce the MCP allowlist.
 
 ### Match servers by URL, command, or name
 

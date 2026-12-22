@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/claude_tag/slack_workspaces/update
-fetched_at: 2026-12-19T02:10:55.234426Z
-sha256: a1f3d525b0c358b72102186f1cdc0640f5557d8dab54066dca001f8608bc3c2b
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: a75c45fd7248bcbd4c8fae22a699b4c8e635a5bafcf34da7bddc8c7139fd1251
 ---
 
 ---
@@ -143,6 +143,8 @@ Change the settings a Slack workspace stores. The update is partial: a setting l
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/platforms-customer-bucket-set-up
-fetched_at: 2026-12-18T02:11:50.851957Z
-sha256: 64544e23bf48fc783ba8cc5c2a030078cf040a4da425151cb829266bd99030fd
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: 05776f36e21f7c4de3c7dda28430374129938a3d2c1c9c85070427c9983d7da2
 ---
 
 ---
@@ -19,7 +19,7 @@ Anda memerlukan:
 
 * **Platform:** Claude Platform. Untuk platform lain, mulailah dari [ketersediaan EFS](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/platforms#availability).
 * **Profil pengguna yang disetujui:** Anda telah [melakukan onboarding pelanggan](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/platforms-onboard), dan Anthropic telah menyetujui profil pengguna mereka.
-* **Penyiapan:** [Penyiapan oleh Anthropic](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/platforms-set-up#anthropic-setup), termasuk kunci yang dikelola pelanggan jika Anda mendaftarkan kunci pelanggan.
+* **Akses:** Anda telah [memeriksa akses organisasi Anda](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/platforms-set-up#anthropic-setup) ke EFS dan, jika Anda mendaftarkan kunci pelanggan, ke kunci yang dikelola pelanggan.
 * **Peran:** Admin Organisasi.
 * **Detail bucket:** Dari pelanggan Anda, nama bucket baru, region-nya, serta <Where bucket="s3" label="Amazon S3">ID akun AWS</Where> <Where bucket="gcs" label="Google Cloud Storage">nomor proyek dan ID proyek Google Cloud</Where> mereka.
 
@@ -383,7 +383,7 @@ Ikuti **Tambahkan kunci** di bawah **Kunci enkripsi** pada halaman [Retensi data
 
 ## 4. Buat workspace yang ditautkan
 
-[Apa yang diubah EFS dan aturan tentang informasi kesehatan yang dilindungi](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/platforms-set-up#set-up-key-and-bucket) juga berlaku di sini. Ingat tiga hal lagi:
+Sebelum Anda membuat workspace, baca [apa yang diubah EFS dan aturan yang melarang informasi kesehatan yang dilindungi](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/platforms-set-up#set-up-key-and-bucket). Salah satu perubahannya adalah [Access Transparency](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/platforms-workspace-rules#when-it-turns-on) diaktifkan secara permanen untuk workspace tersebut. Ingat tiga hal lagi:
 
 * Anda tidak dapat mengubah atau menghapus pelanggan workspace tersebut. Jangan pernah menggunakan kembali workspace dan profil penggunanya untuk pelanggan lain, atau data keselamatan pelanggan baru akan masuk ke bucket dan kunci pelanggan yang pertama.
 * Bucket <Where bucket="s3" label="Amazon S3">[terikat ke organisasi Anthropic Anda](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/external-storage?cloud=claude#before-you-begin)</Where> <Where bucket="gcs" label="Google Cloud Storage">[terikat ke organisasi Anda](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/external-storage?cloud=claude\&bucket=gcs#gcs-use-your-bucket-in-a-workspace)</Where> sejak pelampiran pertamanya yang berhasil.

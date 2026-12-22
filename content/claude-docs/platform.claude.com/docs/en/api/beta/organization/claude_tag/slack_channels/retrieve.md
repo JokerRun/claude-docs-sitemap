@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/claude_tag/slack_channels/retrieve
-fetched_at: 2026-12-19T02:10:55.234426Z
-sha256: bec364ea5806a3cac79e8c9f767807a2042a83012c8f2946f6da4f238944c70c
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: 162b10048c7fd1f9a228f62e60cbacf26b99674f17afa8582974664c8e97e49b
 ---
 
 ---
@@ -149,6 +149,8 @@ Get one Slack channel and its settings. By default `settings` holds what the cha
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 

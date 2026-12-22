@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/user-profiles/how-user-profiles-work
-fetched_at: 2026-12-18T02:11:50.851957Z
-sha256: e0295afe95fd8863a2c048d24682f1d7bb990419d218d0391ae6ca640c57c2fc
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: 66c4dc787c94c9da8499be26a0b921a4df52a8569f254b3cb0e68e5c6e4091a5
 ---
 
 ---
@@ -57,9 +57,12 @@ Apakah Anda memerlukan profil pengguna bergantung pada untuk siapa permintaan te
 
 | Permintaan | Profil pengguna |
 | ----- | ----- |
+| Untuk pelanggan akhir yang mendapatkan [zero data retention (ZDR)](https://platform.claude.com/docs/id/manage-claude/user-profiles/offer-zero-data-retention) dari Anda pada [model tertentu](https://platform.claude.com/docs/id/manage-claude/api-and-data-retention#model-specific-data-retention-requirements) | Wajib |
 | Untuk pelanggan akhir yang menggunakan program Anthropic, seperti Cyber Verification Program, melalui platform Anda | Wajib |
 | Untuk pelanggan akhir Anda yang lain | Wajib jika Anthropic telah memberi tahu Anda bahwa platform Anda harus menggunakan profil pengguna |
 | Untuk penggunaan Anda sendiri | Tidak diperlukan |
+
+Pada [model tertentu](https://platform.claude.com/docs/id/manage-claude/api-and-data-retention#model-specific-data-retention-requirements), Anda memerlukan ketentuan sebelum Anda menawarkan ZDR kepada pelanggan akhir dalam [penawaran promptable](https://platform.claude.com/docs/id/manage-claude/user-profiles/promptable-offerings). Tanyakan kepada tim akun Anda apakah hal ini berlaku untuk model yang Anda tawarkan dan paling lambat kapan profil pengguna harus disiapkan. Anda tidak memerlukan [ketentuan ZDR](https://platform.claude.com/docs/id/manage-claude/user-profiles/offer-zero-data-retention) untuk menawarkan model apa pun dengan retensi data standar.
 
 Persetujuan yang diterima seorang pelanggan akhir untuk program Anthropic, seperti [Cyber Verification Program](https://support.claude.com/en/articles/14604842), adalah milik mereka, bukan milik platform Anda. Untuk mengetahui bagaimana persetujuan tersebut dapat berlaku melalui platform Anda, lihat [Kirim tautan ke Verification Portal kepada pelanggan akhir](https://platform.claude.com/docs/id/manage-claude/user-profiles-verification-portal).
 

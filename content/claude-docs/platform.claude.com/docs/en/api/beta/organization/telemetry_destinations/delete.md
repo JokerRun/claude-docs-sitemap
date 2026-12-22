@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/telemetry_destinations/delete
-fetched_at: 2026-12-19T02:10:55.234426Z
-sha256: f5067865d7911cffe1a3f4678a1c9ecc388ad664a7c212fb459d4543be1ed185
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: 9868abcbecc9b179e514bd45fd23e1052089b9fff5644506144fe160c2e815c7
 ---
 
 ---
@@ -147,6 +147,8 @@ See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 

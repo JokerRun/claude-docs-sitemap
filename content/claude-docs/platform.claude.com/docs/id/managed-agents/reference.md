@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/managed-agents/reference
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: 3be53b81e427a8cd31cb16cd74166ec24594212812287d69bebee159ba83cc55
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: 264f78d4c1699455a3f07cca9a6806dd5c396ca7e4a9cdaf9f44a184c115dba3
 ---
 
 ---
@@ -26,8 +26,10 @@ featureMetadata:
     - claude-fable-5
     - claude-mythos-5
     - claude-mythos-preview
+    - claude-opus-5-6
     - claude-opus-5-5
     - claude-opus-5
+    - claude-sonnet-5-6
     - claude-sonnet-5-5
     - claude-sonnet-5
     - claude-haiku-5-5

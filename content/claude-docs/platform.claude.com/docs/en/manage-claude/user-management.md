@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/manage-claude/user-management
-fetched_at: 2026-12-18T02:11:50.851957Z
-sha256: c8c4d1fc79ecfdb4382ebf60ee28831902a391e44498f45ed68ca71652088f7f
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: ba743667a82e0b43940bce9cc5e53c43338b2a03019dbca5d9f1c7c5d7ae0628
 ---
 
 ---
@@ -32,6 +32,7 @@ The Admin API is a single set of endpoints under `https://api.anthropic.com/v1/o
 | [Groups](https://platform.claude.com/docs/en/manage-claude/user-management#groups) | Not available | Available (this page) |
 | [Custom roles](https://platform.claude.com/docs/en/manage-claude/user-management#custom-roles) | Not available | Available, read-only (this page) |
 | [Plugins](https://platform.claude.com/docs/en/manage-claude/plugins-api), [project tags](https://platform.claude.com/docs/en/manage-claude/project-tags), and [Claude Tag](https://platform.claude.com/docs/en/manage-claude/claude-tag-api) | Not available | Available. Project tags and Claude Tag are in beta. |
+| [Claude Academy enrollments](https://platform.claude.com/docs/en/manage-claude/academy-enrollments) | Not available | Available, except to organizations with HIPAA readiness enabled |
 | [IP allowlist](https://platform.claude.com/docs/en/manage-claude/ip-allowlist-api) | Available in beta | Available in beta |
 | [Spend limits](https://platform.claude.com/docs/en/manage-claude/spend-limits-api) | Not available | Available |
 | Usage and cost reports | Available through the [Usage and Cost Analytics API](https://platform.claude.com/docs/en/manage-claude/usage-cost-analytics-api) | Available through the [Usage and Cost Analytics API](https://platform.claude.com/docs/en/manage-claude/usage-cost-analytics-api) and the [Claude Enterprise Analytics API](https://platform.claude.com/docs/en/manage-claude/analytics-api#get-access-to-the-claude-enterprise-analytics-api) |

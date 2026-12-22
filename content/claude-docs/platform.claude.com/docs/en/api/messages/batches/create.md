@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/messages/batches/create
-fetched_at: 2026-12-12T02:15:17.858909Z
-sha256: 529264bdd53c5e9b5596d5dcd30e631f5e78d1f8ce6b58ddec771d6164dd1ca8
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: 7448fbb7f1f155074f102b1a98a748836934882eb1ea6b855f5fd83a21595877
 ---
 
 ---
@@ -1139,6 +1139,14 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
       The model that will complete your prompt.
 
       See [models](https://docs.anthropic.com/en/docs/models-overview) for additional details and options.
+
+      - `"claude-opus-5-6"`
+
+        Powerful intelligence for coding, knowledge work, and long-running agents
+
+      - `"claude-sonnet-5-6"`
+
+        Efficient model for coding and agents
 
       - `"claude-fable-5-2"`
 

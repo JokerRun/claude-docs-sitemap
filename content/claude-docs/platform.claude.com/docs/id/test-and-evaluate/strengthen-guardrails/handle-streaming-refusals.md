@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/test-and-evaluate/strengthen-guardrails/handle-streaming-refusals
-fetched_at: 2026-12-20T02:11:22.297106Z
-sha256: c59f4a69d7dab9363b3a6de17a2b330efa97cdb59bb93ae8a52d71527d6a1a1b
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: 84facb5902dee33d2c4115f30aed45faca91c02217ae3dac4dfd2a585e9a2ad4
 ---
 
 ---
@@ -18,8 +18,10 @@ featureMetadata:
     - claude-fable-5
     - claude-mythos-5
     - claude-mythos-preview
+    - claude-opus-5-6
     - claude-opus-5-5
     - claude-opus-5
+    - claude-sonnet-5-6
     - claude-sonnet-5-5
     - claude-sonnet-5
     - claude-haiku-5-5
@@ -123,7 +125,7 @@ Berikut cara mendeteksi dan menangani penolakan streaming dalam aplikasi Anda:
       with client.messages.stream(
           max_tokens=1024,
           messages=messages + [{"role": "user", "content": "Hello"}],
-          model="claude-opus-5-5",
+          model="claude-opus-5-6",
       ) as stream:
           for event in stream:
               # Periksa penolakan dalam delta pesan
@@ -148,7 +150,7 @@ Berikut cara mendeteksi dan menangani penolakan streaming dalam aplikasi Anda:
   try {
     const stream = await client.messages.stream({
       messages: [...messages, { role: "user", content: "Hello" }],
-      model: "claude-opus-5-5",
+      model: "claude-opus-5-6",
       max_tokens: 1024
     });
 
@@ -170,7 +172,7 @@ Berikut cara mendeteksi dan menangani penolakan streaming dalam aplikasi Anda:
 
   var parameters = new MessageCreateParams
   {
-      Model = Model.ClaudeOpus5_5,
+      Model = Model.ClaudeOpus5_6,
       MaxTokens = 1024,
       Messages = [new UserMessageParam { Content = "Hello" }]
   };
@@ -212,7 +214,7 @@ Berikut cara mendeteksi dan menangani penolakan streaming dalam aplikasi Anda:
   	client := anthropic.NewClient()
 
   	stream := client.Messages.NewStreaming(context.TODO(), anthropic.MessageNewParams{
-  		Model:     anthropic.ModelClaudeOpus5_5,
+  		Model:     anthropic.ModelClaudeOpus5_6,
   		MaxTokens: 1024,
   		Messages: []anthropic.MessageParam{
   			anthropic.NewUserMessage(anthropic.NewTextBlock("Hello")),
@@ -248,7 +250,7 @@ Berikut cara mendeteksi dan menangani penolakan streaming dalam aplikasi Anda:
       AnthropicClient client = AnthropicOkHttpClient.fromEnv();
 
       MessageCreateParams params = MessageCreateParams.builder()
-          .model(Model.CLAUDE_OPUS_5_5)
+          .model(Model.CLAUDE_OPUS_5_6)
           .maxTokens(1024L)
           .addUserMessage("Hello")
           .build();
@@ -290,7 +292,7 @@ Berikut cara mendeteksi dan menangani penolakan streaming dalam aplikasi Anda:
           messages: [
               ['role' => 'user', 'content' => 'Hello']
           ],
-          model: 'claude-opus-5-5',
+          model: 'claude-opus-5-6',
       );
 
       foreach ($stream as $event) {
@@ -315,7 +317,7 @@ Berikut cara mendeteksi dan menangani penolakan streaming dalam aplikasi Anda:
 
   begin
     stream = client.messages.stream(
-      model: :"claude-opus-5-5",
+      model: :"claude-opus-5-6",
       max_tokens: 1024,
       messages: [{ role: "user", content: "Hello" }]
     )
@@ -344,7 +346,7 @@ Berikut cara mendeteksi dan menangani penolakan streaming dalam aplikasi Anda:
       let mut messages = vec![MessageParam::user("Hello")];
 
       let params = MessageCreateParams::builder()
-          .model(Model::ClaudeOpus5_5)
+          .model(Model::ClaudeOpus5_6)
           .max_tokens(1024)
           .messages(messages.clone())
           .build();

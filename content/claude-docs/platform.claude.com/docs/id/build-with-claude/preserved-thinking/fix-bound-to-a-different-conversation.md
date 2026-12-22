@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/preserved-thinking/fix-bound-to-a-different-conversation
-fetched_at: 2026-12-19T02:10:55.234426Z
-sha256: 885669265b69d1d04f963e41efdcf598b7e46f2b26654f5d6c0cef8634ea3393
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: 8b20816852629981efaa5e3ec54227f601378520334cfc6b63a0dd20e43dcf23
 ---
 
 ---
@@ -16,7 +16,9 @@ featureMetadata:
     - claude-mythos-5-2
     - claude-fable-5-1
     - claude-mythos-5-1
+    - claude-opus-5-6
     - claude-opus-5-5
+    - claude-sonnet-5-6
     - claude-sonnet-5-5
     - claude-haiku-5-5
   supportedPlatforms:
@@ -228,7 +230,7 @@ Program ini melakukan langkah 1, 2, 4, dan 5. Program ini mencetak berapa banyak
   for turn, user_turn in enumerate(user_turns, start=1):
       messages.append({"role": "user", "content": user_turn})
       response = client.beta.messages.create(
-          model="claude-opus-5-5",
+          model="claude-opus-5-6",
           max_tokens=16000,
           thinking={
               "type": "adaptive",
@@ -261,7 +263,7 @@ Program ini melakukan langkah 1, 2, 4, dan 5. Program ini mencetak berapa banyak
   for (const [turnIndex, userTurn] of userTurns.entries()) {
     messages.push({ role: "user", content: userTurn });
     const response = await client.beta.messages.create({
-      model: "claude-opus-5-5",
+      model: "claude-opus-5-6",
       max_tokens: 16000,
       thinking: {
         type: "adaptive",
@@ -305,7 +307,7 @@ Program ini melakukan langkah 1, 2, 4, dan 5. Program ini mencetak berapa banyak
       var response = await client.Beta.Messages.Create(
           new()
           {
-              Model = Model.ClaudeOpus5_5,
+              Model = Model.ClaudeOpus5_6,
               MaxTokens = 16000,
               Thinking = new BetaThinkingConfigAdaptive
               {
@@ -355,7 +357,7 @@ Program ini melakukan langkah 1, 2, 4, dan 5. Program ini mencetak berapa banyak
   		system = []anthropic.BetaTextBlockParam{{Text: "Answer briefly."}}
   	}
   	response, err := client.Beta.Messages.New(context.TODO(), anthropic.BetaMessageNewParams{
-  		Model:     anthropic.ModelClaudeOpus5_5,
+  		Model:     anthropic.ModelClaudeOpus5_6,
   		MaxTokens: 16000,
   		Thinking: anthropic.BetaThinkingConfigParamUnion{
   			OfAdaptive: &anthropic.BetaThinkingConfigAdaptiveParam{
@@ -407,7 +409,7 @@ Program ini melakukan langkah 1, 2, 4, dan 5. Program ini mencetak berapa banyak
           "How many have exactly 10?");
 
       MessageCreateParams.Builder conversation = MessageCreateParams.builder()
-          .model(Model.CLAUDE_OPUS_5_5)
+          .model(Model.CLAUDE_OPUS_5_6)
           .maxTokens(16000L)
           .thinking(BetaThinkingConfigAdaptive.builder()
               .blockBinding(BetaThinkingBlockBinding.builder()
@@ -459,7 +461,7 @@ Program ini melakukan langkah 1, 2, 4, dan 5. Program ini mencetak berapa banyak
   foreach ($userTurns as $turnIndex => $userTurn) {
       $messages[] = ['role' => 'user', 'content' => $userTurn];
       $response = $client->beta->messages->create(
-          model: Model::CLAUDE_OPUS_5_5,
+          model: Model::CLAUDE_OPUS_5_6,
           maxTokens: 16000,
           thinking: BetaThinkingConfigAdaptive::with(
               blockBinding: BetaThinkingBlockBinding::with(
@@ -501,7 +503,7 @@ Program ini melakukan langkah 1, 2, 4, dan 5. Program ini mencetak berapa banyak
     # Hanya permintaan terakhir yang menambahkan prompt sistem, yang sengaja mengubah prefiks
     system_param = (turn_index == user_turns.length - 1) ? { system_: "Answer briefly." } : {}
     response = client.beta.messages.create(
-      model: Anthropic::Model::CLAUDE_OPUS_5_5,
+      model: Anthropic::Model::CLAUDE_OPUS_5_6,
       max_tokens: 16_000,
       thinking: {
         type: "adaptive",
@@ -552,7 +554,7 @@ Program ini melakukan langkah 1, 2, 4, dan 5. Program ini mencetak berapa banyak
       let binding = BetaThinkingBlockBinding::new()
           .prefix_mismatch_behavior(BetaThinkingPrefixMismatchBehavior::DropBlock);
       let mut params = MessageCreateParams::builder()
-          .model(Model::ClaudeOpus5_5)
+          .model(Model::ClaudeOpus5_6)
           .max_tokens(16_000)
           .messages([])
           .thinking(BetaThinkingConfigAdaptive::new().block_binding(binding))

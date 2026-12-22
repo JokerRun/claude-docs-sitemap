@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/vision
-fetched_at: 2026-12-20T02:11:22.297106Z
-sha256: 61ae78a6929aebb17b1dd8b5251d98bbe8ad5630b3d7070edbca8f6a30b2e7f4
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: 401978df6186b0146e4978478920de36999fbabf46f5b53c6122a9450a6bfe11
 ---
 
 ---
@@ -19,8 +19,10 @@ featureMetadata:
     - claude-fable-5
     - claude-mythos-5
     - claude-mythos-preview
+    - claude-opus-5-6
     - claude-opus-5-5
     - claude-opus-5
+    - claude-sonnet-5-6
     - claude-sonnet-5-5
     - claude-sonnet-5
     - claude-haiku-5-5
@@ -86,7 +88,7 @@ Di API, berikan gambar ke Claude sebagai blok konten `image` menggunakan salah s
     -H "content-type: application/json" \
     -d @- <<EOF
   {
-    "model": "claude-opus-5-5",
+    "model": "claude-opus-5-6",
     "max_tokens": 1024,
     "messages": [
       {
@@ -116,7 +118,7 @@ Di API, berikan gambar ke Claude sebagai blok konten `image` menggunakan salah s
     https://platform.claude.com/docs/images/vision-example.jpg
 
   ant messages create <<'YAML'
-  model: claude-opus-5-5
+  model: claude-opus-5-6
   max_tokens: 1024
   messages:
     - role: user
@@ -137,7 +139,7 @@ Di API, berikan gambar ke Claude sebagai blok konten `image` menggunakan salah s
 
   client = anthropic.Anthropic()
   message = client.messages.create(
-      model="claude-opus-5-5",
+      model="claude-opus-5-6",
       max_tokens=1024,
       messages=[
           {
@@ -166,7 +168,7 @@ Di API, berikan gambar ke Claude sebagai blok konten `image` menggunakan salah s
     "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAIAAACQd1PeAAAADElEQVR4nGP4z8AAAAMBAQDJ/pLvAAAAAElFTkSuQmCC";
 
   const message = await anthropic.messages.create({
-    model: "claude-opus-5-5",
+    model: "claude-opus-5-6",
     max_tokens: 1024,
     messages: [
       {
@@ -199,7 +201,7 @@ Di API, berikan gambar ke Claude sebagai blok konten `image` menggunakan salah s
 
   var message = await client.Messages.Create(new MessageCreateParams
   {
-      Model = Model.ClaudeOpus5_5,
+      Model = Model.ClaudeOpus5_6,
       MaxTokens = 1024,
       Messages =
       [
@@ -229,7 +231,7 @@ Di API, berikan gambar ke Claude sebagai blok konten `image` menggunakan salah s
   imageData := "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAIAAACQd1PeAAAADElEQVR4nGP4z8AAAAMBAQDJ/pLvAAAAAElFTkSuQmCC"
 
   message, err := client.Messages.New(context.TODO(), anthropic.MessageNewParams{
-  	Model:     anthropic.ModelClaudeOpus5_5,
+  	Model:     anthropic.ModelClaudeOpus5_6,
   	MaxTokens: 1024,
   	Messages: []anthropic.MessageParam{
   		anthropic.NewUserMessage(
@@ -269,7 +271,7 @@ Di API, berikan gambar ke Claude sebagai blok konten `image` menggunakan salah s
       .messages()
       .create(
           MessageCreateParams.builder()
-              .model(Model.CLAUDE_OPUS_5_5)
+              .model(Model.CLAUDE_OPUS_5_6)
               .maxTokens(1024)
               .addUserMessageOfContentBlockParams(contentBlockParams)
               .build()
@@ -301,7 +303,7 @@ Di API, berikan gambar ke Claude sebagai blok konten `image` menggunakan salah s
               ],
           ],
       ],
-      model: Model::CLAUDE_OPUS_5_5,
+      model: Model::CLAUDE_OPUS_5_6,
   );
 
   echo json_encode($message, JSON_PRETTY_PRINT), PHP_EOL;
@@ -313,7 +315,7 @@ Di API, berikan gambar ke Claude sebagai blok konten `image` menggunakan salah s
   image_data = "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAIAAACQd1PeAAAADElEQVR4nGP4z8AAAAMBAQDJ/pLvAAAAAElFTkSuQmCC"
 
   message = client.messages.create(
-    model: Anthropic::Model::CLAUDE_OPUS_5_5,
+    model: Anthropic::Model::CLAUDE_OPUS_5_6,
     max_tokens: 1024,
     messages: [
       {
@@ -346,7 +348,7 @@ Di API, berikan gambar ke Claude sebagai blok konten `image` menggunakan salah s
       ContentBlockParam::text("Describe this image."),
   ]);
   let params = MessageCreateParams::builder()
-      .model(Model::ClaudeOpus5_5)
+      .model(Model::ClaudeOpus5_6)
       .max_tokens(1024)
       .messages([question])
       .build();
@@ -364,7 +366,7 @@ Di API, berikan gambar ke Claude sebagai blok konten `image` menggunakan salah s
     -H "anthropic-version: 2026-10-21" \
     -H "content-type: application/json" \
     -d '{
-      "model": "claude-opus-5-5",
+      "model": "claude-opus-5-6",
       "max_tokens": 1024,
       "messages": [
         {
@@ -389,7 +391,7 @@ Di API, berikan gambar ke Claude sebagai blok konten `image` menggunakan salah s
 
   ```bash CLI
   ant messages create <<'YAML'
-  model: claude-opus-5-5
+  model: claude-opus-5-6
   max_tokens: 1024
   messages:
     - role: user
@@ -406,7 +408,7 @@ Di API, berikan gambar ke Claude sebagai blok konten `image` menggunakan salah s
   ```python Python
   client = anthropic.Anthropic()
   message = client.messages.create(
-      model="claude-opus-5-5",
+      model="claude-opus-5-6",
       max_tokens=1024,
       messages=[
           {
@@ -431,7 +433,7 @@ Di API, berikan gambar ke Claude sebagai blok konten `image` menggunakan salah s
   const anthropic = new Anthropic();
 
   const message = await anthropic.messages.create({
-    model: "claude-opus-5-5",
+    model: "claude-opus-5-6",
     max_tokens: 1024,
     messages: [
       {
@@ -461,7 +463,7 @@ Di API, berikan gambar ke Claude sebagai blok konten `image` menggunakan salah s
 
   var message = await client.Messages.Create(new MessageCreateParams
   {
-      Model = Model.ClaudeOpus5_5,
+      Model = Model.ClaudeOpus5_6,
       MaxTokens = 1024,
       Messages =
       [
@@ -488,7 +490,7 @@ Di API, berikan gambar ke Claude sebagai blok konten `image` menggunakan salah s
   client := anthropic.NewClient()
 
   message, err := client.Messages.New(context.TODO(), anthropic.MessageNewParams{
-  	Model:     anthropic.ModelClaudeOpus5_5,
+  	Model:     anthropic.ModelClaudeOpus5_6,
   	MaxTokens: 1024,
   	Messages: []anthropic.MessageParam{
   		anthropic.NewUserMessage(
@@ -527,7 +529,7 @@ Di API, berikan gambar ke Claude sebagai blok konten `image` menggunakan salah s
       .messages()
       .create(
           MessageCreateParams.builder()
-              .model(Model.CLAUDE_OPUS_5_5)
+              .model(Model.CLAUDE_OPUS_5_6)
               .maxTokens(1024)
               .addUserMessageOfContentBlockParams(contentBlockParams)
               .build()
@@ -555,7 +557,7 @@ Di API, berikan gambar ke Claude sebagai blok konten `image` menggunakan salah s
               ],
           ],
       ],
-      model: Model::CLAUDE_OPUS_5_5,
+      model: Model::CLAUDE_OPUS_5_6,
   );
 
   echo json_encode($message, JSON_PRETTY_PRINT), PHP_EOL;
@@ -565,7 +567,7 @@ Di API, berikan gambar ke Claude sebagai blok konten `image` menggunakan salah s
   client = Anthropic::Client.new
 
   message = client.messages.create(
-    model: Anthropic::Model::CLAUDE_OPUS_5_5,
+    model: Anthropic::Model::CLAUDE_OPUS_5_6,
     max_tokens: 1024,
     messages: [
       {
@@ -596,7 +598,7 @@ Di API, berikan gambar ke Claude sebagai blok konten `image` menggunakan salah s
       ContentBlockParam::text("Describe this image."),
   ]);
   let params = MessageCreateParams::builder()
-      .model(Model::ClaudeOpus5_5)
+      .model(Model::ClaudeOpus5_6)
       .max_tokens(1024)
       .messages([question])
       .build();
@@ -629,7 +631,7 @@ Untuk mengikuti contoh-contoh ini dengan gambar yang digunakannya, unduh terlebi
     -H "anthropic-version: 2026-10-21" \
     -H "content-type: application/json" \
     -d '{
-      "model": "claude-opus-5-5",
+      "model": "claude-opus-5-6",
       "max_tokens": 1024,
       "messages": [
         {
@@ -661,7 +663,7 @@ Untuk mengikuti contoh-contoh ini dengan gambar yang digunakannya, unduh terlebi
 
   # Lalu gunakan file_id dari respons unggahan dalam pesan Anda
   ant messages create <<YAML
-  model: claude-opus-5-5
+  model: claude-opus-5-6
   max_tokens: 1024
   messages:
     - role: user
@@ -684,7 +686,7 @@ Untuk mengikuti contoh-contoh ini dengan gambar yang digunakannya, unduh terlebi
 
   # Gunakan file yang telah diunggah dalam pesan
   message = client.messages.create(
-      model="claude-opus-5-5",
+      model="claude-opus-5-6",
       max_tokens=1024,
       messages=[
           {
@@ -718,7 +720,7 @@ Untuk mengikuti contoh-contoh ini dengan gambar yang digunakannya, unduh terlebi
 
   // Gunakan file yang diunggah dalam pesan
   const response = await anthropic.messages.create({
-    model: "claude-opus-5-5",
+    model: "claude-opus-5-6",
     max_tokens: 1024,
     messages: [
       {
@@ -764,7 +766,7 @@ Untuk mengikuti contoh-contoh ini dengan gambar yang digunakannya, unduh terlebi
   // Gunakan file yang telah diunggah dalam pesan
   var response = await client.Messages.Create(new MessageCreateParams
   {
-      Model = Model.ClaudeOpus5_5,
+      Model = Model.ClaudeOpus5_6,
       MaxTokens = 1024,
       Messages =
       [
@@ -805,7 +807,7 @@ Untuk mengikuti contoh-contoh ini dengan gambar yang digunakannya, unduh terlebi
   // Gunakan file yang telah diunggah dalam pesan
   message, err := client.Messages.New(context.Background(),
   	anthropic.MessageNewParams{
-  		Model:     anthropic.ModelClaudeOpus5_5,
+  		Model:     anthropic.ModelClaudeOpus5_6,
   		MaxTokens: 1024,
   		Messages: []anthropic.MessageParam{
   			anthropic.NewUserMessage(
@@ -856,7 +858,7 @@ Untuk mengikuti contoh-contoh ini dengan gambar yang digunakannya, unduh terlebi
           .build();
 
       MessageCreateParams params = MessageCreateParams.builder()
-          .model(Model.CLAUDE_OPUS_5_5)
+          .model(Model.CLAUDE_OPUS_5_6)
           .maxTokens(1024)
           .addUserMessageOfContentBlockParams(
               List.of(
@@ -903,7 +905,7 @@ Untuk mengikuti contoh-contoh ini dengan gambar yang digunakannya, unduh terlebi
               ],
           ],
       ],
-      model: Model::CLAUDE_OPUS_5_5,
+      model: Model::CLAUDE_OPUS_5_6,
   );
 
   echo json_encode($message, JSON_PRETTY_PRINT), PHP_EOL;
@@ -922,7 +924,7 @@ Untuk mengikuti contoh-contoh ini dengan gambar yang digunakannya, unduh terlebi
 
   # Gunakan file yang diunggah dalam pesan
   message = client.messages.create(
-    model: Anthropic::Model::CLAUDE_OPUS_5_5,
+    model: Anthropic::Model::CLAUDE_OPUS_5_6,
     max_tokens: 1024,
     messages: [
       {
@@ -965,7 +967,7 @@ Untuk mengikuti contoh-contoh ini dengan gambar yang digunakannya, unduh terlebi
           ContentBlockParam::text("Describe this image."),
       ]);
       let params = MessageCreateParams::builder()
-          .model(Model::ClaudeOpus5_5)
+          .model(Model::ClaudeOpus5_6)
           .max_tokens(1024)
           .messages([question])
           .build();
@@ -989,7 +991,7 @@ Anda dapat menyertakan beberapa gambar dalam satu permintaan, dan Claude mengana
     -H "anthropic-version: 2026-10-21" \
     -H "content-type: application/json" \
     -d '{
-      "model": "claude-opus-5-5",
+      "model": "claude-opus-5-6",
       "max_tokens": 1024,
       "messages": [
         {
@@ -1031,7 +1033,7 @@ Anda dapat menyertakan beberapa gambar dalam satu permintaan, dan Claude mengana
 
   ```bash CLI
   ant messages create <<'YAML'
-  model: claude-opus-5-5
+  model: claude-opus-5-6
   max_tokens: 1024
   messages:
     - role: user
@@ -1061,7 +1063,7 @@ Anda dapat menyertakan beberapa gambar dalam satu permintaan, dan Claude mengana
 
   client = anthropic.Anthropic()
   message = client.messages.create(
-      model="claude-opus-5-5",
+      model="claude-opus-5-6",
       max_tokens=1024,
       messages=[
           {
@@ -1102,7 +1104,7 @@ Anda dapat menyertakan beberapa gambar dalam satu permintaan, dan Claude mengana
     "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAIAAACQd1PeAAAADElEQVR4nGNgYPgPAAEDAQAIicLsAAAAAElFTkSuQmCC";
 
   const message = await anthropic.messages.create({
-    model: "claude-opus-5-5",
+    model: "claude-opus-5-6",
     max_tokens: 1024,
     messages: [
       {
@@ -1152,7 +1154,7 @@ Anda dapat menyertakan beberapa gambar dalam satu permintaan, dan Claude mengana
 
   var message = await client.Messages.Create(new MessageCreateParams
   {
-      Model = Model.ClaudeOpus5_5,
+      Model = Model.ClaudeOpus5_6,
       MaxTokens = 1024,
       Messages =
       [
@@ -1192,7 +1194,7 @@ Anda dapat menyertakan beberapa gambar dalam satu permintaan, dan Claude mengana
   image2Data := "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAIAAACQd1PeAAAADElEQVR4nGNgYPgPAAEDAQAIicLsAAAAAElFTkSuQmCC"
 
   message, err := client.Messages.New(context.TODO(), anthropic.MessageNewParams{
-  	Model:     anthropic.ModelClaudeOpus5_5,
+  	Model:     anthropic.ModelClaudeOpus5_6,
   	MaxTokens: 1024,
   	Messages: []anthropic.MessageParam{
   		anthropic.NewUserMessage(
@@ -1255,7 +1257,7 @@ Anda dapat menyertakan beberapa gambar dalam satu permintaan, dan Claude mengana
       .messages()
       .create(
           MessageCreateParams.builder()
-              .model(Model.CLAUDE_OPUS_5_5)
+              .model(Model.CLAUDE_OPUS_5_6)
               .maxTokens(1024)
               .addUserMessageOfContentBlockParams(contentBlockParams)
               .build()
@@ -1298,7 +1300,7 @@ Anda dapat menyertakan beberapa gambar dalam satu permintaan, dan Claude mengana
               ],
           ],
       ],
-      model: Model::CLAUDE_OPUS_5_5,
+      model: Model::CLAUDE_OPUS_5_6,
   );
 
   echo $message;
@@ -1311,7 +1313,7 @@ Anda dapat menyertakan beberapa gambar dalam satu permintaan, dan Claude mengana
   image2_data = "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAIAAACQd1PeAAAADElEQVR4nGNgYPgPAAEDAQAIicLsAAAAAElFTkSuQmCC"
 
   message = client.messages.create(
-    model: Anthropic::Model::CLAUDE_OPUS_5_5,
+    model: Anthropic::Model::CLAUDE_OPUS_5_6,
     max_tokens: 1024,
     messages: [
       {
@@ -1358,7 +1360,7 @@ Anda dapat menyertakan beberapa gambar dalam satu permintaan, dan Claude mengana
       ContentBlockParam::text("How are these images different?"),
   ]);
   let params = MessageCreateParams::builder()
-      .model(Model::ClaudeOpus5_5)
+      .model(Model::ClaudeOpus5_6)
       .max_tokens(1024)
       .messages([question])
       .build();

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/memory_stores/memory_versions/retrieve
-fetched_at: 2026-12-19T02:10:55.234426Z
-sha256: 3a907546d4a10fa4a3737411185709e057f95a6d41031e3de19a1dfb63f94a85
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: f9247da9dc2c77f9c2bf5d788fc1b16ec002f0b75674327bcedc80a420544a89
 ---
 
 ---
@@ -165,6 +165,8 @@ Retrieve a Memory Version
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 

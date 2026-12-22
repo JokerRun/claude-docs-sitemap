@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/enterprise-admin-api-key-scopes
-fetched_at: 2026-12-19T02:10:55.234426Z
-sha256: 9eb81270bfe6436ebef63f13e1846acd86e470ee5e731d1ef68b33fed6cdc5ef
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: 11dac52bbab6c0f4eb57b4b079a457d54bee29666c9602ac370dd58f7b5e5801
 ---
 
 ---
@@ -46,6 +46,10 @@ Untuk endpoint yang dicakup oleh scope ini, lihat [Mengklasifikasikan penggunaan
 * `write:ip_allowlist`: Membaca dan mengganti allowlist IP organisasi Anda.
 
 [Endpoint allowlist IP](https://platform.claude.com/docs/id/manage-claude/ip-allowlist-api) masih dalam tahap beta.
+
+### Pendaftaran Claude Academy Admin API
+
+Dengan scope `read:academy`, sebuah kunci dapat [membaca pendaftaran Claude Academy](https://platform.claude.com/docs/id/manage-claude/academy-enrollments), termasuk alamat email anggota.
 
 ### Plugins API
 

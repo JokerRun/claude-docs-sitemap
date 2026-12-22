@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/managed-agents/multiagent-orchestration
-fetched_at: 2026-12-20T02:11:22.297106Z
-sha256: ced052f6a765359cd5e3b1ac3c6e87fedbc7a42ee9aacb18ecd19beafd136167
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: 65a688c1fd9c42b619bce1f42824e757e95003cc6136804b7cff04d6704db669
 ---
 
 ---
@@ -26,8 +26,10 @@ featureMetadata:
     - claude-fable-5
     - claude-mythos-5
     - claude-mythos-preview
+    - claude-opus-5-6
     - claude-opus-5-5
     - claude-opus-5
+    - claude-sonnet-5-6
     - claude-sonnet-5-5
     - claude-sonnet-5
     - claude-haiku-5-5
@@ -154,7 +156,7 @@ When [defining your agent](https://platform.claude.com/docs/en/managed-agents/ag
     -H "content-type: application/json" \
     -d '{
       "name": "Engineering Lead",
-      "model": "claude-opus-5-5",
+      "model": "claude-opus-5-6",
       "system": "You coordinate engineering work. Delegate code review to the reviewer agent and test writing to the test agent.",
       "tools": [
         {
@@ -183,7 +185,7 @@ When [defining your agent](https://platform.claude.com/docs/en/managed-agents/ag
       ```markdown
       ---
       name: Engineering Lead
-      model: claude-opus-5-5
+      model: claude-opus-5-6
       tools:
         - type: agent_toolset_20260401
       multiagent:
@@ -226,7 +228,7 @@ When [defining your agent](https://platform.claude.com/docs/en/managed-agents/ag
   ```python Python
   lead_agent = client.beta.agents.create(
       name="Engineering Lead",
-      model="claude-opus-5-5",
+      model="claude-opus-5-6",
       system="You coordinate engineering work. Delegate code review to the reviewer agent and test writing to the test agent.",
       tools=[
           {"type": "agent_toolset_20260401"},
@@ -247,7 +249,7 @@ When [defining your agent](https://platform.claude.com/docs/en/managed-agents/ag
   ```typescript TypeScript
   const leadAgent = await client.beta.agents.create({
     name: "Engineering Lead",
-    model: "claude-opus-5-5",
+    model: "claude-opus-5-6",
     system:
       "You coordinate engineering work. Delegate code review to the reviewer agent and test writing to the test agent.",
     tools: [{ type: "agent_toolset_20260401" }],
@@ -268,7 +270,7 @@ When [defining your agent](https://platform.claude.com/docs/en/managed-agents/ag
   var leadAgent = await client.Beta.Agents.Create(new()
   {
       Name = "Engineering Lead",
-      Model = BetaManagedAgentsModel.ClaudeOpus5_5,
+      Model = BetaManagedAgentsModel.ClaudeOpus5_6,
       System = "You coordinate engineering work. Delegate code review to the reviewer agent and test writing to the test agent.",
       Tools = [new BetaManagedAgentsAgentToolset20260401Params()],
       Multiagent = new BetaManagedAgentsMultiagent20261001Params
@@ -284,7 +286,7 @@ When [defining your agent](https://platform.claude.com/docs/en/managed-agents/ag
   ```go Go
   leadAgent, err := client.Beta.Agents.New(ctx, anthropic.BetaAgentNewParams{
   	Name:   "Engineering Lead",
-  	Model:  anthropic.BetaManagedAgentsModelConfigParams{ID: anthropic.BetaManagedAgentsModelClaudeOpus5_5},
+  	Model:  anthropic.BetaManagedAgentsModelConfigParams{ID: anthropic.BetaManagedAgentsModelClaudeOpus5_6},
   	System: anthropic.String("You coordinate engineering work. Delegate code review to the reviewer agent and test writing to the test agent."),
   	Tools: []anthropic.BetaAgentNewParamsToolUnion{{
   		OfAgentToolset20260401: &anthropic.BetaManagedAgentsAgentToolset20260401Params{},
@@ -311,7 +313,7 @@ When [defining your agent](https://platform.claude.com/docs/en/managed-agents/ag
   var leadAgent = client.beta().agents().create(
       AgentCreateParams.builder()
           .name("Engineering Lead")
-          .model(BetaManagedAgentsModel.CLAUDE_OPUS_5_5)
+          .model(BetaManagedAgentsModel.CLAUDE_OPUS_5_6)
           .system("You coordinate engineering work. Delegate code review to the reviewer agent and test writing to the test agent.")
           .addTool(BetaManagedAgentsAgentToolset20260401Params.builder().build())
           .multiagent(BetaManagedAgentsMultiagent20261001Params.builder()
@@ -331,7 +333,7 @@ When [defining your agent](https://platform.claude.com/docs/en/managed-agents/ag
   ```php PHP
   $leadAgent = $client->beta->agents->create(
       name: 'Engineering Lead',
-      model: 'claude-opus-5-5',
+      model: 'claude-opus-5-6',
       system: 'You coordinate engineering work. Delegate code review to the reviewer agent and test writing to the test agent.',
       tools: [
           ['type' => 'agent_toolset_20260401'],
@@ -352,7 +354,7 @@ When [defining your agent](https://platform.claude.com/docs/en/managed-agents/ag
   ```ruby Ruby
   lead_agent = client.beta.agents.create(
     name: "Engineering Lead",
-    model: Anthropic::Beta::BetaManagedAgentsModel::CLAUDE_OPUS_5_5,
+    model: Anthropic::Beta::BetaManagedAgentsModel::CLAUDE_OPUS_5_6,
     system: "You coordinate engineering work. Delegate code review to the reviewer agent and test writing to the test agent.",
     tools: [
       {type: "agent_toolset_20260401"}
@@ -378,7 +380,7 @@ When [defining your agent](https://platform.claude.com/docs/en/managed-agents/ag
       .add_predefined_agent(BetaManagedAgentsAgentParams::new(&test_writer_agent.id));
   let params = AgentCreateParams::builder()
       .name("Engineering Lead")
-      .model(BetaManagedAgentsModel::ClaudeOpus5_5)
+      .model(BetaManagedAgentsModel::ClaudeOpus5_6)
       .system(system)
       .add_tool(BetaManagedAgentsAgentToolParams::agent_toolset_20260401())
       .multiagent(BetaManagedAgentsMultiagent20261001Params::new().subagents(subagents))
@@ -401,7 +403,7 @@ When [defining your agent](https://platform.claude.com/docs/en/managed-agents/ag
 
   resource "anthropic_beta_agent" "engineering_lead" {
     name  = "Engineering Lead"
-    model = { id = "claude-opus-5-5" }
+    model = { id = "claude-opus-5-6" }
     tools = [
       { agent_toolset_20260401 = {} },
     ]
@@ -558,7 +560,7 @@ Create the researcher, which declares the GitHub MCP server, and the agent that 
     -H "content-type: application/json" \
     -d '{
       "name": "lead",
-      "model": "claude-opus-5-5",
+      "model": "claude-opus-5-6",
       "tools": [{"type": "agent_toolset_20260401"}],
       "multiagent": {
         "type": "multiagent_20261001",
@@ -579,7 +581,7 @@ Create the researcher, which declares the GitHub MCP server, and the agent that 
       ```markdown
       ---
       name: lead
-      model: claude-opus-5-5
+      model: claude-opus-5-6
       tools:
         - type: agent_toolset_20260401
       multiagent:
@@ -621,7 +623,7 @@ Create the researcher, which declares the GitHub MCP server, and the agent that 
 
   lead_agent = client.beta.agents.create(
       name="lead",
-      model="claude-opus-5-5",
+      model="claude-opus-5-6",
       tools=[{"type": "agent_toolset_20260401"}],
       multiagent={
           "type": "multiagent_20261001",
@@ -643,7 +645,7 @@ Create the researcher, which declares the GitHub MCP server, and the agent that 
 
   const leadAgent = await client.beta.agents.create({
     name: "lead",
-    model: "claude-opus-5-5",
+    model: "claude-opus-5-6",
     tools: [{ type: "agent_toolset_20260401" }],
     multiagent: {
       type: "multiagent_20261001",
@@ -674,7 +676,7 @@ Create the researcher, which declares the GitHub MCP server, and the agent that 
   var leadAgent = await client.Beta.Agents.Create(new()
   {
       Name = "lead",
-      Model = BetaManagedAgentsModel.ClaudeOpus5_5,
+      Model = BetaManagedAgentsModel.ClaudeOpus5_6,
       Tools = [new BetaManagedAgentsAgentToolset20260401Params()],
       Multiagent = new BetaManagedAgentsMultiagent20261001Params
       {
@@ -706,7 +708,7 @@ Create the researcher, which declares the GitHub MCP server, and the agent that 
 
   leadAgent, err := client.Beta.Agents.New(ctx, anthropic.BetaAgentNewParams{
   	Name:  "lead",
-  	Model: anthropic.BetaManagedAgentsModelConfigParams{ID: anthropic.BetaManagedAgentsModelClaudeOpus5_5},
+  	Model: anthropic.BetaManagedAgentsModelConfigParams{ID: anthropic.BetaManagedAgentsModelClaudeOpus5_6},
   	Tools: []anthropic.BetaAgentNewParamsToolUnion{{
   		OfAgentToolset20260401: &anthropic.BetaManagedAgentsAgentToolset20260401Params{},
   	}},
@@ -747,7 +749,7 @@ Create the researcher, which declares the GitHub MCP server, and the agent that 
   var leadAgent = client.beta().agents().create(
       AgentCreateParams.builder()
           .name("lead")
-          .model(BetaManagedAgentsModel.CLAUDE_OPUS_5_5)
+          .model(BetaManagedAgentsModel.CLAUDE_OPUS_5_6)
           .addTool(BetaManagedAgentsAgentToolset20260401Params.builder().build())
           .multiagent(BetaManagedAgentsMultiagent20261001Params.builder()
               .subagents(BetaManagedAgentsMultiagentSubagentsEnabledParams.builder()
@@ -774,7 +776,7 @@ Create the researcher, which declares the GitHub MCP server, and the agent that 
 
   $leadAgent = $client->beta->agents->create(
       name: 'lead',
-      model: 'claude-opus-5-5',
+      model: 'claude-opus-5-6',
       tools: [
           ['type' => 'agent_toolset_20260401'],
       ],
@@ -804,7 +806,7 @@ Create the researcher, which declares the GitHub MCP server, and the agent that 
 
   lead_agent = client.beta.agents.create(
     name: "lead",
-    model: Anthropic::Beta::BetaManagedAgentsModel::CLAUDE_OPUS_5_5,
+    model: Anthropic::Beta::BetaManagedAgentsModel::CLAUDE_OPUS_5_6,
     tools: [
       {type: "agent_toolset_20260401"}
     ],
@@ -837,7 +839,7 @@ Create the researcher, which declares the GitHub MCP server, and the agent that 
       .add_predefined_agent(BetaManagedAgentsAgentParams::new(&research_agent.id));
   let params = AgentCreateParams::builder()
       .name("lead")
-      .model(BetaManagedAgentsModel::ClaudeOpus5_5)
+      .model(BetaManagedAgentsModel::ClaudeOpus5_6)
       .add_tool(BetaManagedAgentsAgentToolParams::agent_toolset_20260401())
       .multiagent(BetaManagedAgentsMultiagent20261001Params::new().subagents(subagents))
       .build();
@@ -862,7 +864,7 @@ Create the researcher, which declares the GitHub MCP server, and the agent that 
 
   resource "anthropic_beta_agent" "lead" {
     name  = "lead"
-    model = { id = "claude-opus-5-5" }
+    model = { id = "claude-opus-5-6" }
     tools = [
       { agent_toolset_20260401 = {} },
     ]
@@ -1024,7 +1026,7 @@ This example also disables web search and web fetch, because reviewing contracts
     -H "content-type: application/json" \
     -d '{
       "name": "Contract Reviewer",
-      "model": "claude-opus-5-5",
+      "model": "claude-opus-5-6",
       "system": "You review contracts. When you are asked to review more than a few contracts, start a workflow run that reads them in parallel and combines the findings. Review one or two contracts yourself, without a run.",
       "tools": [
         {
@@ -1048,7 +1050,7 @@ This example also disables web search and web fetch, because reviewing contracts
       ```markdown
       ---
       name: Contract Reviewer
-      model: claude-opus-5-5
+      model: claude-opus-5-6
       tools:
         - type: agent_toolset_20260401
           configs:
@@ -1070,7 +1072,7 @@ This example also disables web search and web fetch, because reviewing contracts
   ```python Python
   agent = client.beta.agents.create(
       name="Contract Reviewer",
-      model="claude-opus-5-5",
+      model="claude-opus-5-6",
       system="You review contracts. When you're asked to review more than a few contracts, start a workflow run that reads them in parallel and combines the findings. Review one or two contracts yourself, without a run.",
       tools=[
           {
@@ -1088,7 +1090,7 @@ This example also disables web search and web fetch, because reviewing contracts
   ```typescript TypeScript
   const agent = await client.beta.agents.create({
     name: "Contract Reviewer",
-    model: "claude-opus-5-5",
+    model: "claude-opus-5-6",
     system:
       "You review contracts. When you're asked to review more than a few contracts, start a workflow run that reads them in parallel and combines the findings. Review one or two contracts yourself, without a run.",
     tools: [
@@ -1108,7 +1110,7 @@ This example also disables web search and web fetch, because reviewing contracts
   var agent = await client.Beta.Agents.Create(new()
   {
       Name = "Contract Reviewer",
-      Model = BetaManagedAgentsModel.ClaudeOpus5_5,
+      Model = BetaManagedAgentsModel.ClaudeOpus5_6,
       System = "You review contracts. When you're asked to review more than a few contracts, start a workflow run that reads them in parallel and combines the findings. Review one or two contracts yourself, without a run.",
       Tools =
       [
@@ -1131,7 +1133,7 @@ This example also disables web search and web fetch, because reviewing contracts
   ```go Go
   agent, err := client.Beta.Agents.New(ctx, anthropic.BetaAgentNewParams{
   	Name:   "Contract Reviewer",
-  	Model:  anthropic.BetaManagedAgentsModelConfigParams{ID: anthropic.BetaManagedAgentsModelClaudeOpus5_5},
+  	Model:  anthropic.BetaManagedAgentsModelConfigParams{ID: anthropic.BetaManagedAgentsModelClaudeOpus5_6},
   	System: anthropic.String("You review contracts. When you're asked to review more than a few contracts, start a workflow run that reads them in parallel and combines the findings. Review one or two contracts yourself, without a run."),
   	Tools: []anthropic.BetaAgentNewParamsToolUnion{{
   		OfAgentToolset20260401: &anthropic.BetaManagedAgentsAgentToolset20260401Params{
@@ -1162,7 +1164,7 @@ This example also disables web search and web fetch, because reviewing contracts
   var agent = client.beta().agents().create(
       AgentCreateParams.builder()
           .name("Contract Reviewer")
-          .model(BetaManagedAgentsModel.CLAUDE_OPUS_5_5)
+          .model(BetaManagedAgentsModel.CLAUDE_OPUS_5_6)
           .system("You review contracts. When you're asked to review more than a few contracts, start a workflow run that reads them in parallel and combines the findings. Review one or two contracts yourself, without a run.")
           .addTool(BetaManagedAgentsAgentToolset20260401Params.builder()
               .addConfig(BetaManagedAgentsWebSearchToolConfigParams.builder()
@@ -1187,7 +1189,7 @@ This example also disables web search and web fetch, because reviewing contracts
 
   $agent = $client->beta->agents->create(
       name: 'Contract Reviewer',
-      model: BetaManagedAgentsModel::CLAUDE_OPUS_5_5,
+      model: BetaManagedAgentsModel::CLAUDE_OPUS_5_6,
       system: "You review contracts. When you're asked to review more than a few contracts, start a workflow run that reads them in parallel and combines the findings. Review one or two contracts yourself, without a run.",
       tools: [
           BetaManagedAgentsAgentToolset20260401Params::with(
@@ -1204,7 +1206,7 @@ This example also disables web search and web fetch, because reviewing contracts
   ```ruby Ruby
   agent = client.beta.agents.create(
     name: "Contract Reviewer",
-    model: Anthropic::Beta::BetaManagedAgentsModel::CLAUDE_OPUS_5_5,
+    model: Anthropic::Beta::BetaManagedAgentsModel::CLAUDE_OPUS_5_6,
     system_: "You review contracts. When you're asked to review more than a few contracts, start a workflow run that reads them in parallel and combines the findings. Review one or two contracts yourself, without a run.",
     tools: [
       {
@@ -1230,7 +1232,7 @@ This example also disables web search and web fetch, because reviewing contracts
       .workflows(BetaManagedAgentsMultiagentWorkflowsParams::enabled());
   let params = AgentCreateParams::builder()
       .name("Contract Reviewer")
-      .model(BetaManagedAgentsModel::ClaudeOpus5_5)
+      .model(BetaManagedAgentsModel::ClaudeOpus5_6)
       .system(system)
       .add_tool(toolset)
       .multiagent(multiagent)
@@ -1241,7 +1243,7 @@ This example also disables web search and web fetch, because reviewing contracts
   ```hcl Terraform
   resource "anthropic_beta_agent" "contract_reviewer" {
     name   = "Contract Reviewer"
-    model  = { id = "claude-opus-5-5" }
+    model  = { id = "claude-opus-5-6" }
     system = "You review contracts. When you're asked to review more than a few contracts, start a workflow run that reads them in parallel and combines the findings. Review one or two contracts yourself, without a run."
     tools = [
       {
@@ -1279,7 +1281,7 @@ To let a workflow use agents you’ve already created, list them in `workflows.p
         { "type": "agent", "id": "agent_01HqR2k7vXbZ9mNpL3wYcT" }
       ]
     },
-    "advisor": { "type": "enabled", "model": "claude-opus-5-5" }
+    "advisor": { "type": "enabled", "model": "claude-opus-5-6" }
   }
 }
 ```
@@ -1352,7 +1354,7 @@ An enabled `advisor` (csharp, go: `Advisor`) setting in the agent’s `multiagen
       "system": "You implement backend features end to end. Consult the advisor before major backend design decisions.",
       "multiagent": {
         "type": "multiagent_20261001",
-        "advisor": {"type": "enabled", "model": "claude-opus-5-5"}
+        "advisor": {"type": "enabled", "model": "claude-opus-5-6"}
       }
     }'
   ```
@@ -1371,7 +1373,7 @@ An enabled `advisor` (csharp, go: `Advisor`) setting in the agent’s `multiagen
         type: multiagent_20261001
         advisor:
           type: enabled
-          model: claude-opus-5-5
+          model: claude-opus-5-6
       ---
 
       You implement backend features end to end. Consult the advisor before major backend design decisions.
@@ -1386,7 +1388,7 @@ An enabled `advisor` (csharp, go: `Advisor`) setting in the agent’s `multiagen
       system="You implement backend features end to end. Consult the advisor before major backend design decisions.",
       multiagent={
           "type": "multiagent_20261001",
-          "advisor": {"type": "enabled", "model": "claude-opus-5-5"},
+          "advisor": {"type": "enabled", "model": "claude-opus-5-6"},
       },
   )
   print(agent.id)
@@ -1400,7 +1402,7 @@ An enabled `advisor` (csharp, go: `Advisor`) setting in the agent’s `multiagen
       "You implement backend features end to end. Consult the advisor before major backend design decisions.",
     multiagent: {
       type: "multiagent_20261001",
-      advisor: { type: "enabled", model: "claude-opus-5-5" }
+      advisor: { type: "enabled", model: "claude-opus-5-6" }
     }
   });
   console.log(agent.id);
@@ -1414,7 +1416,7 @@ An enabled `advisor` (csharp, go: `Advisor`) setting in the agent’s `multiagen
       System = "You implement backend features end to end. Consult the advisor before major backend design decisions.",
       Multiagent = new BetaManagedAgentsMultiagent20261001Params
       {
-          Advisor = new BetaManagedAgentsMultiagentAdvisorEnabledParams { Model = "claude-opus-5-5" },
+          Advisor = new BetaManagedAgentsMultiagentAdvisorEnabledParams { Model = "claude-opus-5-6" },
       },
   });
   Console.WriteLine(agent.ID);
@@ -1429,7 +1431,7 @@ An enabled `advisor` (csharp, go: `Advisor`) setting in the agent’s `multiagen
   		OfMultiagent20261001: &anthropic.BetaManagedAgentsMultiagent20261001Params{
   			Advisor: anthropic.BetaManagedAgentsMultiagentAdvisorParamsUnion{
   				OfEnabled: &anthropic.BetaManagedAgentsMultiagentAdvisorEnabledParams{
-  					Model: "claude-opus-5-5",
+  					Model: "claude-opus-5-6",
   				},
   			},
   		},
@@ -1449,7 +1451,7 @@ An enabled `advisor` (csharp, go: `Advisor`) setting in the agent’s `multiagen
           .system("You implement backend features end to end. Consult the advisor before major backend design decisions.")
           .multiagent(BetaManagedAgentsMultiagent20261001Params.builder()
               .advisor(BetaManagedAgentsMultiagentAdvisorEnabledParams.builder()
-                  .model("claude-opus-5-5")
+                  .model("claude-opus-5-6")
                   .build())
               .build())
           .build()
@@ -1464,7 +1466,7 @@ An enabled `advisor` (csharp, go: `Advisor`) setting in the agent’s `multiagen
       system: 'You implement backend features end to end. Consult the advisor before major backend design decisions.',
       multiagent: [
           'type' => 'multiagent_20261001',
-          'advisor' => ['type' => 'enabled', 'model' => 'claude-opus-5-5'],
+          'advisor' => ['type' => 'enabled', 'model' => 'claude-opus-5-6'],
       ],
   );
   echo $agent->id, PHP_EOL;
@@ -1477,7 +1479,7 @@ An enabled `advisor` (csharp, go: `Advisor`) setting in the agent’s `multiagen
     system_: "You implement backend features end to end. Consult the advisor before major backend design decisions.",
     multiagent: {
       type: "multiagent_20261001",
-      advisor: {type: "enabled", model: "claude-opus-5-5"}
+      advisor: {type: "enabled", model: "claude-opus-5-6"}
     }
   )
   puts agent.id
@@ -1486,7 +1488,7 @@ An enabled `advisor` (csharp, go: `Advisor`) setting in the agent’s `multiagen
   ```rust Rust
   let system = "You implement backend features end to end. \
                 Consult the advisor before major backend design decisions.";
-  let advisor = BetaManagedAgentsMultiagentAdvisorParams::enabled("claude-opus-5-5");
+  let advisor = BetaManagedAgentsMultiagentAdvisorParams::enabled("claude-opus-5-6");
   let params = AgentCreateParams::builder()
       .name("Backend engineer")
       .model(BetaManagedAgentsModel::ClaudeSonnet5)
@@ -1506,7 +1508,7 @@ An enabled `advisor` (csharp, go: `Advisor`) setting in the agent’s `multiagen
       multiagent_20261001 = {
         advisor = {
           enabled = {
-            model = "claude-opus-5-5"
+            model = "claude-opus-5-6"
           }
         }
       }
@@ -1575,7 +1577,7 @@ For example, this block gives an agent two subagents and an advisor:
         { "type": "agent", "id": "agent_01HqR2k7vXbZ9mNpL3wYcT" }
       ]
     },
-    "advisor": { "type": "enabled", "model": "claude-opus-5-5" }
+    "advisor": { "type": "enabled", "model": "claude-opus-5-6" }
   }
 }
 ```

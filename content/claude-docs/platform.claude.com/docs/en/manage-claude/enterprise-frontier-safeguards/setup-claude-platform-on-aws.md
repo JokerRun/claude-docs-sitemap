@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/setup-claude-platform-on-aws
-fetched_at: 2026-12-19T02:10:55.234426Z
-sha256: b8e850e736446527ece86eb18139210126d1aebf72391f1b6c5d98da97da2b15
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: f56de14e29ec1b450fa9bdfc54b8d299e437891ed6189eaf46d2642f1f6f68ed
 ---
 
 ---
@@ -115,7 +115,7 @@ Accepting the terms changes more than the workspaces you plan to use. Read these
 
     * **Claude Platform or Claude Models on Google Cloud (Anthropic managed):** It turns on for one workspace at a time, when you turn on EFS, attach a customer-managed key, or turn off Anthropic Human Review for that workspace.
     * **Claude Platform on AWS:** It turns on for one workspace at a time, when you turn on EFS for the workspace or attach a customer-managed key to it.
-    * **Any of these, if you offer EFS to your customers:** [Different Access Transparency rules](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/platforms-workspace-rules#when-it-turns-on) apply only in the organization that carries your customers’ traffic, and only after Anthropic sets up that organization.
+    * **Any of these, if you offer EFS to your customers:** [Different Access Transparency rules](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/platforms-workspace-rules#when-it-turns-on) apply only in the organization that carries your customers’ traffic.
 
     To find out which of your organizations and workspaces have Access Transparency, ask your Anthropic account team.
   </Accordion>

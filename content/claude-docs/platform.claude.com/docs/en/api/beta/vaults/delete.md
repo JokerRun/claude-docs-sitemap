@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/vaults/delete
-fetched_at: 2026-12-21T02:13:29.159046Z
-sha256: ec15762b66a4e51948739a6482cb93c5ae207a3d86e4d6a25605a3505350d33e
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: 5606772a580e13b0153ca96cd5354b9f05e497bb414118e4dcf68f51653793a4
 ---
 
 ---
@@ -143,6 +143,8 @@ Delete a Vault
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/spend_limits/list
-fetched_at: 2026-12-19T02:10:55.234426Z
-sha256: dcb786bf412b89730231d4a35b75c3f502a02c447b1557319cc328438b482287
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: 4fb43e463b1af97132e99a30221a48a81dcbc659f5b697b4beb7360da10fdb62
 ---
 
 ---
@@ -180,6 +180,8 @@ come in a fixed order that is not creation order.
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 

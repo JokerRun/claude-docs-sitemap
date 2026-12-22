@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/compliance_settings/update
-fetched_at: 2026-12-19T02:10:55.234426Z
-sha256: 730a944fea6e3d02ac910d25dc821fb6fb07bf0982a289b8b2cd513341b5073a
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: 10689eeb2217e56eabf286213dc743ca5f4ec02a0524f3de70b72247af806faa
 ---
 
 ---
@@ -152,6 +152,8 @@ has a feature that requires it. The error message says which feature.
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 

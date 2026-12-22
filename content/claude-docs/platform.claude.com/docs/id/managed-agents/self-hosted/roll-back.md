@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/managed-agents/self-hosted/roll-back
-fetched_at: 2026-12-17T02:12:45.298633Z
-sha256: c97c4534150e433188e389314b583009ff4cf73eb3475dca1552ae50a2a5d22c
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: 057c9d30f3eae386e036795821e0c2db3c14da5b7c0693bf2c0c26881e33718a
 ---
 
 ---
@@ -33,8 +33,10 @@ Anda tidak dapat membalikkan migrasi dari sebuah upgrade, sehingga cara Anda mel
 Jika Anda tidak yakin, coba deploy ulang. Rilis lama yang menolak database akan membiarkannya tidak berubah, sehingga Anda masih dapat melakukan pemulihan.
 
 <Warning>
-  Jika Anda men-deploy ulang 0.16.x atau yang lebih lama, sesi yang dilayani oleh rilis baru dapat gagal atau berakhir dan dapat kehilangan file `/workspace`-nya.
+  Jika Anda men-deploy ulang 0.16.x atau yang lebih lama, sesi yang dilayani oleh rilis baru dapat [gagal atau berakhir setelah rollback](https://platform.claude.com/docs/id/managed-agents/self-hosted/troubleshooting#sessions-fail-after-rollback) dan dapat kehilangan file `/workspace`-nya.
 </Warning>
+
+Jika sandbox Anda berjalan di Google Kubernetes Engine (GKE), kembalilah ke 0.16.x atau yang lebih lama hanya jika cluster masih menggunakan GKE 1.35. Hal ini berlaku untuk metode mana pun yang Anda gunakan.
 
 Rilis 0.18.0 dan yang lebih lama menolak database setelah salah satu dari peristiwa berikut:
 
@@ -70,6 +72,11 @@ File lama dapat mengembalikan akses yang kemudian Anda cabut, jadi ulangi peruba
 * **Kredensial yang diganti:** Perbarui setiap kredensial yang Anda ganti selama atau setelah upgrade.
 * **Egress gateway:** Jika Anda mengaktifkannya setelah upgrade, aktifkan juga di sini. Jika tidak, sandbox akan mendapatkan kembali akses jaringan sebelumnya.
 
+Sesi yang telah melampaui batas rilis lama akan berakhir secara permanen pada giliran berikutnya, jadi bawa juga batas-batas berikut:
+
+* **Memori server:** Terapkan kembali batas memori apa pun yang dimiliki server Anda saat ini. Atur di `server.resources.limits.memory` (Kubernetes) atau pada layanan server di `docker-compose.yml` lama (Docker Compose).
+* **Ukuran sesi:** Jika Anda menaikkan `limits.max_event_read_bytes` atau `limits.max_model_request_bytes`, salin nilainya. Lewati ini untuk 0.16.x atau yang lebih lama, yang tidak dapat dimulai dengan salah satu pengaturan tersebut.
+
 Rilis 0.18.0 dan yang lebih lama juga dapat memerlukan perubahan di luar file tersebut:
 
 * **Batas akses:** Rilis tersebut mengabaikan daftar host milik environment sendiri dan setiap perubahan pada apa yang boleh dilakukan suatu peran. Terapkan batasan tersebut di firewall atau penyedia identitas Anda.
@@ -99,6 +106,7 @@ Matikan fitur ini untuk setiap rollback, karena deploy ulang dapat berakhir deng
 Jika Anda telah menggunakan salah satu fitur berikut di 0.20.0, lakukan perubahan berikut selagi rilis tersebut masih berjalan:
 
 * **Advisor:** Hapus [advisor sesi](https://platform.claude.com/docs/id/managed-agents/multiagent-orchestration#give-the-session-an-advisor) dari setiap agen yang memilikinya. Rilis lama tidak dapat memulai sesi untuk agen-agen tersebut.
+* **Sesi Claude Haiku 4.5 yang panjang:** Sebelum Anda kembali ke 0.16.x atau yang lebih lama, selesaikan tugas apa pun yang Anda perlukan dari sesi-sesi ini. Pada rilis tersebut, sesi dengan riwayat lebih dari 200.000 token akan berakhir secara permanen pada giliran berikutnya.
 * **Tipe `multiagent_20261001`:** Ubah tipe `multiagent` agen menjadi `coordinator`, atau rilis lama akan menolak sesinya atau menghapus subagennya. Jika agen tidak memiliki subagen, hapus `multiagent` sebagai gantinya.
 * **Alat asinkron:** Biarkan setiap sesi yang menggunakan alat asinkron selesai, lalu arsipkan. Giliran-gilirannya dapat gagal pada rilis lama.
 * **Files API:** Berhenti memberikan pekerjaan kepada agen, biarkan sesi selesai, dan [unduh output](https://platform.claude.com/docs/id/managed-agents/self-hosted/files#download-outputs) yang Anda perlukan, karena rilis lama tidak dapat menyajikannya. Kemudian, minta klien berhenti mengirim beta `self-hosted-files-2026-12-09`, yang dapat ditolak oleh rilis lama.
@@ -109,7 +117,7 @@ Anda dapat membiarkan [deployment terjadwal](https://platform.claude.com/docs/id
 
 Rencanakan waktu henti. Hentikan klien Anda dan biarkan sesi yang sedang berjalan selesai jika memungkinkan. Kemudian, hentikan worker apa pun yang Anda jalankan sendiri.
 
-Jika rilis lama adalah 0.16.x atau yang lebih lama, [salin file yang Anda perlukan](https://platform.claude.com/docs/id/managed-agents/self-hosted/restore-a-backup#copy-files) sekarang, karena sesi dapat kehilangannya saat rilis tersebut dimulai.
+Jika rilis lama adalah 0.16.x atau yang lebih lama, [salin file yang Anda perlukan](https://platform.claude.com/docs/id/managed-agents/self-hosted/restore-a-backup#copy-files) sekarang, karena sesi dapat kehilangannya saat rilis tersebut dimulai. Anda dapat [memulihkan file tersebut hanya di Docker Compose](https://platform.claude.com/docs/id/managed-agents/self-hosted/roll-back#files-missing).
 
 <Tabs>
   <Tab title="Kubernetes">
@@ -210,7 +218,11 @@ Selama pembersihan idle dimatikan, sesi yang idle tetap menyimpan filenya, jadi 
 * **Anda menjalankan 0.17.x atau yang lebih lama:** Tunggu hingga Anda melakukan upgrade lagi.
 * **Anda baru saja memulihkan cadangan:** Tunggu hingga batas idle Anda yang biasa, seperti 7 hari, telah berlalu sejak pemulihan.
 
-Jika tidak ada yang berlaku, kembalikan batas Anda:
+<Warning>
+  Hari-hari selama pembersihan dimatikan dihitung sebagai waktu idle. Dalam beberapa menit setelah menerapkan batas tersebut, Anda dapat kehilangan file `/workspace` dari setiap sesi yang telah melewatinya.
+</Warning>
+
+Jika tidak ada kondisi yang berlaku, [salin file yang ingin Anda simpan](https://platform.claude.com/docs/id/managed-agents/self-hosted/restore-a-backup#copy-files). Kemudian, kembalikan batas Anda:
 
 <Tabs>
   <Tab title="Kubernetes">
@@ -231,6 +243,16 @@ Jika tidak ada yang berlaku, kembalikan batas Anda:
     3. Di direktori Compose rilis tersebut, jalankan `docker compose up --build -d`.
   </Tab>
 </Tabs>
+
+## Memulihkan file di Docker Compose
+
+Rilis 0.16.x dan yang lebih lama tidak me-mount volume sesi. File sebelumnya tidak ada di `/workspace`, dan file baru hanya bertahan hingga sandbox berhenti. Volume tersebut masih ada di disk, sehingga Anda dapat [menyalin file tersebut](https://platform.claude.com/docs/id/managed-agents/self-hosted/restore-a-backup#copy-files).
+
+<Warning>
+  Sebelum Anda melakukan upgrade lagi, salin volume milik sesi yang telah diarsipkan, dihapus, atau hilang dalam pemulihan. Upgrade akan menghapus volume tersebut, bahkan ketika pembersihan idle dimatikan.
+</Warning>
+
+Untuk sesi lainnya, melakukan upgrade lagi akan mengembalikan file ke `/workspace` seperti sebelum rollback.
 
 ## Langkah selanjutnya
 

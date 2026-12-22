@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/apps/project_tag_keys/values/create
-fetched_at: 2026-12-19T02:10:55.234426Z
-sha256: ba59988adf3745c9140e537b1df988f425511912de20098d4f75e564aa6eae05
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: ad598384dd2dba2238ea5bd7d20c74177028274689c2e08224c512a52a73cc67
 ---
 
 ---
@@ -151,6 +151,8 @@ A write that returns `503` may have applied. Retrying it is safe.
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 

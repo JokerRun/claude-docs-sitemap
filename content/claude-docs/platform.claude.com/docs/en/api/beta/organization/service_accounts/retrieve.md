@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/service_accounts/retrieve
-fetched_at: 2026-12-19T02:10:55.234426Z
-sha256: 3f50d1d3c93d78c27ed973c301f6bfdd816200724726fb43c167156f75ce63b0
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: 3cd52f156d4eef3d3f27abee2334c8c3637a1403d018798f69e0f29ddb452e92
 ---
 
 ---
@@ -145,6 +145,8 @@ Retrieve a service account by its ID (`svac_...`).
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 

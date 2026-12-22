@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/compaction-on-demand
-fetched_at: 2026-12-20T02:11:22.297106Z
-sha256: 6fdbb89aa39a28afcf9ab9edaf931b1bfa6d4a1eac72b7e78d7aaf14621d3798
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: d5ef5fe7ea912c11cfcfa0490b4013f2b275cca6a37d32356f71830f70912865
 ---
 
 ---
@@ -20,8 +20,10 @@ featureMetadata:
     - claude-fable-5
     - claude-mythos-5
     - claude-mythos-preview
+    - claude-opus-5-6
     - claude-opus-5-5
     - claude-opus-5
+    - claude-sonnet-5-6
     - claude-sonnet-5-5
     - claude-sonnet-5
     - claude-haiku-5-5
@@ -32,6 +34,9 @@ featureMetadata:
   supportedPlatforms:
     Claude API: beta
     Amazon Bedrock: beta
+    Amazon Bedrock (bedrock-runtime):
+      availability: beta
+      note: Tersedia melalui InvokeModel API. Kirim beta dalam body permintaan, seperti yang ditunjukkan bagian [Mengirim beta melalui InvokeModel](https://platform.claude.com/docs/id/build-with-claude/claude-on-amazon-bedrock-legacy#send-a-beta-through-invoke-model) di halaman `bedrock-runtime`.
     Claude Platform on AWS: beta
     Claude Models on Google Cloud (Anthropic managed): beta
     Claude Models on Google Cloud (Google managed): beta
@@ -83,7 +88,7 @@ Gunakan prompt sistem dan alat yang sama seperti pada sisa percakapan. Percakapa
     -H "anthropic-beta: compact-2026-09-04" \
     -H "content-type: application/json" \
     -d '{
-      "model": "claude-opus-5-5",
+      "model": "claude-opus-5-6",
       "max_tokens": 16000,
       "messages": [
         {"role": "user", "content": "I am building a recipe app. Help me name the main entities in the data model."},
@@ -96,7 +101,7 @@ Gunakan prompt sistem dan alat yang sama seperti pada sisa percakapan. Percakapa
 
   ```bash CLI
   ant beta:messages create --beta compact-2026-09-04 <<'YAML'
-  model: claude-opus-5-5
+  model: claude-opus-5-6
   # max_tokens membatasi seluruh panggilan, termasuk proses thinking, jadi sisakan ruang untuk ringkasan panjang.
   max_tokens: 16000
   messages:
@@ -129,7 +134,7 @@ Gunakan prompt sistem dan alat yang sama seperti pada sisa percakapan. Percakapa
   ]
 
   response = client.beta.messages.create(
-      model="claude-opus-5-5",
+      model="claude-opus-5-6",
       # max_tokens membatasi seluruh panggilan, termasuk thinking, jadi sisakan ruang untuk ringkasan panjang.
       max_tokens=16000,
       betas=["compact-2026-09-04"],
@@ -156,7 +161,7 @@ Gunakan prompt sistem dan alat yang sama seperti pada sisa percakapan. Percakapa
   ];
 
   const response = await client.beta.messages.create({
-    model: "claude-opus-5-5",
+    model: "claude-opus-5-6",
     // max_tokens membatasi seluruh panggilan, termasuk proses thinking, jadi sisakan ruang untuk ringkasan panjang.
     max_tokens: 16000,
     betas: ["compact-2026-09-04"],
@@ -188,7 +193,7 @@ Gunakan prompt sistem dan alat yang sama seperti pada sisa percakapan. Percakapa
 
   var response = await client.Beta.Messages.Create(new MessageCreateParams
   {
-      Model = Model.ClaudeOpus5_5,
+      Model = Model.ClaudeOpus5_6,
       // MaxTokens membatasi seluruh panggilan, termasuk pemikiran apa pun, jadi sisakan ruang untuk ringkasan yang panjang.
       MaxTokens = 16000,
       Betas = [AnthropicBeta.Compact2026_09_04],
@@ -211,7 +216,7 @@ Gunakan prompt sistem dan alat yang sama seperti pada sisa percakapan. Percakapa
   }
 
   response, err := client.Beta.Messages.New(context.TODO(), anthropic.BetaMessageNewParams{
-  	Model: anthropic.ModelClaudeOpus5_5,
+  	Model: anthropic.ModelClaudeOpus5_6,
   	// MaxTokens membatasi seluruh panggilan, termasuk proses thinking, jadi sisakan ruang untuk ringkasan yang panjang.
   	MaxTokens: 16000,
   	Betas:     []anthropic.AnthropicBeta{anthropic.AnthropicBetaCompact2026_09_04},
@@ -235,7 +240,7 @@ Gunakan prompt sistem dan alat yang sama seperti pada sisa percakapan. Percakapa
       var client = AnthropicOkHttpClient.fromEnv();
 
       var params = MessageCreateParams.builder()
-          .model(Model.CLAUDE_OPUS_5_5)
+          .model(Model.CLAUDE_OPUS_5_6)
           // maxTokens membatasi seluruh panggilan, termasuk proses thinking, jadi sisakan ruang untuk ringkasan panjang.
           .maxTokens(16000)
           .addBeta(AnthropicBeta.COMPACT_2026_09_04)
@@ -271,7 +276,7 @@ Gunakan prompt sistem dan alat yang sama seperti pada sisa percakapan. Percakapa
   ];
 
   $response = $client->beta->messages->create(
-      model: Model::CLAUDE_OPUS_5_5,
+      model: Model::CLAUDE_OPUS_5_6,
       // maxTokens membatasi seluruh panggilan, termasuk thinking, jadi sisakan ruang untuk ringkasan yang panjang.
       maxTokens: 16000,
       betas: [AnthropicBeta::COMPACT_2026_09_04],
@@ -298,7 +303,7 @@ Gunakan prompt sistem dan alat yang sama seperti pada sisa percakapan. Percakapa
   ]
 
   response = client.beta.messages.create(
-    model: Anthropic::Model::CLAUDE_OPUS_5_5,
+    model: Anthropic::Model::CLAUDE_OPUS_5_6,
     # max_tokens membatasi seluruh panggilan, termasuk pemikiran apa pun, jadi sisakan ruang untuk ringkasan panjang.
     max_tokens: 16000,
     betas: [Anthropic::AnthropicBeta::COMPACT_2026_09_04],
@@ -331,7 +336,7 @@ Gunakan prompt sistem dan alat yang sama seperti pada sisa percakapan. Percakapa
   ];
 
   // max_tokens membatasi seluruh panggilan, termasuk proses thinking, jadi sisakan ruang untuk ringkasan yang panjang.
-  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, history, 16_000)
+  let params = MessageCreateParams::new(Model::ClaudeOpus5_6, history, 16_000)
       .add_beta(AnthropicBeta::Compact2026_09_04)
       .compaction(BetaCompactionConfig::summarize());
   let response = client.beta().messages().create(params).await?;
@@ -348,7 +353,7 @@ API meringkas setiap pesan dalam permintaan satu kali. API hanya mengembalikan b
   "id": "msg_013Zva2CMHLNnXjNJJKqJ2EF",
   "type": "message",
   "role": "assistant",
-  "model": "claude-opus-5-5",
+  "model": "claude-opus-5-6",
   "content": [
     {
       "type": "compaction",
@@ -373,6 +378,8 @@ Saat Anda melakukan streaming respons, blok tiba secara utuh. Anda mendapatkan s
 
 `max_tokens` (java, php: `maxTokens`; csharp, go: `MaxTokens`) dari permintaan membatasi seluruh panggilan, termasuk thinking apa pun sebelum ringkasan. Panggilan yang mencapai batas tersebut [tidak mengembalikan ringkasan](https://platform.claude.com/docs/id/build-with-claude/compaction-on-demand#when-no-summary-comes-back). Contoh ini menyediakan 16.000 token.
 
+Claude Opus 5.6 menulis ringkasan yang panjang, jadi atur batasnya setidaknya 16.000 pada model tersebut. Pada [level effort](https://platform.claude.com/docs/id/build-with-claude/effort) `xhigh` atau `max`, atur setidaknya 64.000 dan [lakukan streaming respons](https://platform.claude.com/docs/id/build-with-claude/streaming).
+
 ### Periksa permintaan sebelum Anda mengirimnya
 
 Permintaan compaction memiliki persyaratan berikut:
@@ -390,7 +397,7 @@ Dalam riwayat Anda, ganti pesan-pesan yang Anda kirim dengan pesan assistant yan
 
 ```json
 {
-  "model": "claude-opus-5-5",
+  "model": "claude-opus-5-6",
   "max_tokens": 2048,
   "messages": [
     {
@@ -477,7 +484,7 @@ Setelah setiap giliran, loop menjumlahkan token input dan output dari respons te
   for turn, question in enumerate(QUESTIONS, start=1):
       history.append({"role": "user", "content": question})
       response = client.beta.messages.create(
-          model="claude-opus-5-5",
+          model="claude-opus-5-6",
           max_tokens=8192,
           system=SYSTEM,
           betas=["compact-2026-09-04"],
@@ -489,7 +496,7 @@ Setelah setiap giliran, loop menjumlahkan token input dan output dari respons te
       conversation_tokens = response.usage.input_tokens + response.usage.output_tokens
       if conversation_tokens > COMPACT_AT_TOKENS and turn < len(QUESTIONS):
           summary = client.beta.messages.create(
-              model="claude-opus-5-5",
+              model="claude-opus-5-6",
               max_tokens=16000,
               system=SYSTEM,
               betas=["compact-2026-09-04"],
@@ -527,7 +534,7 @@ Setelah setiap giliran, loop menjumlahkan token input dan output dari respons te
     const turn = index + 1;
     history.push({ role: "user", content: question });
     const response = await client.beta.messages.create({
-      model: "claude-opus-5-5",
+      model: "claude-opus-5-6",
       max_tokens: 8192,
       system: systemPrompt,
       betas: ["compact-2026-09-04"],
@@ -539,7 +546,7 @@ Setelah setiap giliran, loop menjumlahkan token input dan output dari respons te
     const conversationTokens = response.usage.input_tokens + response.usage.output_tokens;
     if (conversationTokens > compactAtTokens && turn < questions.length) {
       const summary = await client.beta.messages.create({
-        model: "claude-opus-5-5",
+        model: "claude-opus-5-6",
         max_tokens: 16000,
         system: systemPrompt,
         betas: ["compact-2026-09-04"],
@@ -584,7 +591,7 @@ Setelah setiap giliran, loop menjumlahkan token input dan output dari respons te
       history.Add(new BetaUserMessageParam { Content = question });
       var response = await client.Beta.Messages.Create(new MessageCreateParams
       {
-          Model = Model.ClaudeOpus5_5,
+          Model = Model.ClaudeOpus5_6,
           MaxTokens = 8192,
           System = SystemPrompt,
           Betas = [AnthropicBeta.Compact2026_09_04],
@@ -601,7 +608,7 @@ Setelah setiap giliran, loop menjumlahkan token input dan output dari respons te
       {
           var summary = await client.Beta.Messages.Create(new MessageCreateParams
           {
-              Model = Model.ClaudeOpus5_5,
+              Model = Model.ClaudeOpus5_6,
               MaxTokens = 16000,
               System = SystemPrompt,
               Betas = [AnthropicBeta.Compact2026_09_04],
@@ -647,7 +654,7 @@ Setelah setiap giliran, loop menjumlahkan token input dan output dari respons te
   	turn := index + 1
   	history = append(history, anthropic.NewBetaUserMessage(anthropic.NewBetaTextBlock(question)))
   	response, err := client.Beta.Messages.New(ctx, anthropic.BetaMessageNewParams{
-  		Model:     anthropic.ModelClaudeOpus5_5,
+  		Model:     anthropic.ModelClaudeOpus5_6,
   		MaxTokens: 8192,
   		System:    system,
   		Betas:     []anthropic.AnthropicBeta{anthropic.AnthropicBetaCompact2026_09_04},
@@ -662,7 +669,7 @@ Setelah setiap giliran, loop menjumlahkan token input dan output dari respons te
   	conversationTokens := response.Usage.InputTokens + response.Usage.OutputTokens
   	if conversationTokens > compactAtTokens && turn < len(questions) {
   		summary, err := client.Beta.Messages.New(ctx, anthropic.BetaMessageNewParams{
-  			Model:     anthropic.ModelClaudeOpus5_5,
+  			Model:     anthropic.ModelClaudeOpus5_6,
   			MaxTokens: 16000,
   			System:    system,
   			Betas:     []anthropic.AnthropicBeta{anthropic.AnthropicBetaCompact2026_09_04},
@@ -711,7 +718,7 @@ Setelah setiap giliran, loop menjumlahkan token input dan output dari respons te
       for (int turn = 1; turn <= questions.size(); turn++) {
           history.add(BetaMessageParam.ofUser(questions.get(turn - 1)));
           var params = MessageCreateParams.builder()
-              .model(Model.CLAUDE_OPUS_5_5)
+              .model(Model.CLAUDE_OPUS_5_6)
               .maxTokens(8192)
               .system(SYSTEM)
               .addBeta(AnthropicBeta.COMPACT_2026_09_04)
@@ -724,7 +731,7 @@ Setelah setiap giliran, loop menjumlahkan token input dan output dari respons te
           long conversationTokens = response.usage().inputTokens() + response.usage().outputTokens();
           if (conversationTokens > COMPACT_AT_TOKENS && turn < questions.size()) {
               var summaryParams = MessageCreateParams.builder()
-                  .model(Model.CLAUDE_OPUS_5_5)
+                  .model(Model.CLAUDE_OPUS_5_6)
                   .maxTokens(16000)
                   .system(SYSTEM)
                   .addBeta(AnthropicBeta.COMPACT_2026_09_04)
@@ -771,7 +778,7 @@ Setelah setiap giliran, loop menjumlahkan token input dan output dari respons te
       $turn = $index + 1;
       $history[] = BetaMessageParam::with(role: Role::USER, content: $question);
       $response = $client->beta->messages->create(
-          model: Model::CLAUDE_OPUS_5_5,
+          model: Model::CLAUDE_OPUS_5_6,
           maxTokens: 8192,
           system: SYSTEM,
           betas: [AnthropicBeta::COMPACT_2026_09_04],
@@ -783,7 +790,7 @@ Setelah setiap giliran, loop menjumlahkan token input dan output dari respons te
       $conversationTokens = $response->usage->inputTokens + $response->usage->outputTokens;
       if ($conversationTokens > COMPACT_AT_TOKENS && $turn < count($questions)) {
           $summary = $client->beta->messages->create(
-              model: Model::CLAUDE_OPUS_5_5,
+              model: Model::CLAUDE_OPUS_5_6,
               maxTokens: 16000,
               system: SYSTEM,
               betas: [AnthropicBeta::COMPACT_2026_09_04],
@@ -820,7 +827,7 @@ Setelah setiap giliran, loop menjumlahkan token input dan output dari respons te
   questions.each.with_index(1) do |question, turn|
     history << { role: "user", content: question }
     response = client.beta.messages.create(
-      model: Anthropic::Model::CLAUDE_OPUS_5_5,
+      model: Anthropic::Model::CLAUDE_OPUS_5_6,
       max_tokens: 8192,
       system_: SYSTEM,
       betas: [Anthropic::AnthropicBeta::COMPACT_2026_09_04],
@@ -832,7 +839,7 @@ Setelah setiap giliran, loop menjumlahkan token input dan output dari respons te
     conversation_tokens = response.usage.input_tokens + response.usage.output_tokens
     if conversation_tokens > COMPACT_AT_TOKENS && turn < questions.length
       summary = client.beta.messages.create(
-        model: Anthropic::Model::CLAUDE_OPUS_5_5,
+        model: Anthropic::Model::CLAUDE_OPUS_5_6,
         max_tokens: 16000,
         system_: SYSTEM,
         betas: [Anthropic::AnthropicBeta::COMPACT_2026_09_04],
@@ -875,7 +882,7 @@ Setelah setiap giliran, loop menjumlahkan token input dan output dari respons te
       "Which fields should have default values?",
   ];
 
-  let mut params = MessageCreateParams::new(Model::ClaudeOpus5_5, [], 8192)
+  let mut params = MessageCreateParams::new(Model::ClaudeOpus5_6, [], 8192)
       .system(SYSTEM)
       .add_beta(AnthropicBeta::Compact2026_09_04);
   for (turn, question) in (1..).zip(questions) {
@@ -935,6 +942,8 @@ Tanpa `instructions`, API menggunakan prompt peringkasannya sendiri. String `ins
 
 Peringkas membaca seluruh percakapan, termasuk thinking sebelumnya, baik dengan maupun tanpa `instructions`. Dalam `instructions` Anda, sebutkan apa yang harus dipertahankan oleh ringkasan dan minta model untuk tidak memanggil alat. Panggilan peringkasan berjalan di bawah perlindungan yang sama seperti permintaan lainnya.
 
+Pada Claude Opus 5.6 dan Claude Sonnet 5.6, prompt default menginstruksikan Claude untuk tidak menyertakan nilai-nilai yang menurut prompt sistem atau pesan sistem Anda tidak boleh diungkapkan. Prompt tersebut juga menginstruksikan untuk mempertahankan aturan yang melindungi setiap nilai, dan mengizinkan ringkasan menyertakan apa yang dibagikan pengguna. Berikan instruksi yang sama dalam prompt Anda sendiri. Ringkasan tetap dapat menyertakan nilai-nilai rahasia, jadi jangan tampilkan ringkasan kepada pengguna akhir.
+
 ## Menangani ringkasan yang tidak ada atau error
 
 Ringkasan hanya dihasilkan ketika panggilan peringkasan berakhir secara normal dengan teks dan tanpa panggilan alat. Jika tidak, respons tetap berstatus 200 dengan `content` kosong, jadi periksa `stop_reason` sebelum Anda mencari blok. Panggilan tersebut tetap ditagih dan dilaporkan di `usage.iterations`, dengan penggunaan nol jika tidak ada panggilan yang dapat dilakukan. `stop_reason` adalah alasan berhentinya panggilan peringkasan. Dalam setiap kasus, Anda dapat melanjutkan tanpa ringkasan dan melakukan compaction nanti.
@@ -993,7 +1002,7 @@ Compaction sesuai permintaan dalam versi beta di model tertentu.
 
 | API | Status | Model |
 | ----- | ----- | ----- |
-| [Messages API](https://platform.claude.com/docs/id/build-with-claude/working-with-messages) | Beta | [Claude Fable 5.2](https://platform.claude.com/docs/id/models/fable-5-2/overview), [Claude Mythos 5.2](https://platform.claude.com/docs/id/models/mythos-5-2/overview), [Claude Fable 5.1](https://platform.claude.com/docs/id/models/fable-5-1/overview), [Claude Mythos 5.1](https://platform.claude.com/docs/id/models/mythos-5-1/overview), [Claude Fable 5](https://platform.claude.com/docs/id/models/fable-5/overview), [Claude Mythos 5](https://platform.claude.com/docs/id/models/mythos-5/overview), Claude Mythos Preview, [Claude Opus 5.5](https://platform.claude.com/docs/id/models/opus-5-5/overview), [Claude Opus 5](https://platform.claude.com/docs/id/models/opus-5/overview), [Claude Opus 4.8](https://platform.claude.com/docs/id/models/opus-4-8/overview), [Claude Opus 4.7](https://platform.claude.com/docs/id/models/opus-4-7/overview), [Claude Opus 4.6](https://platform.claude.com/docs/id/models/opus-4-6/overview), [Claude Sonnet 5.5](https://platform.claude.com/docs/id/models/sonnet-5-5/overview), [Claude Sonnet 5](https://platform.claude.com/docs/id/models/sonnet-5/overview), [Claude Sonnet 4.6](https://platform.claude.com/docs/id/models/sonnet-4-6/overview), [Claude Haiku 5.5](https://platform.claude.com/docs/id/models/haiku-5-5/overview) |
+| [Messages API](https://platform.claude.com/docs/id/build-with-claude/working-with-messages) | Beta | [Claude Fable 5.2](https://platform.claude.com/docs/id/models/fable-5-2/overview), [Claude Mythos 5.2](https://platform.claude.com/docs/id/models/mythos-5-2/overview), [Claude Fable 5.1](https://platform.claude.com/docs/id/models/fable-5-1/overview), [Claude Mythos 5.1](https://platform.claude.com/docs/id/models/mythos-5-1/overview), [Claude Fable 5](https://platform.claude.com/docs/id/models/fable-5/overview), [Claude Mythos 5](https://platform.claude.com/docs/id/models/mythos-5/overview), Claude Mythos Preview, [Claude Opus 5.6](https://platform.claude.com/docs/id/models/opus-5-6/overview), [Claude Opus 5.5](https://platform.claude.com/docs/id/models/opus-5-5/overview), [Claude Opus 5](https://platform.claude.com/docs/id/models/opus-5/overview), [Claude Opus 4.8](https://platform.claude.com/docs/id/models/opus-4-8/overview), [Claude Opus 4.7](https://platform.claude.com/docs/id/models/opus-4-7/overview), [Claude Opus 4.6](https://platform.claude.com/docs/id/models/opus-4-6/overview), [Claude Sonnet 5.6](https://platform.claude.com/docs/id/models/sonnet-5-6/overview), [Claude Sonnet 5.5](https://platform.claude.com/docs/id/models/sonnet-5-5/overview), [Claude Sonnet 5](https://platform.claude.com/docs/id/models/sonnet-5/overview), [Claude Sonnet 4.6](https://platform.claude.com/docs/id/models/sonnet-4-6/overview), [Claude Haiku 5.5](https://platform.claude.com/docs/id/models/haiku-5-5/overview) |
 
 #### [Amazon Bedrock](https://platform.claude.com/docs/id/build-with-claude/claude-in-amazon-bedrock)
 
@@ -1001,23 +1010,31 @@ Compaction sesuai permintaan dalam versi beta di model tertentu.
 | ----- | ----- | ----- |
 | [Messages API](https://platform.claude.com/docs/id/build-with-claude/working-with-messages) | Beta | Claude Fable 5.1, Claude Mythos 5.1, Claude Fable 5, Claude Mythos 5, Claude Opus 5.5, Claude Opus 5, Claude Opus 4.8, Claude Opus 4.7, Claude Sonnet 5.5, Claude Sonnet 5, Claude Haiku 5.5 |
 
+#### [Amazon Bedrock (bedrock-runtime)](https://platform.claude.com/docs/id/build-with-claude/claude-on-amazon-bedrock-legacy)
+
+| API | Status | Model |
+| ----- | ----- | ----- |
+| [Messages API](https://platform.claude.com/docs/id/build-with-claude/working-with-messages) | Beta<sup>1</sup> | Claude Fable 5.2, Claude Mythos 5.2, Claude Fable 5.1, Claude Mythos 5.1, Claude Fable 5, Claude Opus 5.6, Claude Opus 5.5, Claude Opus 5, Claude Opus 4.8, Claude Opus 4.7, Claude Opus 4.6, Claude Sonnet 5.6, Claude Sonnet 5.5, Claude Sonnet 5, Claude Sonnet 4.6, Claude Haiku 5.5 |
+
+1. Tersedia melalui InvokeModel API. Kirim beta dalam body permintaan, seperti yang ditunjukkan bagian [Mengirim beta melalui InvokeModel](https://platform.claude.com/docs/id/build-with-claude/claude-on-amazon-bedrock-legacy#send-a-beta-through-invoke-model) di halaman `bedrock-runtime`.
+
 #### [Claude Platform on AWS](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws)
 
 | API | Status | Model |
 | ----- | ----- | ----- |
-| [Messages API](https://platform.claude.com/docs/id/build-with-claude/working-with-messages) | Beta | Claude Fable 5.2, Claude Fable 5.1, Claude Fable 5, Claude Opus 5.5, Claude Opus 5, Claude Opus 4.8, Claude Opus 4.7, Claude Opus 4.6, Claude Sonnet 5.5, Claude Sonnet 5, Claude Sonnet 4.6, Claude Haiku 5.5 |
+| [Messages API](https://platform.claude.com/docs/id/build-with-claude/working-with-messages) | Beta | Claude Fable 5.2, Claude Fable 5.1, Claude Fable 5, Claude Opus 5.6, Claude Opus 5.5, Claude Opus 5, Claude Opus 4.8, Claude Opus 4.7, Claude Opus 4.6, Claude Sonnet 5.6, Claude Sonnet 5.5, Claude Sonnet 5, Claude Sonnet 4.6, Claude Haiku 5.5 |
 
 #### [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed), [Claude Models on Google Cloud (Google managed)](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/google-managed), [Microsoft Foundry (hosted on Anthropic)](https://platform.claude.com/docs/id/build-with-claude/claude-in-microsoft-foundry)
 
 | API | Status | Model |
 | ----- | ----- | ----- |
-| [Messages API](https://platform.claude.com/docs/id/build-with-claude/working-with-messages) | Beta | Claude Fable 5.2, Claude Mythos 5.2, Claude Fable 5.1, Claude Mythos 5.1, Claude Fable 5, Claude Mythos 5, Claude Opus 5.5, Claude Opus 5, Claude Opus 4.8, Claude Opus 4.7, Claude Opus 4.6, Claude Sonnet 5.5, Claude Sonnet 5, Claude Sonnet 4.6, Claude Haiku 5.5 |
+| [Messages API](https://platform.claude.com/docs/id/build-with-claude/working-with-messages) | Beta | Claude Fable 5.2, Claude Mythos 5.2, Claude Fable 5.1, Claude Mythos 5.1, Claude Fable 5, Claude Mythos 5, Claude Opus 5.6, Claude Opus 5.5, Claude Opus 5, Claude Opus 4.8, Claude Opus 4.7, Claude Opus 4.6, Claude Sonnet 5.6, Claude Sonnet 5.5, Claude Sonnet 5, Claude Sonnet 4.6, Claude Haiku 5.5 |
 
 #### [Microsoft Foundry (hosted on Azure)](https://platform.claude.com/docs/id/build-with-claude/claude-in-microsoft-foundry)
 
 | API | Status | Model |
 | ----- | ----- | ----- |
-| [Messages API](https://platform.claude.com/docs/id/build-with-claude/working-with-messages) | Beta | Claude Opus 5.5, Claude Opus 5, Claude Opus 4.8, Claude Sonnet 5.5, Claude Sonnet 5, Claude Haiku 5.5 |
+| [Messages API](https://platform.claude.com/docs/id/build-with-claude/working-with-messages) | Beta | Claude Opus 5.5, Claude Opus 5, Claude Opus 4.8, Claude Sonnet 5.6, Claude Sonnet 5.5, Claude Sonnet 5, Claude Haiku 5.5 |
 
 ### Header beta yang diperlukan
 

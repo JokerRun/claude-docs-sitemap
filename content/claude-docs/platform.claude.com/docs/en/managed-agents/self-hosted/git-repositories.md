@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/managed-agents/self-hosted/git-repositories
-fetched_at: 2026-12-17T02:12:45.298633Z
-sha256: fbc42f889a6faf2fb6c41318415aaace630326960a29d76ec12dbbf2f1bdf67a
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: 4c14952cb0c92d02e7dc83c9052a0ba68598852b28106ff166941c6d5afbf92c
 ---
 
 ---
@@ -61,6 +61,8 @@ To let agents clone from and push to GitHub or another Git host, follow these st
 When you create a session, add a `github_repository` resource with the repository’s HTTPS URL and an access token. Use this resource type for any Git host. The requests in [Accessing GitHub](https://platform.claude.com/docs/en/managed-agents/github), including token rotation, work on your server.
 
 In your prompt, tell the agent which branch to push to. Your server names the allowed branches to the agent only after it refuses a push.
+
+Your server doesn’t refresh a session’s clone, so tell the agent to fetch newer commits.
 
 ## Confirm a push
 

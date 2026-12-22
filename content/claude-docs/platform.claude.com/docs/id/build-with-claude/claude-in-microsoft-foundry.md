@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/claude-in-microsoft-foundry
-fetched_at: 2026-12-19T02:10:55.234426Z
-sha256: 77d2a7c948db5accc2f3839599a84dd7ddb6ba8c4bb6df1c20126f50ea628c17
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: b8c65c341977f748bad70c8a7509046652dcaff27f1d7e181506a73a13c950cc
 ---
 
 ---
@@ -85,8 +85,8 @@ Sebelum memulai, pastikan Anda memiliki:
     <Tabs>
       <Tab title="Gradle">
         ```kotlin
-        implementation("com.anthropic:anthropic-java:3.25.0")
-        implementation("com.anthropic:anthropic-java-foundry:3.25.0")
+        implementation("com.anthropic:anthropic-java:3.26.0")
+        implementation("com.anthropic:anthropic-java-foundry:3.26.0")
         ```
       </Tab>
 
@@ -95,12 +95,12 @@ Sebelum memulai, pastikan Anda memiliki:
         <dependency>
             <groupId>com.anthropic</groupId>
             <artifactId>anthropic-java</artifactId>
-            <version>3.25.0</version>
+            <version>3.26.0</version>
         </dependency>
         <dependency>
             <groupId>com.anthropic</groupId>
             <artifactId>anthropic-java-foundry</artifactId>
-            <version>3.25.0</version>
+            <version>3.26.0</version>
         </dependency>
         ```
       </Tab>
@@ -152,11 +152,13 @@ Untuk membatasi akses jaringan, Anda dapat [menambahkan resource Anda ke jaringa
 
 Setelah membuat resource Anda, deploy model Claude agar tersedia untuk panggilan API.
 
+Sebelum Anda men-deploy Claude Opus 5.6 untuk contoh di halaman ini, periksa [persyaratan retensi datanya](https://platform.claude.com/docs/id/build-with-claude/claude-in-microsoft-foundry#models-that-require-data-retention). Model tersebut hanya [di-hosting di Anthropic](https://platform.claude.com/docs/id/build-with-claude/claude-in-microsoft-foundry#hosting-options). Jika Anda memerlukan hosting Azure atau deployment US Data Zone, pilih [model yang di-hosting di Azure](https://platform.claude.com/docs/id/build-with-claude/claude-in-microsoft-foundry#api-model-ids-and-deployments).
+
 Untuk men-deploy model di portal Foundry baru (toggle **New Foundry** aktif), ikuti langkah-langkah berikut:
 
 1. Masuk ke portal Foundry. Dari beranda portal, pilih **Discover** di navigasi kanan atas, lalu **Models** di panel kiri untuk membuka katalog model.
 
-2. Cari dan pilih model Claude (misalnya, `claude-opus-5-5`). Setiap model muncul satu kali di katalog, terlepas dari berapa banyak opsi hosting yang didukungnya.
+2. Cari dan pilih model Claude (misalnya, `claude-opus-5-6`). Setiap model muncul satu kali di katalog, terlepas dari berapa banyak opsi hosting yang didukungnya.
 
 3. Di kartu model, pilih **Deploy**, lalu **Custom settings** untuk membuka panel pengaturan deployment. Jika Anda memilih **Default settings** sebagai gantinya, deployment secara otomatis dikonfigurasi sebagai Hosted on Azure untuk model yang tersedia di kedua opsi hosting.
 
@@ -210,7 +212,7 @@ Contoh berikut melakukan autentikasi dengan kunci API. Ganti setiap `{resource}`
     -H "api-key: YOUR_AZURE_API_KEY" \
     -H "anthropic-version: 2026-10-21" \
     -d '{
-      "model": "claude-opus-5-5",
+      "model": "claude-opus-5-6",
       "max_tokens": 1024,
       "messages": [
         {"role": "user", "content": "Hello!"}
@@ -224,7 +226,7 @@ Contoh berikut melakukan autentikasi dengan kunci API. Ganti setiap `{resource}`
 
   ant messages create \
     --base-url https://example-resource.services.ai.azure.com/anthropic \
-    --model claude-opus-5-5 \
+    --model claude-opus-5-6 \
     --max-tokens 1024 \
     --message '{role: user, content: "Hello!"}'
   ```
@@ -239,7 +241,7 @@ Contoh berikut melakukan autentikasi dengan kunci API. Ganti setiap `{resource}`
   )
 
   message = client.messages.create(
-      model="claude-opus-5-5",
+      model="claude-opus-5-6",
       max_tokens=1024,
       messages=[{"role": "user", "content": "Hello!"}],
   )
@@ -255,7 +257,7 @@ Contoh berikut melakukan autentikasi dengan kunci API. Ganti setiap `{resource}`
   });
 
   const message = await client.messages.create({
-    model: "claude-opus-5-5",
+    model: "claude-opus-5-6",
     max_tokens: 1024,
     messages: [{ role: "user", content: "Hello!" }]
   });
@@ -277,7 +279,7 @@ Contoh berikut melakukan autentikasi dengan kunci API. Ganti setiap `{resource}`
 
   var response = await client.Messages.Create(new MessageCreateParams
   {
-      Model = "claude-opus-5-5",
+      Model = "claude-opus-5-6",
       MaxTokens = 1024,
       Messages = [new UserMessageParam { Content = "Hello!" }],
   });
@@ -311,7 +313,7 @@ Contoh berikut melakukan autentikasi dengan kunci API. Ganti setiap `{resource}`
   	}
 
   	message, err := client.Messages.New(context.Background(), anthropic.MessageNewParams{
-  		Model:     "claude-opus-5-5",
+  		Model:     "claude-opus-5-6",
   		MaxTokens: 1024,
   		Messages: []anthropic.MessageParam{
   			anthropic.NewUserMessage(anthropic.NewTextBlock("Hello!")),
@@ -337,7 +339,7 @@ Contoh berikut melakukan autentikasi dengan kunci API. Ganti setiap `{resource}`
           .build();
 
       MessageCreateParams params = MessageCreateParams.builder()
-          .model("claude-opus-5-5")
+          .model("claude-opus-5-6")
           .maxTokens(1024)
           .addUserMessage("Hello!")
           .build();
@@ -361,7 +363,7 @@ Contoh berikut melakukan autentikasi dengan kunci API. Ganti setiap `{resource}`
       messages: [
           ['role' => 'user', 'content' => 'Hello!']
       ],
-      model: 'claude-opus-5-5',
+      model: 'claude-opus-5-6',
   );
   echo array_find($message->content, fn ($block) => $block->type === 'text')->text;
   ```
@@ -375,7 +377,7 @@ Contoh berikut melakukan autentikasi dengan kunci API. Ganti setiap `{resource}`
   )
 
   message = client.messages.create(
-    model: "claude-opus-5-5",
+    model: "claude-opus-5-6",
     max_tokens: 1024,
     messages: [{role: "user", content: "Hello!"}]
   )
@@ -395,7 +397,7 @@ Contoh berikut melakukan autentikasi dengan kunci API. Ganti setiap `{resource}`
       .build()?;
 
   let question = MessageParam::user("Hello!");
-  let params = MessageCreateParams::new("claude-opus-5-5", [question], 1024);
+  let params = MessageCreateParams::new("claude-opus-5-6", [question], 1024);
   let message = client.messages().create(params).await?;
   println!("{}", message.text());
   ```
@@ -423,7 +425,7 @@ Contoh berikut melakukan autentikasi dengan token Entra ID. Ganti setiap `{resou
     -H "Authorization: Bearer $(az account get-access-token --resource https://ai.azure.com --query accessToken -o tsv)" \
     -H "anthropic-version: 2026-10-21" \
     -d '{
-      "model": "claude-opus-5-5",
+      "model": "claude-opus-5-6",
       "max_tokens": 1024,
       "messages": [
         {"role": "user", "content": "Hello!"}
@@ -438,7 +440,7 @@ Contoh berikut melakukan autentikasi dengan token Entra ID. Ganti setiap `{resou
     ANTHROPIC_AUTH_TOKEN="$(az account get-access-token --resource https://ai.azure.com --query accessToken -o tsv)" \
     ant messages create \
       --base-url https://{resource}.services.ai.azure.com/anthropic \
-      --model claude-opus-5-5 \
+      --model claude-opus-5-6 \
       --max-tokens 1024 \
       --message '{role: user, content: "Hello!"}'
   ```
@@ -460,7 +462,7 @@ Contoh berikut melakukan autentikasi dengan token Entra ID. Ganti setiap `{resou
 
   # Kirim permintaan
   message = client.messages.create(
-      model="claude-opus-5-5",
+      model="claude-opus-5-6",
       max_tokens=1024,
       messages=[{"role": "user", "content": "Hello!"}],
   )
@@ -483,7 +485,7 @@ Contoh berikut melakukan autentikasi dengan token Entra ID. Ganti setiap `{resou
 
   // Kirim permintaan
   const message = await client.messages.create({
-    model: "claude-opus-5-5",
+    model: "claude-opus-5-6",
     max_tokens: 1024,
     messages: [{ role: "user", content: "Hello!" }]
   });
@@ -504,7 +506,7 @@ Contoh berikut melakukan autentikasi dengan token Entra ID. Ganti setiap `{resou
 
   var response = await client.Messages.Create(new MessageCreateParams
   {
-      Model = "claude-opus-5-5",
+      Model = "claude-opus-5-6",
       MaxTokens = 1024,
       Messages = [new UserMessageParam { Content = "Hello!" }],
   });
@@ -551,7 +553,7 @@ Contoh berikut melakukan autentikasi dengan token Entra ID. Ganti setiap `{resou
   	}
 
   	message, err := client.Messages.New(context.Background(), anthropic.MessageNewParams{
-  		Model:     "claude-opus-5-5",
+  		Model:     "claude-opus-5-6",
   		MaxTokens: 1024,
   		Messages: []anthropic.MessageParam{
   			anthropic.NewUserMessage(anthropic.NewTextBlock("Hello!")),
@@ -587,7 +589,7 @@ Contoh berikut melakukan autentikasi dengan token Entra ID. Ganti setiap `{resou
           .build();
 
       MessageCreateParams params = MessageCreateParams.builder()
-          .model("claude-opus-5-5")
+          .model("claude-opus-5-6")
           .maxTokens(1024)
           .addUserMessage("Hello!")
           .build();
@@ -616,7 +618,7 @@ Contoh berikut melakukan autentikasi dengan token Entra ID. Ganti setiap `{resou
       messages: [
           ['role' => 'user', 'content' => 'Hello!']
       ],
-      model: 'claude-opus-5-5',
+      model: 'claude-opus-5-6',
   );
   echo array_find($message->content, fn ($block) => $block->type === 'text')->text;
   ```
@@ -637,7 +639,7 @@ Contoh berikut melakukan autentikasi dengan token Entra ID. Ganti setiap `{resou
   )
 
   message = client.messages.create(
-    model: "claude-opus-5-5",
+    model: "claude-opus-5-6",
     max_tokens: 1024,
     messages: [{role: "user", content: "Hello!"}]
   )
@@ -670,7 +672,7 @@ Contoh berikut melakukan autentikasi dengan token Entra ID. Ganti setiap `{resou
           .build()?;
 
       let question = MessageParam::user("Hello!");
-      let params = MessageCreateParams::new("claude-opus-5-5", [question], 1024);
+      let params = MessageCreateParams::new("claude-opus-5-6", [question], 1024);
       let message = client.messages().create(params).await?;
       println!("{}", message.text());
       Ok(())
@@ -728,6 +730,12 @@ Anda dapat meminta dua pengaturan penanganan data di [opsi hosting](https://plat
 
 Untuk persyaratan dan pihak yang perlu dihubungi, lihat [Penanganan data pada Claude di Microsoft Foundry](https://platform.claude.com/docs/id/manage-claude/microsoft-foundry-data-handling).
 
+### Model yang memerlukan retensi data
+
+[Covered Models](https://platform.claude.com/docs/id/manage-claude/api-and-data-retention#model-specific-data-retention-requirements), termasuk Claude Opus 5.6, memerlukan retensi data selama 30 hari kecuali Anda memenuhi syarat untuk menggunakannya dengan retensi data nol. Jika Anda memerlukan retensi data nol, tanyakan kepada tim akun Anda apakah Anda memenuhi syarat.
+
+Untuk menggunakan model-model ini dari langganan Azure yang memiliki Legacy ZDR, lihat [Legacy zero data retention di Foundry](https://platform.claude.com/docs/id/manage-claude/microsoft-foundry-data-handling#legacy-zero-data-retention).
+
 ## Respons API
 
 Respons API dari Claude di Microsoft Foundry mengikuti [format respons Claude API](https://platform.claude.com/docs/id/api/messages/create) standar, termasuk objek `usage`.
@@ -748,12 +756,14 @@ Model Claude berikut tersedia melalui Foundry:
 | Claude Mythos 5.1 ([limited availability](https://support.claude.com/articles/14604842)) | `claude-mythos-5-1` |  | ✓ |
 | Claude Fable 5 | `claude-fable-5` |  | ✓ |
 | Claude Mythos 5 ([limited availability](https://support.claude.com/articles/14604842)) | `claude-mythos-5` |  | ✓ |
+| Claude Opus 5.6 | `claude-opus-5-6` |  | ✓ |
 | Claude Opus 5.5 | `claude-opus-5-5` | ✓ | ✓ |
 | Claude Opus 5 | `claude-opus-5` | ✓ | ✓ |
 | Claude Opus 4.8 | `claude-opus-4-8` | ✓ | ✓ |
 | Claude Opus 4.7 | `claude-opus-4-7` |  | ✓ |
 | Claude Opus 4.6 | `claude-opus-4-6` |  | ✓ |
 | Claude Opus 4.5 ([deprecated](https://platform.claude.com/docs/id/about-claude/model-deprecations)) | `claude-opus-4-5` |  | ✓ |
+| Claude Sonnet 5.6 | `claude-sonnet-5-6` | ✓ | ✓ |
 | Claude Sonnet 5.5 | `claude-sonnet-5-5` | ✓ | ✓ |
 | Claude Sonnet 5 | `claude-sonnet-5` | ✓ | ✓ |
 | Claude Sonnet 4.6 | `claude-sonnet-4-6` |  | ✓ |
@@ -832,7 +842,7 @@ Foundry tidak menyertakan header batas laju standar Anthropic (`anthropic-rateli
 
 **Error:** `Model not found` atau `Deployment not found`
 
-* **Solusi:** Periksa bahwa Anda telah [men-deploy model](https://platform.claude.com/docs/id/build-with-claude/claude-in-microsoft-foundry#creating-foundry-deployments) dan bahwa `model` (csharp, go: `Model`) adalah nama deployment Anda. Nama default-nya adalah ID model (misalnya, `claude-opus-5-5`).
+* **Solusi:** Periksa bahwa Anda telah [men-deploy model](https://platform.claude.com/docs/id/build-with-claude/claude-in-microsoft-foundry#creating-foundry-deployments) dan bahwa `model` (csharp, go: `Model`) adalah nama deployment Anda. Nama default-nya adalah ID model (misalnya, `claude-opus-5-6`).
 * **Solusi:** Periksa bahwa model atau deployment tersedia di region Azure Anda.
 
 **Error:** `Invalid model parameter`

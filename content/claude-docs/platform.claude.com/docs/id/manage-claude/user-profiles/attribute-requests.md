@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/user-profiles/attribute-requests
-fetched_at: 2026-12-19T02:10:55.234426Z
-sha256: ec74d30990f680f6090b81deda56f5b529e7611d6d5549cb7723afafd6258576
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: a7271d5eb4736cecfa491a35880304b105e6d519e14a1ad15811b5d1c8238376
 ---
 
 ---
@@ -272,7 +272,7 @@ Ambil ID dari catatan Anda sendiri tentang pelanggan akhir yang sedang masuk, ja
     -H "anthropic-user-profile-id: $PROFILE_ID" \
     -H "content-type: application/json" \
     -d '{
-      "model": "claude-opus-5-5",
+      "model": "claude-opus-5-6",
       "max_tokens": 1024,
       "messages": [
         {"role": "user", "content": "Hello, Claude"}
@@ -282,7 +282,7 @@ Ambil ID dari catatan Anda sendiri tentang pelanggan akhir yang sedang masuk, ja
 
   ```bash CLI
   ant messages create \
-    --model claude-opus-5-5 \
+    --model claude-opus-5-6 \
     --max-tokens 1024 \
     --message '{role: user, content: "Hello, Claude"}' \
     --user-profile-id "$PROFILE_ID"
@@ -292,7 +292,7 @@ Ambil ID dari catatan Anda sendiri tentang pelanggan akhir yang sedang masuk, ja
   client = anthropic.Anthropic()
 
   message = client.messages.create(
-      model="claude-opus-5-5",
+      model="claude-opus-5-6",
       max_tokens=1024,
       messages=[{"role": "user", "content": "Hello, Claude"}],
       user_profile_id=profile_id,
@@ -305,7 +305,7 @@ Ambil ID dari catatan Anda sendiri tentang pelanggan akhir yang sedang masuk, ja
   const client = new Anthropic();
 
   const message = await client.messages.create({
-    model: "claude-opus-5-5",
+    model: "claude-opus-5-6",
     max_tokens: 1024,
     messages: [{ role: "user", content: "Hello, Claude" }],
     user_profile_id: profileId
@@ -319,7 +319,7 @@ Ambil ID dari catatan Anda sendiri tentang pelanggan akhir yang sedang masuk, ja
 
   var parameters = new MessageCreateParams
   {
-      Model = Model.ClaudeOpus5_5,
+      Model = Model.ClaudeOpus5_6,
       MaxTokens = 1024,
       Messages = [new UserMessageParam { Content = "Hello, Claude" }],
       UserProfileID = profileId
@@ -333,7 +333,7 @@ Ambil ID dari catatan Anda sendiri tentang pelanggan akhir yang sedang masuk, ja
   client := anthropic.NewClient()
 
   message, err := client.Messages.New(context.Background(), anthropic.MessageNewParams{
-  	Model:     anthropic.ModelClaudeOpus5_5,
+  	Model:     anthropic.ModelClaudeOpus5_6,
   	MaxTokens: 1024,
   	Messages: []anthropic.MessageParam{
   		anthropic.NewUserMessage(anthropic.NewTextBlock("Hello, Claude")),
@@ -355,7 +355,7 @@ Ambil ID dari catatan Anda sendiri tentang pelanggan akhir yang sedang masuk, ja
       AnthropicClient client = AnthropicOkHttpClient.fromEnv();
 
       var params = MessageCreateParams.builder()
-          .model(Model.CLAUDE_OPUS_5_5)
+          .model(Model.CLAUDE_OPUS_5_6)
           .maxTokens(1024L)
           .addUserMessage("Hello, Claude")
           .userProfileId(profileId)
@@ -372,7 +372,7 @@ Ambil ID dari catatan Anda sendiri tentang pelanggan akhir yang sedang masuk, ja
   $message = $client->messages->create(
       maxTokens: 1024,
       messages: [['role' => 'user', 'content' => 'Hello, Claude']],
-      model: Model::CLAUDE_OPUS_5_5,
+      model: Model::CLAUDE_OPUS_5_6,
       userProfileID: $profileId,
   );
 
@@ -383,7 +383,7 @@ Ambil ID dari catatan Anda sendiri tentang pelanggan akhir yang sedang masuk, ja
   client = Anthropic::Client.new
 
   message = client.messages.create(
-    model: Anthropic::Model::CLAUDE_OPUS_5_5,
+    model: Anthropic::Model::CLAUDE_OPUS_5_6,
     max_tokens: 1024,
     messages: [{ role: "user", content: "Hello, Claude" }],
     user_profile_id: profile_id
@@ -397,7 +397,7 @@ Ambil ID dari catatan Anda sendiri tentang pelanggan akhir yang sedang masuk, ja
 
   let question = MessageParam::user("Hello, Claude");
   let params = MessageCreateParams::builder()
-      .model(Model::ClaudeOpus5_5)
+      .model(Model::ClaudeOpus5_6)
       .max_tokens(1024)
       .messages([question])
       .user_profile_id(&profile_id)
@@ -437,6 +437,8 @@ Anda juga dapat memeriksa dengan cara-cara berikut, yang tidak memerlukan lapora
 * **Uji setiap jalur kode:** Kirim satu permintaan dengan ID yang formatnya tidak valid, seperti `not-a-profile`, dan permintaan yang sama dengan ID yang asli. Jika yang pertama mengembalikan `400` dan yang kedua berhasil, API membaca ID pada jalur tersebut. Jika yang pertama berhasil, API tidak membacanya.
 * **Periksa satu permintaan secara acak:** Di Claude API, buka sebuah permintaan di halaman [**Logs**](https://platform.claude.com/messages/logs) di Claude Console. Jika permintaan tersebut membawa ID profil pengguna, ID tersebut ditampilkan sebagai **User profile (Profil pengguna)**. Halaman tersebut mencantumkan permintaan Messages API dari 30 hari terakhir, tetapi tidak mencantumkan permintaan batch, Claude Code, Claude Agent SDK, atau Claude Managed Agents.
 * **Minta konfirmasi:** Tanyakan kepada tim akun Anda berapa persentase permintaan pelanggan akhir Anda yang membawa ID profil pengguna.
+
+Jika Anda ingin menawarkan “zero data retention” (retensi data nol), lanjutkan dengan [Menawarkan zero data retention kepada pelanggan akhir Anda](https://platform.claude.com/docs/id/manage-claude/user-profiles/offer-zero-data-retention).
 
 ## Aturan dan kasus khusus
 

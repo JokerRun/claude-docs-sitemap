@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/build-with-claude/thinking/pricing
-fetched_at: 2026-12-21T02:13:29.159046Z
-sha256: 6381d1f86a09edaeed3c4e5d5c616c2ea2b3550c9d9243ab1c5532535c70c7db
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: 85bcb1b27d17108a52ad46f5051cae8c1d0716af0c819e16bfe18343dc4890de
 ---
 
 ---
@@ -22,8 +22,10 @@ featureMetadata:
     - claude-fable-5
     - claude-mythos-5
     - claude-mythos-preview
+    - claude-opus-5-6
     - claude-opus-5-5
     - claude-opus-5
+    - claude-sonnet-5-6
     - claude-sonnet-5-5
     - claude-sonnet-5
     - claude-haiku-5-5

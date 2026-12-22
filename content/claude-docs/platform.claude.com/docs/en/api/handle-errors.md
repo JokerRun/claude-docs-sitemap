@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/handle-errors
-fetched_at: 2026-12-18T02:11:50.851957Z
-sha256: bb045150a561eed1e27768ae3e6ab337833b509d4399adb1caa37ca223e0e2c8
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: 012a962f5242c7c3517ce1787fd5dfb777dc3cefce21e0cf0cdf9a534e1039e5
 ---
 
 ---
@@ -27,7 +27,7 @@ This example handles one [error code](https://platform.claude.com/docs/en/api/er
 
   try:
       client.messages.create(
-          model="claude-opus-5-5",
+          model="claude-opus-5-6",
           max_tokens=1024,
           messages=[{"role": "user", "content": "Hello, Claude"}],
       )
@@ -55,7 +55,7 @@ This example handles one [error code](https://platform.claude.com/docs/en/api/er
 
   try {
     await client.messages.create({
-      model: "claude-opus-5-5",
+      model: "claude-opus-5-6",
       max_tokens: 1024,
       messages: [{ role: "user", content: "Hello, Claude" }]
     });
@@ -94,7 +94,7 @@ This example handles one [error code](https://platform.claude.com/docs/en/api/er
   {
       await client.Messages.Create(new MessageCreateParams
       {
-          Model = Model.ClaudeOpus5_5,
+          Model = Model.ClaudeOpus5_6,
           MaxTokens = 1024,
           Messages = [new UserMessageParam { Content = "Hello, Claude" }]
       });
@@ -130,7 +130,7 @@ This example handles one [error code](https://platform.claude.com/docs/en/api/er
   client := anthropic.NewClient()
 
   _, err := client.Messages.New(context.TODO(), anthropic.MessageNewParams{
-  	Model:     anthropic.ModelClaudeOpus5_5,
+  	Model:     anthropic.ModelClaudeOpus5_6,
   	MaxTokens: 1024,
   	Messages: []anthropic.MessageParam{
   		anthropic.NewUserMessage(anthropic.NewTextBlock("Hello, Claude")),
@@ -176,7 +176,7 @@ This example handles one [error code](https://platform.claude.com/docs/en/api/er
       AnthropicClient client = AnthropicOkHttpClient.fromEnv();
 
       MessageCreateParams params = MessageCreateParams.builder()
-          .model(Model.CLAUDE_OPUS_5_5)
+          .model(Model.CLAUDE_OPUS_5_6)
           .maxTokens(1024L)
           .addUserMessage("Hello, Claude")
           .build();
@@ -215,7 +215,7 @@ This example handles one [error code](https://platform.claude.com/docs/en/api/er
 
   try {
       $client->messages->create(
-          model: Model::CLAUDE_OPUS_5_5,
+          model: Model::CLAUDE_OPUS_5_6,
           maxTokens: 1024,
           messages: [['role' => 'user', 'content' => 'Hello, Claude']],
       );
@@ -244,7 +244,7 @@ This example handles one [error code](https://platform.claude.com/docs/en/api/er
 
   begin
     client.messages.create(
-      model: Anthropic::Model::CLAUDE_OPUS_5_5,
+      model: Anthropic::Model::CLAUDE_OPUS_5_6,
       max_tokens: 1024,
       messages: [{ role: "user", content: "Hello, Claude" }]
     )
@@ -281,7 +281,7 @@ This example handles one [error code](https://platform.claude.com/docs/en/api/er
 
       let question = MessageParam::user("Hello, Claude");
       let params = MessageCreateParams::builder()
-          .model(Model::ClaudeOpus5_5)
+          .model(Model::ClaudeOpus5_6)
           .max_tokens(1024)
           .messages([question])
           .build();
@@ -347,7 +347,7 @@ Every error event reaches you as `APIStatusError` (typescript: `APIError`; cshar
 
   try:
       with client.messages.stream(
-          model="claude-opus-5-5",
+          model="claude-opus-5-6",
           max_tokens=1024,
           messages=[{"role": "user", "content": "Hello, Claude"}],
       ) as stream:
@@ -367,7 +367,7 @@ Every error event reaches you as `APIStatusError` (typescript: `APIError`; cshar
   try {
     await client.messages
       .stream({
-        model: "claude-opus-5-5",
+        model: "claude-opus-5-6",
         max_tokens: 1024,
         messages: [{ role: "user", content: "Hello, Claude" }]
       })
@@ -393,7 +393,7 @@ Every error event reaches you as `APIStatusError` (typescript: `APIError`; cshar
 
   var parameters = new MessageCreateParams
   {
-      Model = Model.ClaudeOpus5_5,
+      Model = Model.ClaudeOpus5_6,
       MaxTokens = 1024,
       Messages = [new UserMessageParam { Content = "Hello, Claude" }]
   };
@@ -424,7 +424,7 @@ Every error event reaches you as `APIStatusError` (typescript: `APIError`; cshar
   client := anthropic.NewClient()
 
   stream := client.Messages.NewStreaming(context.TODO(), anthropic.MessageNewParams{
-  	Model:     anthropic.ModelClaudeOpus5_5,
+  	Model:     anthropic.ModelClaudeOpus5_6,
   	MaxTokens: 1024,
   	Messages: []anthropic.MessageParam{
   		anthropic.NewUserMessage(anthropic.NewTextBlock("Hello, Claude")),
@@ -464,7 +464,7 @@ Every error event reaches you as `APIStatusError` (typescript: `APIError`; cshar
       AnthropicClient client = AnthropicOkHttpClient.fromEnv();
 
       MessageCreateParams params = MessageCreateParams.builder()
-          .model(Model.CLAUDE_OPUS_5_5)
+          .model(Model.CLAUDE_OPUS_5_6)
           .maxTokens(1024L)
           .addUserMessage("Hello, Claude")
           .build();
@@ -499,7 +499,7 @@ Every error event reaches you as `APIStatusError` (typescript: `APIError`; cshar
 
   try {
       $stream = $client->messages->createStream(
-          model: Model::CLAUDE_OPUS_5_5,
+          model: Model::CLAUDE_OPUS_5_6,
           maxTokens: 1024,
           messages: [['role' => 'user', 'content' => 'Hello, Claude']],
       );
@@ -527,7 +527,7 @@ Every error event reaches you as `APIStatusError` (typescript: `APIError`; cshar
 
   begin
     stream = client.messages.stream(
-      model: Anthropic::Model::CLAUDE_OPUS_5_5,
+      model: Anthropic::Model::CLAUDE_OPUS_5_6,
       max_tokens: 1024,
       messages: [{ role: "user", content: "Hello, Claude" }]
     )
@@ -557,7 +557,7 @@ Every error event reaches you as `APIStatusError` (typescript: `APIError`; cshar
 
       let question = MessageParam::user("Hello, Claude");
       let params = MessageCreateParams::builder()
-          .model(Model::ClaudeOpus5_5)
+          .model(Model::ClaudeOpus5_6)
           .max_tokens(1024)
           .messages([question])
           .build();

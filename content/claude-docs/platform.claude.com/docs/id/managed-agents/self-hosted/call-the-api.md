@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/managed-agents/self-hosted/call-the-api
-fetched_at: 2026-12-19T02:10:55.234426Z
-sha256: de288a94bb81cae8f99e93ef248326de066f684f4b457255329e2bcc457c0983
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: 70d486fa1c4eedd24b19b045219010714673200a8d78d0a3f0550fbf98ad8ee4
 ---
 
 ---
@@ -678,6 +678,8 @@ Selain mencetak teks `agent.message`, loop menangani tiga event:
 * **Panggilan alat kustom, atau permintaan untuk mengonfirmasi panggilan alat:** Hanya kode Anda yang dapat menjawabnya. Jika agen Anda menggunakan salah satunya, lihat [Menjawab panggilan alat yang menjeda sesi](https://platform.claude.com/docs/id/managed-agents/events-and-streaming#answer-tool-calls-that-pause-the-session).
 * **Panggilan ke alat yang dijalankan oleh worker, seperti `bash`:** Panggilan ini biasanya tidak menjeda sesi. Jika tidak ada worker yang mengambil panggilan tersebut selama sekitar 3 menit, sesi dijeda hingga sebuah worker mengembalikan hasilnya. Dalam kasus tersebut, kode Anda tidak perlu menjawab apa pun. Biarkan aliran tetap terbuka, dan giliran akan berlanjut ketika worker menjalankan panggilan tersebut.
 
+Server Anda dapat menutup aliran setelah 10 menit tanpa event, bahkan saat agen sedang bekerja. Loop contoh tidak menyambung ulang.
+
 Untuk event lain yang dikirim sesi, dan cara menyambung ulang tanpa melewatkan satu pun, lihat [Aliran event sesi](https://platform.claude.com/docs/id/managed-agents/events-and-streaming).
 
 ## Memindahkan data masuk dan keluar dari sesi
@@ -730,7 +732,9 @@ Perintah ini mencetak pengaturan worker, perintah yang memulai worker, serta ID 
 export ANTHROPIC_BASE_URL='http://127.0.0.1:8400'
 export ANTHROPIC_ENVIRONMENT_ID='env_...'
 export ANTHROPIC_ENVIRONMENT_KEY='sk-ant-oat01-...'
-# then: histchars= HISTFILE=/dev/null ant beta:worker poll --workdir /workspace
+# the agent gets an unrestricted shell that runs as you and can reach anything you can
+# in a new shell, make an empty directory, cd into it, paste the three export lines, then run the next line without its #
+# mkdir -p cma-workspace && histchars= HISTFILE=/dev/null ant beta:worker poll --workdir "$PWD/cma-workspace"
 # key id: 'etok_...'  expires: '...'
 ```
 
@@ -740,7 +744,9 @@ Jauhkan kunci API server dari mesin yang menjalankan worker. Jalankan worker di 
 
 ### Menjalankan eksperimen lokal
 
-Jalankan ketiga baris `export` di shell tempat Anda memulai worker. Lalu mulai worker dengan perintah berikut, bukan perintah yang dicetak. Perintah pertama membuat direktori kerja worker, karena worker tidak membuatnya:
+Perintah agen dapat membaca semua yang dapat Anda baca. Di mesin yang menjalankan stack quickstart, hal itu mencakup kunci-kunci di `.env`, jadi sebaiknya gunakan mesin sekali pakai.
+
+Agar kunci API server tidak masuk ke variabel worker, buka shell baru tempat `ANTHROPIC_API_KEY` tidak diatur. Jalankan ketiga baris `export` di sana. Lalu, mulai worker dengan perintah berikut, bukan perintah yang dicetak. Perintah pertama membuat direktori kerja worker, karena worker tidak membuatnya:
 
 ```bash
 mkdir -p "$HOME/cma-workspace" "$HOME/.config/cma"
@@ -778,6 +784,8 @@ Untuk worker SDK, dua hal lagi berlaku:
 Image milik Anda sendiri memerlukan paket dan pengaturan berikut:
 
 * **Paket:** Git 2.38 atau yang lebih baru, `curl`, `jq`, dan ripgrep, yang digunakan oleh alat `grep` milik worker untuk melakukan pencarian.
+
+* **Paket tambahan di Kubernetes:** `nc` yang mendukung `-z`, `-w`, dan IPv6. [Pemeriksaan saat startup](https://platform.claude.com/docs/id/managed-agents/self-hosted/kubernetes#startup-checks) sandbox menggunakannya.
 
 * **Pengaturan shell:** `histchars`, `HISTFILE`, dan `INPUTRC`, seperti pada eksperimen lokal, serta `TERMINFO`. Letakkan baris-baris berikut di Dockerfile, sebelum baris `USER` mana pun:
 

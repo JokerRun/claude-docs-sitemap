@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/vaults/archive
-fetched_at: 2026-12-19T02:10:55.234426Z
-sha256: fa360a5e73736a17a8bb62314294914f1dc2d946dc38d6d87d48e6f461299157
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: 5f7a0e067b21e5b3d0fcf77d7e99d385231f3423cf512cc1e1c3a173262f7b57
 ---
 
 ---
@@ -143,6 +143,8 @@ Archive a Vault
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 

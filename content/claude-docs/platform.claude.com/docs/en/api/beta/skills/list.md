@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/skills/list
-fetched_at: 2026-12-19T02:10:55.234426Z
-sha256: 856063186a0ece9a9ab9dbeca52e55dc9e9ff93d1c007c156faf8eab6a7f5022
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: ec2519b4f131457597ee3e8b592b285b4ba65a59ce77646e191c4a4e580ac44e
 ---
 
 ---
@@ -162,6 +162,8 @@ List Skills
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 

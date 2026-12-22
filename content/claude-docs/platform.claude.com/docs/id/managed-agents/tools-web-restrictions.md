@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/managed-agents/tools-web-restrictions
-fetched_at: 2026-12-20T02:11:22.297106Z
-sha256: 034b29425a6869d63990fc9ee04803a7e46f01aa98b17f9fc8d7a61398f5b0ca
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: 1815cd9fe540422bd119d928fd05e134556f2ecbea3464b21532c13fcf9c1482
 ---
 
 ---
@@ -22,8 +22,10 @@ featureMetadata:
     - claude-fable-5
     - claude-mythos-5
     - claude-mythos-preview
+    - claude-opus-5-6
     - claude-opus-5-5
     - claude-opus-5
+    - claude-sonnet-5-6
     - claude-sonnet-5-5
     - claude-sonnet-5
     - claude-haiku-5-5
@@ -74,7 +76,7 @@ Contoh berikut membuat agen yang membatasi `web_search` ke dua situs dan memblok
     -H "content-type: application/json" \
     -d '{
       "name": "Research Agent",
-      "model": "claude-opus-5-5",
+      "model": "claude-opus-5-6",
       "tools": [
         {
           "type": "agent_toolset_20260401",
@@ -110,7 +112,7 @@ Contoh berikut membuat agen yang membatasi `web_search` ke dua situs dan memblok
       ```markdown
       ---
       name: Research Agent
-      model: claude-opus-5-5
+      model: claude-opus-5-6
       tools:
         - type: agent_toolset_20260401
           configs:
@@ -137,7 +139,7 @@ Contoh berikut membuat agen yang membatasi `web_search` ke dua situs dan memblok
 
   agent = client.beta.agents.create(
       name="Research Agent",
-      model="claude-opus-5-5",
+      model="claude-opus-5-6",
       tools=[
           {
               "type": "agent_toolset_20260401",
@@ -171,7 +173,7 @@ Contoh berikut membuat agen yang membatasi `web_search` ke dua situs dan memblok
 
   const agent = await client.beta.agents.create({
     name: "Research Agent",
-    model: "claude-opus-5-5",
+    model: "claude-opus-5-6",
     tools: [
       {
         type: "agent_toolset_20260401",
@@ -210,7 +212,7 @@ Contoh berikut membuat agen yang membatasi `web_search` ke dua situs dan memblok
   var agent = await client.Beta.Agents.Create(new()
   {
       Name = "Research Agent",
-      Model = BetaManagedAgentsModel.ClaudeOpus5_5,
+      Model = BetaManagedAgentsModel.ClaudeOpus5_6,
       Tools =
       [
           new BetaManagedAgentsAgentToolset20260401Params
@@ -253,7 +255,7 @@ Contoh berikut membuat agen yang membatasi `web_search` ke dua situs dan memblok
   agent, err := client.Beta.Agents.New(ctx, anthropic.BetaAgentNewParams{
   	Name: "Research Agent",
   	Model: anthropic.BetaManagedAgentsModelConfigParams{
-  		ID: anthropic.BetaManagedAgentsModelClaudeOpus5_5,
+  		ID: anthropic.BetaManagedAgentsModelClaudeOpus5_6,
   	},
   	Tools: []anthropic.BetaAgentNewParamsToolUnion{{
   		OfAgentToolset20260401: &anthropic.BetaManagedAgentsAgentToolset20260401Params{
@@ -306,7 +308,7 @@ Contoh berikut membuat agen yang membatasi `web_search` ke dua situs dan memblok
 
       var agent = client.beta().agents().create(AgentCreateParams.builder()
           .name("Research Agent")
-          .model(BetaManagedAgentsModel.CLAUDE_OPUS_5_5)
+          .model(BetaManagedAgentsModel.CLAUDE_OPUS_5_6)
           .addTool(BetaManagedAgentsAgentToolset20260401Params.builder()
               .addConfig(BetaManagedAgentsWebSearchToolConfigParams.builder()
                   .allowedDomains(List.of("docs.example.com", "arxiv.org"))
@@ -344,7 +346,7 @@ Contoh berikut membuat agen yang membatasi `web_search` ke dua situs dan memblok
 
   $agent = $client->beta->agents->create(
       name: 'Research Agent',
-      model: BetaManagedAgentsModel::CLAUDE_OPUS_5_5,
+      model: BetaManagedAgentsModel::CLAUDE_OPUS_5_6,
       tools: [
           BetaManagedAgentsAgentToolset20260401Params::with(
               configs: [
@@ -376,7 +378,7 @@ Contoh berikut membuat agen yang membatasi `web_search` ke dua situs dan memblok
 
   agent = client.beta.agents.create(
     name: "Research Agent",
-    model: Anthropic::Beta::BetaManagedAgentsModel::CLAUDE_OPUS_5_5,
+    model: Anthropic::Beta::BetaManagedAgentsModel::CLAUDE_OPUS_5_6,
     tools: [
       {
         type: :agent_toolset_20260401,
@@ -432,7 +434,7 @@ Contoh berikut membuat agen yang membatasi `web_search` ke dua situs dan memblok
 
       let params = AgentCreateParams::builder()
           .name("Research Agent")
-          .model(BetaManagedAgentsModel::ClaudeOpus5_5)
+          .model(BetaManagedAgentsModel::ClaudeOpus5_6)
           .add_tool(toolset)
           .build();
       let agent = client.beta().agents().create(params).await?;
@@ -449,7 +451,7 @@ Contoh berikut membuat agen yang membatasi `web_search` ke dua situs dan memblok
   ```hcl Terraform
   resource "anthropic_beta_agent" "research_agent" {
     name  = "Research Agent"
-    model = { id = "claude-opus-5-5" }
+    model = { id = "claude-opus-5-6" }
     tools = [
       {
         agent_toolset_20260401 = {

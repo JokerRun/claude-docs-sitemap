@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/safety-cases-api-troubleshooting
-fetched_at: 2026-12-17T02:12:45.298633Z
-sha256: 8a2f8fbaf64eecb372fbca825618d4661a378074e6839adc67c6e447bef98440
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: 3ffad3be7411094541fefc29f4a8397044284bc2f0efe1c0f485eeb20507772b
 ---
 
 ---
@@ -38,7 +38,39 @@ Find `error.details.error_code` in the following list, fix the cause, and try ag
 
 If the error continues, [contact your Anthropic account team](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/flagged-cases#get-help).
 
+## A message read returns a 401 error
+
+Your credential is invalid, expired, or revoked, so get a new one.
+
+<Where cloud="claude" label="Claude Platform">
+
+That credential is an [access token for flagged messages](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/safety-cases-api#read-a-message). Unset `ANTHROPIC_AUTH_TOKEN` if it holds an old token.
+
+</Where>
+
+## A message read returns a 403 error
+
+<Where cloud="aws gcp" label="Claude Platform on AWS or Claude Models on Google Cloud (Anthropic managed)">
+
+Check your setup against each step in [Get access](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/safety-cases-api#get-access).
+
+</Where>
+
+<Where cloud="claude" label="Claude Platform">
+
+Send an [access token for flagged messages](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/safety-cases-api#read-a-message). It needs the `flagged_messages:read` scope, and its user or service account needs the admin role. Unset `ANTHROPIC_API_KEY` and `ANTHROPIC_AUTH_TOKEN` if they hold other credentials.
+
+If your organization has an [IP allowlist](https://platform.claude.com/docs/en/manage-claude/ip-allowlist), send the request from an address on it.
+
+</Where>
+
 ## Every message read returns a 404 error
+
+<Where cloud="claude" label="Claude Platform">
+
+Send an [access token for flagged messages](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/safety-cases-api#read-a-message). A Developer API key returns this error. Unset `ANTHROPIC_API_KEY` and `ANTHROPIC_AUTH_TOKEN` if they hold other credentials.
+
+</Where>
 
 Check your requests against the [limits on message reads](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/safety-cases-api#read-limits), and try again later. If the errors continue, [contact your Anthropic account team](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/flagged-cases#get-help) about these possible causes:
 
@@ -54,7 +86,8 @@ The possible causes of a lasting error include these:
 <Where cloud="claude" label="Claude Platform">
 
 * The message has expired or is no longer flagged.
-* You sent the message with a [user profile](https://platform.claude.com/docs/en/manage-claude/user-profiles), and your key can’t read such messages.
+* None of your Safety Cases lists the message.
+* You sent the message with a [user profile](https://platform.claude.com/docs/en/manage-claude/user-profiles), and your credential can’t read such messages.
 * The `anthropic-user-profile-id` header doesn’t match the message.
 
 </Where>

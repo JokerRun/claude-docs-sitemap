@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/overview
-fetched_at: 2026-12-19T02:10:55.234426Z
-sha256: bf2d7c565546cdf7ab19a8a2b28b86bf9567d05387e143271b3d2f512acb2acb
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: cdd46e7ea55c23a416d5739290ccdddd75162ec213ed3821a764b3e68b1c2c04
 ---
 
 ---
@@ -52,6 +52,12 @@ Gunakan EFS saat Anda menginginkan model Claude yang paling mumpuni, tetapi perl
       * Kunci Anda (Direkomendasikan) atau kunci yang dikelola Anthropic
       * Kunci yang dikelola Anthropic atau kunci Anda
 </Frame>
+
+Claude Opus 5.6 memerlukan retensi data 30 hari kecuali organisasi Anda memenuhi syarat untuk menggunakannya dengan ZDR. Jika Anda memenuhi syarat untuk EFS, Anda dapat menggunakan EFS untuk model ini. Dengan [pengaturan Legacy ZDR](https://platform.claude.com/docs/id/manage-claude/api-and-data-retention#zero-data-retention-zdr-scope), Anda mungkin tidak perlu melakukannya. Periksa apakah Anda dapat [menggunakan Claude Opus 5.6 di bawah Legacy ZDR](https://platform.claude.com/docs/id/manage-claude/api-and-data-retention#legacy-zdr-eligibility).
+
+Amazon Bedrock berbeda. Di sana, EFS mungkin tidak menulis data model ini ke bucket Anda, dan pelanggan yang memenuhi syarat dapat [memperoleh ZDR pada model ini tanpa bucket](https://platform.claude.com/docs/id/build-with-claude/claude-on-amazon-bedrock-legacy#data-retention).
+
+Claude Models on Google Cloud (Google managed) juga berbeda. Di sana, EFS mungkin tidak menulis data Claude Opus 5.6 ke bucket Anda, dan [pelanggan yang memenuhi syarat](https://platform.claude.com/docs/id/manage-claude/api-and-data-retention#legacy-zdr-eligibility) dapat memperoleh ZDR pada model ini tanpa bucket. Bahkan jika Anda memiliki bucket, minta tim akun Anthropic Anda untuk mengonfirmasi ZDR untuk model ini sebelum Anda mengandalkannya.
 
 Anthropic tidak mengenakan biaya untuk EFS, dan EFS tidak mengubah perilaku model, harga API, atau batas laju. Penyedia cloud Anda menagih Anda untuk penyimpanan Anda seperti biasa, termasuk operasi baca, operasi tulis, dan data egress.
 

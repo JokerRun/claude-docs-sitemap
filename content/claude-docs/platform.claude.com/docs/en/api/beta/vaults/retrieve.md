@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/vaults/retrieve
-fetched_at: 2026-12-19T02:10:55.234426Z
-sha256: 55d822df668e649991d171d677525c2a04ed5068e41f9a1f5dcb51825573e25f
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: 3ce625918535ae15dddd9c9865ddb71207b772df532835f744b45fdb8e84cb84
 ---
 
 ---
@@ -143,6 +143,8 @@ Retrieve a Vault
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 

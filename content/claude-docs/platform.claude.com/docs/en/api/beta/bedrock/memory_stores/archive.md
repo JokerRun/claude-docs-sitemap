@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/bedrock/memory_stores/archive
-fetched_at: 2026-12-19T02:10:55.234426Z
-sha256: 713d7c1be0a1046c1294623997af2b850c9f382679666c9c3a40ccf1f71ed23b
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: 9f3d6c34f17d1e826bd5a56bfbf84e5c843952c8f3bf2b330937529d5f4a66e6
 ---
 
 ---
@@ -143,6 +143,8 @@ Archive a Memory Store
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 

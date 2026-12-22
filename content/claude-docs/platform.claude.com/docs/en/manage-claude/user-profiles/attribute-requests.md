@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/manage-claude/user-profiles/attribute-requests
-fetched_at: 2026-12-19T02:10:55.234426Z
-sha256: d3ba48ba17a7549b40fe87e8e65c05ae6a53a30e9db3eaf47313381f12ec791e
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: c4415ebfe7859b2f121dabd50e4d6164fe6655c42ee9226a1aef309db5134ce7
 ---
 
 ---
@@ -272,7 +272,7 @@ Take the ID from your own record of the signed-in end customer, never from a val
     -H "anthropic-user-profile-id: $PROFILE_ID" \
     -H "content-type: application/json" \
     -d '{
-      "model": "claude-opus-5-5",
+      "model": "claude-opus-5-6",
       "max_tokens": 1024,
       "messages": [
         {"role": "user", "content": "Hello, Claude"}
@@ -282,7 +282,7 @@ Take the ID from your own record of the signed-in end customer, never from a val
 
   ```bash CLI
   ant messages create \
-    --model claude-opus-5-5 \
+    --model claude-opus-5-6 \
     --max-tokens 1024 \
     --message '{role: user, content: "Hello, Claude"}' \
     --user-profile-id "$PROFILE_ID"
@@ -292,7 +292,7 @@ Take the ID from your own record of the signed-in end customer, never from a val
   client = anthropic.Anthropic()
 
   message = client.messages.create(
-      model="claude-opus-5-5",
+      model="claude-opus-5-6",
       max_tokens=1024,
       messages=[{"role": "user", "content": "Hello, Claude"}],
       user_profile_id=profile_id,
@@ -305,7 +305,7 @@ Take the ID from your own record of the signed-in end customer, never from a val
   const client = new Anthropic();
 
   const message = await client.messages.create({
-    model: "claude-opus-5-5",
+    model: "claude-opus-5-6",
     max_tokens: 1024,
     messages: [{ role: "user", content: "Hello, Claude" }],
     user_profile_id: profileId
@@ -319,7 +319,7 @@ Take the ID from your own record of the signed-in end customer, never from a val
 
   var parameters = new MessageCreateParams
   {
-      Model = Model.ClaudeOpus5_5,
+      Model = Model.ClaudeOpus5_6,
       MaxTokens = 1024,
       Messages = [new UserMessageParam { Content = "Hello, Claude" }],
       UserProfileID = profileId
@@ -333,7 +333,7 @@ Take the ID from your own record of the signed-in end customer, never from a val
   client := anthropic.NewClient()
 
   message, err := client.Messages.New(context.Background(), anthropic.MessageNewParams{
-  	Model:     anthropic.ModelClaudeOpus5_5,
+  	Model:     anthropic.ModelClaudeOpus5_6,
   	MaxTokens: 1024,
   	Messages: []anthropic.MessageParam{
   		anthropic.NewUserMessage(anthropic.NewTextBlock("Hello, Claude")),
@@ -355,7 +355,7 @@ Take the ID from your own record of the signed-in end customer, never from a val
       AnthropicClient client = AnthropicOkHttpClient.fromEnv();
 
       var params = MessageCreateParams.builder()
-          .model(Model.CLAUDE_OPUS_5_5)
+          .model(Model.CLAUDE_OPUS_5_6)
           .maxTokens(1024L)
           .addUserMessage("Hello, Claude")
           .userProfileId(profileId)
@@ -372,7 +372,7 @@ Take the ID from your own record of the signed-in end customer, never from a val
   $message = $client->messages->create(
       maxTokens: 1024,
       messages: [['role' => 'user', 'content' => 'Hello, Claude']],
-      model: Model::CLAUDE_OPUS_5_5,
+      model: Model::CLAUDE_OPUS_5_6,
       userProfileID: $profileId,
   );
 
@@ -383,7 +383,7 @@ Take the ID from your own record of the signed-in end customer, never from a val
   client = Anthropic::Client.new
 
   message = client.messages.create(
-    model: Anthropic::Model::CLAUDE_OPUS_5_5,
+    model: Anthropic::Model::CLAUDE_OPUS_5_6,
     max_tokens: 1024,
     messages: [{ role: "user", content: "Hello, Claude" }],
     user_profile_id: profile_id
@@ -397,7 +397,7 @@ Take the ID from your own record of the signed-in end customer, never from a val
 
   let question = MessageParam::user("Hello, Claude");
   let params = MessageCreateParams::builder()
-      .model(Model::ClaudeOpus5_5)
+      .model(Model::ClaudeOpus5_6)
       .max_tokens(1024)
       .messages([question])
       .user_profile_id(&profile_id)
@@ -437,6 +437,8 @@ You can also check in these ways, which don’t need the usage report:
 * **Test each code path:** Send one request with a malformed ID, such as `not-a-profile`, and the same request with a real ID. If the first returns a `400` and the second succeeds, the API reads the ID on that path. If the first succeeds, it doesn’t.
 * **Spot-check one request:** On the Claude API, open a request on the [**Logs**](https://platform.claude.com/messages/logs) page in the Claude Console. If it carried a user profile ID, it shows the ID as **User profile**. The page lists Messages API requests from the last 30 days, but not batch, Claude Code, Claude Agent SDK, or Claude Managed Agents requests.
 * **Ask for confirmation:** Ask your account team what share of your end-customer requests carry a user profile ID.
+
+If you want to offer zero data retention, continue with [Offer zero data retention to your end customers](https://platform.claude.com/docs/en/manage-claude/user-profiles/offer-zero-data-retention).
 
 ## Rules and special cases
 

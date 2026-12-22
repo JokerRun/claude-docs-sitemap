@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/cli-sdks-libraries/cli/scripting
-fetched_at: 2026-12-12T02:15:17.858909Z
-sha256: 128e49cdfb64510cf51a1f6343e3532cc8cf70f6719ff6a34aa926a7d4b49cb8
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: 3070533b05d3d79e1f7ddcc6708a6b987b17b9ce34a4ae99ceb869c7feeb68b3
 ---
 
 ---
@@ -130,7 +130,7 @@ curl https://api.anthropic.com/v1/messages \
   -H "anthropic-version: 2026-10-21" \
   -H "content-type: application/json" \
   -d '{
-    "model": "claude-opus-5-5",
+    "model": "claude-opus-5-6",
     "max_tokens": 256,
     "messages": [{"role": "user", "content": "hi"}]
   }'

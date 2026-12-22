@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/troubleshoot-install
-fetched_at: 2026-12-21T02:13:29.159046Z
-sha256: 7c51a402631e67d23bfd0fb3022bef1008d48bc4d2a9b676434c141e628d64ba
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: 11c272d4a9e40be1c1839ea07ab8f0c48692162d24fd3d9f4703412da8416b10
 ---
 
 ---
@@ -69,6 +69,7 @@ The following table lists install and login error messages and symptoms, with a 
 | `running scripts is disabled on this system` or `PSSecurityException` | [Allow the npm shims to run](#running-scripts-is-disabled-on-this-system) |
 | `Error: claude native binary not installed` | [Complete the npm install](#native-binary-not-found-after-npm-install) |
 | `npm skipped the install script` | [Fix an npm 12 install](#fix-an-npm-12-install) |
+| `Native package "<name>" not found in full` during an npm install or update | Free up space if the disk is full, then run the install again |
 | `npm error code ENOTEMPTY` during update or reinstall | [Remove the leftover package directory](#npm-enotempty-during-update-or-reinstall) |
 | `'claude' is not recognized` right after an update on Windows | [Restore `claude.exe` from its backup](#claude-exe-missing-after-an-update-on-windows) |
 | On Windows, the install command prints script text and nothing installs | [Run the complete install command](#wrong-install-command-on-windows) |

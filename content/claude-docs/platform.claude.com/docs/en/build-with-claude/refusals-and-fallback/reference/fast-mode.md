@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/reference/fast-mode
-fetched_at: 2026-12-21T02:13:29.159046Z
-sha256: 19f3d1d5d822b717933f955f512c50ea374192d324f131a5da5192d55d12d206
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: 30211c27e7fe875621a675edca060028062580cd288314556cbaf06885f8287f
 ---
 
 ---
@@ -17,8 +17,10 @@ featureMetadata:
     - claude-mythos-5-1
     - claude-fable-5
     - claude-mythos-5
+    - claude-opus-5-6
     - claude-opus-5-5
     - claude-opus-5
+    - claude-sonnet-5-6
     - claude-sonnet-5-5
     - claude-haiku-5-5
   supportedPlatforms:

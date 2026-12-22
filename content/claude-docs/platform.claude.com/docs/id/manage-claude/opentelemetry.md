@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/opentelemetry
-fetched_at: 2026-12-20T02:11:22.297106Z
-sha256: 4aee6c154f5d9b0154f543293a62e4fa835a3a8ccd7971833cafb9e1b3ed68af
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: fc62ddb310fe9ec7c06007e06db86553b4940477653089fe2fa84d15e6ae1371
 ---
 
 ---
@@ -22,8 +22,10 @@ featureMetadata:
     - claude-fable-5
     - claude-mythos-5
     - claude-mythos-preview
+    - claude-opus-5-6
     - claude-opus-5-5
     - claude-opus-5
+    - claude-sonnet-5-6
     - claude-sonnet-5-5
     - claude-sonnet-5
     - claude-haiku-5-5

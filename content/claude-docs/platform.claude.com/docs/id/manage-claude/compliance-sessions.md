@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/compliance-sessions
-fetched_at: 2026-12-19T02:10:55.234426Z
-sha256: a05b316349f60c443052e64282663117b947c3ec037d882f31579252f6ec8953
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: 4e03fb6cae378d97332c39454b09bd6d345cdce92cb0121f1ce4648c7f978431
 ---
 
 ---
@@ -266,7 +266,7 @@ curl --fail-with-body -sS \
       "type": "compliance_local_session_message",
       "id": "clsm_01J4KpLmNoPqRsTuVwXyZaBd",
       "role": "assistant",
-      "model": "claude-opus-5-5",
+      "model": "claude-opus-5-6",
       "created_at": "2026-07-09T14:02:11Z",
       "provenance": null,
       "content": [
@@ -311,7 +311,7 @@ curl --fail-with-body -sS \
       "type": "compliance_local_session_message",
       "id": "clsm_01J4KpLmNoPqRsTuVwXyZaBf",
       "role": "assistant",
-      "model": "claude-opus-5-5",
+      "model": "claude-opus-5-6",
       "created_at": "2026-07-09T14:02:38Z",
       "provenance": null,
       "content": [

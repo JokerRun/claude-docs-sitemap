@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/tunnels/rotate_token
-fetched_at: 2026-12-19T02:10:55.234426Z
-sha256: 19c7fc1623884cf69f001dab3857ab54391163aacfc027ba355636a755b32e8e
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: 3c2da38a7ab7c61286d8999ac345884a879b37169ddc8f4f3f7974de7dca64a1
 ---
 
 ---
@@ -145,6 +145,8 @@ Rotates a tunnel's connector token. Rotation invalidates the current token for n
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 

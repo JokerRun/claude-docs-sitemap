@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/cli-sdks-libraries/cli/authentication
-fetched_at: 2026-12-11T02:15:53.901275Z
-sha256: fade972bcd08c9f09f1e138256dc10b73e7b82361539c129d30170a6a0edc729
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: 95449969480a9f2cf158010d97413eeb293b2d96261612ee54ff7b3b09ebd3da
 ---
 
 ---
@@ -125,7 +125,7 @@ Jika Anda menggunakan [kunci akun pribadi atau akun layanan](https://platform.cl
 ```bash CLI
 ant messages create \
   --workspace-id wrkspc_01... \
-  --model claude-opus-5-5 \
+  --model claude-opus-5-6 \
   --max-tokens 1024 \
   --message '{role: user, content: "Hello, Claude"}'
 ```

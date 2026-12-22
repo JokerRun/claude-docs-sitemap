@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/troubleshooting
-fetched_at: 2026-12-21T02:13:29.159046Z
-sha256: 98ed2723e3b50fe8d31f90fc72958af0af81d1536b26ec748844c4e3112621b8
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: 13dfdd1520455328765a03c09322ecb29a2a1572cecfdbdd46903d98e3357d7e
 ---
 
 ---
@@ -17,8 +17,10 @@ featureMetadata:
     - claude-mythos-5-1
     - claude-fable-5
     - claude-mythos-5
+    - claude-opus-5-6
     - claude-opus-5-5
     - claude-opus-5
+    - claude-sonnet-5-6
     - claude-sonnet-5-5
     - claude-haiku-5-5
   supportedPlatforms:
@@ -37,7 +39,7 @@ Check `stop_reason` for `refusal` before you read `content`. A refusal is a 200 
 
 ## A benign request was declined
 
-Retry it on another model, with [server-side fallback](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/server-side-fallback), [client-side fallback](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/client-side-fallback), or your own code, as in [Retrying a refused request on another model](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/examples/retrying-a-refused-request-on-another-model). Benign work in security, life sciences, machine learning, and math can fall under one of the [refusal categories](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/reference/categories). If that blocks your organization’s work, [Security and life sciences work](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/reference/categories#security-and-life-sciences-work) links the programs to apply to.
+Retry it on another model, with [server-side fallback](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/server-side-fallback), [client-side fallback](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/client-side-fallback), or your own code, as in [Retrying a refused request on another model](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/examples/retrying-a-refused-request-on-another-model). Benign work in security, life sciences, machine learning, and math can fall under one of the [refusal categories](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/reference/categories). If that blocks your organization’s work, [Security and life sciences work](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/reference/categories#security-and-life-sciences-work) links the programs to apply to. For math, see [Math research refusals](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/reference/categories#math-research-refusals).
 
 ## Every later turn of the conversation is declined
 
@@ -56,7 +58,7 @@ Branch on `stop_reason` and show a message of your own. A refusal that maps to n
 Find the cause in the response, then retry on another model yourself if the category allows it. The likely causes, most common first:
 
 * **Every model declined:** The response is the last model’s refusal, and `model` names it.
-* **No fallback serves the category:** With server-side fallback set to `"default"`, some categories have no recommended model.
+* **No fallback serves the category:** With server-side fallback set to `"default"`, some categories have no recommended model. On Claude Opus 5.6 and Claude Sonnet 5.6, server-side fallback never retries a `general_harms` or `reasoning_extraction` refusal, even when you name fallback models.
 * **The fallback model couldn’t run:** `stop_details.recommended_model` names a model when it was rate limited or overloaded. [When no fallback runs](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/server-side-fallback/responses#when-no-fallback-runs) lists the other cases.
 * **The request skipped the fallback:** A retry handler, a background worker, or a subagent sent it without fallback. The client-side middleware handles only calls to the beta Messages methods.
 

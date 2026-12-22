@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/client-side-fallback/troubleshooting
-fetched_at: 2026-12-21T02:13:29.159046Z
-sha256: 8c162f1dbdaafcd689a63506de6417f7e47d1e4df83156cb18888e49c42a9f10
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: a3a261af5d1691183a8ea3568e998d345c5a20e7c33f4a78350098974d52884c
 ---
 
 ---
@@ -18,8 +18,10 @@ featureMetadata:
     - claude-mythos-5-1
     - claude-fable-5
     - claude-mythos-5
+    - claude-opus-5-6
     - claude-opus-5-5
     - claude-opus-5
+    - claude-sonnet-5-6
     - claude-sonnet-5-5
     - claude-haiku-5-5
   supportedPlatforms:

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/external_storage/delete
-fetched_at: 2026-12-19T02:10:55.234426Z
-sha256: 21633b65fe05f3da2c7e7a53d35230c4cbec98055d9cd0521bf4883af6cd4a6c
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: a2b0150bfa97700c1c4c1244ef3db15912fc96d8d9a1eb6eab139ccfb420f80d
 ---
 
 ---
@@ -147,6 +147,8 @@ get the storage: if `status.removal_started` is true, delete it again later to f
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/about-claude/use-case-guides/customer-support-chat
-fetched_at: 2026-12-19T02:10:55.234426Z
-sha256: 78d8889c5f3a3f41cd2d7a570fc7b357dbdbe0958cca92b4a5c54a3eb8b81b8d
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: d6942ec0051ba1281cf71024e8d0a86bfc1feb9b08e528245d48755ecf8d40bc
 ---
 
 ---
@@ -188,7 +188,7 @@ Here are criteria and benchmarks that can be used to evaluate the business impac
 
 ### Choose the right Claude model
 
-The choice of model depends on the trade-offs among cost, accuracy, and response time. For a balance of all three, start with Claude Opus 5.5. It suits even the most complex support scenarios, which require deep reasoning across long, multistep conversations.
+The choice of model depends on the trade-offs among cost, accuracy, and response time. For a balance of all three, start with Claude Opus 5.6. It suits even the most complex support scenarios, which require deep reasoning across long, multistep conversations.
 
 For faster replies, lower the [effort](https://platform.claude.com/docs/en/build-with-claude/effort) level. If retrieval-augmented generation (RAG), tool use, or long prompts still make replies too slow, try Claude Haiku 5.5. That model is fastest at `low` effort, which suits chat and short tool tasks.
 
@@ -387,7 +387,7 @@ Add the model name, the tool definition, and a stub implementation to `config.py
 ```python
 import time
 
-MODEL = "claude-opus-5-5"
+MODEL = "claude-opus-5-6"
 
 TOOLS = [
     {

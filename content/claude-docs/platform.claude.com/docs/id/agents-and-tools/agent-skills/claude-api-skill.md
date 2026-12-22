@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/agents-and-tools/agent-skills/claude-api-skill
-fetched_at: 2026-12-19T02:10:55.234426Z
-sha256: 6bc9c38f44cd9773e3d8b071dc88caa341be8a431dfc1ec3a50b8e8112b3b428
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: e40523386fd4ce63d2ff206ef2238b865af43f0530bb55f12edcedef039da00a
 ---
 
 ---
@@ -171,8 +171,8 @@ Migrasi mencakup:
 * **Penyiapan fallback**, menambahkan kode yang mencoba ulang permintaan yang ditolak dengan [fallback sisi server](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback#server-side-fallback) (biasanya `fallbacks: "default"`), [middleware SDK](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback#client-side-fallback), atau [kredit fallback](https://platform.claude.com/docs/id/build-with-claude/fallback-credit), untuk model target berikut:
 
   * Claude Fable 5.2, Claude Fable 5.1, dan Claude Fable 5
-  * Claude Opus 5.5 dan Claude Opus 5
-  * Claude Sonnet 5.5
+  * Claude Opus 5.6, Claude Opus 5.5, dan Claude Opus 5
+  * Claude Sonnet 5.6 dan Claude Sonnet 5.5
 
 Untuk daftar lengkap perubahan yang dibutuhkan oleh setiap model terbaru, lihat [Panduan migrasi](https://platform.claude.com/docs/id/about-claude/models/migration-guide).
 

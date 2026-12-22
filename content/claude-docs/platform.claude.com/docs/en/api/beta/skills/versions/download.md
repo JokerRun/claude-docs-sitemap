@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/skills/versions/download
-fetched_at: 2026-12-19T02:10:55.234426Z
-sha256: 585f86e17ccc9efb3afc6d0e0582e6ad89b620966d1b50cd01e95ba43e5a7d19
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: d1fd6d0d2e96ccab37886dc2f3604e808025b537cf9df6c13cd331ca30037cc0
 ---
 
 ---
@@ -151,6 +151,8 @@ Download a skill version's content as a zip archive.
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 

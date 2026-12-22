@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/agents-and-tools/mcp-tunnels/claude-platform/overview
-fetched_at: 2026-12-20T02:11:22.297106Z
-sha256: 81d1393fc59521cf4de798a11cc4cb6026a2282fee3161a2914ff89b980145d3
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: 90d9738a87f028248a1f14b6840d22dd10c87c7596e1cbf10e5657d9de7bc9d1
 ---
 
 ---
@@ -23,8 +23,10 @@ featureMetadata:
     - claude-fable-5
     - claude-mythos-5
     - claude-mythos-preview
+    - claude-opus-5-6
     - claude-opus-5-5
     - claude-opus-5
+    - claude-sonnet-5-6
     - claude-sonnet-5-5
     - claude-sonnet-5
     - claude-haiku-5-5
@@ -53,15 +55,15 @@ Di Claude Platform, [tunnel MCP](https://platform.claude.com/docs/id/agents-and-
 [Tunnel stack](https://platform.claude.com/docs/id/agents-and-tools/mcp-tunnels/concepts#components) (tumpukan tunnel) terdiri dari dua komponen yang berjalan di dalam jaringan Anda:
 
 * **[cloudflared](https://platform.claude.com/docs/id/agents-and-tools/mcp-tunnels/concepts#components):** Konektor tunnel sumber terbuka milik Cloudflare. Komponen ini memulai koneksi yang hanya bersifat keluar ke [tunnel edge](https://platform.claude.com/docs/id/agents-and-tools/mcp-tunnels/concepts#components) (tepi tunnel) dan membawa lalu lintas terenkripsi dari Anthropic ke proxy Anda.
-* **[Proxy](https://platform.claude.com/docs/id/agents-and-tools/mcp-tunnels/concepts#components):** Komponen perutean milik Anthropic. Komponen ini mengakhiri [inner TLS](https://platform.claude.com/docs/id/agents-and-tools/mcp-tunnels/concepts#components) (TLS bagian dalam), memvalidasi bahwa IP upstream berada dalam rentang yang diizinkan, dan merutekan setiap permintaan ke [upstream MCP server](https://platform.claude.com/docs/id/agents-and-tools/mcp-tunnels/concepts#components) (server MCP upstream) yang tepat berdasarkan hostname.
+* **[Proxy](https://platform.claude.com/docs/id/agents-and-tools/mcp-tunnels/concepts#components):** Komponen perutean milik Anthropic. Komponen ini mengakhiri [TLS dalam](https://platform.claude.com/docs/id/agents-and-tools/mcp-tunnels/concepts#components), memvalidasi bahwa IP upstream berada dalam rentang yang diizinkan, dan merutekan setiap permintaan ke [server MCP upstream](https://platform.claude.com/docs/id/agents-and-tools/mcp-tunnels/concepts#components) yang tepat berdasarkan hostname.
 
-Setiap server MCP yang Anda ekspos mendapatkan hostname di bawah domain tunnel Anda (misalnya, `docs.<your-tunnel-domain>`). Anda melampirkan hostname ini ke agen di Claude Console, atau meneruskannya ke Messages API melalui [konektor MCP](https://platform.claude.com/docs/id/agents-and-tools/mcp-connector).
+Setiap server MCP yang Anda ekspos mendapatkan hostname di bawah domain tunnel Anda (misalnya, `docs.<your-tunnel-domain>`). Anda melampirkan hostname ini ke agen di Claude Console atau meneruskannya ke Messages API melalui [konektor MCP](https://platform.claude.com/docs/id/agents-and-tools/mcp-connector).
 
 ## Prasyarat
 
 Sebelum melakukan deployment, pastikan Anda memiliki:
 
-* Target deployment: klaster Kubernetes, atau VM dengan Docker dan Docker Compose.
+* Target deployment: klaster Kubernetes atau VM dengan Docker dan Docker Compose.
 
 * Sebuah tunnel. Buat satu di Claude Console (lihat [Membuat tunnel](https://platform.claude.com/docs/id/agents-and-tools/mcp-tunnels/console#create-a-tunnel)) atau melalui API; setup hook pada Helm chart juga dapat membuatkannya untuk Anda selama instalasi.
 
@@ -150,8 +152,8 @@ Memilih di antaranya:
 
 * **Autentikasi untuk setup**
 
-  * **Akses terprogram** (melalui Workload Identity Federation) saat Anda memiliki penyedia identitas OIDC seperti klaster Kubernetes, cloud IAM, atau SPIFFE
-  * **Kredensial manual** saat Anda tidak memilikinya, atau saat Anda sedang melakukan pengujian
+  * **Akses programatik** (melalui Workload Identity Federation) saat Anda memiliki penyedia identitas OIDC seperti klaster Kubernetes, cloud IAM, atau SPIFFE
+  * **Kredensial manual** saat Anda tidak memilikinya atau saat Anda sedang melakukan pengujian
 
 ## Menggunakan server MCP yang di-tunnel
 
@@ -194,7 +196,7 @@ Host URL adalah `<subdomain>.<your-tunnel-domain>`. Path bergantung pada server 
     -H "anthropic-version: 2026-10-21" \
     -H "anthropic-beta: mcp-client-2025-11-20" \
     -d '{
-      "model": "claude-opus-5-5",
+      "model": "claude-opus-5-6",
       "max_tokens": 1000,
       "messages": [{"role": "user", "content": "Use the hello tool to greet tunnel."}],
       "mcp_servers": [
@@ -210,7 +212,7 @@ Host URL adalah `<subdomain>.<your-tunnel-domain>`. Path bergantung pada server 
 
   ```bash CLI
   ant beta:messages create --beta mcp-client-2025-11-20 <<'YAML'
-  model: claude-opus-5-5
+  model: claude-opus-5-6
   max_tokens: 1000
   messages:
     - role: user
@@ -229,7 +231,7 @@ Host URL adalah `<subdomain>.<your-tunnel-domain>`. Path bergantung pada server 
   client = anthropic.Anthropic()
 
   response = client.beta.messages.create(
-      model="claude-opus-5-5",
+      model="claude-opus-5-6",
       max_tokens=1000,
       messages=[{"role": "user", "content": "Use the hello tool to greet tunnel."}],
       mcp_servers=[
@@ -250,7 +252,7 @@ Host URL adalah `<subdomain>.<your-tunnel-domain>`. Path bergantung pada server 
   const anthropic = new Anthropic();
 
   const response = await anthropic.beta.messages.create({
-    model: "claude-opus-5-5",
+    model: "claude-opus-5-6",
     max_tokens: 1000,
     messages: [
       {
@@ -282,7 +284,7 @@ Host URL adalah `<subdomain>.<your-tunnel-domain>`. Path bergantung pada server 
 
   var parameters = new MessageCreateParams
   {
-      Model = Messages::Model.ClaudeOpus5_5,
+      Model = Messages::Model.ClaudeOpus5_6,
       MaxTokens = 1000,
       Messages = new List<BetaMessageParam>
       {
@@ -311,7 +313,7 @@ Host URL adalah `<subdomain>.<your-tunnel-domain>`. Path bergantung pada server 
   client := anthropic.NewClient()
 
   response, err := client.Beta.Messages.New(context.TODO(), anthropic.BetaMessageNewParams{
-  	Model:     anthropic.ModelClaudeOpus5_5,
+  	Model:     anthropic.ModelClaudeOpus5_6,
   	MaxTokens: 1000,
   	Messages: []anthropic.BetaMessageParam{
   		anthropic.NewBetaUserMessage(anthropic.NewBetaTextBlock("Use the hello tool to greet tunnel.")),
@@ -347,7 +349,7 @@ Host URL adalah `<subdomain>.<your-tunnel-domain>`. Path bergantung pada server 
       AnthropicClient client = AnthropicOkHttpClient.fromEnv();
 
       MessageCreateParams params = MessageCreateParams.builder()
-          .model(Model.CLAUDE_OPUS_5_5)
+          .model(Model.CLAUDE_OPUS_5_6)
           .maxTokens(1000L)
           .addUserMessage("Use the hello tool to greet tunnel.")
           .addMcpServer(BetaRequestMcpServerUrlDefinition.builder()
@@ -373,7 +375,7 @@ Host URL adalah `<subdomain>.<your-tunnel-domain>`. Path bergantung pada server 
       messages: [
           ['role' => 'user', 'content' => 'Use the hello tool to greet tunnel.']
       ],
-      model: 'claude-opus-5-5',
+      model: 'claude-opus-5-6',
       mcpServers: [
           [
               'type' => 'url',
@@ -397,7 +399,7 @@ Host URL adalah `<subdomain>.<your-tunnel-domain>`. Path bergantung pada server 
   client = Anthropic::Client.new
 
   response = client.beta.messages.create(
-    model: "claude-opus-5-5",
+    model: "claude-opus-5-6",
     max_tokens: 1000,
     messages: [
       { role: "user", content: "Use the hello tool to greet tunnel." }
@@ -422,17 +424,21 @@ Host URL adalah `<subdomain>.<your-tunnel-domain>`. Path bergantung pada server 
   ```
 
   ```rust Rust
-  let client = anthropic::Client::from_env()?;
+  let client = Client::from_env()?;
 
   let server = BetaRequestMcpServerUrlDefinition::builder()
       .name("echo")
       .url("https://echo.YOUR_TUNNEL_DOMAIN_HERE/mcp")
       .build();
   let question = BetaMessageParam::user("Use the hello tool to greet tunnel.");
-  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1000)
+  let params = MessageCreateParams::builder()
+      .model(Model::ClaudeOpus5_6)
+      .max_tokens(1000)
+      .messages([question])
       .add_mcp_server(server)
       .add_tool(BetaMcpToolset::new("echo"))
-      .add_beta(AnthropicBeta::McpClient2025_11_20);
+      .add_beta(AnthropicBeta::McpClient2025_11_20)
+      .build();
   let response = client.beta().messages().create(params).await?;
   println!("{response:#?}");
   ```

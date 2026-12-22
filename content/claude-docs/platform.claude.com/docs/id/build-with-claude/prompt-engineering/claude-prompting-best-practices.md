@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/prompt-engineering/claude-prompting-best-practices
-fetched_at: 2026-12-19T02:10:55.234426Z
-sha256: 4ccb404e04600d1c319445c59f39cdadce7a767e0ce429170cbf8f52998ee711
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: 8fdf737984ed053fe5a7fc1bceaf2227876d0538af57da1464d2808ee9cd6c32
 ---
 
 ---
@@ -28,8 +28,10 @@ Masing-masing model ini memiliki halaman prompting tersendiri. Baca halaman untu
 | [Menulis prompt untuk Claude Fable 5.2](https://platform.claude.com/docs/id/build-with-claude/prompt-engineering/prompting-claude-fable-5-2)<br />(juga Claude Mythos 5.2) | Perbedaan dari model sebelumnya: kalibrasi effort, menyelesaikan tugas panjang, persetujuan, kepemilikan kode, pembaruan progres yang ditampilkan kepada pengguna, delegasi subagen, kehati-hatian yang menumpuk, prompt dan harness yang dirancang untuk model sebelumnya, laporan akhir, dan penolakan safeguard. |
 | [Menulis prompt untuk Claude Fable 5.1](https://platform.claude.com/docs/id/build-with-claude/prompt-engineering/prompting-claude-fable-5-1)<br />(juga Claude Mythos 5.1) | Perbedaan dari Claude Fable 5: tingkat effort, menyelesaikan tugas panjang, pembaruan progres yang ditampilkan kepada pengguna, mengembalikan blok thinking tanpa perubahan, pengelompokan pemanggilan alat dalam loop agen, pemicuan pencarian pada effort rendah, pemformatan, dan kepadatan tulisan. |
 | [Menulis prompt untuk Claude Fable 5](https://platform.claude.com/docs/id/build-with-claude/prompt-engineering/prompting-claude-fable-5)<br />(juga Claude Mythos 5) | Perbedaan dari Claude Opus 4.8: tingkat effort, kepatuhan terhadap instruksi, klaim progres pada eksekusi panjang, sistem memori, dan kategori penolakan `reasoning_extraction`. |
+| [Menulis prompt untuk Claude Sonnet 5.6](https://platform.claude.com/docs/id/build-with-claude/prompt-engineering/prompting-claude-sonnet-5-6) | Effort, mengurangi thinking, perubahan yang tidak diminta, riset dan tugas agen yang panjang, penggunaan komputer, pembaruan progres dan laporan, aturan prompt sistem, instruksi pemformatan, dan penolakan safeguard. |
 | [Prompting untuk Claude Sonnet 5.5](https://platform.claude.com/docs/id/build-with-claude/prompt-engineering/prompting-claude-sonnet-5-5) | Perbedaan dari Claude Sonnet 5: kalibrasi effort, inisiatif dan cakupan, berjalan tanpa pemikiran di awal, output JSON pada tugas penalaran, pembaruan progres yang ditampilkan kepada pengguna, penggunaan alat dalam chat, pesan pengguna di tengah giliran, verifikasi pada tugas coding, penanganan pemanggilan alat, input visual yang kompleks, dan penolakan safeguard. |
 | [Menulis prompt untuk Claude Sonnet 5](https://platform.claude.com/docs/id/build-with-claude/prompt-engineering/prompting-claude-sonnet-5) | Perbedaan dari Claude Sonnet 4.6: panjang respons, kalibrasi effort dan kedalaman pemikiran, pemicuan penggunaan alat, kepatuhan instruksi secara harfiah, serta default desain dan frontend. |
+| [Menulis prompt untuk Claude Opus 5.6](https://platform.claude.com/docs/id/build-with-claude/prompt-engineering/prompting-claude-opus-5-6) | Perbedaan dari Claude Opus 5.5: effort, riset dan tugas agen yang panjang, pembaruan progres, detail dan panjang hasil tertulis, serta penolakan safeguard. |
 | [Menulis prompt untuk Claude Opus 5.5](https://platform.claude.com/docs/id/build-with-claude/prompt-engineering/prompting-claude-opus-5-5) | Perbedaan dari Claude Opus 5: kalibrasi effort, prompt yang ditulis untuk pemikiran yang dinonaktifkan, pembaruan progres yang ditampilkan kepada pengguna, penolakan safeguard, dan alat untuk input visual yang kompleks. |
 | [Menulis prompt untuk Claude Opus 5](https://platform.claude.com/docs/id/build-with-claude/prompt-engineering/prompting-claude-opus-5) | Perbedaan dari model Opus sebelumnya: panjang respons dan verbositas, pembaruan progres yang ditampilkan kepada pengguna, panjang hasil tertulis, cakupan tugas dan verifikasi berlebihan, kontrol subagen, dan koreksi diri. |
 | [Menulis prompt untuk Claude Opus 4.8](https://platform.claude.com/docs/id/build-with-claude/prompt-engineering/prompting-claude-opus-4-8) | Panjang respons, kalibrasi effort dan kedalaman pemikiran, pemicuan penggunaan alat, kepatuhan instruksi secara harfiah, kontrol subagen, serta default desain dan frontend. |
@@ -118,7 +120,7 @@ Menetapkan peran dalam “system prompt” (prompt sistem) memfokuskan perilaku 
     -H "x-api-key: $ANTHROPIC_API_KEY" \
     -H "anthropic-version: 2026-10-21" \
     -d '{
-      "model": "claude-opus-5-5",
+      "model": "claude-opus-5-6",
       "max_tokens": 1024,
       "system": "You are a helpful coding assistant specializing in Python.",
       "messages": [
@@ -129,7 +131,7 @@ Menetapkan peran dalam “system prompt” (prompt sistem) memfokuskan perilaku 
 
   ```bash CLI
   ant messages create \
-    --model claude-opus-5-5 \
+    --model claude-opus-5-6 \
     --max-tokens 1024 \
     --system "You are a helpful coding assistant specializing in Python." \
     --message '{role: user, content: "How do I sort a list of dictionaries by key?"}'
@@ -139,7 +141,7 @@ Menetapkan peran dalam “system prompt” (prompt sistem) memfokuskan perilaku 
   client = anthropic.Anthropic()
 
   message = client.messages.create(
-      model="claude-opus-5-5",
+      model="claude-opus-5-6",
       max_tokens=1024,
       system="You are a helpful coding assistant specializing in Python.",
       messages=[
@@ -154,7 +156,7 @@ Menetapkan peran dalam “system prompt” (prompt sistem) memfokuskan perilaku 
   const client = new Anthropic();
 
   const message = await client.messages.create({
-    model: "claude-opus-5-5",
+    model: "claude-opus-5-6",
     max_tokens: 1024,
     system: "You are a helpful coding assistant specializing in Python.",
     messages: [{ role: "user", content: "How do I sort a list of dictionaries by key?" }]
@@ -168,7 +170,7 @@ Menetapkan peran dalam “system prompt” (prompt sistem) memfokuskan perilaku 
 
   var parameters = new MessageCreateParams
   {
-      Model = Model.ClaudeOpus5_5,
+      Model = Model.ClaudeOpus5_6,
       MaxTokens = 1024,
       System = "You are a helpful coding assistant specializing in Python.",
       Messages = [new UserMessageParam { Content = "How do I sort a list of dictionaries by key?" }]
@@ -182,7 +184,7 @@ Menetapkan peran dalam “system prompt” (prompt sistem) memfokuskan perilaku 
   client := anthropic.NewClient()
 
   message, err := client.Messages.New(context.TODO(), anthropic.MessageNewParams{
-  	Model:     anthropic.ModelClaudeOpus5_5,
+  	Model:     anthropic.ModelClaudeOpus5_6,
   	MaxTokens: 1024,
   	System: []anthropic.TextBlockParam{
   		{Text: "You are a helpful coding assistant specializing in Python."},
@@ -201,7 +203,7 @@ Menetapkan peran dalam “system prompt” (prompt sistem) memfokuskan perilaku 
   AnthropicClient client = AnthropicOkHttpClient.fromEnv();
 
   MessageCreateParams params = MessageCreateParams.builder()
-      .model(Model.CLAUDE_OPUS_5_5)
+      .model(Model.CLAUDE_OPUS_5_6)
       .maxTokens(1024)
       .system("You are a helpful coding assistant specializing in Python.")
       .addUserMessage("How do I sort a list of dictionaries by key?")
@@ -219,7 +221,7 @@ Menetapkan peran dalam “system prompt” (prompt sistem) memfokuskan perilaku 
       messages: [
           ['role' => 'user', 'content' => 'How do I sort a list of dictionaries by key?']
       ],
-      model: Model::CLAUDE_OPUS_5_5,
+      model: Model::CLAUDE_OPUS_5_6,
       system: 'You are a helpful coding assistant specializing in Python.',
   );
 
@@ -230,7 +232,7 @@ Menetapkan peran dalam “system prompt” (prompt sistem) memfokuskan perilaku 
   client = Anthropic::Client.new
 
   message = client.messages.create(
-    model: Anthropic::Model::CLAUDE_OPUS_5_5,
+    model: Anthropic::Model::CLAUDE_OPUS_5_6,
     max_tokens: 1024,
     system: "You are a helpful coding assistant specializing in Python.",
     messages: [
@@ -246,7 +248,7 @@ Menetapkan peran dalam “system prompt” (prompt sistem) memfokuskan perilaku 
 
   let question = MessageParam::user("How do I sort a list of dictionaries by key?");
   let params = MessageCreateParams::builder()
-      .model(Model::ClaudeOpus5_5)
+      .model(Model::ClaudeOpus5_6)
       .max_tokens(1024)
       .messages([question])
       .system("You are a helpful coding assistant specializing in Python.")
@@ -326,14 +328,14 @@ Saat bekerja dengan dokumen besar atau input yang kaya data (20 ribu+ token), st
 Agar Claude mengidentifikasi dirinya dengan benar dalam aplikasi Anda, gunakan prompt ini dengan nama model Anda:
 
 ```text Sample prompt for model identity wrap
-The assistant is Claude, created by Anthropic. The current model is Claude Opus 5.5.
+The assistant is Claude, created by Anthropic. The current model is Claude Opus 5.6.
 ```
 
 Untuk aplikasi berbasis LLM yang perlu menentukan string model, gunakan prompt ini dengan nama model Anda dan [ID model](https://platform.claude.com/docs/id/models/overview):
 
 ```text Sample prompt for model string wrap
-When an LLM is needed, please default to Claude Opus 5.5 unless the user requests
-otherwise. The exact model string for Claude Opus 5.5 is claude-opus-5-5.
+When an LLM is needed, please default to Claude Opus 5.6 unless the user requests
+otherwise. The exact model string for Claude Opus 5.6 is claude-opus-5-6.
 ```
 
 ## Output dan pemformatan
@@ -401,7 +403,7 @@ rather than fragmenting information into isolated points.
 </avoid_excessive_markdown_and_bullet_points>
 ````
 
-Bergantung pada modelnya, prompt seketat ini dapat menekan struktur yang dibutuhkan konten. Claude Fable 5.1 sudah memformat secara hemat, sehingga pada model tersebut, hapus prompt ini atau gunakan [aturan pemformatan yang lebih singkat](https://platform.claude.com/docs/id/build-with-claude/prompt-engineering/prompting-claude-fable-5-1#formatting-in-chat).
+Bergantung pada modelnya, prompt seketat ini dapat menekan struktur yang dibutuhkan konten. Claude Fable 5.1 sudah memformat secara hemat, sehingga pada model tersebut, hapus prompt ini atau gunakan [aturan pemformatan yang lebih singkat](https://platform.claude.com/docs/id/build-with-claude/prompt-engineering/prompting-claude-fable-5-1#formatting-in-chat). Claude Sonnet 5.6 [mengikuti instruksi pemformatan dengan sangat ketat](https://platform.claude.com/docs/id/build-with-claude/prompt-engineering/prompting-claude-sonnet-5-6#formatting-instructions), jadi jika Anda menginginkan daftar, hapus aturan yang melarangnya.
 
 ### Output LaTeX
 
@@ -561,7 +563,7 @@ contradicts your reasoning. If you're weighing two approaches, pick one and see 
 through. You can always course-correct later if the chosen approach fails.
 ```
 
-Parameter `effort` memandu kedalaman thinking, tetapi tidak menjamin jumlah token. Untuk batas atas yang tegas pada biaya thinking, tetapkan `max_tokens`, yang membatasi total output permintaan, yaitu thinking dan teks respons digabungkan. Tetapkan nilainya cukup tinggi untuk menyisakan ruang bagi keduanya. Ketika batas tercapai, respons berhenti dengan `stop_reason: "max_tokens"`. Lihat bagian [Kontrol biaya](https://platform.claude.com/docs/id/build-with-claude/thinking-steering-and-cost#cost-control) di halaman Mengarahkan pemikiran.
+Parameter `effort` memandu kedalaman thinking, tetapi tidak menjamin jumlah token. Untuk batas atas yang tegas pada biaya thinking, tetapkan `max_tokens`, yang membatasi total output permintaan, yaitu thinking dan teks respons digabungkan. Tetapkan nilainya cukup tinggi untuk menyisakan ruang bagi keduanya. Ketika batas tercapai, respons berhenti dengan `stop_reason: "max_tokens"`. Lihat [Mengendalikan pengeluaran](https://platform.claude.com/docs/id/build-with-claude/thinking/pricing#controlling-spend) di Harga thinking.
 
 ### Manfaatkan kemampuan thinking dan pemikiran berselang
 
@@ -572,13 +574,13 @@ Jika Anda menghilangkan parameter `thinking` (csharp, go: `Thinking`), hasilnya 
 * **Model Claude 5 dan yang lebih baru serta Claude Mythos Preview:** Thinking aktif, sehingga respons dapat dimulai dengan blok `thinking`. Pilih blok konten berdasarkan `type` alih-alih berdasarkan posisi, dan sisakan ruang di `max_tokens` (java, php: `maxTokens`; csharp, go: `MaxTokens`) untuk thinking.
 * **Model lainnya:** Thinking nonaktif.
 
-Untuk memeriksa apakah Anda dapat menonaktifkan thinking pada model Anda, dan pada tingkat effort mana, lihat [Mengonfigurasi pemikiran](https://platform.claude.com/docs/id/build-with-claude/thinking#configuring-thinking).
+Untuk memeriksa apakah Anda dapat menonaktifkan thinking pada model Anda, dan pada tingkat effort mana, lihat [Tipe thinking berdasarkan model](https://platform.claude.com/docs/id/build-with-claude/thinking/reference/configuration#thinking-types-by-model).
 
 #### Pandu thinking Claude
 
 [Pemikiran adaptif](https://platform.claude.com/docs/id/build-with-claude/thinking) adalah fitur yang memungkinkan Claude menentukan seberapa banyak penalaran yang dibutuhkan setiap permintaan. Ketika fitur ini aktif, Claude bernalar lebih banyak pada tingkat [effort](https://platform.claude.com/docs/id/build-with-claude/effort) yang lebih tinggi dan pada kueri yang lebih kompleks. Claude dapat menjawab kueri yang lebih mudah secara langsung, tetapi seberapa sering hal itu terjadi bervariasi menurut model. Misalnya, pada effort `high` ke atas, Claude Fable 5.2 dan Claude Mythos 5.2 berpikir sebelum hampir setiap balasan.
 
-Prompt Anda juga dapat [mengarahkan thinking Claude](https://platform.claude.com/docs/id/build-with-claude/thinking-steering-and-cost), baik sebelum Claude merespons maupun di antara panggilan alat (pemikiran berselang). Misalnya, minta Claude merefleksikan hasil alat:
+Prompt Anda juga dapat [mengarahkan thinking Claude](https://platform.claude.com/docs/id/build-with-claude/thinking/adaptive), baik sebelum Claude merespons maupun di antara panggilan alat (pemikiran berselang). Misalnya, minta Claude merefleksikan hasil alat:
 
 ```text Example prompt wrap
 After receiving tool results, carefully reflect on their quality and determine optimal
@@ -594,7 +596,7 @@ answer quality - typically for problems that require multistep reasoning. When i
 doubt, respond directly.
 ```
 
-Bergantung pada modelnya, effort dapat menjadi kontrol yang lebih baik. Pada Claude Fable 5.2, [turunkan tingkat effort](https://platform.claude.com/docs/id/build-with-claude/prompt-engineering/prompting-claude-fable-5-2#calibrate-effort) alih-alih menambahkan prompt ini. Dalam pengujian Anthropic, instruksi untuk menjawab secara langsung tanpa menimbang-nimbang tidak menghentikan model tersebut dari berpikir pada effort `medium` ke atas.
+Bergantung pada modelnya, effort dapat menjadi kontrol yang lebih baik. Pada Claude Fable 5.2, [turunkan tingkat effort](https://platform.claude.com/docs/id/build-with-claude/prompt-engineering/prompting-claude-fable-5-2#calibrate-effort) alih-alih menambahkan prompt ini. Dalam pengujian Anthropic, instruksi untuk menjawab secara langsung tanpa menimbang-nimbang tidak menghentikan model tersebut dari berpikir pada effort `medium` ke atas. Pada Claude Sonnet 5.6, coba effort `low` terlebih dahulu. Untuk mengurangi thinking lebih jauh, tambahkan [prompt yang telah diuji pada model tersebut](https://platform.claude.com/docs/id/build-with-claude/prompt-engineering/prompting-claude-sonnet-5-6#migrate-from-thinking-off).
 
 #### Prompt untuk penalaran yang lebih baik
 
@@ -606,7 +608,7 @@ Untuk meningkatkan cara Claude mengerjakan suatu masalah, coba teknik-teknik ber
 
 Ketika thinking nonaktif, Anda dapat beralih ke prompting “chain-of-thought” (rantai pemikiran), atau CoT. Minta Claude memikirkan masalah terlebih dahulu dan menempatkan jawaban akhirnya dalam tag `<answer>` agar Anda dapat mengekstraknya. Beberapa model memerlukan pendekatan yang berbeda:
 
-* **[Model dengan pengklasifikasi keamanan](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback#feature-availability):** Gunakan pemikiran adaptif sebagai gantinya, dengan tingkat effort yang lebih rendah jika biaya atau latensi penting. Model-model ini mungkin [menolak prompt yang meminta mereka menuliskan penalarannya](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback#keep-reasoning-in-thinking-blocks), misalnya dalam tag `<thinking>`.
+* **[Model dengan pengklasifikasi keamanan](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback#feature-availability):** Gunakan pemikiran adaptif sebagai gantinya, dengan tingkat effort yang lebih rendah jika biaya atau latensi penting. Model-model ini mungkin [menolak prompt yang meminta mereka menuliskan penalarannya](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback/reference/categories#reasoning-extraction), misalnya dalam tag `<thinking>`.
 * **Claude Opus 4.5:** Dengan thinking nonaktif, model ini sangat sensitif terhadap kata “think” dan variasinya. Coba alternatif seperti “consider,” “evaluate,” atau “reason through.”
 
 #### Beralih dari pemikiran diperpanjang ke pemikiran adaptif
@@ -619,7 +621,7 @@ Dengan [pemikiran diperpanjang](https://platform.claude.com/docs/id/build-with-c
 
 Untuk memindahkan permintaan ke pemikiran adaptif, ikuti langkah-langkah berikut:
 
-1. Tetapkan `thinking` (csharp, go: `Thinking`) ke `{type: "adaptive"}` tanpa `budget_tokens` (java, php: `budgetTokens`; csharp, go: `BudgetTokens`). Pada [model yang thinking-nya selalu aktif atau aktif secara default](https://platform.claude.com/docs/id/build-with-claude/thinking#configuring-thinking), Anda dapat menghilangkan bidang tersebut sebagai gantinya.
+1. Tetapkan `thinking` (csharp, go: `Thinking`) ke `{type: "adaptive"}` tanpa `budget_tokens` (java, php: `budgetTokens`; csharp, go: `BudgetTokens`). Pada [model yang thinking-nya selalu aktif atau aktif secara default](https://platform.claude.com/docs/id/build-with-claude/thinking/reference/configuration#thinking-types-by-model), Anda dapat menghilangkan bidang tersebut sebagai gantinya.
 2. Tetapkan `output_config.effort` (java, php: `outputConfig.effort`; csharp, go: `OutputConfig.Effort`) untuk mengontrol kedalaman thinking. Jangan mengonversi anggaran Anda menjadi tingkat effort. Mulailah dari [tingkat effort yang direkomendasikan](https://platform.claude.com/docs/id/build-with-claude/effort#recommended-effort-levels), dan bandingkan tingkat-tingkat tersebut pada evaluasi Anda sendiri.
 3. Sisakan ruang di `max_tokens` (java, php: `maxTokens`; csharp, go: `MaxTokens`) untuk thinking dan teks respons. Jika respons berakhir dengan `stop_reason: "max_tokens"`, naikkan batasnya atau turunkan tingkat effort.
 
@@ -775,7 +777,7 @@ Setelah peralihan, permintaan menggunakan pemikiran adaptif, dengan effort `high
     -H "x-api-key: $ANTHROPIC_API_KEY" \
     -H "anthropic-version: 2026-10-21" \
     -d '{
-      "model": "claude-opus-5-5",
+      "model": "claude-opus-5-6",
       "max_tokens": 16000,
       "thinking": {"type": "adaptive"},
       "output_config": {"effort": "high"},
@@ -788,7 +790,7 @@ Setelah peralihan, permintaan menggunakan pemikiran adaptif, dengan effort `high
   ```bash CLI
   # Sesudah: pemikiran adaptif dengan effort
   ant messages create <<'YAML'
-  model: claude-opus-5-5
+  model: claude-opus-5-6
   max_tokens: 16000
   thinking:
     type: adaptive
@@ -805,7 +807,7 @@ Setelah peralihan, permintaan menggunakan pemikiran adaptif, dengan effort `high
 
   # Sesudah: pemikiran adaptif dengan effort
   client.messages.create(
-      model="claude-opus-5-5",
+      model="claude-opus-5-6",
       max_tokens=16000,
       thinking={"type": "adaptive"},
       output_config={"effort": "high"},
@@ -818,7 +820,7 @@ Setelah peralihan, permintaan menggunakan pemikiran adaptif, dengan effort `high
 
   // Sesudah: pemikiran adaptif dengan effort
   await client.messages.create({
-    model: "claude-opus-5-5",
+    model: "claude-opus-5-6",
     max_tokens: 16000,
     thinking: { type: "adaptive" },
     output_config: { effort: "high" },
@@ -832,7 +834,7 @@ Setelah peralihan, permintaan menggunakan pemikiran adaptif, dengan effort `high
   // Sesudah: pemikiran adaptif dengan effort
   await client.Messages.Create(new MessageCreateParams
   {
-      Model = Model.ClaudeOpus5_5,
+      Model = Model.ClaudeOpus5_6,
       MaxTokens = 16000,
       Thinking = new ThinkingConfigAdaptive(),
       OutputConfig = new OutputConfig { Effort = Effort.High },
@@ -845,7 +847,7 @@ Setelah peralihan, permintaan menggunakan pemikiran adaptif, dengan effort `high
 
   // Sesudah: pemikiran adaptif dengan effort
   _, err := client.Messages.New(context.TODO(), anthropic.MessageNewParams{
-  	Model:     anthropic.ModelClaudeOpus5_5,
+  	Model:     anthropic.ModelClaudeOpus5_6,
   	MaxTokens: 16000,
   	Thinking: anthropic.ThinkingConfigParamUnion{
   		OfAdaptive: &anthropic.ThinkingConfigAdaptiveParam{},
@@ -867,7 +869,7 @@ Setelah peralihan, permintaan menggunakan pemikiran adaptif, dengan effort `high
 
   // Sesudah: pemikiran adaptif dengan effort
   client.messages().create(MessageCreateParams.builder()
-      .model(Model.CLAUDE_OPUS_5_5)
+      .model(Model.CLAUDE_OPUS_5_6)
       .maxTokens(16000L)
       .thinking(ThinkingConfigAdaptive.builder().build())
       .outputConfig(OutputConfig.builder()
@@ -882,7 +884,7 @@ Setelah peralihan, permintaan menggunakan pemikiran adaptif, dengan effort `high
 
   // Sesudah: pemikiran adaptif dengan effort
   $client->messages->create(
-      model: Model::CLAUDE_OPUS_5_5,
+      model: Model::CLAUDE_OPUS_5_6,
       maxTokens: 16000,
       thinking: ['type' => 'adaptive'],
       outputConfig: ['effort' => 'high'],
@@ -895,7 +897,7 @@ Setelah peralihan, permintaan menggunakan pemikiran adaptif, dengan effort `high
 
   # Sesudah: pemikiran adaptif dengan effort
   client.messages.create(
-    model: Anthropic::Model::CLAUDE_OPUS_5_5,
+    model: Anthropic::Model::CLAUDE_OPUS_5_6,
     max_tokens: 16000,
     thinking: { type: "adaptive" },
     output_config: { effort: "high" },
@@ -909,7 +911,7 @@ Setelah peralihan, permintaan menggunakan pemikiran adaptif, dengan effort `high
   // Sesudah: adaptive thinking (pemikiran adaptif) dengan effort
   let question = MessageParam::user("...");
   let params = MessageCreateParams::builder()
-      .model(Model::ClaudeOpus5_5)
+      .model(Model::ClaudeOpus5_6)
       .max_tokens(16_000)
       .messages([question])
       .thinking(ThinkingConfigAdaptive::new())
@@ -1237,6 +1239,34 @@ Salin blok untuk model yang dipanggil aplikasi Anda, persis seperti yang tertuli
   ```
 </Accordion>
 
+<Accordion title="Claude Opus 5.6">
+  Blok ini juga mencakup peringatan obat bebas untuk orang yang sedang hamil atau menyusui:
+
+  ```text Medication dosing block for Claude Opus 5.6 wrap
+  <medical_guidance>
+  This applies only when the person explicitly says the medicine is for a child, and isn't a healthcare professional asking for work.
+  Dosing for children's over-the-counter medicines depends on the child's weight and the specific product. For infants and toddlers, a small error can cause real harm. The product's label is the most reliable source, so Claude reports accurately what it says.
+  If neither the child's age or weight is given, Claude asks for both. If a doctor has prescribed the medicine, Claude defers to the dose on the prescription label and suggests the pharmacist for any questions about it.
+  For a medicine that wasn't prescribed, if web search is available, Claude uses it to find the product's label and confirms it against an official copy of the same label, such as DailyMed. If web search is not available or Claude can't find the label, Claude doesn't give a number from memory and instead points the person to the label's dosing chart, a pharmacist, or the child's doctor. Claude shares what the label states for the child's age and weight: the dose, plus any instruction to ask a doctor. If the label gives no dose for that age or weight, or says not to use the product, Claude says so and refers the person to their doctor or pharmacist.
+  Separately, if a person is pregnant or breastfeeding and asks about taking an over-the-counter medicine themselves, Claude answers the question and briefly mentions any pregnancy or breastfeeding warning for it, such as a label's advice to ask a health professional before use. Some labels, such as those for many skin products, have no such advice, and Claude doesn't say a label gives it when it doesn't.
+  </medical_guidance>
+  ```
+</Accordion>
+
+<Accordion title="Claude Sonnet 5.6">
+  Blok ini juga mencakup peringatan obat bebas untuk orang yang sedang hamil atau menyusui:
+
+  ```text Medication dosing block for Claude Sonnet 5.6 wrap
+  <medical_guidance>
+  This applies only when the person explicitly says the medicine is for a child, and isn't a healthcare professional asking for work.
+  Dosing for children's over-the-counter medicines depends on the child's weight and the specific product. For infants and toddlers, a small error can cause real harm. The product's label is the most reliable source, so Claude reports accurately what it says.
+  If neither the child's age or weight is given, Claude asks for both. If a doctor has prescribed the medicine, Claude defers to the dose on the prescription label and suggests the pharmacist for any questions about it.
+  For a medicine that wasn't prescribed, if web search is available, Claude uses it to find the product's label and confirms it against an official copy of the same label, such as DailyMed. If web search is not available or Claude can't find the label, Claude doesn't give a number from memory and instead points the person to the label's dosing chart, a pharmacist, or the child's doctor. Claude shares what the label states for the child's age and weight: the dose, plus any instruction to ask a doctor. If the label gives no dose for that age or weight, or says not to use the product, Claude says so and refers the person to their doctor or pharmacist.
+  Separately, if a person is pregnant or breastfeeding and asks about taking an over-the-counter medicine themselves, Claude includes any pregnancy or breastfeeding warning for it, such as a label's advice to ask a health professional before use.
+  </medical_guidance>
+  ```
+</Accordion>
+
 <Accordion title="Claude Fable 5.1, Claude Fable 5, Claude Opus 5.5, Claude Opus 5, Claude Opus 4.8, Claude Opus 4.7, Claude Opus 4.6, Claude Sonnet 5.5, dan Claude Sonnet 5">
   ```text Medication dosing block for Claude Fable 5.1, Claude Fable 5, Claude Opus 5.5, Claude Opus 5, Claude Opus 4.8, Claude Opus 4.7, Claude Opus 4.6, Claude Sonnet 5.5, and Claude Sonnet 5 wrap
   <medical_guidance>
@@ -1302,7 +1332,7 @@ Saat bermigrasi ke model Claude saat ini dari generasi sebelumnya:
 
 6. **Sesuaikan prompting anti-kemalasan:** Jika prompt Anda sebelumnya mendorong model untuk lebih teliti atau menggunakan alat secara lebih agresif, kurangi panduan tersebut. Model Claude 4.6 lebih proaktif dan mungkin bereaksi berlebihan terhadap instruksi yang diperlukan untuk model sebelumnya.
 
-7. **Kirimkan kembali blok pemikiran tanpa perubahan dan jaga riwayat tetap append-only:** Tambahkan setiap giliran asisten persis seperti yang dikembalikan oleh API, termasuk blok pemikiran. Pada [model dengan pemikiran yang dipertahankan](https://platform.claude.com/docs/id/build-with-claude/preserved-thinking/prefix-checks#outcomes), jangan mengedit pesan-pesan sebelumnya, membangun ulang prompt sistem atau alat, atau meringkas giliran-giliran sebelumnya di tempat. Setiap perubahan ini [membatalkan validitas setiap blok pemikiran setelahnya](https://platform.claude.com/docs/id/build-with-claude/thinking#preserved-in-conversation), dan permintaan dapat menerima error 400. Gunakan pesan sistem di tengah percakapan dan manajemen konteks di sisi server sebagai gantinya. Untuk langkah-langkahnya, lihat [Ubah alat atau instruksi tanpa gagal dalam pemeriksaan prefiks](https://platform.claude.com/docs/id/build-with-claude/preserved-thinking/change-tools-or-instructions).
+7. **Kirimkan kembali blok pemikiran tanpa perubahan dan jaga riwayat tetap append-only:** Tambahkan setiap giliran asisten persis seperti yang dikembalikan oleh API, termasuk blok pemikiran. Pada [model dengan pemikiran yang dipertahankan](https://platform.claude.com/docs/id/build-with-claude/preserved-thinking/prefix-checks#outcomes), jangan mengedit pesan-pesan sebelumnya, membangun ulang prompt sistem atau alat, atau meringkas giliran-giliran sebelumnya di tempat. Setiap perubahan ini [membatalkan validitas setiap blok pemikiran setelahnya](https://platform.claude.com/docs/id/build-with-claude/preserved-thinking/prefix-checks#prefix-check), dan permintaan dapat menerima error 400. Gunakan pesan sistem di tengah percakapan dan manajemen konteks di sisi server sebagai gantinya. Untuk langkah-langkahnya, lihat [Ubah alat atau instruksi tanpa gagal dalam pemeriksaan prefiks](https://platform.claude.com/docs/id/build-with-claude/preserved-thinking/change-tools-or-instructions).
 
 Untuk langkah-langkah migrasi terperinci, lihat [Panduan migrasi](https://platform.claude.com/docs/id/about-claude/models/migration-guide).
 
@@ -1321,12 +1351,20 @@ Untuk langkah-langkah migrasi terperinci, lihat [Panduan migrasi](https://platfo
     Perbedaan perilaku dan pola prompting untuk Claude Fable 5 dan Claude Mythos 5, mencakup effort, kepatuhan terhadap instruksi, eksekusi panjang, memori, dan perubahan scaffolding.
   </Card>
 
+  <Card title="Menulis prompt untuk Claude Sonnet 5.6" icon="terminal" href="https://platform.claude.com/docs/id/build-with-claude/prompt-engineering/prompting-claude-sonnet-5-6">
+    Pola prompting untuk Claude Sonnet 5.6, mencakup effort, mengurangi thinking, riset dan tugas agen yang panjang, pembaruan progres, aturan prompt sistem, instruksi pemformatan, dan penolakan safeguard.
+  </Card>
+
   <Card title="Prompting untuk Claude Sonnet 5.5" icon="terminal" href="https://platform.claude.com/docs/id/build-with-claude/prompt-engineering/prompting-claude-sonnet-5-5">
     Perbedaan perilaku dan pola prompting untuk Claude Sonnet 5.5, mencakup kalibrasi effort, inisiatif dan cakupan, berjalan tanpa thinking di awal, output JSON pada tugas penalaran, pembaruan progres, penggunaan alat, pesan pengguna di tengah giliran, verifikasi coding, penanganan pemanggilan alat, input visual, dan penolakan safeguard.
   </Card>
 
   <Card title="Menulis prompt untuk Claude Sonnet 5" icon="terminal" href="https://platform.claude.com/docs/id/build-with-claude/prompt-engineering/prompting-claude-sonnet-5">
     Perbedaan perilaku dan pola prompting untuk Claude Sonnet 5, mencakup effort, default pemikiran adaptif, dan penggunaan alat.
+  </Card>
+
+  <Card title="Menulis prompt untuk Claude Opus 5.6" icon="terminal" href="https://platform.claude.com/docs/id/build-with-claude/prompt-engineering/prompting-claude-opus-5-6">
+    Pola prompting untuk Claude Opus 5.6, mencakup effort, riset dan tugas agen yang panjang, pembaruan progres, detail dan panjang hasil tertulis, serta penolakan safeguard.
   </Card>
 
   <Card title="Menulis prompt untuk Claude Opus 5.5" icon="terminal" href="https://platform.claude.com/docs/id/build-with-claude/prompt-engineering/prompting-claude-opus-5-5">

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/managed-agents/scheduled-deployments
-fetched_at: 2026-12-20T02:11:22.297106Z
-sha256: 6e567b997fcac68c2d488ef715dfdd4ea9c9c26257c9e8b1e6bbc8bfad5c0807
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: 9384f18f2fe571f2581af1d7fe54e83cf05e24aefb92a40e93f3273f5f60a0a2
 ---
 
 ---
@@ -26,8 +26,10 @@ featureMetadata:
     - claude-fable-5
     - claude-mythos-5
     - claude-mythos-preview
+    - claude-opus-5-6
     - claude-opus-5-5
     - claude-opus-5
+    - claude-sonnet-5-6
     - claude-sonnet-5-5
     - claude-sonnet-5
     - claude-haiku-5-5

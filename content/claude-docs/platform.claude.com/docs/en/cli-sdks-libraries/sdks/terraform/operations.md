@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/terraform/operations
-fetched_at: 2026-12-16T02:11:42.247658Z
-sha256: bcf37d873d36640acc69bef4d31ad913243754936ac97f713acc1f7f52ec15d4
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: e969c7cbfacdadcc4b5416e3c552c5aaff632137243779747681264a92179311
 ---
 
 ---
@@ -115,4 +115,4 @@ To log every request and response, set `TF_LOG_PROVIDER=DEBUG`:
 TF_LOG_PROVIDER=DEBUG terraform apply 2> provider.log
 ```
 
-The log redacts API keys, tokens, and every field that the schema marks as sensitive.
+In logged API requests and responses, the provider redacts its own credentials and every field that the schema marks as sensitive. A secret can still appear elsewhere, such as in another field or an error message, so check the log before you share it.

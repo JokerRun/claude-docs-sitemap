@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/agents-and-tools/tool-use/handle-tool-calls
-fetched_at: 2026-12-19T02:10:55.234426Z
-sha256: 4155913e1fb350bf77e99cb36a38d821e72bd30f3c77e5c9281f00848abf0de9
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: c9d423dae249eb11db046d13515e689acfbe402e3ff8af777bd17819af04c059
 ---
 
 ---
@@ -29,7 +29,7 @@ Blok `tool_use` untuk anggota dari toolset [penggunaan komputer](https://platfor
   ```json JSON
   {
     "id": "msg_01Aq9w938a90dw8q",
-    "model": "claude-opus-5-5",
+    "model": "claude-opus-5-6",
     "stop_reason": "tool_use",
     "role": "assistant",
     "content": [
@@ -48,7 +48,7 @@ Blok `tool_use` untuk anggota dari toolset [penggunaan komputer](https://platfor
   ```
 </Accordion>
 
-Ketika Anda menerima respons penggunaan alat untuk alat klien, ikuti langkah-langkah berikut:
+Ketika Anda menerima respons penggunaan alat untuk alat klien dan alasan berhentinya adalah `tool_use`, ikuti langkah-langkah berikut:
 
 1. Untuk setiap blok `tool_use`, jalankan alat yang disebutkan oleh blok tersebut, dengan meneruskan `input`-nya.
 2. Dalam permintaan baru, pertahankan pesan-pesan sebelumnya dan tambahkan `content` dari respons tanpa diubah sebagai pesan `assistant`.
@@ -256,7 +256,7 @@ Ketika alat klien gagal atau panggilan tidak valid, kirim blok `tool_result` den
     Claude kemudian dapat memanggil alat lagi dengan informasi yang hilang telah diisi.
 
     <Tip>
-      Untuk menghilangkan panggilan alat yang tidak valid sepenuhnya, gunakan [penggunaan alat ketat](https://platform.claude.com/docs/id/agents-and-tools/tool-use/strict-tool-use) dengan `strict: true` pada definisi alat Anda. Ini menjamin bahwa input alat selalu sama persis dengan skema Anda, mencegah parameter yang hilang dan ketidakcocokan tipe.
+      Untuk membuat input alat mengikuti skema Anda, gunakan [penggunaan alat ketat](https://platform.claude.com/docs/id/agents-and-tools/tool-use/strict-tool-use) dengan `strict: true` pada definisi alat Anda.
     </Tip>
   </Accordion>
 

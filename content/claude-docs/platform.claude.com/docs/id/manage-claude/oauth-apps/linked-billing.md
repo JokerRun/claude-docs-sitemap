@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/oauth-apps/linked-billing
-fetched_at: 2026-12-20T02:11:22.297106Z
-sha256: a33222c804a04aa920b17e830770c57ecab2e379be597c42e3c537d3f22cf484
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: bec56517f948f8534eccc3b34c1d9d6e8ea8cdf531aface5ca5f1a9c7a2ba308
 ---
 
 ---
@@ -20,8 +20,10 @@ featureMetadata:
     - claude-fable-5
     - claude-mythos-5
     - claude-mythos-preview
+    - claude-opus-5-6
     - claude-opus-5-5
     - claude-opus-5
+    - claude-sonnet-5-6
     - claude-sonnet-5-5
     - claude-sonnet-5
     - claude-haiku-5-5

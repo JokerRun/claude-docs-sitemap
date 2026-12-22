@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/compliance/review/cases/retrieve
-fetched_at: 2026-12-19T02:10:55.234426Z
-sha256: 6d8eb0efea54392251f03179abd5dacbc1932ca5df8c90983d7bc521359b9e5b
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: bfec67270f7da27a12ce2dec2d7026688c377accc66f393eb5465ad0c754d488
 ---
 
 ---
@@ -147,6 +147,8 @@ An Admin API key with the `read:compliance_review_cases` scope can call this end
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 

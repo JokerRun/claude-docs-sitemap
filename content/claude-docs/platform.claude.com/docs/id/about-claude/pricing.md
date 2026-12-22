@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/about-claude/pricing
-fetched_at: 2026-12-19T02:10:55.234426Z
-sha256: 35fba96ba5331158f8ac537b2b69fad27b97ac97a83473107566b82f823ec5ae
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: 1afe5505a49f94a4c20e6b820b4cfb04bbbcf10cb98a87ae133cf85da9256aae
 ---
 
 ---
@@ -27,6 +27,7 @@ Tabel berikut menunjukkan harga untuk semua model Claude:
 | Claude Mythos 5.1 ([limited availability](https://support.claude.com/articles/14604842)) | $10 / MTok | $12.50 / MTok | $20 / MTok | $0.25 / MTok<sup>1</sup> | $50 / MTok |
 | Claude Fable 5 | $10 / MTok | $12.50 / MTok | $20 / MTok | $1 / MTok | $50 / MTok |
 | Claude Mythos 5 ([limited availability](https://support.claude.com/articles/14604842)) | $10 / MTok | $12.50 / MTok | $20 / MTok | $1 / MTok | $50 / MTok |
+| Claude Opus 5.6 | $4 / MTok | $5 / MTok | $8 / MTok | $0.20 / MTok<sup>2</sup> | $20 / MTok |
 | Claude Opus 5.5 | $4 / MTok | $5 / MTok | $8 / MTok | $0.20 / MTok<sup>2</sup> | $20 / MTok |
 | Claude Opus 5 | $5 / MTok | $6.25 / MTok | $10 / MTok | $0.50 / MTok | $25 / MTok |
 | Claude Opus 4.8 | $5 / MTok | $6.25 / MTok | $10 / MTok | $0.50 / MTok | $25 / MTok |
@@ -35,6 +36,7 @@ Tabel berikut menunjukkan harga untuk semua model Claude:
 | Claude Opus 4.5 | $5 / MTok | $6.25 / MTok | $10 / MTok | $0.50 / MTok | $25 / MTok |
 | Claude Opus 4.1 ([retired, except on Claude Models on Google Cloud (Google managed) and Bedrock](https://platform.claude.com/docs/id/about-claude/model-deprecations)) | $15 / MTok | $18.75 / MTok | $30 / MTok | $1.50 / MTok | $75 / MTok |
 | Claude Opus 4 ([retired, except on Claude Models on Google Cloud (Google managed)](https://platform.claude.com/docs/id/about-claude/model-deprecations)) | $15 / MTok | $18.75 / MTok | $30 / MTok | $1.50 / MTok | $75 / MTok |
+| Claude Sonnet 5.6 | $2 / MTok | $2.50 / MTok | $4 / MTok | $0.10 / MTok<sup>2</sup> | $10 / MTok |
 | Claude Sonnet 5.5 | $2 / MTok | $2.50 / MTok | $4 / MTok | $0.10 / MTok<sup>2</sup> | $10 / MTok |
 | Claude Sonnet 5 | $2 / MTok<sup>3</sup> | $2.50 / MTok | $4 / MTok | $0.20 / MTok | $10 / MTok<sup>3</sup> |
 | Claude Sonnet 4.6 | $3 / MTok | $3.75 / MTok | $6 / MTok | $0.30 / MTok | $15 / MTok |
@@ -46,7 +48,7 @@ Tabel berikut menunjukkan harga untuk semua model Claude:
 
 *<sup>1 Cache hits and refreshes on Claude Fable 5.2, Claude Mythos 5.2, Claude Fable 5.1, and Claude Mythos 5.1 are priced at 0.025x the base input price.</sup>*
 
-*<sup>2 Cache hits and refreshes on Claude Opus 5.5 and Claude Sonnet 5.5 are priced at 0.05x the base input price.</sup>*
+*<sup>2 Cache hits and refreshes on Claude Opus 5.6, Claude Opus 5.5, Claude Sonnet 5.6, and Claude Sonnet 5.5 are priced at 0.05x the base input price.</sup>*
 
 *<sup>All other models use the standard 0.1x multiplier.</sup>*
 
@@ -156,8 +158,8 @@ Biaya cache hit bergantung pada model:
 | ----- | ----- | ----- |
 | Claude Fable 5.2 dan Claude Mythos 5.2 | 0,025x | $0,20 USD |
 | Claude Fable 5.1 dan Claude Mythos 5.1 | 0,025x | $0,25 USD |
-| Claude Opus 5.5 | 0,05x | $0,20 USD |
-| Claude Sonnet 5.5 | 0,05x | $0,10 USD |
+| Claude Opus 5.6 dan Claude Opus 5.5 | 0,05x | $0,20 USD |
+| Claude Sonnet 5.6 dan Claude Sonnet 5.5 | 0,05x | $0,10 USD |
 | Semua model lainnya | 0,1x | Lihat [Harga model](https://platform.claude.com/docs/id/about-claude/pricing#model-pricing) |
 
 Cache 5 menit menghemat biaya setelah satu kali pembacaan, dan cache 1 jam setelah dua kali pembacaan. Pengali cache bertumpuk dengan pengubah harga lainnya, termasuk diskon Batch API dan residensi data.
@@ -186,14 +188,15 @@ Untuk informasi lebih lanjut, lihat [Residensi data](https://platform.claude.com
 | ----- | ----- | ----- |
 | Claude Fable 5.2 | $16 USD / MTok | $80 USD / MTok |
 | Claude Mythos 5.2 | $16 USD / MTok | $80 USD / MTok |
+| Claude Opus 5.6 | $8 USD / MTok | $40 USD / MTok |
 | Claude Opus 5.5 | $8 USD / MTok | $40 USD / MTok |
 | Claude Opus 5 | $10 USD / MTok | $50 USD / MTok |
 
-[Ketersediaan mode cepat](https://platform.claude.com/docs/id/build-with-claude/fast-mode#feature-availability) mencantumkan platform untuk setiap model. Mode cepat berada dalam pratinjau riset untuk Claude Opus 5.
+[Ketersediaan mode cepat](https://platform.claude.com/docs/id/build-with-claude/fast-mode#feature-availability) mencantumkan platform untuk setiap model. Untuk Claude Opus 5.6, harga ini berlaku di Claude Models on Google Cloud (Anthropic managed). Mode cepat berada dalam pratinjau riset untuk Claude Opus 5.
 
 [Pengali caching prompt](https://platform.claude.com/docs/id/about-claude/pricing#prompt-caching) dan [pengali residensi data](https://platform.claude.com/docs/id/about-claude/pricing#data-residency-pricing) berlaku di atas harga mode cepat. Mode cepat tidak tersedia dengan [Batch API](https://platform.claude.com/docs/id/about-claude/pricing#batch-processing).
 
-Di Claude Models on Google Cloud (Google managed), Google Cloud menetapkan harga mode cepat. Untuk harga tersebut dan cara platform cloud lain menagih, lihat [Harga platform cloud](https://platform.claude.com/docs/id/about-claude/pricing#cloud-platform-pricing).
+Di Claude Models on Google Cloud (Google managed), Google Cloud menetapkan harga mode cepat, termasuk harga untuk Claude Opus 5.6. Untuk harga tersebut dan cara platform cloud lain menagih, lihat [Harga platform cloud](https://platform.claude.com/docs/id/about-claude/pricing#cloud-platform-pricing).
 
 ### Pemrosesan batch
 
@@ -207,6 +210,7 @@ Batch API memungkinkan pemrosesan asinkron untuk permintaan dalam volume besar d
 | Claude Mythos 5.1 ([limited availability](https://support.claude.com/articles/14604842)) | $5 / MTok | $25 / MTok |
 | Claude Fable 5 | $5 / MTok | $25 / MTok |
 | Claude Mythos 5 ([limited availability](https://support.claude.com/articles/14604842)) | $5 / MTok | $25 / MTok |
+| Claude Opus 5.6 | $2 / MTok | $10 / MTok |
 | Claude Opus 5.5 | $2 / MTok | $10 / MTok |
 | Claude Opus 5 | $2.50 / MTok | $12.50 / MTok |
 | Claude Opus 4.8 | $2.50 / MTok | $12.50 / MTok |
@@ -215,6 +219,7 @@ Batch API memungkinkan pemrosesan asinkron untuk permintaan dalam volume besar d
 | Claude Opus 4.5 | $2.50 / MTok | $12.50 / MTok |
 | Claude Opus 4.1 ([retired, except on Claude Models on Google Cloud (Google managed) and Bedrock](https://platform.claude.com/docs/id/about-claude/model-deprecations)) | $7.50 / MTok | $37.50 / MTok |
 | Claude Opus 4 ([retired, except on Claude Models on Google Cloud (Google managed)](https://platform.claude.com/docs/id/about-claude/model-deprecations)) | $7.50 / MTok | $37.50 / MTok |
+| Claude Sonnet 5.6 | $1 / MTok | $5 / MTok |
 | Claude Sonnet 5.5 | $1 / MTok | $5 / MTok |
 | Claude Sonnet 5 | $1 / MTok | $5 / MTok |
 | Claude Sonnet 4.6 | $1.50 / MTok | $7.50 / MTok |
@@ -256,6 +261,7 @@ Saat Anda menggunakan `tools`, API juga secara otomatis menyertakan “system pr
 
 | Model | Tool use system prompt tokens: auto, none | Tool use system prompt tokens: any, tool |
 | :---- | :---- | :---- |
+| Claude Opus 5.6 | 285 tokens |  |
 | Claude Opus 5.5 | 286 tokens |  |
 | Claude Opus 5 | 286 tokens | 406 tokens |
 | Claude Opus 4.8 | 290 tokens | 410 tokens |
@@ -264,6 +270,7 @@ Saat Anda menggunakan `tools`, API juga secara otomatis menyertakan “system pr
 | Claude Opus 4.5 | 496 tokens | 588 tokens |
 | Claude Opus 4.1 ([retired, except on Claude Models on Google Cloud (Google managed) and Bedrock](https://platform.claude.com/docs/id/about-claude/model-deprecations)) | 313 tokens | 315 tokens |
 | Claude Opus 4 ([retired, except on Claude Models on Google Cloud (Google managed)](https://platform.claude.com/docs/id/about-claude/model-deprecations)) | 313 tokens | 315 tokens |
+| Claude Sonnet 5.6 | 285 tokens |  |
 | Claude Sonnet 5.5 | 286 tokens |  |
 | Claude Sonnet 5 | 354 tokens | 474 tokens |
 | Claude Sonnet 4.6 | 497 tokens | 589 tokens |
@@ -465,7 +472,7 @@ Runtime diukur hingga milidetik dan hanya terakumulasi saat status sesi adalah `
 
 ### Contoh perhitungan
 
-Sesi coding selama 1 jam menggunakan Claude Opus 5.5 yang mengonsumsi 50.000 token input dan 15.000 token output:
+Sesi coding selama 1 jam menggunakan Claude Opus 5.6 yang mengonsumsi 50.000 token input dan 15.000 token output:
 
 | Item baris | Perhitungan | Biaya |
 | ----- | ----- | ----- |
@@ -490,7 +497,7 @@ Jika caching prompt aktif dan 40.000 dari token input merupakan pembacaan cache:
 
 Saat membangun agen dengan Claude:
 
-1. **Gunakan model yang sesuai:** Mulailah dengan Claude Opus 5.5 untuk sebagian besar beban kerja. Kemudian, coba tingkat [effort](https://platform.claude.com/docs/id/build-with-claude/effort) yang lebih rendah atau model berbiaya lebih rendah (Claude Sonnet 5.5 atau Claude Haiku 5.5). Bandingkan biaya per tugas yang diselesaikan, seperti yang dijelaskan dalam [Mengoptimalkan biaya dan kecerdasan](https://platform.claude.com/docs/id/about-claude/models/optimizing-for-cost-and-intelligence).
+1. **Gunakan model yang sesuai:** Mulailah dengan Claude Opus 5.6 untuk sebagian besar beban kerja. Kemudian, coba tingkat [effort](https://platform.claude.com/docs/id/build-with-claude/effort) yang lebih rendah atau model berbiaya lebih rendah (Claude Sonnet 5.6 atau Claude Haiku 5.5). Bandingkan biaya per tugas yang diselesaikan, seperti yang dijelaskan dalam [Mengoptimalkan biaya dan kecerdasan](https://platform.claude.com/docs/id/about-claude/models/optimizing-for-cost-and-intelligence).
 2. **Terapkan caching prompt:** Kurangi biaya untuk konteks yang berulang.
 3. **Operasi batch:** Gunakan Batch API untuk tugas yang tidak sensitif terhadap waktu.
 4. **Pantau pola penggunaan:** Lacak konsumsi token untuk mengidentifikasi peluang optimasi.

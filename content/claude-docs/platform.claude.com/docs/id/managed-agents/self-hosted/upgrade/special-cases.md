@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/managed-agents/self-hosted/upgrade/special-cases
-fetched_at: 2026-12-17T02:12:45.298633Z
-sha256: 030fea73f9c7a8525034b12673c4321815396f76e9a72f94714a35a88c2dcf4e
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: 881a3f25b3cdf9bfdcd33a9176d60b212c2b6053c849b8976caba1584c64e2e4
 ---
 
 ---
@@ -153,6 +153,10 @@ Dari rilis mana pun Anda meningkatkan versi, server hanya dapat dimulai jika str
 
 * **Host:** Sebutkan host di dalam string, di file layanan PostgreSQL-nya, atau di `PGHOST`.
 * **Port:** Berikan satu port saja atau satu port untuk setiap host.
+* **Nama pengguna:** Jangan gunakan `:` di dalamnya.
+* **Kata sandi:** Letakkan hanya setelah nama pengguna dalam URL, di kunci `password`, atau di `PGPASSWORD`. Jangan letakkan `password=` di dalam nilai lain.
+* **Tanda kutip dalam string `key=value`:** Jika ada kunci lain setelah `password` atau `sslpassword`, apit kata sandi dengan tanda kutip tunggal. Escape setiap tanda kutip atau backslash di dalamnya dengan backslash.
+* **Nilai berulang dalam URL:** Query (bagian setelah `?`) tidak boleh menyebutkan pengguna, kata sandi, host, port, atau database yang berbeda dari bagian URL lainnya. Jika berbeda, pertahankan nilai query dan hapus nilai yang satunya.
 * **TLS:** Gunakan parameter `sslmode` alih-alih `ssl`.
 * **Channel binding:** Hapus `channel_binding=require` jika login menggunakan token atau metode lain selain kata sandi SCRAM.
 
@@ -160,8 +164,6 @@ Jika Anda meningkatkan versi dari 0.17.0 atau lebih lama, migrasi atau server ju
 
 * **Migrasi terhubung melalui pooler dalam mode transaksi:** Berikan koneksi langsung di `migrate.database.url` di file values server (Kubernetes) atau di `store.migrate_database_url` (Docker Compose).
 * **String-string menjangkau database yang berbeda:** Jika Anda mengatur `store.control_database_url` atau `store.listen_database_url`, arahkan ke database yang sama dengan `store.database_url`.
-* **Sebuah URL bertentangan dengan dirinya sendiri:** Query-nya, setelah `?`, menyebutkan pengguna, kata sandi, host, port, atau database yang berbeda dari bagian URL lainnya. Pertahankan nilai query dan hapus yang lainnya.
-* **Kata sandi dalam string `key=value` tidak memiliki tanda kutip:** Jika ada kunci lain setelah `password` atau `sslpassword`, apit kata sandi dengan tanda kutip tunggal. Escape setiap tanda kutip atau backslash di dalamnya dengan backslash.
 
 ## Proses masuk dan akses
 
@@ -190,10 +192,7 @@ Pertahankan nama tindakan lama di aturan Anda selama Anda mungkin melakukan roll
 
 Orang di luar organisasi Anda dapat memperoleh token yang valid dari penyedia seperti itu, sehingga hanya entri `roles` Anda yang mencegah mereka masuk. Rilis baru menolak untuk dimulai dengan beberapa entri yang tidak aman, tetapi tidak mendeteksi semuanya.
 
-Di [entri issuer](https://platform.claude.com/docs/id/managed-agents/self-hosted/configuration-reference#issuer-entries) penyedia, hapus `default_role` dan setiap entri `roles` yang `group`-nya berisi `*` atau `?`. Kemudian, berikan peran hanya kepada pemanggil Anda sendiri:
-
-* **Google:** Atur `groups_claim: sub`, karena token Google tidak memiliki grup. Tambahkan entri `roles` untuk setiap pemanggil dengan nilai `sub` mereka dalam tanda kutip sebagai `group`. Jangan mencocokkan berdasarkan `email`, karena akun pribadi dapat memiliki alamat perusahaan.
-* **Penyedia lain:** Atur `groups_claim` ke claim yang nilainya hanya dimiliki oleh pemanggil Anda, seperti `repository_owner_id` di GitHub Actions.
+Ubah [entri issuer](https://platform.claude.com/docs/id/managed-agents/self-hosted/configuration-reference#issuer-entries) penyedia agar mengikuti aturan di [Penyedia yang digunakan bersama oleh organisasi lain](https://platform.claude.com/docs/id/managed-agents/self-hosted/configure#shared-issuer).
 
 ### Issuer tanpa HTTPS
 
@@ -326,7 +325,7 @@ Permintaan ke rilis baru dapat gagal dalam kasus-kasus berikut:
 Panggilan model dari rilis baru dapat gagal dalam kasus-kasus berikut:
 
 * **Proxy menambahkan `cache_control` ke panggilan model:** Nonaktifkan perilaku tersebut.
-* **Proxy memfilter permintaan ke Claude API:** Izinkan header `anthropic-beta` dan field `thinking.block_binding`.
+* **Proxy memfilter permintaan ke Claude API:** Izinkan header `anthropic-beta` dan field `thinking.block_binding`. Jika tidak bisa, nonaktifkan pengaturan [thinking sebelumnya](https://platform.claude.com/docs/id/managed-agents/self-hosted/configuration-reference#earlier-thinking).
 * **Model gateway `anthropic-messages` menolak streaming:** Atur `inference.gateway.streaming` ke `false`.
 * **Model gateway `anthropic-messages` menolak alat web:** Hapus setiap pengaturan `web_tools`. Server Anda kemudian menolak agen yang menyebutkan alat web dan membiarkan alat tersebut aktif. Agen lain kehilangan alat tersebut tanpa error.
 

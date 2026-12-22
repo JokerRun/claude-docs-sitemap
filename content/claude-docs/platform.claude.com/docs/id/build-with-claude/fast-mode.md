@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/fast-mode
-fetched_at: 2026-12-20T02:11:22.297106Z
-sha256: 9f1f38df55e183869d82528c6c8f0b860918ce96e66df9e3ed2637720841fc7b
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: 5a8eb29ea146c4091ebeac5f5d8bb14336ca8ac7569213ab5ae5b356bf3e9f33
 ---
 
 ---
@@ -17,6 +17,7 @@ featureMetadata:
   supportedModels:
     - claude-fable-5-2
     - claude-mythos-5-2
+    - claude-opus-5-6
     - claude-opus-5-5
     - claude-opus-5
   supportedPlatforms:
@@ -37,7 +38,7 @@ featureMetadata:
 
 “Fast mode” (mode cepat) menghasilkan token output per detik hingga 2,5x lebih tinggi dengan harga premium. Atur `speed: "fast"` pada permintaan Anda untuk ikut serta.
 
-Mode cepat tersedia untuk Claude Fable 5.2, Claude Mythos 5.2, dan Claude Opus 5.5. Mode cepat berada dalam pratinjau riset untuk Claude Opus 5. [Ketersediaan](https://platform.claude.com/docs/id/build-with-claude/fast-mode#feature-availability) mencantumkan platform untuk setiap model.
+Mode cepat tersedia untuk Claude Fable 5.2, Claude Mythos 5.2, dan Claude Opus 5.5. Untuk Claude Opus 5.6, mode cepat tersedia di Claude Models on Google Cloud (Anthropic managed) dan Claude Models on Google Cloud (Google managed). Mode cepat berada dalam pratinjau riset untuk Claude Opus 5. [Ketersediaan](https://platform.claude.com/docs/id/build-with-claude/fast-mode#feature-availability) mencantumkan platform untuk setiap model.
 
 ## Cara kerja mode cepat
 
@@ -240,6 +241,8 @@ Deployment akan mengembalikan error untuk nilai `speed` yang tidak didukungnya, 
 Mode cepat memiliki “rate limit” (batas laju) khusus yang terpisah dari batas laju standar. Ketika Anda melampaui batas laju mode cepat Anda, API mengembalikan error `429` dengan header `retry-after` yang menunjukkan kapan kapasitas akan tersedia. Di [Claude Models on Google Cloud (Google managed)](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/google-managed#rate-limits), Google Cloud mengelola batas laju dan kuota.
 
 Claude Fable 5.2, Claude Mythos 5.2, dan Claude Opus 5.5 memiliki batas laju mode cepat default. Batas default tersebut berlaku pada [tingkat penggunaan](https://platform.claude.com/docs/id/api/rate-limits) Start, Build, dan Scale. Anda tidak perlu meminta akses mode cepat untuk model-model ini. Organisasi pada tingkat Evaluation dapat menggunakan mode cepat dengan model-model ini setelah mereka pindah ke tingkat Start, Build, atau Scale.
+
+Claude Opus 5.6 dan Claude Opus 5.5 berbagi satu batas laju mode cepat di [platform tempat keduanya memiliki mode cepat](https://platform.claude.com/docs/id/build-with-claude/fast-mode#feature-availability).
 
 Respons menyertakan header yang menunjukkan status batas laju mode cepat Anda:
 
@@ -782,6 +785,7 @@ Harga mode cepat dihitung sebagai pengali dari tarif standar di seluruh “conte
 | ----- | ----- | ----- |
 | Claude Fable 5.2 | $16 USD / MTok | $80 USD / MTok |
 | Claude Mythos 5.2 | $16 USD / MTok | $80 USD / MTok |
+| Claude Opus 5.6 | $8 USD / MTok | $40 USD / MTok |
 | Claude Opus 5.5 | $8 USD / MTok | $40 USD / MTok |
 | Claude Opus 5 | $10 USD / MTok | $50 USD / MTok |
 
@@ -813,14 +817,14 @@ Untuk mengakses mode cepat pada Claude Opus 5, hubungi manajer akun Anda.
 
 | API | Status | Model |
 | ----- | ----- | ----- |
-| [Messages API](https://platform.claude.com/docs/id/build-with-claude/working-with-messages) | Tersedia | Claude Fable 5.2, Claude Mythos 5.2, Claude Opus 5.5 |
-| [Managed Agents](https://platform.claude.com/docs/id/managed-agents/overview) | Tersedia | Claude Opus 5.5 |
+| [Messages API](https://platform.claude.com/docs/id/build-with-claude/working-with-messages) | Tersedia | Claude Fable 5.2, Claude Mythos 5.2, [Claude Opus 5.6](https://platform.claude.com/docs/id/models/opus-5-6/overview), Claude Opus 5.5 |
+| [Managed Agents](https://platform.claude.com/docs/id/managed-agents/overview) | Tersedia | Claude Opus 5.6, Claude Opus 5.5 |
 
 #### [Claude Models on Google Cloud (Google managed)](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/google-managed)
 
 | API | Status | Model |
 | ----- | ----- | ----- |
-| [Messages API](https://platform.claude.com/docs/id/build-with-claude/working-with-messages) | Tersedia | Claude Fable 5.2, Claude Mythos 5.2 |
+| [Messages API](https://platform.claude.com/docs/id/build-with-claude/working-with-messages) | Tersedia | Claude Fable 5.2, Claude Mythos 5.2, Claude Opus 5.6 |
 
 #### [Microsoft Foundry (hosted on Azure)](https://platform.claude.com/docs/id/build-with-claude/claude-in-microsoft-foundry)
 

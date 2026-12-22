@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/apply
-fetched_at: 2026-12-18T02:11:50.851957Z
-sha256: c225570540fbb9af4ec8d55695b1ba585c31c66326d598fd65fe49703599d055
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: 647da52249b84cf05295e801d83fabaa4ee939d42cd77c213a0184caa29423a1
 ---
 
 ---
@@ -161,7 +161,7 @@ To submit the application, follow these steps:
 
 <Where cloud="aws gcp" label="Claude Platform on AWS or Claude Models on Google Cloud (Anthropic managed)">
 
-1. On the Console’s [Programs](https://platform.claude.com/settings/programs) page, click **Open Verification Portal**. You can sign in to the portal only from the Console.
+1. On the Console’s [Grants or Programs](https://platform.claude.com/settings/grants) page, click **Open Verification Portal**. You can sign in to the portal only from the Console.
 2. Sign in and click **Apply** on the **Enterprise Frontier Safeguards** card.
 3. Click **Start application** and follow the prompts.
 

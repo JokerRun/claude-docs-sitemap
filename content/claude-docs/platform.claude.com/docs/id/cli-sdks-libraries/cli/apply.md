@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/cli-sdks-libraries/cli/apply
-fetched_at: 2026-12-19T02:10:55.234426Z
-sha256: a1cdedb9144043906d9200bb1ea268f049fe42bb4e987906630601e5115e9aba
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: fcb1f74f9953240e75679ff552415c8b993b140d892368778680e903f1f37779
 ---
 
 ---
@@ -29,7 +29,7 @@ Tulis agen sebagai berkas Markdown di bawah `agents/`, lalu terapkan:
       ```markdown
       ---
       name: Summarizer
-      model: claude-opus-5-5
+      model: claude-opus-5-6
       ---
 
       You are a helpful assistant that writes concise summaries.
@@ -121,7 +121,7 @@ Sumber daya saling merujuk melalui path. Di mana pun API mengharapkan ID sumber 
     ```markdown
     ---
     name: Code reviewer
-    model: claude-opus-5-5
+    model: claude-opus-5-6
     tools:
       - type: agent_toolset_20260401
         configs:
@@ -141,7 +141,7 @@ Sumber daya saling merujuk melalui path. Di mana pun API mengharapkan ID sumber 
     ```markdown
     ---
     name: Engineering lead
-    model: claude-opus-5-5
+    model: claude-opus-5-6
     multiagent:
       type: multiagent_20261001
       subagents:
@@ -225,7 +225,7 @@ Sebuah path juga dapat berupa glob. Di bawah `skills`, sebuah glob mereferensika
 ```markdown agents/reviewer.md
 ---
 name: Code reviewer
-model: claude-opus-5-5
+model: claude-opus-5-6
 tools:
   - type: agent_toolset_20260401
     configs:
@@ -324,7 +324,7 @@ jobs:
           ref: main # the tip of main, so a queued run has the previous run's lockfile commit
       - name: Install the ant CLI
         run: |
-          VERSION=2.22.0
+          VERSION=2.23.0
           curl -fsSL "https://github.com/anthropics/anthropic-cli/releases/download/v${VERSION}/ant_${VERSION}_linux_amd64.tar.gz" \
             | sudo tar -xz -C /usr/local/bin ant
       - name: Fetch GitHub OIDC token

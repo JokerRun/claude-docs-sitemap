@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/prompt-engineering/prompting-claude-opus-4-8
-fetched_at: 2026-12-19T02:10:55.234426Z
-sha256: 75454d3b2f7174939533358055c43f7f4dd5cc740ecc049a58796562ace664a8
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: 1fcd8177f310123828a6a33d69b8564839b9ae4350fed32230c10e46285264c9
 ---
 
 ---
@@ -11,7 +11,7 @@ url: https://platform.claude.com/docs/id/build-with-claude/prompt-engineering/pr
 description: Perbedaan perilaku dan pola prompting untuk Claude Opus 4.8, mencakup verbositas, kalibrasi effort, penggunaan alat, subagen, dan default frontend.
 ---
 
-Panduan ini membahas pola prompting yang khusus untuk Claude Opus 4.8. Untuk spesifikasi model, lihat [Claude Opus 4.8](https://platform.claude.com/docs/id/models/opus-4-8/overview). Untuk beralih ke model Opus terbaru, lihat [Migrasi ke Claude Opus 5.5 dari Claude Opus 4.8](https://platform.claude.com/docs/id/models/opus-5-5/migration-guide#migrating-from-claude-opus-4-8). Untuk teknik yang berlaku di semua model Claude saat ini, lihat [Praktik terbaik prompting](https://platform.claude.com/docs/id/build-with-claude/prompt-engineering/claude-prompting-best-practices).
+Panduan ini membahas pola prompting yang khusus untuk Claude Opus 4.8. Untuk spesifikasi model, lihat [Claude Opus 4.8](https://platform.claude.com/docs/id/models/opus-4-8/overview). Untuk beralih ke model Opus terbaru, lihat [panduan migrasi Claude Opus 5.6](https://platform.claude.com/docs/id/models/opus-5-6/migration-guide#migrating-from-claude-opus-4-8). Untuk teknik yang berlaku di semua model Claude saat ini, lihat [Praktik terbaik prompting](https://platform.claude.com/docs/id/build-with-claude/prompt-engineering/claude-prompting-best-practices).
 
 Claude Opus 4.8 memiliki kekuatan khusus dalam pekerjaan agentik jangka panjang, pekerjaan berbasis pengetahuan, visi, dan tugas memori. Model ini berkinerja baik pada prompt Claude Opus 4.7 yang sudah ada tanpa perubahan. Pola-pola berikut mencakup perilaku yang paling sering memerlukan penyesuaian.
 

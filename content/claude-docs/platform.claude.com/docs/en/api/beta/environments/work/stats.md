@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/environments/work/stats
-fetched_at: 2026-12-19T02:10:55.234426Z
-sha256: f303c63f23ab6af7e719266e2bb1d1e1594843a32b6b8907d326958dd2cc21d0
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: 177fe757f8bfba3dad2fe596a01482b660f94784f3408c48829b99f7a85ed443
 ---
 
 ---
@@ -141,6 +141,8 @@ Get statistics about the work queue for an environment.
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 

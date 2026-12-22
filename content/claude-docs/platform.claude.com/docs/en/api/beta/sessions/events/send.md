@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/sessions/events/send
-fetched_at: 2026-12-19T02:10:55.234426Z
-sha256: 523e3905355654638ade8506079e6912ebd29baafd7c4e11a7c1cd74453cd3b3
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: ff970af5d6f4ec5e26bf5dea13058c917a98baa66a3a19a109882c0d2de844ed
 ---
 
 ---
@@ -143,6 +143,8 @@ Send Events
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 

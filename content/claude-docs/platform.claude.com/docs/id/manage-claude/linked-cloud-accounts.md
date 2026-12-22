@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/linked-cloud-accounts
-fetched_at: 2026-12-19T02:10:55.234426Z
-sha256: 7dd997a06c3eddab14976d2e3932454068afacbdc533cfb27e1abe1cd3e533ae
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: 272a98b48b71d240b7f230374723b314e646493197f54851b5ca7c47bf6a5f61
 ---
 
 ---
@@ -24,7 +24,7 @@ Gunakan akun cloud tertaut ketika Anda:
 Tautkan dengan cara lain dalam dua kasus:
 
 * Jika pelanggan Anda sendiri menggunakan Claude melalui produk Anda di Claude di Microsoft Foundry, jangan menautkan langganan Azure sendiri. Sebagai gantinya, tim akun Anthropic Anda yang menautkan organisasi Foundry Anda. Untuk informasi tentang apa yang perlu dikirimkan kepada mereka, lihat [Jika Anda menggunakan Microsoft Foundry](https://platform.claude.com/docs/id/manage-claude/user-profiles/platforms#microsoft-foundry) di Menggunakan profil pengguna di platform cloud.
-* Untuk mendapatkan Enterprise Frontier Safeguards (EFS) atau zero data retention (ZDR) di Amazon Bedrock, mulailah penautan dari AWS. Untuk EFS, ikuti [Enterprise Frontier Safeguards di Amazon Bedrock](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/setup-amazon-bedrock). Untuk ZDR, tanyakan kepada tim akun Anda cara memulainya.
+* Untuk mendapatkan Enterprise Frontier Safeguards (EFS) atau zero data retention (ZDR) di Amazon Bedrock, mulailah penautan dari AWS. Untuk EFS, ikuti [Enterprise Frontier Safeguards di Amazon Bedrock](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/setup-amazon-bedrock). Untuk ZDR bagi pelanggan akhir Anda, ikuti [Menyiapkan ZDR untuk pelanggan akhir Anda](https://platform.claude.com/docs/id/manage-claude/user-profiles/offer-zero-data-retention?cloud=aws_bedrock#set-up-zdr). Untuk ZDR bagi penggunaan perusahaan Anda sendiri, tanyakan kepada tim akun Anda cara memulainya.
 
 ## Cara kerja akun cloud tertaut
 

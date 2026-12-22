@@ -1,14 +1,14 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/agents-and-tools/mcp-tunnels/security
-fetched_at: 2026-12-17T02:12:45.298633Z
-sha256: d1329295666a086ddc5e5c7ba163ec87c23f1ec3e8cd33929eab1c533b008e9e
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: 292afb85d63da07749ebd5eea49e97e65e02bfe10d158b3b901c1730cf41805c
 ---
 
 ---
 title: Keamanan tunnel MCP di Claude Platform
 url: https://platform.claude.com/docs/id/agents-and-tools/mcp-tunnels/security
-description: Panduan hardening, rotasi kredensial, respons terhadap pelanggaran, dan pembongkaran untuk deployment MCP tunnel.
+description: Panduan hardening, rotasi kredensial, respons terhadap pelanggaran, dan pembongkaran untuk deployment tunnel MCP.
 ---
 
 <Note>

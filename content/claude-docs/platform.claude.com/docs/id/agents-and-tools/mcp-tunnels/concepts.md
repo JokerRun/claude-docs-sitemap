@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/agents-and-tools/mcp-tunnels/concepts
-fetched_at: 2026-12-17T02:12:45.298633Z
-sha256: bbd3b36f320e78bdb487db2c94ed74d53f4103ab3392f71c48ac65b03b8aba05
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: 8746f5d534fad58f089e70bdd5c18095896183f189e2da8611ebab9b271714a9
 ---
 
 ---
@@ -15,14 +15,14 @@ description: Nama kanonis untuk bagian-bagian deployment tunnel MCP, dua mode pe
   Tunnel MCP di Claude Platform sedang dalam pratinjau riset. [Minta akses](https://claude.com/form/mcp-tunnels) untuk mencobanya. Untuk Claude Enterprise, lihat [Tunnel MCP di Claude Enterprise](https://platform.claude.com/docs/id/agents-and-tools/mcp-tunnels/claude-enterprise/overview).
 </Note>
 
-Halaman ini mendefinisikan istilah yang digunakan di seluruh dokumentasi [Tunnel MCP](https://platform.claude.com/docs/id/agents-and-tools/mcp-tunnels/overview) untuk Claude Platform. Beberapa komponen muncul dengan nama yang berbeda dalam file konfigurasi, image container, dan teks prosa; tabel-tabel berikut memberikan satu nama kanonis untuk masing-masing komponen dan mencantumkan alias yang mungkin Anda temui.
+Halaman ini mendefinisikan istilah yang digunakan di seluruh dokumentasi [tunnel MCP](https://platform.claude.com/docs/id/agents-and-tools/mcp-tunnels/overview) untuk Claude Platform. Beberapa komponen muncul dengan nama yang berbeda dalam file konfigurasi, image container, dan teks prosa; tabel-tabel berikut memberikan satu nama kanonis untuk masing-masing komponen dan mencantumkan alias yang mungkin Anda temui.
 
 ## Komponen
 
 | Istilah | Definisi | Juga muncul sebagai |
 | ----- | ----- | ----- |
 | **Tunnel stack** | Dua container yang Anda jalankan di dalam jaringan Anda untuk terhubung ke sebuah tunnel: proxy dan cloudflared. Satu stack melayani satu tunnel dan dapat direplikasi di beberapa host untuk ketersediaan. Dengan akses programatik, komponen setup berjalan berdampingan dengan stack untuk menyediakan kredensial. | stack, stack tunnel MCP, deployment tunnel, deployment Anda |
-| **Proxy** | Komponen perutean milik Anthropic. Mengakhiri inner TLS, memvalidasi bahwa IP upstream berada dalam rentang yang diizinkan, dan merutekan setiap permintaan ke server MCP upstream berdasarkan hostname. | `mcp-proxy` (nama image, nama layanan Compose, dan nama container Helm), `mcp-gateway` (path konfigurasi internal container `/etc/mcp-gateway/config.yaml` dan prefiks nilai Helm `gateway.config.*`) |
+| **Proxy** | Komponen perutean milik Anthropic. Mengakhiri TLS dalam, memvalidasi bahwa IP upstream berada dalam rentang yang diizinkan, dan merutekan setiap permintaan ke server MCP upstream berdasarkan hostname. | `mcp-proxy` (nama image, nama layanan Compose, dan nama container Helm), `mcp-gateway` (path konfigurasi internal container `/etc/mcp-gateway/config.yaml` dan prefiks nilai Helm `gateway.config.*`) |
 | **cloudflared** | Konektor tunnel open-source milik Cloudflare. Memulai koneksi khusus-keluar (outbound-only) dari jaringan Anda ke tunnel edge dan membawa lalu lintas terenkripsi antara edge dan proxy. Tidak terkait dengan Managed Agent. | konektor keluar, konektor tunnel |
 | **Komponen setup** | Biner `setup`, yang dikirimkan di dalam image `mcp-proxy`. Dengan akses programatik, komponen ini melakukan autentikasi melalui Workload Identity Federation, mengambil token tunnel, membuat CA dan sertifikat server, serta mendaftarkan CA tersebut ke Anthropic. Juga menyediakan `renew-cert`. | setup Job (hook pre-install Helm), layanan `setup` (profil Compose), setup hook, setup binary, setup CLI |
 | **Tunnel edge** | Server edge Cloudflare yang dihubungi oleh cloudflared (rentang IP `198.41.192.0/19` dan `2606:4700:a0::/44`, port 7844 TCP dan UDP). Tunnel yang berjalan di atasnya disediakan dan dikendalikan oleh Anthropic; Cloudflare mengoperasikan jaringan yang mendasarinya. | edge, tunnel edge yang dioperasikan Anthropic |
@@ -31,7 +31,7 @@ Halaman ini mendefinisikan istilah yang digunakan di seluruh dokumentasi [Tunnel
 
 ## Penyediaan kredensial
 
-Tunnel stack membutuhkan dua kredensial saat runtime: **token tunnel**, yang mengautentikasi koneksi keluar cloudflared, dan **sertifikat server** yang ditandatangani oleh CA yang terdaftar pada tunnel, yang disajikan proxy selama handshake inner TLS. Ada dua cara untuk menyediakannya, yang disajikan di seluruh panduan ini sebagai sepasang tab.
+Tunnel stack membutuhkan dua kredensial saat runtime: **token tunnel**, yang mengautentikasi koneksi keluar cloudflared, dan **sertifikat server** yang ditandatangani oleh CA yang terdaftar pada tunnel, yang disajikan proxy selama handshake TLS dalam. Ada dua cara untuk menyediakannya, yang disajikan di seluruh panduan ini sebagai sepasang tab.
 
 | Mode | Bagaimana kredensial sampai ke stack | Nama Helm chart | Label tab |
 | ----- | ----- | ----- | ----- |
@@ -78,4 +78,4 @@ sequenceDiagram
 ## Lihat juga
 
 * [Tunnel MCP di Claude Platform](https://platform.claude.com/docs/id/agents-and-tools/mcp-tunnels/claude-platform/overview) untuk model keamanan dan tabel tanggung jawab bersama
-* [Referensi MCP tunnels](https://platform.claude.com/docs/id/agents-and-tools/mcp-tunnels/reference) untuk field konfigurasi proxy, persyaratan sertifikat, dan komponen setup
+* [Referensi tunnel MCP](https://platform.claude.com/docs/id/agents-and-tools/mcp-tunnels/reference) untuk field konfigurasi proxy, persyaratan sertifikat, dan komponen setup

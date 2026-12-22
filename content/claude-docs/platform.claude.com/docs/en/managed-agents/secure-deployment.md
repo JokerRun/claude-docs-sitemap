@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/managed-agents/secure-deployment
-fetched_at: 2026-12-18T02:11:50.851957Z
-sha256: a6005fbc1bc89b378026efb2fa186d9789287bc1216360f2920e2eec8b4441c4
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: a7aa58fb0d6109ed2f7b5450d7cf8bd6b4fe16516c20363d3b4d6393db588590
 ---
 
 ---
@@ -26,8 +26,10 @@ featureMetadata:
     - claude-fable-5
     - claude-mythos-5
     - claude-mythos-preview
+    - claude-opus-5-6
     - claude-opus-5-5
     - claude-opus-5
+    - claude-sonnet-5-6
     - claude-sonnet-5-5
     - claude-sonnet-5
     - claude-haiku-5-5
@@ -412,7 +414,7 @@ The following sample limits `web_fetch` to `help.example.com` with `allowed_doma
     -H "content-type: application/json" \
     -d '{
       "name": "Support Agent",
-      "model": "claude-opus-5-5",
+      "model": "claude-opus-5-6",
       "tools": [
         {
           "type": "agent_toolset_20260401",
@@ -456,7 +458,7 @@ The following sample limits `web_fetch` to `help.example.com` with `allowed_doma
       ```markdown
       ---
       name: Support Agent
-      model: claude-opus-5-5
+      model: claude-opus-5-6
       tools:
         - type: agent_toolset_20260401
           default_config:

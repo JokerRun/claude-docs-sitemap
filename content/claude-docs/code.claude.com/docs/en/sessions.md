@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/sessions
-fetched_at: 2026-12-18T02:11:50.851957Z
-sha256: 3927afdeb448b73c563657ccc2bc7d2dad47353a03a566b21443253e24c5a1f3
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: a186c8e0b763bf472bf73c812e6146d20d5d1692494076eb38c913aa61dfb9de
 ---
 
 ---
@@ -328,7 +328,7 @@ Three rules apply when you set it:
 * **Use 1-64 letters, digits, hyphens, or underscores**: don't use a Windows device name such as `con`. Claude Code ignores any other value and uses the derived name.
 * **Set it in the shell environment that starts `claude`**: Claude Code reads it once at startup from that environment, so an `env` block in a settings file can't set it.
 
-Once you've named a config directory's project directory, keep launching with that name. If you start Claude Code with the same `CLAUDE_CONFIG_DIR` but without `CLAUDE_CODE_PROJECT_DIR_NAME`, it reads and writes the derived directory again. The sessions stored under your name stay on disk: press `Ctrl+A` in the [session picker](#use-the-session-picker) to list sessions from every project directory under that config directory, the pinned one included, and whichever way you launch, [`claude --resume <session-id>`](#resume-a-session) finds a session stored under either name.
+Set the same `CLAUDE_CODE_PROJECT_DIR_NAME` value each time you start Claude Code with that `CLAUDE_CONFIG_DIR`. If you omit it, Claude Code reads and writes the directory with the derived name again. To list the interactive sessions stored under the name you chose, press `Ctrl+A` in the [session picker](#use-the-session-picker). To resume a session stored under either name, run [`claude --resume <session-id>`](#resume-a-session).
 
 ## See also
 

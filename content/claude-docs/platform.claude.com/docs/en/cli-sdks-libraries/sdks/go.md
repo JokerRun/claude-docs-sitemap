@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/go
-fetched_at: 2026-12-15T02:16:10.680746Z
-sha256: 09f120486da36e4a550eae90baa76d02d7c7efd4bed8725357f9cb5e268b7dcb
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: 701ae757001afd7cdd0ea9c184e2417f1f324861f3fe092c964dda1d81fa8313
 ---
 
 ---
@@ -57,7 +57,7 @@ func main() {
 		Messages: []anthropic.MessageParam{
 			anthropic.NewUserMessage(anthropic.NewTextBlock("What is a quaternion?")),
 		},
-		Model: anthropic.ModelClaudeOpus5_5,
+		Model: anthropic.ModelClaudeOpus5_6,
 	})
 	if err != nil {
 		panic(err.Error())
@@ -80,7 +80,7 @@ For authentication options, including Workload Identity Federation, see [Authent
     }
 
     message, err := client.Messages.New(context.TODO(), anthropic.MessageNewParams{
-    	Model:     anthropic.ModelClaudeOpus5_5,
+    	Model:     anthropic.ModelClaudeOpus5_6,
     	Messages:  messages,
     	MaxTokens: 1024,
     })
@@ -96,7 +96,7 @@ For authentication options, including Workload Identity Federation, see [Authent
     ))
 
     message, err = client.Messages.New(context.TODO(), anthropic.MessageNewParams{
-    	Model:     anthropic.ModelClaudeOpus5_5,
+    	Model:     anthropic.ModelClaudeOpus5_6,
     	Messages:  messages,
     	MaxTokens: 1024,
     })
@@ -111,7 +111,7 @@ For authentication options, including Workload Identity Federation, see [Authent
   <Accordion title="System prompts">
     ```go
     message, err := client.Messages.New(context.TODO(), anthropic.MessageNewParams{
-    	Model:     anthropic.ModelClaudeOpus5_5,
+    	Model:     anthropic.ModelClaudeOpus5_6,
     	MaxTokens: 1024,
     	System: []anthropic.TextBlockParam{
     		{Text: "Be very serious at all times."},
@@ -130,7 +130,7 @@ For authentication options, including Workload Identity Federation, see [Authent
     content := "What is a quaternion?"
 
     stream := client.Messages.NewStreaming(context.TODO(), anthropic.MessageNewParams{
-    	Model:     anthropic.ModelClaudeOpus5_5,
+    	Model:     anthropic.ModelClaudeOpus5_6,
     	MaxTokens: 1024,
     	Messages: []anthropic.MessageParam{
     		anthropic.NewUserMessage(anthropic.NewTextBlock(content)),
@@ -199,7 +199,7 @@ For authentication options, including Workload Identity Federation, see [Authent
 
     	for {
     		message, err := client.Messages.New(context.TODO(), anthropic.MessageNewParams{
-    			Model:     anthropic.ModelClaudeOpus5_5,
+    			Model:     anthropic.ModelClaudeOpus5_6,
     			MaxTokens: 1024,
     			Messages:  messages,
     			Tools:     tools,
@@ -412,7 +412,7 @@ import (
 
 func main() {
 	original := anthropic.MessageNewParams{
-		Model:     anthropic.ModelClaudeOpus5_5,
+		Model:     anthropic.ModelClaudeOpus5_6,
 		MaxTokens: 1024,
 		Messages: []anthropic.MessageParam{
 			anthropic.NewUserMessage(anthropic.NewTextBlock("hello")),
@@ -550,7 +550,7 @@ _, err := client.Messages.New(context.TODO(), anthropic.MessageNewParams{
 	Messages: []anthropic.MessageParam{
 		anthropic.NewUserMessage(anthropic.NewTextBlock("What is a quaternion?")),
 	},
-	Model: anthropic.ModelClaudeOpus5_5,
+	Model: anthropic.ModelClaudeOpus5_6,
 })
 if err != nil {
 	var apierr *anthropic.Error
@@ -592,7 +592,7 @@ client := anthropic.NewClient(
 			Messages: []anthropic.MessageParam{
 				anthropic.NewUserMessage(anthropic.NewTextBlock("What is a quaternion?")),
 			},
-			Model: anthropic.ModelClaudeOpus5_5,
+			Model: anthropic.ModelClaudeOpus5_6,
 		},
 		option.WithMaxRetries(5),
 	)
@@ -632,7 +632,7 @@ defer cancel()
 			Messages: []anthropic.MessageParam{
 				anthropic.NewUserMessage(anthropic.NewTextBlock("What is a quaternion?")),
 			},
-			Model: anthropic.ModelClaudeOpus5_5,
+			Model: anthropic.ModelClaudeOpus5_6,
 		},
 		// This sets the per-retry timeout
 		option.WithRequestTimeout(20*time.Second),
@@ -798,7 +798,7 @@ message, err := client.Messages.New(
 		Messages: []anthropic.MessageParam{
 			anthropic.NewUserMessage(anthropic.NewTextBlock("What is a quaternion?")),
 		},
-		Model: anthropic.ModelClaudeOpus5_5,
+		Model: anthropic.ModelClaudeOpus5_6,
 	},
 	option.WithResponseInto(&response),
 )

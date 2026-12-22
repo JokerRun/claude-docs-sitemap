@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/claude-code-analytics-api
-fetched_at: 2026-12-04T02:15:15.330594Z
-sha256: 7c7f3d8d6e9120b51b1a81049c4e074489d5347bb54c2423c5b620b74f6c7ca4
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: 27ee8f828b8172c8abb55cf49886248d65bdd6e4fc0b73d6479bf3aae50a9694
 ---
 
 ---
@@ -203,7 +203,7 @@ API mengembalikan data dalam format berikut:
       },
       "model_breakdown": [
         {
-          "model": "claude-opus-5-5",
+          "model": "claude-opus-5-6",
           "tokens": {
             "input": 100000,
             "output": 35000,

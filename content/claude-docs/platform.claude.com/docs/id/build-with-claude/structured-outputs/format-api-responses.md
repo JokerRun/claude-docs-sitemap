@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/structured-outputs/format-api-responses
-fetched_at: 2026-12-20T02:11:22.297106Z
-sha256: 771e5bf3e55f25ef858a47b0c482655a9c5e790f9355721155e98f7cf122f260
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: 1e677987ceb72e787e83140e2fb81cf49e3329203719b3d8812a39fe4acc1360
 ---
 
 ---
@@ -22,8 +22,10 @@ featureMetadata:
     - claude-fable-5
     - claude-mythos-5
     - claude-mythos-preview
+    - claude-opus-5-6
     - claude-opus-5-5
     - claude-opus-5
+    - claude-sonnet-5-6
     - claude-sonnet-5-5
     - claude-sonnet-5
     - claude-haiku-5-5
@@ -59,7 +61,7 @@ Permintaan ini meminta badan respons dengan bidang `status`, `data`, `errors`, d
       -H "Authorization: Bearer $(ant auth print-credentials --access-token)" \
       -H "anthropic-version: 2026-10-21" \
       -d '{
-        "model": "claude-opus-5-5",
+        "model": "claude-opus-5-6",
         "max_tokens": 1024,
         "messages": [
           {
@@ -110,7 +112,7 @@ Permintaan ini meminta badan respons dengan bidang `status`, `data`, `errors`, d
 
   ```bash CLI
   ant messages create <<'YAML'
-  model: claude-opus-5-5
+  model: claude-opus-5-6
   max_tokens: 1024
   output_config:
     format:
@@ -187,7 +189,7 @@ Permintaan ini meminta badan respons dengan bidang `status`, `data`, `errors`, d
 
 
   response = client.messages.parse(
-      model="claude-opus-5-5",
+      model="claude-opus-5-6",
       max_tokens=1024,
       output_format=APIResponse,
       messages=[
@@ -215,7 +217,7 @@ Permintaan ini meminta badan respons dengan bidang `status`, `data`, `errors`, d
   });
 
   const response = await client.messages.parse({
-    model: "claude-opus-5-5",
+    model: "claude-opus-5-6",
     max_tokens: 1024,
     output_config: { format: zodOutputFormat(APIResponseSchema) },
     messages: [
@@ -234,7 +236,7 @@ Permintaan ini meminta badan respons dengan bidang `status`, `data`, `errors`, d
 
   var parameters = new MessageCreateParams
   {
-      Model = Model.ClaudeOpus5_5,
+      Model = Model.ClaudeOpus5_6,
       MaxTokens = 1024,
       Messages =
       [
@@ -298,7 +300,7 @@ Permintaan ini meminta badan respons dengan bidang `status`, `data`, `errors`, d
   client := anthropic.NewClient()
 
   response, err := client.Messages.New(context.TODO(), anthropic.MessageNewParams{
-  	Model:     anthropic.ModelClaudeOpus5_5,
+  	Model:     anthropic.ModelClaudeOpus5_6,
   	MaxTokens: 1024,
   	OutputConfig: anthropic.OutputConfigParam{
   		Format: anthropic.JSONOutputFormatParam{
@@ -398,7 +400,7 @@ Permintaan ini meminta badan respons dengan bidang `status`, `data`, `errors`, d
       AnthropicClient client = AnthropicOkHttpClient.fromEnv();
 
       StructuredMessageCreateParams<APIResponse> params = MessageCreateParams.builder()
-          .model(Model.CLAUDE_OPUS_5_5)
+          .model(Model.CLAUDE_OPUS_5_6)
           .maxTokens(1024L)
           .outputConfig(APIResponse.class)
           .addUserMessage("Write an API response: request req_2abc3def has an invalid email.")
@@ -460,7 +462,7 @@ Permintaan ini meminta badan respons dengan bidang `status`, `data`, `errors`, d
               'content' => 'Write an API response: request req_2abc3def has an invalid email.',
           ],
       ],
-      model: 'claude-opus-5-5',
+      model: 'claude-opus-5-6',
       outputConfig: ['format' => APIResponse::class],
   );
 
@@ -494,7 +496,7 @@ Permintaan ini meminta badan respons dengan bidang `status`, `data`, `errors`, d
   end
 
   message = client.messages.create(
-    model: Anthropic::Model::CLAUDE_OPUS_5_5,
+    model: Anthropic::Model::CLAUDE_OPUS_5_6,
     max_tokens: 1024,
     output_config: { format: APIResponse },
     messages: [
@@ -537,7 +539,7 @@ Permintaan ini meminta badan respons dengan bidang `status`, `data`, `errors`, d
       let question =
           MessageParam::user("Write an API response: request req_2abc3def has an invalid email.");
       let params = MessageCreateParams::builder()
-          .model(Model::ClaudeOpus5_5)
+          .model(Model::ClaudeOpus5_6)
           .max_tokens(1024)
           .messages([question])
           .build();

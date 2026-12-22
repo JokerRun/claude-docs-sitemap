@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/managed-agents/session-threads
-fetched_at: 2026-12-20T02:11:22.297106Z
-sha256: 51bb288403025d402f14ab1ed0a3819445f1651e7f1db3a99416d4346aeb7fc9
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: c78c534ea4c64a39f7c8b09da171de2001d358eb618361ec8d50d7a3757dd3d6
 ---
 
 ---
@@ -26,8 +26,10 @@ featureMetadata:
     - claude-fable-5
     - claude-mythos-5
     - claude-mythos-preview
+    - claude-opus-5-6
     - claude-opus-5-5
     - claude-opus-5
+    - claude-sonnet-5-6
     - claude-sonnet-5-5
     - claude-sonnet-5
     - claude-haiku-5-5

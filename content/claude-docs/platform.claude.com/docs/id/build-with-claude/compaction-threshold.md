@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/compaction-threshold
-fetched_at: 2026-12-20T02:11:22.297106Z
-sha256: f48269e375dc5090815cf379360df776ed91a70c0c1f16954125554950a321cf
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: cac87acdb0df56dc86a6ff927576acf91e50b15a1e37020f1906e73909e948d0
 ---
 
 ---
@@ -23,8 +23,10 @@ featureMetadata:
     - claude-fable-5
     - claude-mythos-5
     - claude-mythos-preview
+    - claude-opus-5-6
     - claude-opus-5-5
     - claude-opus-5
+    - claude-sonnet-5-6
     - claude-sonnet-5-5
     - claude-sonnet-5
     - claude-haiku-5-5
@@ -101,7 +103,7 @@ Aktifkan compaction dengan menambahkan strategi `compact_20260112` ke `context_m
     -H "anthropic-beta: compact-2026-01-12" \
     -H "content-type: application/json" \
     -d '{
-      "model": "claude-opus-5-5",
+      "model": "claude-opus-5-6",
       "max_tokens": 16000,
       "messages": [
         {
@@ -121,7 +123,7 @@ Aktifkan compaction dengan menambahkan strategi `compact_20260112` ke `context_m
 
   ```bash CLI
   ant beta:messages create --beta compact-2026-01-12 <<'YAML'
-  model: claude-opus-5-5
+  model: claude-opus-5-6
   max_tokens: 16000
   messages:
     - role: user
@@ -139,7 +141,7 @@ Aktifkan compaction dengan menambahkan strategi `compact_20260112` ke `context_m
 
   response = client.beta.messages.create(
       betas=["compact-2026-01-12"],
-      model="claude-opus-5-5",
+      model="claude-opus-5-6",
       max_tokens=16000,
       messages=messages,
       context_management={"edits": [{"type": "compact_20260112"}]},
@@ -158,7 +160,7 @@ Aktifkan compaction dengan menambahkan strategi `compact_20260112` ke `context_m
 
   const response = await client.beta.messages.create({
     betas: ["compact-2026-01-12"],
-    model: "claude-opus-5-5",
+    model: "claude-opus-5-6",
     max_tokens: 16000,
     messages,
     context_management: {
@@ -188,7 +190,7 @@ Aktifkan compaction dengan menambahkan strategi `compact_20260112` ke `context_m
   var parameters = new MessageCreateParams
   {
       Betas = ["compact-2026-01-12"],
-      Model = Model.ClaudeOpus5_5,
+      Model = Model.ClaudeOpus5_6,
       MaxTokens = 16000,
       Messages = messages,
       ContextManagement = new BetaContextManagementConfig
@@ -216,7 +218,7 @@ Aktifkan compaction dengan menambahkan strategi `compact_20260112` ke `context_m
   }
 
   response, err := client.Beta.Messages.New(context.TODO(), anthropic.BetaMessageNewParams{
-  	Model:     anthropic.ModelClaudeOpus5_5,
+  	Model:     anthropic.ModelClaudeOpus5_6,
   	MaxTokens: 16000,
   	Messages:  messages,
   	ContextManagement: anthropic.BetaContextManagementConfigParam{
@@ -246,7 +248,7 @@ Aktifkan compaction dengan menambahkan strategi `compact_20260112` ke `context_m
 
       MessageCreateParams params = MessageCreateParams.builder()
           .addBeta("compact-2026-01-12")
-          .model(Model.CLAUDE_OPUS_5_5)
+          .model(Model.CLAUDE_OPUS_5_6)
           .maxTokens(16000L)
           .addUserMessage("Help me build a website")
           .contextManagement(BetaContextManagementConfig.builder()
@@ -272,7 +274,7 @@ Aktifkan compaction dengan menambahkan strategi `compact_20260112` ke `context_m
   $response = $client->beta->messages->create(
       maxTokens: 16000,
       messages: $messages,
-      model: Model::CLAUDE_OPUS_5_5,
+      model: Model::CLAUDE_OPUS_5_6,
       betas: ['compact-2026-01-12'],
       contextManagement: [
           'edits' => [
@@ -296,7 +298,7 @@ Aktifkan compaction dengan menambahkan strategi `compact_20260112` ke `context_m
 
   response = client.beta.messages.create(
     betas: ["compact-2026-01-12"],
-    model: Anthropic::Model::CLAUDE_OPUS_5_5,
+    model: Anthropic::Model::CLAUDE_OPUS_5_6,
     max_tokens: 16000,
     messages: messages,
     context_management: {
@@ -315,7 +317,7 @@ Aktifkan compaction dengan menambahkan strategi `compact_20260112` ke `context_m
 
   let edit = BetaCompact20260112Edit::new();
   let question = BetaMessageParam::user("Help me build a website");
-  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 16_000)
+  let params = MessageCreateParams::new(Model::ClaudeOpus5_6, [question], 16_000)
       .add_beta(AnthropicBeta::Compact2026_01_12)
       .context_management(BetaContextManagementConfig::new().add_edit(edit));
   let response = client.beta().messages().create(&params).await?;
@@ -326,6 +328,8 @@ Aktifkan compaction dengan menambahkan strategi `compact_20260112` ke `context_m
 </CodeGroup>
 
 `max_tokens` (java, php: `maxTokens`; csharp, go: `MaxTokens`) pada permintaan juga membatasi ringkasan. Jika batasnya terlalu rendah, ringkasan dapat terpotong atau tidak ada, dan API tidak mengembalikan error.
+
+Claude Opus 5.6 menulis ringkasan yang panjang, jadi atur batasnya ke setidaknya 16.000 pada model tersebut. Pada [tingkat effort](https://platform.claude.com/docs/id/build-with-claude/effort) `xhigh` atau `max`, atur batasnya ke setidaknya 64.000 dan [lakukan streaming respons](https://platform.claude.com/docs/id/build-with-claude/compaction-threshold#streaming).
 
 ## Parameter
 
@@ -348,7 +352,7 @@ Konfigurasikan kapan compaction dipicu menggunakan parameter `trigger`:
     -H "anthropic-beta: compact-2026-01-12" \
     -H "content-type: application/json" \
     -d '{
-      "model": "claude-opus-5-5",
+      "model": "claude-opus-5-6",
       "max_tokens": 16000,
       "messages": [
         {
@@ -372,7 +376,7 @@ Konfigurasikan kapan compaction dipicu menggunakan parameter `trigger`:
 
   ```bash CLI
   ant beta:messages create --beta compact-2026-01-12 <<'YAML'
-  model: claude-opus-5-5
+  model: claude-opus-5-6
   max_tokens: 16000
   messages:
     - role: user
@@ -391,7 +395,7 @@ Konfigurasikan kapan compaction dipicu menggunakan parameter `trigger`:
   messages = [{"role": "user", "content": "Help me build a website"}]
   response = client.beta.messages.create(
       betas=["compact-2026-01-12"],
-      model="claude-opus-5-5",
+      model="claude-opus-5-6",
       max_tokens=16000,
       messages=messages,
       context_management={
@@ -413,7 +417,7 @@ Konfigurasikan kapan compaction dipicu menggunakan parameter `trigger`:
 
   const response = await client.beta.messages.create({
     betas: ["compact-2026-01-12"],
-    model: "claude-opus-5-5",
+    model: "claude-opus-5-6",
     max_tokens: 16000,
     messages,
     context_management: {
@@ -436,7 +440,7 @@ Konfigurasikan kapan compaction dipicu menggunakan parameter `trigger`:
 
   var parameters = new MessageCreateParams
   {
-      Model = Model.ClaudeOpus5_5,
+      Model = Model.ClaudeOpus5_6,
       MaxTokens = 16000,
       Betas = ["compact-2026-01-12"],
       Messages = messages,
@@ -458,7 +462,7 @@ Konfigurasikan kapan compaction dipicu menggunakan parameter `trigger`:
   messages := []anthropic.BetaMessageParam{anthropic.NewBetaUserMessage(anthropic.NewBetaTextBlock("Help me build a website"))}
 
   response, err := client.Beta.Messages.New(context.TODO(), anthropic.BetaMessageNewParams{
-  	Model:     anthropic.ModelClaudeOpus5_5,
+  	Model:     anthropic.ModelClaudeOpus5_6,
   	MaxTokens: 16000,
   	Messages:  messages,
   	ContextManagement: anthropic.BetaContextManagementConfigParam{
@@ -486,7 +490,7 @@ Konfigurasikan kapan compaction dipicu menggunakan parameter `trigger`:
       AnthropicClient client = AnthropicOkHttpClient.fromEnv();
 
       MessageCreateParams params = MessageCreateParams.builder()
-          .model(Model.CLAUDE_OPUS_5_5)
+          .model(Model.CLAUDE_OPUS_5_6)
           .maxTokens(16000L)
           .addBeta("compact-2026-01-12")
           .addUserMessage("Help me build a website")
@@ -511,7 +515,7 @@ Konfigurasikan kapan compaction dipicu menggunakan parameter `trigger`:
   $message = $client->beta->messages->create(
       maxTokens: 16000,
       messages: $messages,
-      model: Model::CLAUDE_OPUS_5_5,
+      model: Model::CLAUDE_OPUS_5_6,
       betas: ['compact-2026-01-12'],
       contextManagement: [
           'edits' => [
@@ -535,7 +539,7 @@ Konfigurasikan kapan compaction dipicu menggunakan parameter `trigger`:
 
   response = client.beta.messages.create(
     betas: ["compact-2026-01-12"],
-    model: Anthropic::Model::CLAUDE_OPUS_5_5,
+    model: Anthropic::Model::CLAUDE_OPUS_5_6,
     max_tokens: 16000,
     messages: messages,
     context_management: {
@@ -558,7 +562,7 @@ Konfigurasikan kapan compaction dipicu menggunakan parameter `trigger`:
 
   let edit = BetaCompact20260112Edit::new().trigger(BetaInputTokensTrigger::new(150_000));
   let question = BetaMessageParam::user("Help me build a website");
-  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 16_000)
+  let params = MessageCreateParams::new(Model::ClaudeOpus5_6, [question], 16_000)
       .add_beta(AnthropicBeta::Compact2026_01_12)
       .context_management(BetaContextManagementConfig::new().add_edit(edit));
   let response = client.beta().messages().create(params).await?;
@@ -583,7 +587,7 @@ Untuk menggunakan prompt Anda sendiri, atur `instructions` (csharp, go: `Instruc
     -H "anthropic-beta: compact-2026-01-12" \
     -H "content-type: application/json" \
     -d '{
-      "model": "claude-opus-5-5",
+      "model": "claude-opus-5-6",
       "max_tokens": 16000,
       "messages": [
         {
@@ -604,7 +608,7 @@ Untuk menggunakan prompt Anda sendiri, atur `instructions` (csharp, go: `Instruc
 
   ```bash CLI
   ant beta:messages create --beta compact-2026-01-12 <<'YAML'
-  model: claude-opus-5-5
+  model: claude-opus-5-6
   max_tokens: 16000
   messages:
     - role: user
@@ -623,7 +627,7 @@ Untuk menggunakan prompt Anda sendiri, atur `instructions` (csharp, go: `Instruc
   messages = [{"role": "user", "content": "Help me build a website"}]
   response = client.beta.messages.create(
       betas=["compact-2026-01-12"],
-      model="claude-opus-5-5",
+      model="claude-opus-5-6",
       max_tokens=16000,
       messages=messages,
       context_management={
@@ -645,7 +649,7 @@ Untuk menggunakan prompt Anda sendiri, atur `instructions` (csharp, go: `Instruc
 
   const response = await client.beta.messages.create({
     betas: ["compact-2026-01-12"],
-    model: "claude-opus-5-5",
+    model: "claude-opus-5-6",
     max_tokens: 16000,
     messages,
     context_management: {
@@ -666,7 +670,7 @@ Untuk menggunakan prompt Anda sendiri, atur `instructions` (csharp, go: `Instruc
   var parameters = new MessageCreateParams
   {
       Betas = ["compact-2026-01-12"],
-      Model = Model.ClaudeOpus5_5,
+      Model = Model.ClaudeOpus5_6,
       MaxTokens = 16000,
       Messages =
       [
@@ -691,7 +695,7 @@ Untuk menggunakan prompt Anda sendiri, atur `instructions` (csharp, go: `Instruc
   client := anthropic.NewClient()
 
   response, err := client.Beta.Messages.New(context.TODO(), anthropic.BetaMessageNewParams{
-  	Model:     anthropic.ModelClaudeOpus5_5,
+  	Model:     anthropic.ModelClaudeOpus5_6,
   	MaxTokens: 16000,
   	Messages: []anthropic.BetaMessageParam{
   		anthropic.NewBetaUserMessage(anthropic.NewBetaTextBlock("Help me build a Python web scraper")),
@@ -723,7 +727,7 @@ Untuk menggunakan prompt Anda sendiri, atur `instructions` (csharp, go: `Instruc
 
       MessageCreateParams params = MessageCreateParams.builder()
           .addBeta("compact-2026-01-12")
-          .model(Model.CLAUDE_OPUS_5_5)
+          .model(Model.CLAUDE_OPUS_5_6)
           .maxTokens(16000L)
           .addUserMessage("Help me build a Python web scraper")
           .addAssistantMessage("I'll help you build a web scraper...")
@@ -750,7 +754,7 @@ Untuk menggunakan prompt Anda sendiri, atur `instructions` (csharp, go: `Instruc
           ['role' => 'assistant', 'content' => "I'll help you build a web scraper..."],
           ['role' => 'user', 'content' => 'Add support for JavaScript-rendered pages']
       ],
-      model: Model::CLAUDE_OPUS_5_5,
+      model: Model::CLAUDE_OPUS_5_6,
       betas: ['compact-2026-01-12'],
       contextManagement: [
           'edits' => [
@@ -770,7 +774,7 @@ Untuk menggunakan prompt Anda sendiri, atur `instructions` (csharp, go: `Instruc
 
   response = client.beta.messages.create(
     betas: ["compact-2026-01-12"],
-    model: Anthropic::Model::CLAUDE_OPUS_5_5,
+    model: Anthropic::Model::CLAUDE_OPUS_5_6,
     max_tokens: 16000,
     messages: [
       { role: "user", content: "Help me build a Python web scraper" },
@@ -798,19 +802,21 @@ Untuk menggunakan prompt Anda sendiri, atur `instructions` (csharp, go: `Instruc
       "Focus on preserving code snippets, variable names, and technical decisions.",
   );
   let question = BetaMessageParam::user("Help me build a website");
-  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 16_000)
+  let params = MessageCreateParams::new(Model::ClaudeOpus5_6, [question], 16_000)
       .add_beta(AnthropicBeta::Compact2026_01_12)
       .context_management(BetaContextManagementConfig::new().add_edit(edit));
   let response = client.beta().messages().create(params).await?;
   ```
 </CodeGroup>
 
+Pada Claude Opus 5.6 dan Claude Sonnet 5.6, prompt default menginstruksikan Claude untuk tidak menyertakan nilai-nilai yang menurut prompt sistem atau pesan sistem Anda tidak boleh diungkapkan. Prompt tersebut juga menginstruksikan untuk mempertahankan aturan yang melindungi setiap nilai, dan mengizinkan ringkasan menyertakan apa yang dibagikan pengguna. Berikan instruksi yang sama dalam prompt Anda sendiri. Ringkasan tetap dapat berisi nilai-nilai rahasia, jadi jangan tampilkan ringkasan kepada pengguna akhir.
+
 Dengan `instructions` (csharp, go: `Instructions`) kustom, model-model berikut meringkas hanya dari percakapan yang terlihat, sehingga detail yang hanya terdapat dalam blok thinking sebelumnya tidak masuk ke ringkasan:
 
 * Claude Fable 5.2 dan Claude Fable 5.1
 * Claude Mythos 5.2 dan Claude Mythos 5.1
-* Claude Opus 5.5
-* Claude Sonnet 5.5
+* Claude Opus 5.6 dan Claude Opus 5.5
+* Claude Sonnet 5.6 dan Claude Sonnet 5.5
 * Claude Haiku 5.5
 
 Jika ringkasan memerlukan detail tersebut, pertahankan prompt default.
@@ -832,7 +838,7 @@ Ketika diaktifkan, API mengembalikan pesan dengan alasan berhenti `compaction` s
     -H "anthropic-beta: compact-2026-01-12" \
     -H "content-type: application/json" \
     -d '{
-      "model": "claude-opus-5-5",
+      "model": "claude-opus-5-6",
       "max_tokens": 16000,
       "messages": [
         {
@@ -856,7 +862,7 @@ Ketika diaktifkan, API mengembalikan pesan dengan alasan berhenti `compaction` s
   # compaction agar Anda dapat menyesuaikan pesan sebelum melanjutkan. Melanjutkan
   # butuh logika lebih dari satu perintah CLI sekali jalan. Satu permintaan terjeda:
   ant beta:messages create --beta compact-2026-01-12 <<'YAML'
-  model: claude-opus-5-5
+  model: claude-opus-5-6
   max_tokens: 16000
   messages:
     - role: user
@@ -873,7 +879,7 @@ Ketika diaktifkan, API mengembalikan pesan dengan alasan berhenti `compaction` s
   messages = [{"role": "user", "content": "Help me build a website"}]
   response = client.beta.messages.create(
       betas=["compact-2026-01-12"],
-      model="claude-opus-5-5",
+      model="claude-opus-5-6",
       max_tokens=16000,
       messages=messages,
       context_management={
@@ -889,7 +895,7 @@ Ketika diaktifkan, API mengembalikan pesan dengan alasan berhenti `compaction` s
       # Lanjutkan permintaan
       response = client.beta.messages.create(
           betas=["compact-2026-01-12"],
-          model="claude-opus-5-5",
+          model="claude-opus-5-6",
           max_tokens=16000,
           messages=messages,
           context_management={"edits": [{"type": "compact_20260112"}]},
@@ -904,7 +910,7 @@ Ketika diaktifkan, API mengembalikan pesan dengan alasan berhenti `compaction` s
 
   let response = await client.beta.messages.create({
     betas: ["compact-2026-01-12"],
-    model: "claude-opus-5-5",
+    model: "claude-opus-5-6",
     max_tokens: 16000,
     messages,
     context_management: {
@@ -928,7 +934,7 @@ Ketika diaktifkan, API mengembalikan pesan dengan alasan berhenti `compaction` s
     // Lanjutkan permintaan
     response = await client.beta.messages.create({
       betas: ["compact-2026-01-12"],
-      model: "claude-opus-5-5",
+      model: "claude-opus-5-6",
       max_tokens: 16000,
       messages,
       context_management: {
@@ -947,7 +953,7 @@ Ketika diaktifkan, API mengembalikan pesan dengan alasan berhenti `compaction` s
 
   var parameters = new MessageCreateParams
   {
-      Model = Model.ClaudeOpus5_5,
+      Model = Model.ClaudeOpus5_6,
       MaxTokens = 16000,
       Betas = ["compact-2026-01-12"],
       Messages = messages,
@@ -971,7 +977,7 @@ Ketika diaktifkan, API mengembalikan pesan dengan alasan berhenti `compaction` s
 
       parameters = new()
       {
-          Model = Model.ClaudeOpus5_5,
+          Model = Model.ClaudeOpus5_6,
           MaxTokens = 16000,
           Betas = ["compact-2026-01-12"],
           Messages = messages,
@@ -1000,7 +1006,7 @@ Ketika diaktifkan, API mengembalikan pesan dengan alasan berhenti `compaction` s
   }
 
   response, err := client.Beta.Messages.New(context.TODO(), anthropic.BetaMessageNewParams{
-  	Model:             anthropic.ModelClaudeOpus5_5,
+  	Model:             anthropic.ModelClaudeOpus5_6,
   	MaxTokens:         16000,
   	Messages:          messages,
   	ContextManagement: compactEdit,
@@ -1014,7 +1020,7 @@ Ketika diaktifkan, API mengembalikan pesan dengan alasan berhenti `compaction` s
   	messages = append(messages, response.ToParam())
 
   	response, err = client.Beta.Messages.New(context.TODO(), anthropic.BetaMessageNewParams{
-  		Model:     anthropic.ModelClaudeOpus5_5,
+  		Model:     anthropic.ModelClaudeOpus5_6,
   		MaxTokens: 16000,
   		Messages:  messages,
   		ContextManagement: anthropic.BetaContextManagementConfigParam{
@@ -1042,7 +1048,7 @@ Ketika diaktifkan, API mengembalikan pesan dengan alasan berhenti `compaction` s
       AnthropicClient client = AnthropicOkHttpClient.fromEnv();
 
       MessageCreateParams params = MessageCreateParams.builder()
-          .model(Model.CLAUDE_OPUS_5_5)
+          .model(Model.CLAUDE_OPUS_5_6)
           .maxTokens(16000L)
           .addBeta("compact-2026-01-12")
           .addUserMessage("Help me build a website")
@@ -1061,7 +1067,7 @@ Ketika diaktifkan, API mengembalikan pesan dengan alasan berhenti `compaction` s
           // Tambahkan blok compaction dan lanjutkan permintaan
           // dengan membuat permintaan baru menggunakan konteks yang telah dipadatkan
           MessageCreateParams continueParams = MessageCreateParams.builder()
-              .model(Model.CLAUDE_OPUS_5_5)
+              .model(Model.CLAUDE_OPUS_5_6)
               .maxTokens(16000L)
               .addBeta("compact-2026-01-12")
               .addUserMessage("Help me build a website")
@@ -1085,7 +1091,7 @@ Ketika diaktifkan, API mengembalikan pesan dengan alasan berhenti `compaction` s
   $response = $client->beta->messages->create(
       maxTokens: 16000,
       messages: $messages,
-      model: Model::CLAUDE_OPUS_5_5,
+      model: Model::CLAUDE_OPUS_5_6,
       betas: ['compact-2026-01-12'],
       contextManagement: [
           'edits' => [
@@ -1106,7 +1112,7 @@ Ketika diaktifkan, API mengembalikan pesan dengan alasan berhenti `compaction` s
       $response = $client->beta->messages->create(
           maxTokens: 16000,
           messages: $messages,
-          model: Model::CLAUDE_OPUS_5_5,
+          model: Model::CLAUDE_OPUS_5_6,
           betas: ['compact-2026-01-12'],
           contextManagement: [
               'edits' => [
@@ -1125,7 +1131,7 @@ Ketika diaktifkan, API mengembalikan pesan dengan alasan berhenti `compaction` s
 
   response = client.beta.messages.create(
     betas: ["compact-2026-01-12"],
-    model: Anthropic::Model::CLAUDE_OPUS_5_5,
+    model: Anthropic::Model::CLAUDE_OPUS_5_6,
     max_tokens: 16000,
     messages: messages,
     context_management: {
@@ -1143,7 +1149,7 @@ Ketika diaktifkan, API mengembalikan pesan dengan alasan berhenti `compaction` s
 
     response = client.beta.messages.create(
       betas: ["compact-2026-01-12"],
-      model: Anthropic::Model::CLAUDE_OPUS_5_5,
+      model: Anthropic::Model::CLAUDE_OPUS_5_6,
       max_tokens: 16000,
       messages: messages,
       context_management: {
@@ -1160,7 +1166,7 @@ Ketika diaktifkan, API mengembalikan pesan dengan alasan berhenti `compaction` s
 
   let edit = BetaCompact20260112Edit::new().pause_after_compaction(true);
   let question = BetaMessageParam::user("Help me build a website");
-  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 16_000)
+  let params = MessageCreateParams::new(Model::ClaudeOpus5_6, [question], 16_000)
       .add_beta(AnthropicBeta::Compact2026_01_12)
       .context_management(BetaContextManagementConfig::new().add_edit(edit));
   let mut response = client.beta().messages().create(&params).await?;
@@ -1206,7 +1212,7 @@ Permintaan ini menggabungkan `trigger` dari [Konfigurasi pemicu](https://platfor
 
   response = client.beta.messages.create(
       betas=["compact-2026-01-12"],
-      model="claude-opus-5-5",
+      model="claude-opus-5-6",
       max_tokens=16000,
       messages=messages,
       context_management={
@@ -1245,7 +1251,7 @@ Permintaan ini menggabungkan `trigger` dari [Konfigurasi pemicu](https://platfor
 
   const response = await client.beta.messages.create({
     betas: ["compact-2026-01-12"],
-    model: "claude-opus-5-5",
+    model: "claude-opus-5-6",
     max_tokens: 16000,
     messages,
     context_management: {
@@ -1284,7 +1290,7 @@ Permintaan ini menggabungkan `trigger` dari [Konfigurasi pemicu](https://platfor
   var response = await client.Beta.Messages.Create(new()
   {
       Betas = ["compact-2026-01-12"],
-      Model = Model.ClaudeOpus5_5,
+      Model = Model.ClaudeOpus5_6,
       MaxTokens = 16000,
       Messages = messages,
       ContextManagement = new BetaContextManagementConfig
@@ -1327,7 +1333,7 @@ Permintaan ini menggabungkan `trigger` dari [Konfigurasi pemicu](https://platfor
   compactionCount := 0
 
   response, err := client.Beta.Messages.New(context.TODO(), anthropic.BetaMessageNewParams{
-  	Model:     anthropic.ModelClaudeOpus5_5,
+  	Model:     anthropic.ModelClaudeOpus5_6,
   	MaxTokens: 16000,
   	Messages:  messages,
   	ContextManagement: anthropic.BetaContextManagementConfigParam{
@@ -1376,7 +1382,7 @@ Permintaan ini menggabungkan `trigger` dari [Konfigurasi pemicu](https://platfor
 
       MessageCreateParams params = MessageCreateParams.builder()
           .addBeta("compact-2026-01-12")
-          .model(Model.CLAUDE_OPUS_5_5)
+          .model(Model.CLAUDE_OPUS_5_6)
           .maxTokens(16000L)
           .messages(messages)
           .contextManagement(BetaContextManagementConfig.builder()
@@ -1419,7 +1425,7 @@ Permintaan ini menggabungkan `trigger` dari [Konfigurasi pemicu](https://platfor
   $response = $client->beta->messages->create(
       maxTokens: 16000,
       messages: $messages,
-      model: Model::CLAUDE_OPUS_5_5,
+      model: Model::CLAUDE_OPUS_5_6,
       betas: ['compact-2026-01-12'],
       contextManagement: [
           'edits' => [
@@ -1455,7 +1461,7 @@ Permintaan ini menggabungkan `trigger` dari [Konfigurasi pemicu](https://platfor
 
   response = client.beta.messages.create(
     betas: ["compact-2026-01-12"],
-    model: Anthropic::Model::CLAUDE_OPUS_5_5,
+    model: Anthropic::Model::CLAUDE_OPUS_5_6,
     max_tokens: 16000,
     messages: messages,
     context_management: {
@@ -1494,7 +1500,7 @@ Permintaan ini menggabungkan `trigger` dari [Konfigurasi pemicu](https://platfor
       .trigger(BetaInputTokensTrigger::new(TRIGGER_THRESHOLD))
       .pause_after_compaction(true);
   let question = BetaMessageParam::user("Help me build a website");
-  let mut params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 16_000)
+  let mut params = MessageCreateParams::new(Model::ClaudeOpus5_6, [question], 16_000)
       .add_beta(AnthropicBeta::Compact2026_01_12)
       .context_management(BetaContextManagementConfig::new().add_edit(edit));
   let response = client.beta().messages().create(&params).await?;
@@ -1553,7 +1559,7 @@ Anda harus mengirimkan kembali blok `compaction` ke API pada permintaan berikutn
     messages = [{"role": "user", "content": "Help me build a website"}]
     response = client.beta.messages.create(
         betas=["compact-2026-01-12"],
-        model="claude-opus-5-5",
+        model="claude-opus-5-6",
         max_tokens=16000,
         messages=messages,
         context_management={"edits": [{"type": "compact_20260112"}]},
@@ -1566,7 +1572,7 @@ Anda harus mengirimkan kembali blok `compaction` ke API pada permintaan berikutn
 
     response = client.beta.messages.create(
         betas=["compact-2026-01-12"],
-        model="claude-opus-5-5",
+        model="claude-opus-5-6",
         max_tokens=16000,
         messages=messages,
         context_management={"edits": [{"type": "compact_20260112"}]},
@@ -1584,7 +1590,7 @@ Anda harus mengirimkan kembali blok `compaction` ke API pada permintaan berikutn
 
   const response = await client.beta.messages.create({
     betas: ["compact-2026-01-12"],
-    model: "claude-opus-5-5",
+    model: "claude-opus-5-6",
     max_tokens: 16000,
     messages,
     context_management: {
@@ -1603,7 +1609,7 @@ Anda harus mengirimkan kembali blok `compaction` ke API pada permintaan berikutn
 
   const nextResponse = await client.beta.messages.create({
     betas: ["compact-2026-01-12"],
-    model: "claude-opus-5-5",
+    model: "claude-opus-5-6",
     max_tokens: 16000,
     messages,
     context_management: {
@@ -1623,7 +1629,7 @@ Anda harus mengirimkan kembali blok `compaction` ke API pada permintaan berikutn
   var response = await client.Beta.Messages.Create(new()
   {
       Betas = ["compact-2026-01-12"],
-      Model = Model.ClaudeOpus5_5,
+      Model = Model.ClaudeOpus5_6,
       MaxTokens = 16000,
       Messages = messages,
       ContextManagement = new BetaContextManagementConfig
@@ -1642,7 +1648,7 @@ Anda harus mengirimkan kembali blok `compaction` ke API pada permintaan berikutn
   var nextResponse = await client.Beta.Messages.Create(new()
   {
       Betas = ["compact-2026-01-12"],
-      Model = Model.ClaudeOpus5_5,
+      Model = Model.ClaudeOpus5_6,
       MaxTokens = 16000,
       Messages = messages,
       ContextManagement = new BetaContextManagementConfig
@@ -1668,7 +1674,7 @@ Anda harus mengirimkan kembali blok `compaction` ke API pada permintaan berikutn
   }
 
   response, err := client.Beta.Messages.New(context.TODO(), anthropic.BetaMessageNewParams{
-  	Model:             anthropic.ModelClaudeOpus5_5,
+  	Model:             anthropic.ModelClaudeOpus5_6,
   	MaxTokens:         16000,
   	Messages:          messages,
   	ContextManagement: compactEdit,
@@ -1683,7 +1689,7 @@ Anda harus mengirimkan kembali blok `compaction` ke API pada permintaan berikutn
   messages = append(messages, anthropic.NewBetaUserMessage(anthropic.NewBetaTextBlock("Now add error handling")))
 
   nextResponse, err := client.Beta.Messages.New(context.TODO(), anthropic.BetaMessageNewParams{
-  	Model:             anthropic.ModelClaudeOpus5_5,
+  	Model:             anthropic.ModelClaudeOpus5_6,
   	MaxTokens:         16000,
   	Messages:          messages,
   	ContextManagement: compactEdit,
@@ -1708,7 +1714,7 @@ Anda harus mengirimkan kembali blok `compaction` ke API pada permintaan berikutn
       BetaMessage response = client.beta().messages().create(
           MessageCreateParams.builder()
               .addBeta("compact-2026-01-12")
-              .model(Model.CLAUDE_OPUS_5_5)
+              .model(Model.CLAUDE_OPUS_5_6)
               .maxTokens(16000L)
               .addUserMessage("Help me build a web scraper")
               .contextManagement(BetaContextManagementConfig.builder()
@@ -1721,7 +1727,7 @@ Anda harus mengirimkan kembali blok `compaction` ke API pada permintaan berikutn
       BetaMessage nextResponse = client.beta().messages().create(
           MessageCreateParams.builder()
               .addBeta("compact-2026-01-12")
-              .model(Model.CLAUDE_OPUS_5_5)
+              .model(Model.CLAUDE_OPUS_5_6)
               .maxTokens(16000L)
               .addUserMessage("Help me build a web scraper")
               .addMessage(response)
@@ -1745,7 +1751,7 @@ Anda harus mengirimkan kembali blok `compaction` ke API pada permintaan berikutn
   $response = $client->beta->messages->create(
       maxTokens: 16000,
       messages: $messages,
-      model: Model::CLAUDE_OPUS_5_5,
+      model: Model::CLAUDE_OPUS_5_6,
       betas: ['compact-2026-01-12'],
       contextManagement: [
           'edits' => [['type' => 'compact_20260112']]
@@ -1759,7 +1765,7 @@ Anda harus mengirimkan kembali blok `compaction` ke API pada permintaan berikutn
   $nextResponse = $client->beta->messages->create(
       maxTokens: 16000,
       messages: $messages,
-      model: Model::CLAUDE_OPUS_5_5,
+      model: Model::CLAUDE_OPUS_5_6,
       betas: ['compact-2026-01-12'],
       contextManagement: [
           'edits' => [['type' => 'compact_20260112']]
@@ -1778,7 +1784,7 @@ Anda harus mengirimkan kembali blok `compaction` ke API pada permintaan berikutn
 
   response = client.beta.messages.create(
     betas: ["compact-2026-01-12"],
-    model: Anthropic::Model::CLAUDE_OPUS_5_5,
+    model: Anthropic::Model::CLAUDE_OPUS_5_6,
     max_tokens: 16000,
     messages: messages,
     context_management: {
@@ -1792,7 +1798,7 @@ Anda harus mengirimkan kembali blok `compaction` ke API pada permintaan berikutn
 
   next_response = client.beta.messages.create(
     betas: ["compact-2026-01-12"],
-    model: Anthropic::Model::CLAUDE_OPUS_5_5,
+    model: Anthropic::Model::CLAUDE_OPUS_5_6,
     max_tokens: 16000,
     messages: messages,
     context_management: {
@@ -1808,7 +1814,7 @@ Anda harus mengirimkan kembali blok `compaction` ke API pada permintaan berikutn
 
   let edit = BetaCompact20260112Edit::new();
   let question = BetaMessageParam::user("Help me build a website");
-  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 16_000)
+  let params = MessageCreateParams::new(Model::ClaudeOpus5_6, [question], 16_000)
       .add_beta(AnthropicBeta::Compact2026_01_12)
       .context_management(BetaContextManagementConfig::new().add_edit(edit));
   let response = client.beta().messages().create(&params).await?;
@@ -1845,7 +1851,7 @@ Blok compaction di-stream secara berbeda dari blok teks. Anda menerima event `co
     -H "anthropic-beta: compact-2026-01-12" \
     -H "content-type: application/json" \
     -d '{
-      "model": "claude-opus-5-5",
+      "model": "claude-opus-5-6",
       "max_tokens": 16000,
       "stream": true,
       "messages": [
@@ -1869,7 +1875,7 @@ Blok compaction di-stream secara berbeda dari blok teks. Anda menerima event `co
     --stream \
     --beta compact-2026-01-12 \
     --format jsonl <<'YAML'
-  model: claude-opus-5-5
+  model: claude-opus-5-6
   max_tokens: 16000
   messages:
     - role: user
@@ -1886,7 +1892,7 @@ Blok compaction di-stream secara berbeda dari blok teks. Anda menerima event `co
 
   with client.beta.messages.stream(
       betas=["compact-2026-01-12"],
-      model="claude-opus-5-5",
+      model="claude-opus-5-6",
       max_tokens=16000,
       messages=messages,
       context_management={"edits": [{"type": "compact_20260112"}]},
@@ -1922,7 +1928,7 @@ Blok compaction di-stream secara berbeda dari blok teks. Anda menerima event `co
 
   const stream = await client.beta.messages.stream({
     betas: ["compact-2026-01-12"],
-    model: "claude-opus-5-5",
+    model: "claude-opus-5-6",
     max_tokens: 16000,
     messages,
     context_management: {
@@ -1970,7 +1976,7 @@ Blok compaction di-stream secara berbeda dari blok teks. Anda menerima event `co
   var parameters = new MessageCreateParams
   {
       Betas = ["compact-2026-01-12"],
-      Model = Model.ClaudeOpus5_5,
+      Model = Model.ClaudeOpus5_6,
       MaxTokens = 16000,
       Messages = messages,
       ContextManagement = new BetaContextManagementConfig
@@ -2011,7 +2017,7 @@ Blok compaction di-stream secara berbeda dari blok teks. Anda menerima event `co
   messages := []anthropic.BetaMessageParam{anthropic.NewBetaUserMessage(anthropic.NewBetaTextBlock("Help me build a website"))}
 
   stream := client.Beta.Messages.NewStreaming(context.TODO(), anthropic.BetaMessageNewParams{
-  	Model:     anthropic.ModelClaudeOpus5_5,
+  	Model:     anthropic.ModelClaudeOpus5_6,
   	MaxTokens: 16000,
   	Messages:  messages,
   	ContextManagement: anthropic.BetaContextManagementConfigParam{
@@ -2055,7 +2061,7 @@ Blok compaction di-stream secara berbeda dari blok teks. Anda menerima event `co
       AnthropicClient client = AnthropicOkHttpClient.fromEnv();
 
       MessageCreateParams params = MessageCreateParams.builder()
-          .model(Model.CLAUDE_OPUS_5_5)
+          .model(Model.CLAUDE_OPUS_5_6)
           .maxTokens(16000L)
           .addBeta("compact-2026-01-12")
           .addUserMessage("Help me build a website")
@@ -2105,7 +2111,7 @@ Blok compaction di-stream secara berbeda dari blok teks. Anda menerima event `co
   $stream = $client->beta->messages->createStream(
       maxTokens: 16000,
       messages: $messages,
-      model: Model::CLAUDE_OPUS_5_5,
+      model: Model::CLAUDE_OPUS_5_6,
       betas: ['compact-2026-01-12'],
       contextManagement: [
           'edits' => [
@@ -2146,7 +2152,7 @@ Blok compaction di-stream secara berbeda dari blok teks. Anda menerima event `co
 
   stream = client.beta.messages.stream(
     betas: ["compact-2026-01-12"],
-    model: Anthropic::Model::CLAUDE_OPUS_5_5,
+    model: Anthropic::Model::CLAUDE_OPUS_5_6,
     max_tokens: 16000,
     messages: messages,
     context_management: {
@@ -2180,7 +2186,7 @@ Blok compaction di-stream secara berbeda dari blok teks. Anda menerima event `co
 
   let edit = BetaCompact20260112Edit::new();
   let question = BetaMessageParam::user("Help me build a website");
-  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 16_000)
+  let params = MessageCreateParams::new(Model::ClaudeOpus5_6, [question], 16_000)
       .add_beta(AnthropicBeta::Compact2026_01_12)
       .context_management(BetaContextManagementConfig::new().add_edit(edit));
 
@@ -2256,7 +2262,7 @@ Untuk memaksimalkan tingkat cache hit, tambahkan breakpoint `cache_control` di a
     -H "anthropic-beta: compact-2026-01-12" \
     -H "content-type: application/json" \
     -d '{
-      "model": "claude-opus-5-5",
+      "model": "claude-opus-5-6",
       "max_tokens": 16000,
       "system": [
         {
@@ -2285,7 +2291,7 @@ Untuk memaksimalkan tingkat cache hit, tambahkan breakpoint `cache_control` di a
 
   ```bash CLI
   ant beta:messages create --beta compact-2026-01-12 <<'YAML'
-  model: claude-opus-5-5
+  model: claude-opus-5-6
   max_tokens: 16000
   system:
     - type: text
@@ -2306,7 +2312,7 @@ Untuk memaksimalkan tingkat cache hit, tambahkan breakpoint `cache_control` di a
   messages = [{"role": "user", "content": "Help me build a website"}]
   response = client.beta.messages.create(
       betas=["compact-2026-01-12"],
-      model="claude-opus-5-5",
+      model="claude-opus-5-6",
       max_tokens=16000,
       system=[
           {
@@ -2330,7 +2336,7 @@ Untuk memaksimalkan tingkat cache hit, tambahkan breakpoint `cache_control` di a
 
   const response = await client.beta.messages.create({
     betas: ["compact-2026-01-12"],
-    model: "claude-opus-5-5",
+    model: "claude-opus-5-6",
     max_tokens: 16000,
     system: [
       {
@@ -2352,7 +2358,7 @@ Untuk memaksimalkan tingkat cache hit, tambahkan breakpoint `cache_control` di a
   var parameters = new MessageCreateParams
   {
       Betas = ["compact-2026-01-12"],
-      Model = Model.ClaudeOpus5_5,
+      Model = Model.ClaudeOpus5_6,
       MaxTokens = 16000,
       System = new List<BetaTextBlockParam>
       {
@@ -2377,7 +2383,7 @@ Untuk memaksimalkan tingkat cache hit, tambahkan breakpoint `cache_control` di a
   client := anthropic.NewClient()
 
   response, err := client.Beta.Messages.New(context.TODO(), anthropic.BetaMessageNewParams{
-  	Model:     anthropic.ModelClaudeOpus5_5,
+  	Model:     anthropic.ModelClaudeOpus5_6,
   	MaxTokens: 16000,
   	System: []anthropic.BetaTextBlockParam{
   		{
@@ -2409,7 +2415,7 @@ Untuk memaksimalkan tingkat cache hit, tambahkan breakpoint `cache_control` di a
       AnthropicClient client = AnthropicOkHttpClient.fromEnv();
 
       MessageCreateParams params = MessageCreateParams.builder()
-          .model(Model.CLAUDE_OPUS_5_5)
+          .model(Model.CLAUDE_OPUS_5_6)
           .maxTokens(16000L)
           .addBeta("compact-2026-01-12")
           .systemOfBetaTextBlockParams(List.of(
@@ -2435,7 +2441,7 @@ Untuk memaksimalkan tingkat cache hit, tambahkan breakpoint `cache_control` di a
   $response = $client->beta->messages->create(
       maxTokens: 16000,
       messages: [['role' => 'user', 'content' => 'Help me build a website']],
-      model: Model::CLAUDE_OPUS_5_5,
+      model: Model::CLAUDE_OPUS_5_6,
       betas: ['compact-2026-01-12'],
       system: [
           [
@@ -2461,7 +2467,7 @@ Untuk memaksimalkan tingkat cache hit, tambahkan breakpoint `cache_control` di a
 
   response = client.beta.messages.create(
     betas: ["compact-2026-01-12"],
-    model: Anthropic::Model::CLAUDE_OPUS_5_5,
+    model: Anthropic::Model::CLAUDE_OPUS_5_6,
     max_tokens: 16000,
     system: [
       {
@@ -2489,7 +2495,7 @@ Untuk memaksimalkan tingkat cache hit, tambahkan breakpoint `cache_control` di a
 
   let edit = BetaCompact20260112Edit::new();
   let question = BetaMessageParam::user("Help me build a website");
-  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 16_000)
+  let params = MessageCreateParams::new(Model::ClaudeOpus5_6, [question], 16_000)
       .system([system])
       .add_beta(AnthropicBeta::Compact2026_01_12)
       .context_management(BetaContextManagementConfig::new().add_edit(edit));
@@ -2538,6 +2544,8 @@ Array `iterations` menunjukkan penggunaan untuk setiap iterasi sampling. Ketika 
 
 Saat menggunakan alat server (seperti pencarian web), pemicu compaction diperiksa di awal setiap iterasi sampling. Compaction dapat terjadi beberapa kali dalam satu permintaan, tergantung pada ambang batas pemicu Anda dan jumlah output yang dihasilkan.
 
+Pada [model yang lebih baru dari Claude 5.5](https://platform.claude.com/docs/id/build-with-claude/structured-outputs/later-models), compaction mungkin tidak berjalan lagi dalam sebuah permintaan setelah [panggilan alat ketat](https://platform.claude.com/docs/id/agents-and-tools/tool-use/strict-tool-use#when-a-call-does-not-match) tidak sesuai dengan skemanya.
+
 ### Thread pesan
 
 Sebuah [thread pesan](https://platform.claude.com/docs/id/build-with-claude/message-threads) menerima edit `compact_20260112` dalam satu bentuk: `pause_after_compaction` diatur ke `true` dan tanpa `instructions`. Anda dapat mengatur `trigger`. Bentuk ini tersedia di Claude API, Claude Platform on AWS, dan Claude di Microsoft Foundry. Bentuk lainnya mengembalikan error 400.
@@ -2558,7 +2566,7 @@ Contoh berikut menunjukkan body permintaan create pada langkah 4:
 
 ```json
 {
-  "model": "claude-opus-5-5",
+  "model": "claude-opus-5-6",
   "max_tokens": 16000,
   "cache_control": { "type": "ephemeral" },
   "system": "You are a support agent for Acme. Keep replies short.",
@@ -2641,7 +2649,7 @@ Endpoint penghitungan token (`/v1/messages/count_tokens`) menerapkan blok `compa
     -H "anthropic-beta: compact-2026-01-12" \
     -H "content-type: application/json" \
     -d '{
-      "model": "claude-opus-5-5",
+      "model": "claude-opus-5-6",
       "messages": [
         {
           "role": "user",
@@ -2660,7 +2668,7 @@ Endpoint penghitungan token (`/v1/messages/count_tokens`) menerapkan blok `compa
 
   ```bash CLI
   ant beta:messages count-tokens --beta compact-2026-01-12 <<'YAML'
-  model: claude-opus-5-5
+  model: claude-opus-5-6
   messages:
     - role: user
       content: Help me build a website
@@ -2675,7 +2683,7 @@ Endpoint penghitungan token (`/v1/messages/count_tokens`) menerapkan blok `compa
   messages = [{"role": "user", "content": "Help me build a website"}]
   count_response = client.beta.messages.count_tokens(
       betas=["compact-2026-01-12"],
-      model="claude-opus-5-5",
+      model="claude-opus-5-6",
       messages=messages,
       context_management={"edits": [{"type": "compact_20260112"}]},
   )
@@ -2692,7 +2700,7 @@ Endpoint penghitungan token (`/v1/messages/count_tokens`) menerapkan blok `compa
 
   const countResponse = await client.beta.messages.countTokens({
     betas: ["compact-2026-01-12"],
-    model: "claude-opus-5-5",
+    model: "claude-opus-5-6",
     messages,
     context_management: {
       edits: [{ type: "compact_20260112" }]
@@ -2709,7 +2717,7 @@ Endpoint penghitungan token (`/v1/messages/count_tokens`) menerapkan blok `compa
 
   var countParams = new MessageCountTokensParams
   {
-      Model = Model.ClaudeOpus5_5,
+      Model = Model.ClaudeOpus5_6,
       Messages = messages,
       ContextManagement = new BetaContextManagementConfig
       {
@@ -2728,7 +2736,7 @@ Endpoint penghitungan token (`/v1/messages/count_tokens`) menerapkan blok `compa
   messages := []anthropic.BetaMessageParam{anthropic.NewBetaUserMessage(anthropic.NewBetaTextBlock("Help me build a website"))}
 
   countResponse, err := client.Beta.Messages.CountTokens(context.TODO(), anthropic.BetaMessageCountTokensParams{
-  	Model:    anthropic.ModelClaudeOpus5_5,
+  	Model:    anthropic.ModelClaudeOpus5_6,
   	Messages: messages,
   	ContextManagement: anthropic.BetaContextManagementConfigParam{
   		Edits: []anthropic.BetaContextManagementConfigEditUnionParam{
@@ -2756,7 +2764,7 @@ Endpoint penghitungan token (`/v1/messages/count_tokens`) menerapkan blok `compa
       AnthropicClient client = AnthropicOkHttpClient.fromEnv();
 
       MessageCountTokensParams params = MessageCountTokensParams.builder()
-          .model(Model.CLAUDE_OPUS_5_5)
+          .model(Model.CLAUDE_OPUS_5_6)
           .addUserMessage("Help me build a website")
           .contextManagement(BetaContextManagementConfig.builder()
               .addEdit(BetaCompact20260112Edit.builder().build())
@@ -2776,7 +2784,7 @@ Endpoint penghitungan token (`/v1/messages/count_tokens`) menerapkan blok `compa
 
   $countResponse = $client->beta->messages->countTokens(
       messages: $messages,
-      model: Model::CLAUDE_OPUS_5_5,
+      model: Model::CLAUDE_OPUS_5_6,
       betas: ['compact-2026-01-12'],
       contextManagement: [
           'edits' => [
@@ -2795,7 +2803,7 @@ Endpoint penghitungan token (`/v1/messages/count_tokens`) menerapkan blok `compa
 
   count_response = client.beta.messages.count_tokens(
     betas: ["compact-2026-01-12"],
-    model: Anthropic::Model::CLAUDE_OPUS_5_5,
+    model: Anthropic::Model::CLAUDE_OPUS_5_6,
     messages: messages,
     context_management: {
       edits: [{ type: "compact_20260112" }]
@@ -2811,7 +2819,7 @@ Endpoint penghitungan token (`/v1/messages/count_tokens`) menerapkan blok `compa
 
   let edit = BetaCompact20260112Edit::new();
   let params = MessageCountTokensParams::builder()
-      .model(Model::ClaudeOpus5_5)
+      .model(Model::ClaudeOpus5_6)
       .messages([BetaMessageParam::user("Help me build a website")])
       .add_beta(AnthropicBeta::Compact2026_01_12)
       .context_management(BetaContextManagementConfig::new().add_edit(edit))
@@ -2853,7 +2861,7 @@ Berikut adalah contoh lengkap percakapan yang berjalan lama dengan compaction:
 
       response = client.beta.messages.create(
           betas=["compact-2026-01-12"],
-          model="claude-opus-5-5",
+          model="claude-opus-5-6",
           # Juga membatasi ringkasan, jadi sisakan ruang untuk ringkasan panjang
           max_tokens=16000,
           messages=messages,
@@ -2891,7 +2899,7 @@ Berikut adalah contoh lengkap percakapan yang berjalan lama dengan compaction:
 
     const response = await client.beta.messages.create({
       betas: ["compact-2026-01-12"],
-      model: "claude-opus-5-5",
+      model: "claude-opus-5-6",
       // Juga membatasi ringkasan, jadi sisakan ruang untuk ringkasan yang panjang
       max_tokens: 16000,
       messages,
@@ -2935,7 +2943,7 @@ Berikut adalah contoh lengkap percakapan yang berjalan lama dengan compaction:
       var parameters = new MessageCreateParams
       {
           Betas = ["compact-2026-01-12"],
-          Model = Model.ClaudeOpus5_5,
+          Model = Model.ClaudeOpus5_6,
           // Juga membatasi ringkasan, jadi sisakan ruang untuk ringkasan yang panjang
           MaxTokens = 16000,
           Messages = messages,
@@ -2983,7 +2991,7 @@ Berikut adalah contoh lengkap percakapan yang berjalan lama dengan compaction:
   	messages = append(messages, anthropic.NewBetaUserMessage(anthropic.NewBetaTextBlock(userMessage)))
 
   	response, err := client.Beta.Messages.New(context.TODO(), anthropic.BetaMessageNewParams{
-  		Model: anthropic.ModelClaudeOpus5_5,
+  		Model: anthropic.ModelClaudeOpus5_6,
   		// Juga membatasi ringkasan, jadi sisakan ruang untuk ringkasan yang panjang
   		MaxTokens: 16000,
   		Messages:  messages,
@@ -3036,7 +3044,7 @@ Berikut adalah contoh lengkap percakapan yang berjalan lama dengan compaction:
 
       MessageCreateParams params = MessageCreateParams.builder()
           .addBeta("compact-2026-01-12")
-          .model(Model.CLAUDE_OPUS_5_5)
+          .model(Model.CLAUDE_OPUS_5_6)
           // Juga membatasi ringkasan, jadi sisakan ruang untuk ringkasan yang panjang
           .maxTokens(16000L)
           .messages(messages)
@@ -3074,7 +3082,7 @@ Berikut adalah contoh lengkap percakapan yang berjalan lama dengan compaction:
           // Juga membatasi ringkasan, jadi sisakan ruang untuk ringkasan yang panjang
           maxTokens: 16000,
           messages: $messages,
-          model: Model::CLAUDE_OPUS_5_5,
+          model: Model::CLAUDE_OPUS_5_6,
           betas: ['compact-2026-01-12'],
           contextManagement: [
               'edits' => [
@@ -3110,7 +3118,7 @@ Berikut adalah contoh lengkap percakapan yang berjalan lama dengan compaction:
 
     response = client.beta.messages.create(
       betas: ["compact-2026-01-12"],
-      model: Anthropic::Model::CLAUDE_OPUS_5_5,
+      model: Anthropic::Model::CLAUDE_OPUS_5_6,
       # Juga membatasi ringkasan, jadi sisakan ruang untuk ringkasan yang panjang
       max_tokens: 16000,
       messages: messages,
@@ -3146,7 +3154,7 @@ Berikut adalah contoh lengkap percakapan yang berjalan lama dengan compaction:
 
       let edit = BetaCompact20260112Edit::new().trigger(BetaInputTokensTrigger::new(100_000));
       // max_tokens juga membatasi ringkasan, jadi sisakan ruang untuk ringkasan yang panjang
-      let params = MessageCreateParams::new(Model::ClaudeOpus5_5, messages.clone(), 16_000)
+      let params = MessageCreateParams::new(Model::ClaudeOpus5_6, messages.clone(), 16_000)
           .add_beta(AnthropicBeta::Compact2026_01_12)
           .context_management(BetaContextManagementConfig::new().add_edit(edit));
       let response = client.beta().messages().create(params).await?;
@@ -3200,7 +3208,7 @@ Contoh ini mempertahankan tiga pesan terakhir: pertukaran sebelumnya dan pesan p
 
       response = client.beta.messages.create(
           betas=["compact-2026-01-12"],
-          model="claude-opus-5-5",
+          model="claude-opus-5-6",
           # Juga membatasi ringkasan, jadi sisakan ruang untuk ringkasan yang panjang
           max_tokens=16000,
           messages=messages,
@@ -3257,7 +3265,7 @@ Contoh ini mempertahankan tiga pesan terakhir: pertukaran sebelumnya dan pesan p
           # Lanjutkan permintaan, dengan riwayat lengkap jika tidak ada ringkasan
           response = client.beta.messages.create(
               betas=["compact-2026-01-12"],
-              model="claude-opus-5-5",
+              model="claude-opus-5-6",
               max_tokens=16000,
               messages=messages,
               context_management={"edits": [{"type": "compact_20260112"}]},
@@ -3287,7 +3295,7 @@ Contoh ini mempertahankan tiga pesan terakhir: pertukaran sebelumnya dan pesan p
 
     let response = await client.beta.messages.create({
       betas: ["compact-2026-01-12"],
-      model: "claude-opus-5-5",
+      model: "claude-opus-5-6",
       // Juga membatasi ringkasan, jadi sisakan ruang untuk ringkasan yang panjang
       max_tokens: 16000,
       messages,
@@ -3339,7 +3347,7 @@ Contoh ini mempertahankan tiga pesan terakhir: pertukaran sebelumnya dan pesan p
       // Lanjutkan permintaan, dengan riwayat lengkap jika tidak ada ringkasan
       response = await client.beta.messages.create({
         betas: ["compact-2026-01-12"],
-        model: "claude-opus-5-5",
+        model: "claude-opus-5-6",
         max_tokens: 16000,
         messages,
         context_management: {
@@ -3378,7 +3386,7 @@ Contoh ini mempertahankan tiga pesan terakhir: pertukaran sebelumnya dan pesan p
       var response = await client.Beta.Messages.Create(new()
       {
           Betas = ["compact-2026-01-12"],
-          Model = Model.ClaudeOpus5_5,
+          Model = Model.ClaudeOpus5_6,
           // Juga membatasi ringkasan, jadi sisakan ruang untuk ringkasan yang panjang
           MaxTokens = 16000,
           Messages = messages,
@@ -3438,7 +3446,7 @@ Contoh ini mempertahankan tiga pesan terakhir: pertukaran sebelumnya dan pesan p
           response = await client.Beta.Messages.Create(new()
           {
               Betas = ["compact-2026-01-12"],
-              Model = Model.ClaudeOpus5_5,
+              Model = Model.ClaudeOpus5_6,
               MaxTokens = 16000,
               Messages = messages,
               ContextManagement = new BetaContextManagementConfig
@@ -3491,7 +3499,7 @@ Contoh ini mempertahankan tiga pesan terakhir: pertukaran sebelumnya dan pesan p
   	}
 
   	response, err := client.Beta.Messages.New(context.TODO(), anthropic.BetaMessageNewParams{
-  		Model: anthropic.ModelClaudeOpus5_5,
+  		Model: anthropic.ModelClaudeOpus5_6,
   		// Juga membatasi ringkasan, jadi sisakan ruang untuk ringkasan yang panjang
   		MaxTokens:         16000,
   		Messages:          messages,
@@ -3543,7 +3551,7 @@ Contoh ini mempertahankan tiga pesan terakhir: pertukaran sebelumnya dan pesan p
   	if compactionIndex >= 0 {
   		// Lanjutkan permintaan, dengan riwayat lengkap jika tidak ada ringkasan
   		response, err = client.Beta.Messages.New(context.TODO(), anthropic.BetaMessageNewParams{
-  			Model:     anthropic.ModelClaudeOpus5_5,
+  			Model:     anthropic.ModelClaudeOpus5_6,
   			MaxTokens: 16000,
   			Messages:  messages,
   			ContextManagement: anthropic.BetaContextManagementConfigParam{
@@ -3588,7 +3596,7 @@ Contoh ini mempertahankan tiga pesan terakhir: pertukaran sebelumnya dan pesan p
 
       MessageCreateParams params = MessageCreateParams.builder()
           .addBeta("compact-2026-01-12")
-          .model(Model.CLAUDE_OPUS_5_5)
+          .model(Model.CLAUDE_OPUS_5_6)
           // Juga membatasi ringkasan, jadi sisakan ruang untuk ringkasan yang panjang
           .maxTokens(16000L)
           .messages(messages)
@@ -3642,7 +3650,7 @@ Contoh ini mempertahankan tiga pesan terakhir: pertukaran sebelumnya dan pesan p
           // Lanjutkan permintaan, dengan riwayat lengkap jika tidak ada ringkasan
           MessageCreateParams continueParams = MessageCreateParams.builder()
               .addBeta("compact-2026-01-12")
-              .model(Model.CLAUDE_OPUS_5_5)
+              .model(Model.CLAUDE_OPUS_5_6)
               .maxTokens(16000L)
               .messages(messages)
               .contextManagement(BetaContextManagementConfig.builder()
@@ -3682,7 +3690,7 @@ Contoh ini mempertahankan tiga pesan terakhir: pertukaran sebelumnya dan pesan p
           // Juga membatasi ringkasan, jadi sisakan ruang untuk ringkasan yang panjang
           maxTokens: 16000,
           messages: $messages,
-          model: Model::CLAUDE_OPUS_5_5,
+          model: Model::CLAUDE_OPUS_5_6,
           betas: ['compact-2026-01-12'],
           contextManagement: [
               'edits' => [
@@ -3732,7 +3740,7 @@ Contoh ini mempertahankan tiga pesan terakhir: pertukaran sebelumnya dan pesan p
           $response = $client->beta->messages->create(
               maxTokens: 16000,
               messages: $messages,
-              model: Model::CLAUDE_OPUS_5_5,
+              model: Model::CLAUDE_OPUS_5_6,
               betas: ['compact-2026-01-12'],
               contextManagement: [
                   'edits' => [['type' => 'compact_20260112']]
@@ -3764,7 +3772,7 @@ Contoh ini mempertahankan tiga pesan terakhir: pertukaran sebelumnya dan pesan p
 
     response = client.beta.messages.create(
       betas: ["compact-2026-01-12"],
-      model: Anthropic::Model::CLAUDE_OPUS_5_5,
+      model: Anthropic::Model::CLAUDE_OPUS_5_6,
       # Juga membatasi ringkasan, jadi sisakan ruang untuk ringkasan yang panjang
       max_tokens: 16000,
       messages: messages,
@@ -3805,7 +3813,7 @@ Contoh ini mempertahankan tiga pesan terakhir: pertukaran sebelumnya dan pesan p
       # Lanjutkan permintaan, dengan riwayat lengkap jika tidak ada ringkasan
       response = client.beta.messages.create(
         betas: ["compact-2026-01-12"],
-        model: Anthropic::Model::CLAUDE_OPUS_5_5,
+        model: Anthropic::Model::CLAUDE_OPUS_5_6,
         max_tokens: 16000,
         messages: messages,
         context_management: {
@@ -3838,7 +3846,7 @@ Contoh ini mempertahankan tiga pesan terakhir: pertukaran sebelumnya dan pesan p
           .trigger(BetaInputTokensTrigger::new(100_000))
           .pause_after_compaction(true);
       // max_tokens juga membatasi ringkasan, jadi sisakan ruang untuk ringkasan yang panjang
-      let params = MessageCreateParams::new(Model::ClaudeOpus5_5, messages.clone(), 16_000)
+      let params = MessageCreateParams::new(Model::ClaudeOpus5_6, messages.clone(), 16_000)
           .add_beta(AnthropicBeta::Compact2026_01_12)
           .context_management(BetaContextManagementConfig::new().add_edit(edit));
       let mut response = client.beta().messages().create(&params).await?;
@@ -3950,8 +3958,8 @@ Compaction ambang batas dalam versi beta di model tertentu dan layak untuk reten
 
 | API | Status | Model |
 | ----- | ----- | ----- |
-| [Messages API](https://platform.claude.com/docs/id/build-with-claude/working-with-messages) | Beta | [Claude Fable 5.2](https://platform.claude.com/docs/id/models/fable-5-2/overview), [Claude Mythos 5.2](https://platform.claude.com/docs/id/models/mythos-5-2/overview), [Claude Fable 5.1](https://platform.claude.com/docs/id/models/fable-5-1/overview), [Claude Mythos 5.1](https://platform.claude.com/docs/id/models/mythos-5-1/overview), [Claude Fable 5](https://platform.claude.com/docs/id/models/fable-5/overview), [Claude Mythos 5](https://platform.claude.com/docs/id/models/mythos-5/overview), Claude Mythos Preview, [Claude Opus 5.5](https://platform.claude.com/docs/id/models/opus-5-5/overview), [Claude Opus 5](https://platform.claude.com/docs/id/models/opus-5/overview), [Claude Opus 4.8](https://platform.claude.com/docs/id/models/opus-4-8/overview), [Claude Opus 4.7](https://platform.claude.com/docs/id/models/opus-4-7/overview), [Claude Opus 4.6](https://platform.claude.com/docs/id/models/opus-4-6/overview), [Claude Sonnet 5.5](https://platform.claude.com/docs/id/models/sonnet-5-5/overview), [Claude Sonnet 5](https://platform.claude.com/docs/id/models/sonnet-5/overview), [Claude Sonnet 4.6](https://platform.claude.com/docs/id/models/sonnet-4-6/overview), [Claude Haiku 5.5](https://platform.claude.com/docs/id/models/haiku-5-5/overview) |
-| [Managed Agents](https://platform.claude.com/docs/id/managed-agents/overview) | Beta | Claude Fable 5.2, Claude Mythos 5.2, Claude Fable 5.1, Claude Mythos 5.1, Claude Fable 5, Claude Mythos 5, Claude Mythos Preview, Claude Opus 5.5, Claude Opus 5, Claude Opus 4.8, Claude Opus 4.7, Claude Opus 4.6, Claude Sonnet 5.5, Claude Sonnet 5, Claude Sonnet 4.6, Claude Haiku 5.5, [Claude Haiku 4.5](https://platform.claude.com/docs/id/models/haiku-4-5/overview) |
+| [Messages API](https://platform.claude.com/docs/id/build-with-claude/working-with-messages) | Beta | [Claude Fable 5.2](https://platform.claude.com/docs/id/models/fable-5-2/overview), [Claude Mythos 5.2](https://platform.claude.com/docs/id/models/mythos-5-2/overview), [Claude Fable 5.1](https://platform.claude.com/docs/id/models/fable-5-1/overview), [Claude Mythos 5.1](https://platform.claude.com/docs/id/models/mythos-5-1/overview), [Claude Fable 5](https://platform.claude.com/docs/id/models/fable-5/overview), [Claude Mythos 5](https://platform.claude.com/docs/id/models/mythos-5/overview), Claude Mythos Preview, [Claude Opus 5.6](https://platform.claude.com/docs/id/models/opus-5-6/overview), [Claude Opus 5.5](https://platform.claude.com/docs/id/models/opus-5-5/overview), [Claude Opus 5](https://platform.claude.com/docs/id/models/opus-5/overview), [Claude Opus 4.8](https://platform.claude.com/docs/id/models/opus-4-8/overview), [Claude Opus 4.7](https://platform.claude.com/docs/id/models/opus-4-7/overview), [Claude Opus 4.6](https://platform.claude.com/docs/id/models/opus-4-6/overview), [Claude Sonnet 5.6](https://platform.claude.com/docs/id/models/sonnet-5-6/overview), [Claude Sonnet 5.5](https://platform.claude.com/docs/id/models/sonnet-5-5/overview), [Claude Sonnet 5](https://platform.claude.com/docs/id/models/sonnet-5/overview), [Claude Sonnet 4.6](https://platform.claude.com/docs/id/models/sonnet-4-6/overview), [Claude Haiku 5.5](https://platform.claude.com/docs/id/models/haiku-5-5/overview) |
+| [Managed Agents](https://platform.claude.com/docs/id/managed-agents/overview) | Beta | Claude Fable 5.2, Claude Mythos 5.2, Claude Fable 5.1, Claude Mythos 5.1, Claude Fable 5, Claude Mythos 5, Claude Mythos Preview, Claude Opus 5.6, Claude Opus 5.5, Claude Opus 5, Claude Opus 4.8, Claude Opus 4.7, Claude Opus 4.6, Claude Sonnet 5.6, Claude Sonnet 5.5, Claude Sonnet 5, Claude Sonnet 4.6, Claude Haiku 5.5, [Claude Haiku 4.5](https://platform.claude.com/docs/id/models/haiku-4-5/overview) |
 
 #### [Amazon Bedrock](https://platform.claude.com/docs/id/build-with-claude/claude-in-amazon-bedrock)
 
@@ -3963,33 +3971,33 @@ Compaction ambang batas dalam versi beta di model tertentu dan layak untuk reten
 
 | API | Status | Model |
 | ----- | ----- | ----- |
-| [Messages API](https://platform.claude.com/docs/id/build-with-claude/working-with-messages) | Beta | Claude Fable 5.2, Claude Mythos 5.2, Claude Fable 5.1, Claude Mythos 5.1, Claude Fable 5, Claude Opus 5.5, Claude Opus 5, Claude Opus 4.8, Claude Opus 4.7, Claude Opus 4.6, Claude Sonnet 5.5, Claude Sonnet 5, Claude Sonnet 4.6, Claude Haiku 5.5 |
+| [Messages API](https://platform.claude.com/docs/id/build-with-claude/working-with-messages) | Beta | Claude Fable 5.2, Claude Mythos 5.2, Claude Fable 5.1, Claude Mythos 5.1, Claude Fable 5, Claude Opus 5.6, Claude Opus 5.5, Claude Opus 5, Claude Opus 4.8, Claude Opus 4.7, Claude Opus 4.6, Claude Sonnet 5.6, Claude Sonnet 5.5, Claude Sonnet 5, Claude Sonnet 4.6, Claude Haiku 5.5 |
 
 #### [Claude Platform on AWS](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws)
 
 | API | Status | Model |
 | ----- | ----- | ----- |
-| [Messages API](https://platform.claude.com/docs/id/build-with-claude/working-with-messages) | Beta | Claude Fable 5.2, Claude Fable 5.1, Claude Fable 5, Claude Opus 5.5, Claude Opus 5, Claude Opus 4.8, Claude Opus 4.7, Claude Opus 4.6, Claude Sonnet 5.5, Claude Sonnet 5, Claude Sonnet 4.6, Claude Haiku 5.5 |
-| [Managed Agents](https://platform.claude.com/docs/id/managed-agents/overview) | Beta | Claude Fable 5.2, Claude Fable 5.1, Claude Fable 5, Claude Opus 5.5, Claude Opus 5, Claude Opus 4.8, Claude Opus 4.7, Claude Opus 4.6, Claude Sonnet 5.5, Claude Sonnet 5, Claude Sonnet 4.6, Claude Haiku 5.5, Claude Haiku 4.5 |
+| [Messages API](https://platform.claude.com/docs/id/build-with-claude/working-with-messages) | Beta | Claude Fable 5.2, Claude Fable 5.1, Claude Fable 5, Claude Opus 5.6, Claude Opus 5.5, Claude Opus 5, Claude Opus 4.8, Claude Opus 4.7, Claude Opus 4.6, Claude Sonnet 5.6, Claude Sonnet 5.5, Claude Sonnet 5, Claude Sonnet 4.6, Claude Haiku 5.5 |
+| [Managed Agents](https://platform.claude.com/docs/id/managed-agents/overview) | Beta | Claude Fable 5.2, Claude Fable 5.1, Claude Fable 5, Claude Opus 5.6, Claude Opus 5.5, Claude Opus 5, Claude Opus 4.8, Claude Opus 4.7, Claude Opus 4.6, Claude Sonnet 5.6, Claude Sonnet 5.5, Claude Sonnet 5, Claude Sonnet 4.6, Claude Haiku 5.5, Claude Haiku 4.5 |
 
 #### [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed)
 
 | API | Status | Model |
 | ----- | ----- | ----- |
-| [Messages API](https://platform.claude.com/docs/id/build-with-claude/working-with-messages) | Beta | Claude Fable 5.2, Claude Mythos 5.2, Claude Fable 5.1, Claude Mythos 5.1, Claude Fable 5, Claude Mythos 5, Claude Opus 5.5, Claude Opus 5, Claude Opus 4.8, Claude Opus 4.7, Claude Opus 4.6, Claude Sonnet 5.5, Claude Sonnet 5, Claude Sonnet 4.6, Claude Haiku 5.5 |
-| [Managed Agents](https://platform.claude.com/docs/id/managed-agents/overview) | Beta | Claude Fable 5.2, Claude Mythos 5.2, Claude Fable 5.1, Claude Mythos 5.1, Claude Fable 5, Claude Mythos 5, Claude Opus 5.5, Claude Opus 5, Claude Opus 4.8, Claude Opus 4.7, Claude Opus 4.6, Claude Sonnet 5.5, Claude Sonnet 5, Claude Sonnet 4.6, Claude Haiku 5.5, Claude Haiku 4.5 |
+| [Messages API](https://platform.claude.com/docs/id/build-with-claude/working-with-messages) | Beta | Claude Fable 5.2, Claude Mythos 5.2, Claude Fable 5.1, Claude Mythos 5.1, Claude Fable 5, Claude Mythos 5, Claude Opus 5.6, Claude Opus 5.5, Claude Opus 5, Claude Opus 4.8, Claude Opus 4.7, Claude Opus 4.6, Claude Sonnet 5.6, Claude Sonnet 5.5, Claude Sonnet 5, Claude Sonnet 4.6, Claude Haiku 5.5 |
+| [Managed Agents](https://platform.claude.com/docs/id/managed-agents/overview) | Beta | Claude Fable 5.2, Claude Mythos 5.2, Claude Fable 5.1, Claude Mythos 5.1, Claude Fable 5, Claude Mythos 5, Claude Opus 5.6, Claude Opus 5.5, Claude Opus 5, Claude Opus 4.8, Claude Opus 4.7, Claude Opus 4.6, Claude Sonnet 5.6, Claude Sonnet 5.5, Claude Sonnet 5, Claude Sonnet 4.6, Claude Haiku 5.5, Claude Haiku 4.5 |
 
 #### [Claude Models on Google Cloud (Google managed)](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/google-managed), [Microsoft Foundry (hosted on Anthropic)](https://platform.claude.com/docs/id/build-with-claude/claude-in-microsoft-foundry)
 
 | API | Status | Model |
 | ----- | ----- | ----- |
-| [Messages API](https://platform.claude.com/docs/id/build-with-claude/working-with-messages) | Beta | Claude Fable 5.2, Claude Mythos 5.2, Claude Fable 5.1, Claude Mythos 5.1, Claude Fable 5, Claude Mythos 5, Claude Opus 5.5, Claude Opus 5, Claude Opus 4.8, Claude Opus 4.7, Claude Opus 4.6, Claude Sonnet 5.5, Claude Sonnet 5, Claude Sonnet 4.6, Claude Haiku 5.5 |
+| [Messages API](https://platform.claude.com/docs/id/build-with-claude/working-with-messages) | Beta | Claude Fable 5.2, Claude Mythos 5.2, Claude Fable 5.1, Claude Mythos 5.1, Claude Fable 5, Claude Mythos 5, Claude Opus 5.6, Claude Opus 5.5, Claude Opus 5, Claude Opus 4.8, Claude Opus 4.7, Claude Opus 4.6, Claude Sonnet 5.6, Claude Sonnet 5.5, Claude Sonnet 5, Claude Sonnet 4.6, Claude Haiku 5.5 |
 
 #### [Microsoft Foundry (hosted on Azure)](https://platform.claude.com/docs/id/build-with-claude/claude-in-microsoft-foundry)
 
 | API | Status | Model |
 | ----- | ----- | ----- |
-| [Messages API](https://platform.claude.com/docs/id/build-with-claude/working-with-messages) | Beta | Claude Opus 5.5, Claude Opus 5, Claude Opus 4.8, Claude Sonnet 5.5, Claude Sonnet 5, Claude Haiku 5.5 |
+| [Messages API](https://platform.claude.com/docs/id/build-with-claude/working-with-messages) | Beta | Claude Opus 5.5, Claude Opus 5, Claude Opus 4.8, Claude Sonnet 5.6, Claude Sonnet 5.5, Claude Sonnet 5, Claude Haiku 5.5 |
 
 ### Header beta yang diperlukan
 

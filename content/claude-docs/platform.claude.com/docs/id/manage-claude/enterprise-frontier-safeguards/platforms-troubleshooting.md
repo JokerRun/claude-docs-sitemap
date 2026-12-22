@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/platforms-troubleshooting
-fetched_at: 2026-12-18T02:11:50.851957Z
-sha256: 35cf3edcdab340ea181546653a7489859fb13a7d68ffb8b969275f5f8fedb91f
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: 5015d9fce04020c26b2a7a7887cb4b5e17b96e874533d4810274aeeeed449084
 ---
 
 ---
@@ -37,8 +37,9 @@ Jika pelanggan Anda [mengajukan permohonan langsung ke Anthropic](https://platfo
 | Kontrol yang tidak ada | Perbaikan |
 | ----- | ----- |
 | **Tambahkan profil pengguna** | [Buat profil pengguna dengan API](https://platform.claude.com/docs/id/manage-claude/user-profiles/attribute-requests#create-a-profile-for-each-end-customer). |
+| **Konfigurasikan** di halaman **Program** | [Periksa akses Anda ke EFS](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/platforms-set-up#anthropic-setup). |
 | **Memenuhi syarat EFS** | Periksa bahwa Anda memiliki peran Admin Organisasi dan bahwa organisasi Anda telah [menerima ketentuan EFS](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/platforms-set-up#sign-the-terms).<br />Jika keduanya benar, tanyakan kepada tim akun Anda. |
-| **Kunci enkripsi** | Periksa bahwa Anda memiliki peran Admin Organisasi, lalu ikuti [Tunggu penyiapan oleh Anthropic](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/platforms-set-up#anthropic-setup). |
+| **Kunci enkripsi** | Periksa bahwa Anda memiliki peran Admin Organisasi dan bahwa **Organisasi** dipilih di halaman **Retensi data**.<br />Jika kontrol tersebut masih tidak ada satu hari setelah Anda mendapatkan [akses ke EFS](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/platforms-set-up#anthropic-setup), tanyakan kepada tim akun Anda atau [hubungi dukungan](https://support.claude.com/en/articles/9015913-how-to-get-support). |
 | **Versi daftar kelayakan** | Console tidak dapat mencatat kecocokan daftar.<br />Untuk pelanggan yang Anda temukan di daftar, [tandai pelanggan dengan API](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/platforms-onboard#mark-eligible). |
 | Versi yang Anda gunakan untuk pencocokan, di bawah **Versi daftar kelayakan** | Pertama, cocokkan pelanggan dengan [daftar kelayakan terbaru](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/platforms-manage-customers#check-for-new-versions). |
 | Unduhan untuk daftar kelayakan | Console tidak menyediakannya.<br />[Unduh daftar dengan API](https://platform.claude.com/docs/id/manage-claude/user-profiles/check-eligibility#download-with-the-api). |
@@ -72,12 +73,18 @@ Jika Anda mengharapkan adanya status, langkah-langkah berikut membantu menemukan
 
 ## Fitur pelanggan tetap `inactive`
 
-Jika salah satu [fitur yang dicakup oleh persetujuan pelanggan](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/platforms-status-fields-and-events#programs-field), seperti `storage`, tetap `inactive`, periksa penyebab-penyebab berikut:
+Sebuah [fitur yang dicakup oleh persetujuan pelanggan](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/platforms-status-fields-and-events#programs-field), seperti `storage`, dapat tetap `inactive`. Periksa apakah Anda menandai pelanggan saat Anda hanya memiliki ketentuan zero data retention (ZDR). Tanda tersebut membuat `storage` tetap bernilai `inactive`, dan status dapat tetap `pending`.
 
-| Penyebab | Perbaikan |
-| ----- | ----- |
-| Tanda yang dibuat di bawah ketentuan zero data retention (ZDR) | Jika Anda menandai pelanggan saat Anda hanya memiliki ketentuan ZDR, status dapat tetap `pending` dan `storage` tetap `inactive`.<br />Untuk memindahkan mereka ke EFS, tunggu [penyiapan oleh Anthropic](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/platforms-set-up#anthropic-setup), hentikan permintaan ZDR mereka, [hapus tanda](https://platform.claude.com/docs/id/manage-claude/user-profiles/check-eligibility#remove-a-mark), dan [tandai pelanggan lagi](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/platforms-onboard#mark-eligible). |
-| Penyebab lainnya | Tanyakan kepada tim akun Anda. |
+Untuk memindahkan pelanggan tersebut ke EFS, ikuti langkah-langkah berikut:
+
+1. Selesaikan [penyiapan organisasi Anda](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/platforms-set-up), termasuk ketentuan EFS.
+2. Mintalah tim akun Anda untuk memastikan bahwa Anda dapat menandai pelanggan ini untuk EFS. Tunggu jawabannya, karena langkah-langkah berikutnya mengakhiri ZDR pelanggan tersebut.
+3. Pindahkan permintaan ZDR pelanggan ke [retensi 30 hari](https://platform.claude.com/docs/id/manage-claude/user-profiles/check-eligibility#separate-eligible-traffic) atau jeda permintaan tersebut.
+4. [Hapus tanda](https://platform.claude.com/docs/id/manage-claude/user-profiles/check-eligibility#remove-a-mark).
+5. [Tandai pelanggan lagi](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/platforms-onboard#mark-eligible).
+6. [Periksa status mereka](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/platforms-onboard#check-status). Tunggu hingga Anthropic menyetujui profil pengguna tersebut sebelum Anda memindahkan permintaan mereka ke workspace yang EFS-nya aktif.
+
+Untuk penyebab lainnya, tanyakan kepada tim akun Anda. Jika Anda tidak memilikinya, hubungi [tim penjualan Anthropic](https://claude.com/contact-sales).
 
 ## Aktivasi bucket ditolak setelah Anda menghapus profil pengguna pelanggan
 
@@ -92,8 +99,8 @@ Hapus pendaftaran bucket tersebut, lalu [daftarkan bucket pelanggan lagi](https:
 
 Mencoba ulang tidak akan memperbaiki error 404 dalam dua kasus:
 
-* Kunci Admin API Console tidak dapat membaca pesan di organisasi yang membawa lalu lintas pelanggan Anda.
-* Tidak ada kunci yang dapat membaca pesan dari workspace yang sedang atau pernah ditautkan ke profil pengguna.
+* Token akses tidak dapat membaca pesan di organisasi yang membawa lalu lintas pelanggan Anda.
+* Tidak ada kunci atau token akses yang dapat membaca pesan dari workspace yang sedang atau pernah ditautkan ke profil pengguna.
 
 ## Pendaftaran endpoint webhook mengembalikan error 403 atau 404
 

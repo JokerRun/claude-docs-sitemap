@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/pricing
-fetched_at: 2026-12-21T02:13:29.159046Z
-sha256: 160841520d8b936c797a50a3e86eb7f8f654c0c4f8fc12309b2f89dbdfafda6b
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: e1e2cebf89f70e378a91f35239492c414e012c4c2d36f2408e4f4ca47656f256
 ---
 
 ---
@@ -17,8 +17,10 @@ featureMetadata:
     - claude-mythos-5-1
     - claude-fable-5
     - claude-mythos-5
+    - claude-opus-5-6
     - claude-opus-5-5
     - claude-opus-5
+    - claude-sonnet-5-6
     - claude-sonnet-5-5
     - claude-haiku-5-5
   supportedPlatforms:

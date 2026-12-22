@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/skills/versions/create
-fetched_at: 2026-12-19T02:10:55.234426Z
-sha256: bd069b80a3512d2a599ddb97d77d9a4987d3bf79e0141cd8879ad58fca0dfee2
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: 75556952702f0376032844ffbaa432fc84b7c1ef6b08b9f6983586fc2b93519b
 ---
 
 ---
@@ -145,6 +145,8 @@ Create Skill Version
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/sessions/update
-fetched_at: 2026-12-19T02:10:55.234426Z
-sha256: 69eac57ed4f01cd024892c41aa5bcb8fa349bf87771b6b8f5e345a4d8addd4ea
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: d54b1e0a02725a812a88b624719ce03f4d9a10a77da8d8b7318e7a7393d77c51
 ---
 
 ---
@@ -143,6 +143,8 @@ Update Session
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 
@@ -811,6 +813,14 @@ Update Session
         The model that will power your agent.
 
         See [models](https://docs.anthropic.com/en/docs/models-overview) for additional details and options.
+
+        - `"claude-opus-5-6"`
+
+          Powerful intelligence for coding, knowledge work, and long-running agents
+
+        - `"claude-sonnet-5-6"`
+
+          Efficient model for coding and agents
 
         - `"claude-fable-5-2"`
 

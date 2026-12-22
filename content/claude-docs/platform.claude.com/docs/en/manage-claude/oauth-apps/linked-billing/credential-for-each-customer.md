@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/manage-claude/oauth-apps/linked-billing/credential-for-each-customer
-fetched_at: 2026-12-18T02:11:50.851957Z
-sha256: c4713ab899362748aa3004c5e780872224c7ec2ce4355a8605ff452980d09335
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: 64b3d3934848d3468d7880aa524d9d67c114cc3d70ce96b2f9021a1adce2629b
 ---
 
 ---
@@ -50,7 +50,7 @@ Those clients are the `ant` CLI and an SDK client that reads the token from `ANT
     -H "anthropic-version: 2026-10-21" \
     -H "content-type: application/json" \
     -d '{
-      "model": "claude-opus-5-5",
+      "model": "claude-opus-5-6",
       "max_tokens": 1024,
       "messages": [{"role": "user", "content": "Hello, Claude"}]
     }'
@@ -58,7 +58,7 @@ Those clients are the `ant` CLI and an SDK client that reads the token from `ANT
 
   ```bash CLI
   ANTHROPIC_AUTH_TOKEN="$CUSTOMER_ACCESS_TOKEN" ant messages create \
-    --model claude-opus-5-5 \
+    --model claude-opus-5-6 \
     --max-tokens 1024 \
     --message '{role: user, content: "Hello, Claude"}'
   ```
@@ -67,7 +67,7 @@ Those clients are the `ant` CLI and an SDK client that reads the token from `ANT
   client = anthropic.Anthropic(auth_token=customer_access_token)
 
   message = client.messages.create(
-      model="claude-opus-5-5",
+      model="claude-opus-5-6",
       max_tokens=1024,
       messages=[{"role": "user", "content": "Hello, Claude"}],
   )
@@ -81,7 +81,7 @@ Those clients are the `ant` CLI and an SDK client that reads the token from `ANT
   const client = new Anthropic({ authToken: customerAccessToken });
 
   const message = await client.messages.create({
-    model: "claude-opus-5-5",
+    model: "claude-opus-5-6",
     max_tokens: 1024,
     messages: [{ role: "user", content: "Hello, Claude" }]
   });
@@ -99,7 +99,7 @@ Those clients are the `ant` CLI and an SDK client that reads the token from `ANT
   var message = await client.Messages.Create(
       new MessageCreateParams
       {
-          Model = Model.ClaudeOpus5_5,
+          Model = Model.ClaudeOpus5_6,
           MaxTokens = 1024,
           Messages = [new UserMessageParam { Content = "Hello, Claude" }],
       }
@@ -118,7 +118,7 @@ Those clients are the `ant` CLI and an SDK client that reads the token from `ANT
   client := anthropic.NewClient(option.WithAuthToken(customerAccessToken))
 
   message, err := client.Messages.New(context.Background(), anthropic.MessageNewParams{
-  	Model:     anthropic.ModelClaudeOpus5_5,
+  	Model:     anthropic.ModelClaudeOpus5_6,
   	MaxTokens: 1024,
   	Messages: []anthropic.MessageParam{
   		anthropic.NewUserMessage(anthropic.NewTextBlock("Hello, Claude")),
@@ -142,7 +142,7 @@ Those clients are the `ant` CLI and an SDK client that reads the token from `ANT
   // ...
 
   var params = MessageCreateParams.builder()
-      .model(Model.CLAUDE_OPUS_5_5)
+      .model(Model.CLAUDE_OPUS_5_6)
       .maxTokens(1024)
       .addUserMessage("Hello, Claude")
       .build();
@@ -159,7 +159,7 @@ Those clients are the `ant` CLI and an SDK client that reads the token from `ANT
   $message = $client->messages->create(
       maxTokens: 1024,
       messages: [['role' => 'user', 'content' => 'Hello, Claude']],
-      model: Model::CLAUDE_OPUS_5_5,
+      model: Model::CLAUDE_OPUS_5_6,
   );
 
   foreach ($message->content as $block) {
@@ -173,7 +173,7 @@ Those clients are the `ant` CLI and an SDK client that reads the token from `ANT
   client = Anthropic::Client.new(auth_token: customer_access_token)
 
   message = client.messages.create(
-    model: Anthropic::Model::CLAUDE_OPUS_5_5,
+    model: Anthropic::Model::CLAUDE_OPUS_5_6,
     max_tokens: 1024,
     messages: [{ role: "user", content: "Hello, Claude" }]
   )
@@ -190,7 +190,7 @@ Those clients are the `ant` CLI and an SDK client that reads the token from `ANT
 
   let question = MessageParam::user("Hello, Claude");
   let params = MessageCreateParams::builder()
-      .model(Model::ClaudeOpus5_5)
+      .model(Model::ClaudeOpus5_6)
       .max_tokens(1024)
       .messages([question])
       .build();

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/managed-agents/self-hosted/git-repositories
-fetched_at: 2026-12-17T02:12:45.298633Z
-sha256: 23cf3e24996eb185261cc0d4470b1e8d273e7fd543c81e31bf458c185d7b8227
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: b65e95f8ab30976632010090e07c1fb686558f4df61f0464e807addc176d0064
 ---
 
 ---
@@ -61,6 +61,8 @@ Untuk mengizinkan agen melakukan clone dari dan push ke GitHub atau host Git lai
 Saat Anda membuat sesi, tambahkan resource `github_repository` dengan URL HTTPS repositori dan token akses. Gunakan tipe resource ini untuk host Git apa pun. Permintaan di [Mengakses GitHub](https://platform.claude.com/docs/id/managed-agents/github), termasuk rotasi token, berfungsi di server Anda.
 
 Di prompt Anda, beri tahu agen branch mana yang harus di-push. Server Anda menyebutkan branch yang diizinkan kepada agen hanya setelah server menolak sebuah push.
+
+Server Anda tidak memperbarui clone milik sebuah sesi, jadi minta agen untuk mengambil commit yang lebih baru.
 
 ## Mengonfirmasi push
 

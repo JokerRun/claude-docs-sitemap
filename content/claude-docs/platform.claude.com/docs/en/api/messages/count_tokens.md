@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/messages/count_tokens
-fetched_at: 2026-12-18T02:11:50.851957Z
-sha256: b1e5811801fe5e377176485f21dce3c26e6ecbe825a69d5d2c6ba64732cbeb47
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: 276d9772271b4c9cb46e42ae20df72ab553cb862c83ec9417eb7caff85a975cd
 ---
 
 ---
@@ -1107,6 +1107,14 @@ Learn more about token counting in our [user guide](https://platform.claude.com/
   The model that will complete your prompt.
 
   See [models](https://docs.anthropic.com/en/docs/models-overview) for additional details and options.
+
+  - `"claude-opus-5-6"`
+
+    Powerful intelligence for coding, knowledge work, and long-running agents
+
+  - `"claude-sonnet-5-6"`
+
+    Efficient model for coding and agents
 
   - `"claude-fable-5-2"`
 

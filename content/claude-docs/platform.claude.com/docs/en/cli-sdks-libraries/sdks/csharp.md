@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/csharp
-fetched_at: 2026-12-12T02:15:17.858909Z
-sha256: 33be6bae711986d47b1e67afaa6435bf58f5467559c5589b5c8631f72fc75a7e
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: 84a0f52d18c194b6f8f26208cba45f881cab141f9b5008e06384ad1c701f245d
 ---
 
 ---
@@ -46,7 +46,7 @@ MessageCreateParams parameters = new()
 {
     MaxTokens = 1024,
     Messages = [new UserMessageParam { Content = "Hello, Claude" }],
-    Model = Model.ClaudeOpus5_5,
+    Model = Model.ClaudeOpus5_6,
 };
 
 var message = await client.Messages.Create(parameters);
@@ -138,7 +138,7 @@ MessageCreateParams parameters = new()
 {
     MaxTokens = 1024,
     Messages = [new UserMessageParam { Content = "Hello, Claude" }],
-    Model = Model.ClaudeOpus5_5,
+    Model = Model.ClaudeOpus5_6,
 };
 
 await foreach (var message in client.Messages.CreateStreaming(parameters))
@@ -299,7 +299,7 @@ using ModelContextProtocol.Client;
 // Configured using the ANTHROPIC_API_KEY, ANTHROPIC_AUTH_TOKEN, and ANTHROPIC_BASE_URL environment variables
 AnthropicClient client = new();
 
-IChatClient chatClient = client.AsIChatClient("claude-opus-5-5")
+IChatClient chatClient = client.AsIChatClient("claude-opus-5-6")
     .AsBuilder()
     .UseFunctionInvocation()
     .Build();

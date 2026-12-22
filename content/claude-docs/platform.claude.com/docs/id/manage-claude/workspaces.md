@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/workspaces
-fetched_at: 2026-12-19T02:10:55.234426Z
-sha256: f680a45f529a7f0b2d2e1637b21234fa4b4b1edce1f816155a20517c95cc4879
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: cfe663c0fdb555776819b87d2518285edc58a50ccfb77f93012ae4debc438587
 ---
 
 ---
@@ -1034,7 +1034,7 @@ Contoh berikut mengirim permintaan Messages API dan membaca ID workspace dari he
     -H "anthropic-version: 2026-10-21" \
     -H "content-type: application/json" \
     -d '{
-      "model": "claude-opus-5-5",
+      "model": "claude-opus-5-6",
       "max_tokens": 1024,
       "messages": [{"role": "user", "content": "Hello, Claude"}]
     }'
@@ -1044,7 +1044,7 @@ Contoh berikut mengirim permintaan Messages API dan membaca ID workspace dari he
   # --debug mencetak respons HTTP, termasuk header
   # Anthropic-Workspace-Id, ke stderr
   ant --debug messages create \
-    --model claude-opus-5-5 \
+    --model claude-opus-5-6 \
     --max-tokens 1024 \
     --message '{role: user, content: "Hello, Claude"}'
   ```
@@ -1053,7 +1053,7 @@ Contoh berikut mengirim permintaan Messages API dan membaca ID workspace dari he
   client = anthropic.Anthropic()
 
   response = client.messages.with_raw_response.create(
-      model="claude-opus-5-5",
+      model="claude-opus-5-6",
       max_tokens=1024,
       messages=[{"role": "user", "content": "Hello, Claude"}],
   )
@@ -1066,7 +1066,7 @@ Contoh berikut mengirim permintaan Messages API dan membaca ID workspace dari he
 
   const { response } = await client.messages
     .create({
-      model: "claude-opus-5-5",
+      model: "claude-opus-5-6",
       max_tokens: 1024,
       messages: [{ role: "user", content: "Hello, Claude" }]
     })
@@ -1079,7 +1079,7 @@ Contoh berikut mengirim permintaan Messages API dan membaca ID workspace dari he
 
   using var response = await client.WithRawResponse.Messages.Create(new()
   {
-      Model = Model.ClaudeOpus5_5,
+      Model = Model.ClaudeOpus5_6,
       MaxTokens = 1024,
       Messages = [new UserMessageParam { Content = "Hello, Claude" }]
   });
@@ -1094,7 +1094,7 @@ Contoh berikut mengirim permintaan Messages API dan membaca ID workspace dari he
   _, err := client.Messages.New(
   	context.Background(),
   	anthropic.MessageNewParams{
-  		Model:     anthropic.ModelClaudeOpus5_5,
+  		Model:     anthropic.ModelClaudeOpus5_6,
   		MaxTokens: 1024,
   		Messages: []anthropic.MessageParam{
   			anthropic.NewUserMessage(anthropic.NewTextBlock("Hello, Claude")),
@@ -1120,7 +1120,7 @@ Contoh berikut mengirim permintaan Messages API dan membaca ID workspace dari he
 
       HttpResponseFor<Message> response = client.messages().withRawResponse().create(
           MessageCreateParams.builder()
-              .model(Model.CLAUDE_OPUS_5_5)
+              .model(Model.CLAUDE_OPUS_5_6)
               .maxTokens(1024)
               .addUserMessage("Hello, Claude")
               .build()
@@ -1135,7 +1135,7 @@ Contoh berikut mengirim permintaan Messages API dan membaca ID workspace dari he
   $client = new Client();
 
   $response = $client->messages->raw->create([
-      'model' => Model::CLAUDE_OPUS_5_5,
+      'model' => Model::CLAUDE_OPUS_5_6,
       'maxTokens' => 1024,
       'messages' => [['role' => 'user', 'content' => 'Hello, Claude']],
   ]);
@@ -1156,7 +1156,7 @@ Contoh berikut mengirim permintaan Messages API dan membaca ID workspace dari he
   end
 
   client.messages.create(
-    model: Anthropic::Model::CLAUDE_OPUS_5_5,
+    model: Anthropic::Model::CLAUDE_OPUS_5_6,
     max_tokens: 1024,
     messages: [{ role: "user", content: "Hello, Claude" }],
     request_options: { middleware: [read_workspace_id] }
@@ -1169,7 +1169,7 @@ Contoh berikut mengirim permintaan Messages API dan membaca ID workspace dari he
 
   let question = MessageParam::user("Hello, Claude");
   let params = MessageCreateParams::builder()
-      .model(Model::ClaudeOpus5_5)
+      .model(Model::ClaudeOpus5_6)
       .max_tokens(1024)
       .messages([question])
       .build();

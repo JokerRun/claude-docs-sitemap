@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/usage_report/retrieve_messages
-fetched_at: 2026-12-19T02:10:55.234426Z
-sha256: 4ac0e0d179631f9c409377435ed48902282a4a2ef50eab6f43c6ae485a62f70c
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: c89920ad15c3cd87f6319f4084c35d80c76a93e5a6b175b4f62e96e67257bd03
 ---
 
 ---
@@ -263,6 +263,8 @@ This endpoint is part of the legacy Usage and Cost API. For new integrations, us
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 

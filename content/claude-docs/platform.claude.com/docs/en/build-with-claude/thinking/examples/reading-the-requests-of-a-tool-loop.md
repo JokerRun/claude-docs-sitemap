@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/build-with-claude/thinking/examples/reading-the-requests-of-a-tool-loop
-fetched_at: 2026-12-21T02:13:29.159046Z
-sha256: 91095daa3c18fd31ad3d7fb9d5d5dc3cf156d5a947bcd61640047a581274439d
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: dd1e164a48149b06e64d1aca825d1973e4912419b62108724b74ae267a61f450
 ---
 
 ---
@@ -22,8 +22,10 @@ featureMetadata:
     - claude-fable-5
     - claude-mythos-5
     - claude-mythos-preview
+    - claude-opus-5-6
     - claude-opus-5-5
     - claude-opus-5
+    - claude-sonnet-5-6
     - claude-sonnet-5-5
     - claude-sonnet-5
     - claude-haiku-5-5
@@ -51,7 +53,7 @@ The request defines the tool and asks the question.
 
 ```json Request
 {
-  "model": "claude-opus-5-5",
+  "model": "claude-opus-5-6",
   "max_tokens": 4096,
   "tools": [
     {
@@ -83,7 +85,7 @@ Claude thinks, calls the tool, and stops.
       "input": { "city": "San Francisco" }
     }
   ],
-  "model": "claude-opus-5-5",
+  "model": "claude-opus-5-6",
   "stop_reason": "tool_use",
   "usage": { "input_tokens": 610, "output_tokens": 74 }
 }
@@ -95,7 +97,7 @@ The request repeats everything, then adds the responseâ€™s content and the toolâ
 
 ```json Request
 {
-  "model": "claude-opus-5-5",
+  "model": "claude-opus-5-6",
   "max_tokens": 4096,
   "tools": [
     {
@@ -141,7 +143,7 @@ The request repeats everything, then adds the responseâ€™s content and the toolâ
   "id": "msg_018gCsTGsXkYJVqYPxTgDHBU",
   "role": "assistant",
   "content": [{ "type": "text", "text": "Bring a windbreaker, sunglasses, and water." }],
-  "model": "claude-opus-5-5",
+  "model": "claude-opus-5-6",
   "stop_reason": "end_turn",
   "usage": { "input_tokens": 720, "output_tokens": 41 }
 }

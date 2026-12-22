@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/service_accounts/list
-fetched_at: 2026-12-19T02:10:55.234426Z
-sha256: c15aa02cded7a1b31d1668771a6134ad633ddf383b2bfc59f5e1a5d96ecb541d
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: 07767ae6407000f7fc9e7b999e529ce7e29cd6c9b2b14b4bf5ed0db2dd881221
 ---
 
 ---
@@ -161,6 +161,8 @@ archived service accounts.
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 

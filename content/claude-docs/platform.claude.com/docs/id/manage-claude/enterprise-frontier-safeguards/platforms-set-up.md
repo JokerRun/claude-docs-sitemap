@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/platforms-set-up
-fetched_at: 2026-12-19T02:10:55.234426Z
-sha256: 29d2f098f0859b495a7e80ba49e4b519b4c9f6b702c5ed87900374f712bf43e3
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: bceb7193a9b203c715eb9e33c3288bd5c627c9b5333711813002909389563636
 ---
 
 ---
@@ -19,7 +19,7 @@ Di Amazon Bedrock, ikuti [Menawarkan Enterprise Frontier Safeguards di Amazon Be
 
 Sebagai Admin Organisasi, lakukan setiap langkah di organisasi yang membawa lalu lintas pelanggan Anda. Anda memerlukan:
 
-* **Persetujuan:** Anthropic telah menyetujui perusahaan Anda untuk [menawarkan EFS](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/platforms#become-a-platform-provider).
+* **Persetujuan:** Anthropic telah menyetujui perusahaan Anda untuk [menawarkan EFS](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/platforms#become-a-platform-provider). Tidak semua perusahaan yang disetujui dapat menawarkannya untuk [penawaran promptable](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/platforms#who-must-be-eligible).
 * **Jalur Anda:** Anda telah [memilih jalur](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/platforms#choose-your-path), karena langkah 3 dan 4 bergantung pada siapa yang memegang kunci dan bucket.
 
 <Where method="api" label="Admin API">
@@ -42,22 +42,21 @@ Di [Verification Portal](https://portal.anthropic.com), pilihan-pilihan berikut 
 * **Organisasi internal:** Langkah penyiapan di kartu tersebut dapat [membuat atau menautkan organisasi internal Anda](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/platforms-internal-organization#create-or-link-the-internal-organization), dan tautan tersebut tidak dapat dibatalkan.
 * **PHI:** Mengonfirmasi bahwa sebuah organisasi tidak memproses informasi kesehatan yang dilindungi (PHI) [menutup kemungkinan kesiapan HIPAA](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/setup-console#phi) untuk organisasi tersebut. Organisasi yang memproses PHI tidak mendapatkan EFS. Jika portal membuat atau menautkan organisasi lain untuk penggunaan pelanggan, lakukan langkah-langkah selanjutnya di organisasi tersebut. Jika organisasi Anda memproses PHI dan portal tidak menawarkan organisasi lain, berhentilah dan tanyakan kepada tim akun Anda.
 
-Menerima ketentuan terkini di kartu tersebut mencakup penggunaan EFS oleh Anda sendiri dan oleh pelanggan Anda. Kartu ketentuan lainnya ditujukan untuk ketentuan yang terpisah. Ikuti langkah penyiapan di kartu tersebut, tetapi berhentilah sebelum **Configure in the Claude Console** hingga tim akun Anda mengonfirmasi [penyiapan oleh Anthropic](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/platforms-set-up#anthropic-setup).
+Jika Anda belum melakukannya, terima ketentuan terkini di kartu **Enterprise Frontier Safeguards** pada portal. Ketentuan tersebut mencakup penggunaan EFS oleh Anda sendiri dan oleh pelanggan Anda. Kartu ketentuan lainnya ditujukan untuk ketentuan yang terpisah. Ikuti langkah penyiapan di kartu EFS hingga langkah tersebut mengarahkan Anda ke Claude Console.
 
-## 2. Tunggu penyiapan oleh Anthropic
+## 2. Periksa akses Anda
 
-Selama masa beta, tunggu Anthropic menyiapkan organisasi Anda. Anthropic Human Review adalah peninjauan oleh tim Anthropic atas temuan pemantauan keselamatan. Access Transparency mencatat kapan personel Anthropic mengakses data yang dicakup.
+Di Claude Console, pilih organisasi yang membawa lalu lintas pelanggan Anda. Di halaman [Program](https://platform.claude.com/settings/programs), cari tombol **Konfigurasikan** pada **Enterprise Frontier Safeguards**. Tombol tersebut berarti organisasi tersebut memiliki akses ke EFS. Jika tombol tersebut tidak ada, muat ulang halaman setelah beberapa menit.
 
-<Warning>
-  Hingga Anthropic mengonfirmasi penyiapan, tidak boleh ada Admin Organisasi yang mendaftarkan bucket, melampirkan kunci, mengaktifkan EFS, atau menonaktifkan [Anthropic Human Review](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/human-review-and-access-transparency#turn-off-anthropic-human-review). Anthropic dapat menolak perubahan-perubahan tersebut, dan beberapa di antaranya dapat mengaktifkan [Access Transparency](https://platform.claude.com/docs/id/manage-claude/access-transparency) untuk sebuah workspace. Anda tidak dapat menonaktifkan Access Transparency.
-</Warning>
+[Kunci yang dikelola pelanggan](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/customer-managed-keys) bersifat opsional, dan akses ke kunci tersebut dapat memakan waktu satu hari lebih lama. Untuk menggunakan kunci Anda atau milik pelanggan, pilih **Organisasi** di halaman [Retensi data](https://platform.claude.com/data-controls/retention). Tunggu hingga **Kunci enkripsi** muncul di sana sebelum Anda mendaftarkan kunci atau membuat workspace.
 
-Minta tim akun Anthropic Anda untuk mengonfirmasi setiap penyiapan yang Anda perlukan:
+Sebelum Anda melanjutkan, periksa kasus-kasus berikut:
 
-* Mengaktifkan EFS, yang menonaktifkan Human Review
-* [Kunci yang dikelola pelanggan](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/customer-managed-keys), milik Anda atau milik pelanggan, yang dapat memakan waktu satu hari lebih lama
-
-Jika kartu **Enterprise Frontier Safeguards** di halaman [Program](https://platform.claude.com/settings/programs) pada Claude Console menampilkan **Menunggu persetujuan**, hubungi tim akun Anda.
+| Kasus | Yang harus dilakukan |
+| ----- | ----- |
+| **Konfigurasikan** masih tidak ada. | Periksa [kasus yang memerlukan langkah lain](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/setup-console#accept-the-terms-steps). |
+| Organisasi tersebut memiliki atau pernah memiliki EFS hanya untuk penggunaan Anda sendiri. | Minta tim akun Anthropic Anda untuk mengonfirmasi bahwa Anda dapat menawarkan EFS kepada pelanggan Anda.<br />Jika Anda tidak memiliki tim akun, hubungi [tim penjualan Anthropic](https://claude.com/contact-sales). |
+| Anda ingin menggunakan kunci, dan **Kunci enkripsi** masih tidak ada setelah satu hari. | Tanyakan kepada tim akun Anda atau [hubungi dukungan](https://support.claude.com/en/articles/9015913-how-to-get-support). |
 
 ## 3. Hubungkan bucket Anda
 
@@ -82,14 +81,14 @@ Dengan **Organisasi** dipilih di bagian atas halaman [Retensi data](https://plat
 
 ## 4. Buat workspace yang EFS-nya aktif
 
-Membuat workspace ini dengan EFS aktif akan menonaktifkan Human Review dan memiliki efek berikut:
+Mengaktifkan EFS untuk workspace baru atau yang sudah ada akan menonaktifkan Anthropic Human Review, yaitu peninjauan oleh tim Anthropic atas temuan pemantauan keselamatan. Hal ini juga memiliki efek berikut:
 
 | Area | Efek |
 | ----- | ----- |
 | Batch dan agen | Dengan [Human Review nonaktif](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/human-review-and-access-transparency#turn-off-anthropic-human-review), workspace menolak beberapa fitur, seperti message batch baru dan sesi Claude Managed Agents baru.<br />Sesi yang sudah ada berhenti menerima pesan baru. |
-| Access Transparency | Setelah penyiapan oleh Anthropic, mengaktifkan EFS atau menonaktifkan Human Review untuk sebuah workspace akan mengaktifkan [Access Transparency untuk workspace tersebut](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/platforms-workspace-rules#when-it-turns-on) secara permanen.<br />Access Transparency mungkin tidak mencatat akses apa pun hingga 2 jam setelah aktif. |
-| Berbagi data Claude Code | Perubahan yang sama mengakhiri berbagi data Claude Code dalam [Development Partner Program](https://code.claude.com/docs/en/data-usage#development-partner-program) untuk seluruh organisasi Anda. |
-| Kunci | Melampirkan kunci yang dikelola pelanggan bersifat permanen. |
+| Access Transparency | [Access Transparency aktif](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/platforms-workspace-rules#when-it-turns-on) secara permanen untuk workspace tersebut.<br />Access Transparency mencatat kapan personel Anthropic mengakses [data yang dicakup](https://platform.claude.com/docs/id/manage-claude/access-transparency#what-access-transparency-covers). Access Transparency mungkin tidak mencatat apa pun hingga 2 jam setelah aktif. |
+| Berbagi data Claude Code | Menonaktifkan Human Review mengakhiri berbagi data Claude Code dalam [Development Partner Program](https://code.claude.com/docs/en/data-usage#development-partner-program) untuk seluruh organisasi Anda. |
+| Bucket dan kunci | Setelah Anda melampirkan bucket Anda, tidak ada organisasi Anthropic lain yang dapat menggunakannya untuk penyimpanan milik pelanggan.<br />Melampirkan kunci yang dikelola pelanggan bersifat permanen. |
 
 ### Buat workspace
 
@@ -111,7 +110,9 @@ Jika halaman tersebut mengajukan pertanyaan tentang pengguna akhir Anda, jawabla
 
 <Where method="api" label="Admin API">
 
-[Buat workspace](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/external-storage?cloud=claude\&method=api#api-create-workspace-attached) dan atur `safeguards_storage` (java, php: `safeguardsStorage`; csharp, go: `SafeguardsStorage`) dan `transcripts_storage` (java, php: `transcriptsStorage`; csharp, go: `TranscriptsStorage`) keduanya ke bucket Anda. Jika Anda menggunakan kunci, atur juga `external_key_id` (java: `externalKeyId`; php: `externalKeyID`; csharp, go: `ExternalKeyID`). Jika permintaan mengembalikan `baa_confirmation_required`, [buat workspace di Claude Console](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/platforms-set-up#console-workspace) sebagai gantinya.
+Claude Console dapat meminta persetujuan atas [profil pengguna untuk seluruh aplikasi Anda](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/platforms-whole-application). Jika Anda memerlukan persetujuan tersebut, [buat workspace di Console](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/platforms-set-up#console-workspace).
+
+Jika tidak, [buat workspace dengan Admin API](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/external-storage?cloud=claude\&method=api#api-create-workspace-attached) dan atur `safeguards_storage` (java, php: `safeguardsStorage`; csharp, go: `SafeguardsStorage`) dan `transcripts_storage` (java, php: `transcriptsStorage`; csharp, go: `TranscriptsStorage`) keduanya ke bucket Anda. Jika Anda menggunakan kunci, atur juga `external_key_id` (java: `externalKeyId`; php: `externalKeyID`; csharp, go: `ExternalKeyID`). Jika permintaan mengembalikan `baa_confirmation_required`, [buat workspace di Claude Console](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/platforms-set-up#console-workspace) sebagai gantinya.
 
 Jika kedua field penyimpanan merujuk ke bucket yang berbeda, Transkrip dan Safety Cases mungkin tidak tiba, jadi [gunakan bucket yang sama](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/external-storage?cloud=claude\&method=api#api-attach-transcripts).
 
@@ -119,7 +120,7 @@ Jika kedua field penyimpanan merujuk ke bucket yang berbeda, Transkrip dan Safet
 
 ## 5. Opsional: Buat workspace untuk pelanggan tanpa EFS
 
-Sebelum Anda melayani pelanggan yang [tidak memenuhi syarat](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/platforms#confirm-eligibility), buat workspace terpisah dengan EFS nonaktif dan Human Review aktif. Di sana, model yang [memerlukan retensi data 30 hari](https://platform.claude.com/docs/id/manage-claude/api-and-data-retention#model-specific-data-retention-requirements) memerlukan kartu **Dikelola Anthropic** (Anthropic managed), yaitu opsi Console untuk penyimpanan yang dijalankan oleh Anthropic.
+Sebelum Anda melayani pelanggan yang [tidak memenuhi syarat untuk EFS](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/platforms#confirm-eligibility), buat workspace terpisah dengan EFS nonaktif dan [Human Review](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/human-review-and-access-transparency) aktif. Di sana, model yang [memerlukan retensi data 30 hari](https://platform.claude.com/docs/id/manage-claude/api-and-data-retention#model-specific-data-retention-requirements) memerlukan kartu **Dikelola Anthropic** (Anthropic managed), yaitu opsi Console untuk penyimpanan yang dijalankan oleh Anthropic.
 
 ## Verifikasi
 

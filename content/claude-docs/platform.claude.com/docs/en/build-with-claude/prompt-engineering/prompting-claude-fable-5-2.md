@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5-2
-fetched_at: 2026-12-21T02:13:29.159046Z
-sha256: e402a36cad2ef398445787fe2fb58ef40f9d12c30dac11a3f96d3ee6f0d926be
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: a97a5b3a806705fac3333113896f7b3dde010559592e3f6f6918984f599c7efa
 ---
 
 ---
@@ -208,7 +208,7 @@ Claude Fable 5.2 runs safety classifiers that can decline a request. A declined 
 * `general_harms`: the request falls under another usage-policy area.
 * `null`: the refusal doesn’t map to a named category.
 
-Benign cybersecurity and life sciences work can also trigger the `cyber` and `bio` classifiers. If that blocks your organization’s legitimate work, see Anthropic’s [Cyber Verification Program](https://support.claude.com/en/articles/14604842) and [Life Sciences Verification Program](https://www.anthropic.com/news/life-sciences-verification-program). [Claude Mythos 5.2](https://platform.claude.com/docs/en/models/mythos-5-2/overview) offers the same capabilities as Claude Fable 5.2 only to organizations verified through these programs.
+Benign cybersecurity and life sciences work can also trigger the `cyber` and `bio` classifiers. If that blocks your organization’s legitimate security work, see Anthropic’s [Cyber Verification Program](https://support.claude.com/en/articles/14604842). For life sciences work on the Claude API, see the [Life Sciences Verification Program](https://www.anthropic.com/news/life-sciences-verification-program). [Claude Mythos 5.2](https://platform.claude.com/docs/en/models/mythos-5-2/overview) offers the same capabilities as Claude Fable 5.2 only to organizations verified through these programs.
 
 On Claude Fable 5.2 and Claude Mythos 5.2, a narrow safeguard can return a `cryptanalysis` refusal for research aimed at breaking widely used cryptography deployed in real-world systems, including legacy or deprecated schemes. Some benign math research can get one too. This safeguard isn’t meant to decline using cryptography in software, though other safeguards might still apply. The Cyber Verification Program doesn’t lift it.
 

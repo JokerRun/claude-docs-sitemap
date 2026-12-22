@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/environments/work/heartbeat
-fetched_at: 2026-12-19T02:10:55.234426Z
-sha256: a19b301edeb718534ad93e4bbf1e2772698ba830a66034db24d06768e52659e8
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: 13b33c47b6ebc61d20556a7d6cb087fa444c699ecf51f3f0421ae1ca1b794929
 ---
 
 ---
@@ -155,6 +155,8 @@ Record a heartbeat for a work item to maintain the lease.
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 

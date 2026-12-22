@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/mcp_tunnels/tunnel_certificates/list
-fetched_at: 2026-12-19T02:10:55.234426Z
-sha256: 548089b3d87e33205c36dbde12498ef87857f49286bbbb3920ee26a61f92f382
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: 7afbfa4c7558b8a8fad64464eac07e19df3e15a3a7c20531574229b5d4683e37
 ---
 
 ---
@@ -169,6 +169,8 @@ Archived certificates are excluded unless `include_archived` is set.
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 

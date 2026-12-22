@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/api/handle-errors
-fetched_at: 2026-12-18T02:11:50.851957Z
-sha256: 0fdbf575ae1ef816e510329a5df47811da414911431ff87b02708f6f68d38799
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: 92d0865028be7e217c3be7a943dad56bb72fc34ab34f42f0a6e024e6a7a8ef7d
 ---
 
 ---
@@ -27,7 +27,7 @@ Contoh ini menangani satu [kode error](https://platform.claude.com/docs/id/api/e
 
   try:
       client.messages.create(
-          model="claude-opus-5-5",
+          model="claude-opus-5-6",
           max_tokens=1024,
           messages=[{"role": "user", "content": "Hello, Claude"}],
       )
@@ -55,7 +55,7 @@ Contoh ini menangani satu [kode error](https://platform.claude.com/docs/id/api/e
 
   try {
     await client.messages.create({
-      model: "claude-opus-5-5",
+      model: "claude-opus-5-6",
       max_tokens: 1024,
       messages: [{ role: "user", content: "Hello, Claude" }]
     });
@@ -94,7 +94,7 @@ Contoh ini menangani satu [kode error](https://platform.claude.com/docs/id/api/e
   {
       await client.Messages.Create(new MessageCreateParams
       {
-          Model = Model.ClaudeOpus5_5,
+          Model = Model.ClaudeOpus5_6,
           MaxTokens = 1024,
           Messages = [new UserMessageParam { Content = "Hello, Claude" }]
       });
@@ -130,7 +130,7 @@ Contoh ini menangani satu [kode error](https://platform.claude.com/docs/id/api/e
   client := anthropic.NewClient()
 
   _, err := client.Messages.New(context.TODO(), anthropic.MessageNewParams{
-  	Model:     anthropic.ModelClaudeOpus5_5,
+  	Model:     anthropic.ModelClaudeOpus5_6,
   	MaxTokens: 1024,
   	Messages: []anthropic.MessageParam{
   		anthropic.NewUserMessage(anthropic.NewTextBlock("Hello, Claude")),
@@ -176,7 +176,7 @@ Contoh ini menangani satu [kode error](https://platform.claude.com/docs/id/api/e
       AnthropicClient client = AnthropicOkHttpClient.fromEnv();
 
       MessageCreateParams params = MessageCreateParams.builder()
-          .model(Model.CLAUDE_OPUS_5_5)
+          .model(Model.CLAUDE_OPUS_5_6)
           .maxTokens(1024L)
           .addUserMessage("Hello, Claude")
           .build();
@@ -215,7 +215,7 @@ Contoh ini menangani satu [kode error](https://platform.claude.com/docs/id/api/e
 
   try {
       $client->messages->create(
-          model: Model::CLAUDE_OPUS_5_5,
+          model: Model::CLAUDE_OPUS_5_6,
           maxTokens: 1024,
           messages: [['role' => 'user', 'content' => 'Hello, Claude']],
       );
@@ -244,7 +244,7 @@ Contoh ini menangani satu [kode error](https://platform.claude.com/docs/id/api/e
 
   begin
     client.messages.create(
-      model: Anthropic::Model::CLAUDE_OPUS_5_5,
+      model: Anthropic::Model::CLAUDE_OPUS_5_6,
       max_tokens: 1024,
       messages: [{ role: "user", content: "Hello, Claude" }]
     )
@@ -281,7 +281,7 @@ Contoh ini menangani satu [kode error](https://platform.claude.com/docs/id/api/e
 
       let question = MessageParam::user("Hello, Claude");
       let params = MessageCreateParams::builder()
-          .model(Model::ClaudeOpus5_5)
+          .model(Model::ClaudeOpus5_6)
           .max_tokens(1024)
           .messages([question])
           .build();
@@ -347,7 +347,7 @@ Setiap event error sampai kepada Anda sebagai `APIStatusError` (typescript: `API
 
   try:
       with client.messages.stream(
-          model="claude-opus-5-5",
+          model="claude-opus-5-6",
           max_tokens=1024,
           messages=[{"role": "user", "content": "Hello, Claude"}],
       ) as stream:
@@ -367,7 +367,7 @@ Setiap event error sampai kepada Anda sebagai `APIStatusError` (typescript: `API
   try {
     await client.messages
       .stream({
-        model: "claude-opus-5-5",
+        model: "claude-opus-5-6",
         max_tokens: 1024,
         messages: [{ role: "user", content: "Hello, Claude" }]
       })
@@ -393,7 +393,7 @@ Setiap event error sampai kepada Anda sebagai `APIStatusError` (typescript: `API
 
   var parameters = new MessageCreateParams
   {
-      Model = Model.ClaudeOpus5_5,
+      Model = Model.ClaudeOpus5_6,
       MaxTokens = 1024,
       Messages = [new UserMessageParam { Content = "Hello, Claude" }]
   };
@@ -424,7 +424,7 @@ Setiap event error sampai kepada Anda sebagai `APIStatusError` (typescript: `API
   client := anthropic.NewClient()
 
   stream := client.Messages.NewStreaming(context.TODO(), anthropic.MessageNewParams{
-  	Model:     anthropic.ModelClaudeOpus5_5,
+  	Model:     anthropic.ModelClaudeOpus5_6,
   	MaxTokens: 1024,
   	Messages: []anthropic.MessageParam{
   		anthropic.NewUserMessage(anthropic.NewTextBlock("Hello, Claude")),
@@ -464,7 +464,7 @@ Setiap event error sampai kepada Anda sebagai `APIStatusError` (typescript: `API
       AnthropicClient client = AnthropicOkHttpClient.fromEnv();
 
       MessageCreateParams params = MessageCreateParams.builder()
-          .model(Model.CLAUDE_OPUS_5_5)
+          .model(Model.CLAUDE_OPUS_5_6)
           .maxTokens(1024L)
           .addUserMessage("Hello, Claude")
           .build();
@@ -499,7 +499,7 @@ Setiap event error sampai kepada Anda sebagai `APIStatusError` (typescript: `API
 
   try {
       $stream = $client->messages->createStream(
-          model: Model::CLAUDE_OPUS_5_5,
+          model: Model::CLAUDE_OPUS_5_6,
           maxTokens: 1024,
           messages: [['role' => 'user', 'content' => 'Hello, Claude']],
       );
@@ -527,7 +527,7 @@ Setiap event error sampai kepada Anda sebagai `APIStatusError` (typescript: `API
 
   begin
     stream = client.messages.stream(
-      model: Anthropic::Model::CLAUDE_OPUS_5_5,
+      model: Anthropic::Model::CLAUDE_OPUS_5_6,
       max_tokens: 1024,
       messages: [{ role: "user", content: "Hello, Claude" }]
     )
@@ -557,7 +557,7 @@ Setiap event error sampai kepada Anda sebagai `APIStatusError` (typescript: `API
 
       let question = MessageParam::user("Hello, Claude");
       let params = MessageCreateParams::builder()
-          .model(Model::ClaudeOpus5_5)
+          .model(Model::ClaudeOpus5_6)
           .max_tokens(1024)
           .messages([question])
           .build();

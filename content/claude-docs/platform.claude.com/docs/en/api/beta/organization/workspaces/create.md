@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/workspaces/create
-fetched_at: 2026-12-19T02:10:55.234426Z
-sha256: 04658f462a6a2066d6d20630c4fe7e9280983e667cb8248cb5240cbabb4c7389
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: 5916310a1860caa307a117f082b1006a315d26fe8488b1248b1b931d7ed32eef
 ---
 
 ---
@@ -137,6 +137,8 @@ Create Workspace
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 

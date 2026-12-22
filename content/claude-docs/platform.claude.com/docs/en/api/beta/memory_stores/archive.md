@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/memory_stores/archive
-fetched_at: 2026-12-19T02:10:55.234426Z
-sha256: 0adfbfb88f97afbc4422143b6417b61d3f9a796234a88629bfe1d2381823fc93
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: 529aa85f27eadb57d44c54748e601c00abf80e2deb0f83bfffaeb91ba2e0a0d9
 ---
 
 ---
@@ -147,6 +147,8 @@ Archive a Memory Store
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 

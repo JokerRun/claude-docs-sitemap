@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/claude_api_primer
-fetched_at: 2026-12-19T02:10:55.234426Z
-sha256: e4f1a4067ef495b0f7e94817cad7baa0b017011d267452f8c7da014ad1e96a0d
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: 6613d49158f1b1146f8f2a079e9a7bad4f22c5229664e8586a1d0f9028324c16
 ---
 
 ---
@@ -19,13 +19,15 @@ Untuk selebihnya, lihat [referensi Messages API](https://platform.claude.com/doc
 
 | Peran | Model dan ID |
 | ----- | ----- |
-| Default yang direkomendasikan untuk sebagian besar pekerjaan, termasuk coding agentik yang kompleks | Claude Opus 5.5 (`claude-opus-5-5`) |
-| Peningkatan untuk tugas agentik dan riset jangka panjang yang paling sulit, dengan harga 2x Claude Opus 5.5 | Claude Fable 5.2 (`claude-fable-5-2`) |
-| Untuk tugas yang membutuhkan kecepatan sekaligus kecerdasan | Claude Sonnet 5.5 (`claude-sonnet-5-5`) |
+| Default yang direkomendasikan untuk sebagian besar pekerjaan, termasuk coding agentik yang kompleks | Claude Opus 5.6 (`claude-opus-5-6`) |
+| Peningkatan untuk tugas agentik dan riset jangka panjang yang paling sulit, dengan harga 2x Claude Opus 5.6 | Claude Fable 5.2 (`claude-fable-5-2`) |
+| Untuk tugas yang membutuhkan kecepatan sekaligus kecerdasan | Claude Sonnet 5.6 (`claude-sonnet-5-6`) |
 | Untuk tugas yang cepat dan hemat biaya | Claude Haiku 5.5 (`claude-haiku-5-5`) |
-| Model Opus sebelumnya | Claude Opus 5 (`claude-opus-5`) |
-| Model Sonnet sebelumnya | Claude Sonnet 5 (`claude-sonnet-5`) |
+| Model Opus sebelumnya | Claude Opus 5.5 (`claude-opus-5-5`) |
+| Model Sonnet sebelumnya | Claude Sonnet 5.5 (`claude-sonnet-5-5`) |
 | Model Haiku sebelumnya | Claude Haiku 4.5 (`claude-haiku-4-5-20251001`) |
+
+Dari model-model ini, hanya Claude Opus 5.6 dan Claude Fable 5.2 yang memerlukan retensi data 30 hari. Beberapa organisasi memenuhi syarat untuk menggunakannya dengan “zero data retention” (retensi data nol), atau ZDR, sebagai gantinya. Jika Anda memiliki pengaturan ZDR atau menggunakan platform cloud, periksa terlebih dahulu [persyaratan retensi data khusus model](https://platform.claude.com/docs/id/manage-claude/api-and-data-retention#model-specific-data-retention-requirements). Claude API mengembalikan error 400 jika konfigurasi Anda tidak memenuhinya.
 
 ## Memanggil API
 
@@ -34,7 +36,7 @@ Untuk selebihnya, lihat [referensi Messages API](https://platform.claude.com/doc
 <CodeGroup exclude="shell:cURL, typescript, csharp, go, java, php, ruby">
   ```bash CLI
   ant messages create \
-    --model claude-opus-5-5 \
+    --model claude-opus-5-6 \
     --max-tokens 1024 \
     --message '{"role": "user", "content": "Hello, Claude"}'
   ```
@@ -43,7 +45,7 @@ Untuk selebihnya, lihat [referensi Messages API](https://platform.claude.com/doc
   import anthropic
 
   message = anthropic.Anthropic().messages.create(
-      model="claude-opus-5-5",
+      model="claude-opus-5-6",
       max_tokens=1024,
       messages=[{"role": "user", "content": "Hello, Claude"}],
   )
@@ -62,7 +64,7 @@ Untuk selebihnya, lihat [referensi Messages API](https://platform.claude.com/doc
       "text": "Hello!"
     }
   ],
-  "model": "claude-opus-5-5",
+  "model": "claude-opus-5-6",
   "stop_reason": "end_turn",
   "stop_sequence": null,
   "usage": {
@@ -84,7 +86,7 @@ Anda juga dapat menulis pesan `assistant` sendiri, seperti yang dilakukan contoh
 <CodeGroup exclude="shell:cURL, typescript, csharp, go, java, php, ruby">
   ```bash CLI
   ant messages create <<'YAML'
-  model: claude-opus-5-5
+  model: claude-opus-5-6
   max_tokens: 1024
   messages:
     - role: user
@@ -100,7 +102,7 @@ Anda juga dapat menulis pesan `assistant` sendiri, seperti yang dilakukan contoh
   import anthropic
 
   message = anthropic.Anthropic().messages.create(
-      model="claude-opus-5-5",
+      model="claude-opus-5-6",
       max_tokens=1024,
       messages=[
           {"role": "user", "content": "Hello, Claude"},
@@ -227,7 +229,7 @@ Claude dapat membaca teks maupun gambar dalam permintaan. Tipe sumber `base64` d
     https://platform.claude.com/docs/images/vision-example.jpg
 
   ant messages create <<'YAML'
-  model: claude-opus-5-5
+  model: claude-opus-5-6
   max_tokens: 1024
   messages:
     - role: user
@@ -243,7 +245,7 @@ Claude dapat membaca teks maupun gambar dalam permintaan. Tipe sumber `base64` d
 
   # Opsi 2: gambar yang dirujuk melalui URL
   ant messages create <<'YAML'
-  model: claude-opus-5-5
+  model: claude-opus-5-6
   max_tokens: 1024
   messages:
     - role: user
@@ -268,7 +270,7 @@ Claude dapat membaca teks maupun gambar dalam permintaan. Tipe sumber `base64` d
   image_data = base64.standard_b64encode(httpx2.get(image_url).content).decode("utf-8")
 
   message = anthropic.Anthropic().messages.create(
-      model="claude-opus-5-5",
+      model="claude-opus-5-6",
       max_tokens=1024,
       messages=[
           {
@@ -291,7 +293,7 @@ Claude dapat membaca teks maupun gambar dalam permintaan. Tipe sumber `base64` d
 
   # Opsi 2: Gambar yang dirujuk melalui URL
   message_from_url = anthropic.Anthropic().messages.create(
-      model="claude-opus-5-5",
+      model="claude-opus-5-6",
       max_tokens=1024,
       messages=[
           {
@@ -325,7 +327,9 @@ Bergantung pada modelnya, thinking selalu aktif, aktif secara default, atau nona
 
 * Claude Fable 5.2 (`claude-fable-5-2`)
 * Claude Mythos 5.2 (`claude-mythos-5-2`)
+* Claude Opus 5.6 (`claude-opus-5-6`)
 * Claude Opus 5.5 (`claude-opus-5-5`)
+* Claude Sonnet 5.6 (`claude-sonnet-5-6`)
 * Claude Fable 5.1 (`claude-fable-5-1`)
 * Claude Mythos 5.1 (`claude-mythos-5-1`)
 * Claude Fable 5 (`claude-fable-5`)
@@ -365,7 +369,7 @@ Contoh berikut mengatur `display: "summarized"`.
 <CodeGroup exclude="shell:cURL, typescript, csharp, go, java, php, ruby">
   ```bash CLI
   ant messages create <<'YAML'
-  model: claude-opus-5-5
+  model: claude-opus-5-6
   max_tokens: 16000
   thinking:
     type: adaptive
@@ -382,7 +386,7 @@ Contoh berikut mengatur `display: "summarized"`.
   client = anthropic.Anthropic()
 
   response = client.messages.create(
-      model="claude-opus-5-5",
+      model="claude-opus-5-6",
       max_tokens=16000,
       thinking={"type": "adaptive", "display": "summarized"},
       messages=[
@@ -441,7 +445,7 @@ Untuk mempertahankan blok `thinking` apa pun, kirim kembali seluruh array `conte
 
   # Permintaan pertama: Claude memanggil alat, dan mungkin berpikir terlebih dahulu
   response = client.messages.create(
-      model="claude-opus-5-5",
+      model="claude-opus-5-6",
       max_tokens=16000,
       thinking={"type": "adaptive", "display": "summarized"},
       tools=[weather_tool],
@@ -460,7 +464,7 @@ Untuk mempertahankan blok `thinking` apa pun, kirim kembali seluruh array `conte
 
   # Permintaan kedua: kirim kembali respons beserta hasil alat
   continuation = client.messages.create(
-      model="claude-opus-5-5",
+      model="claude-opus-5-6",
       max_tokens=16000,
       thinking={"type": "adaptive", "display": "summarized"},
       tools=[weather_tool],
@@ -659,8 +663,8 @@ Model-model berikut tidak menerima pemanggilan yang dipaksakan, sehingga `any` d
 
 * Claude Fable 5.2 dan Claude Fable 5.1
 * Claude Mythos 5.2 dan Claude Mythos 5.1
-* Claude Opus 5.5
-* Claude Sonnet 5.5
+* Claude Opus 5.6 dan Claude Opus 5.5
+* Claude Sonnet 5.6 dan Claude Sonnet 5.5
 
 Pada model-model ini, biarkan `tool_choice` pada `auto` dan sebutkan dalam prompt kapan harus menggunakan alat tersebut. Claude mungkin tetap menjawab tanpa memanggilnya, jadi periksa apakah respons memiliki blok `tool_use`. Untuk membuat setiap pemanggilan yang selesai sesuai dengan `input_schema` alat tersebut, aktifkan [penggunaan alat ketat](https://platform.claude.com/docs/id/agents-and-tools/tool-use/strict-tool-use) dengan `"strict": true` dalam definisi alat.
 
@@ -799,7 +803,7 @@ Saat membuat Message, Anda dapat mengatur `"stream": true` untuk melakukan strea
 <CodeGroup exclude="shell:cURL, typescript, csharp, go, java, php, ruby">
   ```bash CLI
   ant messages create --stream \
-    --model claude-opus-5-5 \
+    --model claude-opus-5-6 \
     --max-tokens 1024 \
     --message '{role: user, content: "Hello"}'
   ```
@@ -812,7 +816,7 @@ Saat membuat Message, Anda dapat mengatur `"stream": true` untuk melakukan strea
   with client.messages.stream(
       max_tokens=1024,
       messages=[{"role": "user", "content": "Hello"}],
-      model="claude-opus-5-5",
+      model="claude-opus-5-6",
   ) as stream:
       for text in stream.text_stream:
           print(text, end="", flush=True)
@@ -865,13 +869,17 @@ Dengan `display: "summarized"`, event `thinking_delta` membawa ringkasan thinkin
 }
 ```
 
+Dengan nilai `display` mana pun, delta terakhir blok adalah `signature_delta`. Simpan `signature`-nya bersama blok tersebut.
+
+Pada Claude Opus 5.6 dan Claude Sonnet 5.6, [ringkasan tidak di-stream](https://platform.claude.com/docs/id/build-with-claude/thinking#summaries-that-dont-stream) saat Claude berpikir. Ringkasan sebuah blok, jika ada, tiba setelah thinking-nya berakhir. Hingga saat itu, hitung event `thinking_delta` yang kosong sebagai progres agar klien Anda tidak mengalami timeout.
+
 ### Contoh stream event
 
 Event berikut men-stream respons teks singkat:
 
 ```sse
 event: message_start
-data: {"type": "message_start", "message": {"id": "msg_1nZdL29xx5MUA1yADyHTEsnR8uuvGzszyY", "type": "message", "role": "assistant", "content": [], "model": "claude-opus-5-5", "stop_reason": null, "stop_sequence": null, "usage": {"input_tokens": 25, "output_tokens": 1}}}
+data: {"type": "message_start", "message": {"id": "msg_1nZdL29xx5MUA1yADyHTEsnR8uuvGzszyY", "type": "message", "role": "assistant", "content": [], "model": "claude-opus-5-6", "stop_reason": null, "stop_sequence": null, "usage": {"input_tokens": 25, "output_tokens": 1}}}
 
 event: content_block_start
 data: {"type": "content_block_start", "index": 0, "content_block": {"type": "text", "text": ""}}

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/rate-limits-api
-fetched_at: 2026-12-19T02:10:55.234426Z
-sha256: 9562e7cc830f841a4581b6e1ae6269968f9c880b18943d8d3a2311e5738513dd
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: c63f7f8cde1a5ddc57480a965b6d13ad5ff1ff4989c9a06c755196ffb7d9fd86
 ---
 
 ---
@@ -361,6 +361,8 @@ Untuk detail parameter lengkap dan skema respons, lihat [referensi API batas laj
   ```
 </CodeGroup>
 
+Sebuah entri dapat mencakup model yang tidak disebut oleh `display_name`-nya. Dalam respons ini, Claude Opus 5.6 dan Claude Opus 5.5 berbagi batas entri pertama:
+
 ```json
 {
   "data": [
@@ -372,7 +374,7 @@ Untuk detail parameter lengkap dan skema respons, lihat [referensi API batas laj
         "id": "rlg_01Hq7YkP3mZ9dTwRx4cVbN2s",
         "display_name": "Claude Opus 5.5"
       },
-      "models": ["claude-opus-5-5"],
+      "models": ["claude-opus-5-5", "claude-opus-5-6"],
       "limits": [
         { "type": "requests_per_minute", "value": 4000 },
         { "type": "input_tokens_per_minute", "value": 10000000 },
@@ -419,20 +421,20 @@ Berikan ID model atau alias apa pun sebagai parameter kueri `model` untuk hanya 
 <CodeGroup>
   ```bash cURL
   # Mengembalikan satu halaman, yang memuat semua entri jika `limit` tidak diberikan.
-  curl "https://api.anthropic.com/v1/organizations/rate_limits?model=claude-opus-5-5" \
+  curl "https://api.anthropic.com/v1/organizations/rate_limits?model=claude-opus-5-6" \
     -H "x-api-key: $ANTHROPIC_API_KEY" \
     -H "anthropic-version: 2026-10-21"
   ```
 
   ```bash CLI
   # Secara otomatis mengambil halaman berikutnya sesuai kebutuhan.
-  ant organization:rate-limits list --model claude-opus-5-5
+  ant organization:rate-limits list --model claude-opus-5-6
   ```
 
   ```python Python
   client = anthropic.Anthropic()
 
-  rate_limits = client.organization.rate_limits.list(model="claude-opus-5-5")
+  rate_limits = client.organization.rate_limits.list(model="claude-opus-5-6")
 
   # Secara otomatis mengambil halaman berikutnya sesuai kebutuhan.
   for entry in rate_limits:
@@ -446,7 +448,7 @@ Berikan ID model atau alias apa pun sebagai parameter kueri `model` untuk hanya 
   const client = new Anthropic();
 
   const rateLimits = await client.organization.rateLimits.list({
-    model: "claude-opus-5-5"
+    model: "claude-opus-5-6"
   });
 
   // Secara otomatis mengambil halaman berikutnya sesuai kebutuhan.
@@ -464,7 +466,7 @@ Berikan ID model atau alias apa pun sebagai parameter kueri `model` untuk hanya 
 
   var rateLimits = await client.Organization.RateLimits.List(new()
   {
-      Model = "claude-opus-5-5"
+      Model = "claude-opus-5-6"
   });
 
   // Secara otomatis mengambil halaman berikutnya sesuai kebutuhan.
@@ -483,7 +485,7 @@ Berikan ID model atau alias apa pun sebagai parameter kueri `model` untuk hanya 
   client := anthropic.NewClient()
 
   rateLimits := client.Organization.RateLimits.ListAutoPaging(context.Background(), anthropic.OrganizationRateLimitListParams{
-  	Model: anthropic.String(anthropic.ModelClaudeOpus5_5),
+  	Model: anthropic.String(anthropic.ModelClaudeOpus5_6),
   })
 
   // Secara otomatis mengambil halaman berikutnya sesuai kebutuhan.
@@ -511,7 +513,7 @@ Berikan ID model atau alias apa pun sebagai parameter kueri `model` untuk hanya 
       AnthropicClient client = AnthropicOkHttpClient.fromEnv();
 
       var params = RateLimitListParams.builder()
-          .model(Model.CLAUDE_OPUS_5_5.asString())
+          .model(Model.CLAUDE_OPUS_5_6.asString())
           .build();
       var rateLimits = client.organization().rateLimits().list(params);
 
@@ -534,7 +536,7 @@ Berikan ID model atau alias apa pun sebagai parameter kueri `model` untuk hanya 
   $client = new Client();
 
   $rateLimits = $client->organization->rateLimits->list(
-      model: Model::CLAUDE_OPUS_5_5->value,
+      model: Model::CLAUDE_OPUS_5_6->value,
   );
 
   // Hanya membaca halaman pertama, yang memuat semua entri jika `limit` tidak diberikan.
@@ -550,7 +552,7 @@ Berikan ID model atau alias apa pun sebagai parameter kueri `model` untuk hanya 
   ```ruby Ruby
   client = Anthropic::Client.new
 
-  rate_limits = client.organization.rate_limits.list(model: Anthropic::Model::CLAUDE_OPUS_5_5)
+  rate_limits = client.organization.rate_limits.list(model: Anthropic::Model::CLAUDE_OPUS_5_6)
 
   # Hanya membaca halaman pertama, yang memuat semua entri jika `limit` tidak disertakan.
   rate_limits.data.each do |entry|
@@ -565,7 +567,7 @@ Berikan ID model atau alias apa pun sebagai parameter kueri `model` untuk hanya 
   ```rust Rust
   let client = Client::from_env()?;
 
-  let params = RateLimitListParams::new().model(Model::ClaudeOpus5_5.as_str());
+  let params = RateLimitListParams::new().model(Model::ClaudeOpus5_6.as_str());
   let mut rate_limits = client
       .organization()
       .rate_limits()
@@ -782,7 +784,7 @@ Untuk detail parameter lengkap dan skema respons, lihat [referensi API batas laj
         "id": "rlg_01Hq7YkP3mZ9dTwRx4cVbN2s",
         "display_name": "Claude Opus 5.5"
       },
-      "models": ["claude-opus-5-5"],
+      "models": ["claude-opus-5-5", "claude-opus-5-6"],
       "limits": [
         {
           "type": "requests_per_minute",
@@ -1038,7 +1040,7 @@ Untuk membaca batas yang berlaku pada sebuah workspace dalam satu permintaan, ta
         "id": "rlg_01Hq7YkP3mZ9dTwRx4cVbN2s",
         "display_name": "Claude Opus 5.5"
       },
-      "models": ["claude-opus-5-5"],
+      "models": ["claude-opus-5-5", "claude-opus-5-6"],
       "limits": [
         {
           "type": "requests_per_minute",
@@ -1127,7 +1129,7 @@ Badan permintaan memiliki array `limits` berisi satu atau lebih entri `{type, va
 * `value` bernilai `null` menghapus override, sehingga workspace kembali mewarisi nilai organisasi. Menghapus jenis limiter yang tidak memiliki override tidak mengubah apa pun.
 * Jenis limiter yang tidak disebutkan dalam permintaan mempertahankan nilainya saat ini.
 
-Permintaan berikut memperbarui batas sebuah workspace untuk grup Claude Opus 5.5. Permintaan ini menaikkan permintaan per menit menjadi 2.000 dan menghapus override untuk token input per menit:
+Permintaan berikut memperbarui batas sebuah workspace untuk grup Claude Opus 5.5, yang juga mencakup Claude Opus 5.6. Permintaan ini menaikkan permintaan per menit menjadi 2.000 dan menghapus override untuk token input per menit:
 
 <CodeGroup>
   ```bash cURL
@@ -1353,7 +1355,7 @@ Respons berupa entri grup tersebut, dalam bentuk satu entri pada daftar `data` e
     "id": "rlg_01Hq7YkP3mZ9dTwRx4cVbN2s",
     "display_name": "Claude Opus 5.5"
   },
-  "models": ["claude-opus-5-5"],
+  "models": ["claude-opus-5-5", "claude-opus-5-6"],
   "limits": [
     {
       "type": "requests_per_minute",

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/tunnels/retrieve
-fetched_at: 2026-12-19T02:10:55.234426Z
-sha256: 2b15c6e4fecd3051805768df3b88b0b6f5325d5aad35d58b053ca34ebe744972
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: 3c5691ae4c758fa3396b50f58c8abc829475cd3d4114713520687002938261c9
 ---
 
 ---
@@ -145,6 +145,8 @@ Fetches a tunnel by ID.
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 

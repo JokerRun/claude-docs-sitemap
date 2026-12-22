@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/dreams/cancel
-fetched_at: 2026-12-19T02:10:55.234426Z
-sha256: e5bc246bbd58f9e6bb334ad422cf5091ffc91a24458c595155056a6c1cfd9228
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: cae380c722d377f6563e02e50d773dab716c7d1b90ae1a6585ead5bee6a8a8a0
 ---
 
 ---
@@ -147,6 +147,8 @@ See the [Dreams guide](https://platform.claude.com/docs/en/managed-agents/dreams
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 

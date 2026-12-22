@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/models/fable-5-2/whats-new-fable-5-2
-fetched_at: 2026-12-19T02:10:55.234426Z
-sha256: 1ff804c75f9078bb97b1325d19754ae1a8d8ad4bbf6faeebcd1af82230c85762
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: b7cc69a657cae23b04ac18c7c12c794242c4b712460322a9bb6ba0820d6659ab
 ---
 
 ---
@@ -63,8 +63,8 @@ Untuk tidak menyertakan blok thinking yang terpengaruh dan melanjutkan tanpa err
 
 Percakapan yang berpindah dari Claude Fable 5.1 ke Claude Fable 5.2 mempertahankan penalarannya. Jika Anda beralih kembali, penalaran yang ditambahkan Claude Fable 5.2 tidak disertakan, karena Claude Fable 5.1 tidak dapat membaca blok thinking tersebut. Arah peralihan juga penting untuk peralihan lainnya:
 
-* **Ke Claude Fable 5.2 atau Claude Mythos 5.2:** Peralihan dari [sebagian besar model](https://platform.claude.com/docs/id/build-with-claude/preserved-thinking#which-model-switches-keep-reasoning) mempertahankan penalaran, begitu pula peralihan antara keduanya.
-* **Dari Claude Fable 5.2 atau Claude Mythos 5.2:** API tidak menyertakan penalaran mereka untuk giliran yang berjalan di model lain mana pun. Giliran tersebut mencakup percobaan ulang pada [target fallback yang diizinkan](https://platform.claude.com/docs/id/build-with-claude/fallback-credit#permitted-fallback-targets) Claude Fable 5.2.
+* **Ke Claude Fable 5.2 atau Claude Mythos 5.2:** Peralihan dari [sebagian besar model](https://platform.claude.com/docs/id/build-with-claude/preserved-thinking#which-model-switches-keep-reasoning) mempertahankan penalaran, begitu pula peralihan antara keduanya. Peralihan dari Claude Opus 5.6 atau Claude Sonnet 5.6 membuat penalaran tidak disertakan.
+* **Dari Claude Fable 5.2 atau Claude Mythos 5.2:** API tidak menyertakan penalaran mereka untuk giliran yang berjalan di model lain mana pun kecuali Claude Opus 5.6. Giliran tersebut mencakup percobaan ulang pada [target fallback yang diizinkan](https://platform.claude.com/docs/id/build-with-claude/fallback-credit#permitted-fallback-targets) Claude Fable 5.2.
 
 Tetap kirim seluruh percakapan saat Anda [beralih model dan kembali lagi](https://platform.claude.com/docs/id/build-with-claude/preserved-thinking#switching-models). API tidak menyertakan blok yang tidak dapat dibaca oleh model dan tidak menagihnya, dan permintaan berhasil. Dengan header beta `thinking-binding-controls-2026-08-01`, respons mencantumkan setiap blok yang dibuang tersebut di dalam `input_transformations` (java, php: `inputTransformations`; csharp, go: `InputTransformations`).
 
@@ -82,7 +82,7 @@ Jika Anda menggunakan alat advisor dan memindahkan executor ke salah satu model 
 
 ## Thinking dan pilihan alat
 
-Dua aturan Messages API berlaku untuk setiap permintaan Claude Fable 5.2. Keduanya bukan perubahan jika Anda berasal dari Claude Fable 5.1, Claude Mythos 5.1, atau Claude Opus 5.5. Dari Claude Fable 5 atau Claude Mythos 5, tempat adaptive thinking sudah selalu aktif, hanya aturan penggunaan alat paksa yang merupakan perubahan yang merusak kompatibilitas. Dari Claude Opus 5 atau model Claude Opus sebelumnya, keduanya merupakan perubahan yang merusak kompatibilitas. [Panduan migrasi Claude Fable 5.2 dan Claude Mythos 5.2](https://platform.claude.com/docs/id/models/fable-5-2/migration-guide) membahas setiap jalur.
+Dua aturan Messages API berlaku untuk setiap permintaan Claude Fable 5.2. Keduanya bukan perubahan jika Anda berasal dari Claude Fable 5.1, Claude Mythos 5.1, Claude Opus 5.6, atau Claude Opus 5.5. Dari Claude Fable 5 atau Claude Mythos 5, tempat adaptive thinking sudah selalu aktif, hanya aturan penggunaan alat paksa yang merupakan perubahan yang merusak kompatibilitas. Dari Claude Opus 5 atau model Claude Opus sebelumnya, keduanya merupakan perubahan yang merusak kompatibilitas. [Panduan migrasi Claude Fable 5.2 dan Claude Mythos 5.2](https://platform.claude.com/docs/id/models/fable-5-2/migration-guide) membahas setiap jalur.
 
 * **Adaptive thinking selalu aktif.** `thinking: {"type": "enabled"}` dengan `budget_tokens` dan `thinking: {"type": "disabled"}` sama-sama mengembalikan error 400. Hilangkan `thinking` atau kirim `{"type": "adaptive"}`, dan gunakan [effort](https://platform.claude.com/docs/id/build-with-claude/effort) untuk mengontrol kedalaman thinking.
 * **“Forced tool use” (penggunaan alat paksa) tidak didukung.** `tool_choice` yang diatur ke `{"type": "any"}` atau `{"type": "tool", "name": "..."}` mengembalikan 400 `invalid_request_error`. Untuk JSON yang valid sesuai skema, pertahankan `tool_choice: {"type": "auto"}` dan atur `strict: true` dengan [penggunaan alat ketat](https://platform.claude.com/docs/id/agents-and-tools/tool-use/strict-tool-use), atau gunakan [output JSON](https://platform.claude.com/docs/id/build-with-claude/structured-outputs#usage). Dalam organisasi dengan [“customer-managed encryption keys” (kunci enkripsi yang dikelola pelanggan)](https://platform.claude.com/docs/id/manage-claude/cmek), [output terstruktur](https://platform.claude.com/docs/id/build-with-claude/structured-outputs) tidak tersedia untuk Claude Fable 5.2 atau Claude Mythos 5.2. Hal itu mencakup penggunaan alat ketat dan output JSON. Di sana, hilangkan `strict` dan validasi input alat di kode Anda.

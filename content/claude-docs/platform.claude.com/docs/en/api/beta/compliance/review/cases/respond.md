@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/compliance/review/cases/respond
-fetched_at: 2026-12-19T02:10:55.234426Z
-sha256: e47133c5d7d4fe9e9128405cb86580c7b8aa2fd1fc498d7b11fc9f903ec92b2b
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: def2a7be6f2a65ea8562c1cd22d182a0cf9f4e8e0e60634570325630394bd5ec
 ---
 
 ---
@@ -149,6 +149,8 @@ An Admin API key with the `write:compliance_review_cases` scope can call this en
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 

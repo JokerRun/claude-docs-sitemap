@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/agents-and-tools/tool-use/parallel-tool-use
-fetched_at: 2026-12-20T02:11:22.297106Z
-sha256: dc07501d32051137e13607fd4224945f10021a0b762199e1236da80b7e4a46e5
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: 63380790dfd2f7e34accf79f12228002764aac8cd9fe84916569ba49f1d372ba
 ---
 
 ---
@@ -18,8 +18,10 @@ featureMetadata:
     - claude-fable-5
     - claude-mythos-5
     - claude-mythos-preview
+    - claude-opus-5-6
     - claude-opus-5-5
     - claude-opus-5
+    - claude-sonnet-5-6
     - claude-sonnet-5-5
     - claude-sonnet-5
     - claude-haiku-5-5
@@ -125,7 +127,7 @@ The following script sends a request that should trigger parallel tool calls, ve
   # Make initial request
   print("Requesting parallel tool calls...")
   response = client.messages.create(
-      model="claude-opus-5-5", max_tokens=1024, messages=messages, tools=tools
+      model="claude-opus-5-6", max_tokens=1024, messages=messages, tools=tools
   )
 
   # Check for parallel tool calls
@@ -168,7 +170,7 @@ The following script sends a request that should trigger parallel tool calls, ve
   # Get final response
   print("\nGetting final response...")
   final_response = client.messages.create(
-      model="claude-opus-5-5", max_tokens=1024, messages=messages, tools=tools
+      model="claude-opus-5-6", max_tokens=1024, messages=messages, tools=tools
   )
 
   final_text = next(
@@ -221,7 +223,7 @@ The following script sends a request that should trigger parallel tool calls, ve
   // Make initial request
   console.log("Requesting parallel tool calls...");
   const response = await client.messages.create({
-    model: "claude-opus-5-5",
+    model: "claude-opus-5-6",
     max_tokens: 1024,
     messages: [
       {
@@ -271,7 +273,7 @@ The following script sends a request that should trigger parallel tool calls, ve
   // Get final response with correct formatting
   console.log("\nGetting final response...");
   const finalResponse = await client.messages.create({
-    model: "claude-opus-5-5",
+    model: "claude-opus-5-6",
     max_tokens: 1024,
     messages: [
       {
@@ -333,7 +335,7 @@ The following script sends a request that should trigger parallel tool calls, ve
   Console.WriteLine("Requesting parallel tool calls...");
   var parameters = new MessageCreateParams
   {
-      Model = Model.ClaudeOpus5_5,
+      Model = Model.ClaudeOpus5_6,
       MaxTokens = 1024,
       Messages = [new UserMessageParam { Content = "What's the weather in SF and NYC, and what time is it there?" }],
       Tools = tools
@@ -391,7 +393,7 @@ The following script sends a request that should trigger parallel tool calls, ve
   Console.WriteLine("\nGetting final response...");
   var finalParameters = new MessageCreateParams
   {
-      Model = Model.ClaudeOpus5_5,
+      Model = Model.ClaudeOpus5_6,
       MaxTokens = 1024,
       Messages = [
           new UserMessageParam { Content = "What's the weather in SF and NYC, and what time is it there?" },
@@ -445,7 +447,7 @@ The following script sends a request that should trigger parallel tool calls, ve
 
   fmt.Println("Requesting parallel tool calls...")
   response, err := client.Messages.New(context.TODO(), anthropic.MessageNewParams{
-  	Model:     anthropic.ModelClaudeOpus5_5,
+  	Model:     anthropic.ModelClaudeOpus5_6,
   	MaxTokens: 1024,
   	Messages: []anthropic.MessageParam{
   		anthropic.NewUserMessage(anthropic.NewTextBlock("What's the weather in SF and NYC, and what time is it there?")),
@@ -510,7 +512,7 @@ The following script sends a request that should trigger parallel tool calls, ve
 
   fmt.Println("\nGetting final response...")
   finalResponse, err := client.Messages.New(context.TODO(), anthropic.MessageNewParams{
-  	Model:     anthropic.ModelClaudeOpus5_5,
+  	Model:     anthropic.ModelClaudeOpus5_6,
   	MaxTokens: 1024,
   	Messages: []anthropic.MessageParam{
   		anthropic.NewUserMessage(anthropic.NewTextBlock("What's the weather in SF and NYC, and what time is it there?")),
@@ -571,7 +573,7 @@ The following script sends a request that should trigger parallel tool calls, ve
       .build();
 
   MessageCreateParams params = MessageCreateParams.builder()
-      .model(Model.CLAUDE_OPUS_5_5)
+      .model(Model.CLAUDE_OPUS_5_6)
       .maxTokens(1024L)
       .addTool(weatherTool)
       .addTool(timeTool)
@@ -623,7 +625,7 @@ The following script sends a request that should trigger parallel tool calls, ve
 
   IO.println("\nGetting final response...");
   MessageCreateParams finalParams = MessageCreateParams.builder()
-      .model(Model.CLAUDE_OPUS_5_5)
+      .model(Model.CLAUDE_OPUS_5_6)
       .maxTokens(1024L)
       .addTool(weatherTool)
       .addTool(timeTool)
@@ -683,7 +685,7 @@ The following script sends a request that should trigger parallel tool calls, ve
       messages: [
           ['role' => 'user', 'content' => "What's the weather in SF and NYC, and what time is it there?"]
       ],
-      model: 'claude-opus-5-5',
+      model: 'claude-opus-5-6',
       tools: $tools,
   );
 
@@ -726,7 +728,7 @@ The following script sends a request that should trigger parallel tool calls, ve
           ['role' => 'assistant', 'content' => $response->content],
           ['role' => 'user', 'content' => $toolResults]
       ],
-      model: 'claude-opus-5-5',
+      model: 'claude-opus-5-6',
       tools: $tools,
   );
 
@@ -775,7 +777,7 @@ The following script sends a request that should trigger parallel tool calls, ve
 
   puts "Requesting parallel tool calls..."
   response = client.messages.create(
-    model: Anthropic::Model::CLAUDE_OPUS_5_5,
+    model: Anthropic::Model::CLAUDE_OPUS_5_6,
     max_tokens: 1024,
     messages: [
       { role: "user", content: "What's the weather in SF and NYC, and what time is it there?" }
@@ -813,7 +815,7 @@ The following script sends a request that should trigger parallel tool calls, ve
 
   puts "\nGetting final response..."
   final_response = client.messages.create(
-    model: Anthropic::Model::CLAUDE_OPUS_5_5,
+    model: Anthropic::Model::CLAUDE_OPUS_5_6,
     max_tokens: 1024,
     messages: [
       { role: "user", content: "What's the weather in SF and NYC, and what time is it there?" },
@@ -861,7 +863,7 @@ The following script sends a request that should trigger parallel tool calls, ve
       let question =
           MessageParam::user("What's the weather in SF and NYC, and what time is it there?");
       let params = MessageCreateParams::builder()
-          .model(Model::ClaudeOpus5_5)
+          .model(Model::ClaudeOpus5_6)
           .max_tokens(1024)
           .messages([question])
           .tools([get_weather, get_time])
@@ -987,7 +989,7 @@ When the `tool_choice` type is `auto` (the default), setting `disable_parallel_t
     -H "x-api-key: $ANTHROPIC_API_KEY" \
     -H "anthropic-version: 2026-10-21" \
     -d '{
-      "model": "claude-opus-5-5",
+      "model": "claude-opus-5-6",
       "max_tokens": 1024,
       "tools": [{
         "name": "get_weather",
@@ -1012,7 +1014,7 @@ When the `tool_choice` type is `auto` (the default), setting `disable_parallel_t
 
   ```bash CLI
   ant messages create <<'YAML'
-  model: claude-opus-5-5
+  model: claude-opus-5-6
   max_tokens: 1024
   tools:
     - name: get_weather
@@ -1037,7 +1039,7 @@ When the `tool_choice` type is `auto` (the default), setting `disable_parallel_t
   client = Anthropic()
 
   response = client.messages.create(
-      model="claude-opus-5-5",
+      model="claude-opus-5-6",
       max_tokens=1024,
       tools=[
           {
@@ -1070,7 +1072,7 @@ When the `tool_choice` type is `auto` (the default), setting `disable_parallel_t
   const client = new Anthropic();
 
   const response = await client.messages.create({
-    model: "claude-opus-5-5",
+    model: "claude-opus-5-6",
     max_tokens: 1024,
     tools: [
       {
@@ -1099,7 +1101,7 @@ When the `tool_choice` type is `auto` (the default), setting `disable_parallel_t
 
   var parameters = new MessageCreateParams
   {
-      Model = Model.ClaudeOpus5_5,
+      Model = Model.ClaudeOpus5_6,
       MaxTokens = 1024,
       Tools = [
           new ToolUnion(new Tool()
@@ -1128,7 +1130,7 @@ When the `tool_choice` type is `auto` (the default), setting `disable_parallel_t
   client := anthropic.NewClient()
 
   response, err := client.Messages.New(context.TODO(), anthropic.MessageNewParams{
-  	Model:     anthropic.ModelClaudeOpus5_5,
+  	Model:     anthropic.ModelClaudeOpus5_6,
   	MaxTokens: 1024,
   	Tools: []anthropic.ToolUnionParam{
   		{OfTool: &anthropic.ToolParam{
@@ -1178,7 +1180,7 @@ When the `tool_choice` type is `auto` (the default), setting `disable_parallel_t
       .build();
 
   MessageCreateParams params = MessageCreateParams.builder()
-      .model(Model.CLAUDE_OPUS_5_5)
+      .model(Model.CLAUDE_OPUS_5_6)
       .maxTokens(1024L)
       .addTool(
           Tool.builder()
@@ -1205,7 +1207,7 @@ When the `tool_choice` type is `auto` (the default), setting `disable_parallel_t
       messages: [
           ['role' => 'user', 'content' => 'What is the weather in San Francisco and New York?']
       ],
-      model: Model::CLAUDE_OPUS_5_5,
+      model: Model::CLAUDE_OPUS_5_6,
       toolChoice: ['type' => 'auto', 'disableParallelToolUse' => true],
       tools: [
           [
@@ -1232,7 +1234,7 @@ When the `tool_choice` type is `auto` (the default), setting `disable_parallel_t
   client = Anthropic::Client.new
 
   response = client.messages.create(
-    model: Anthropic::Model::CLAUDE_OPUS_5_5,
+    model: Anthropic::Model::CLAUDE_OPUS_5_6,
     max_tokens: 1024,
     tools: [
       {
@@ -1275,7 +1277,7 @@ When the `tool_choice` type is `auto` (the default), setting `disable_parallel_t
 
       let question = MessageParam::user("What is the weather in San Francisco and New York?");
       let params = MessageCreateParams::builder()
-          .model(Model::ClaudeOpus5_5)
+          .model(Model::ClaudeOpus5_6)
           .max_tokens(1024)
           .messages([question])
           .add_tool(get_weather)

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/effort
-fetched_at: 2026-12-20T02:11:22.297106Z
-sha256: e2bb0460cce507811e223af0060fbebef6d2945ffdd57ca088a40dc7d873d158
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: baf12b31d29b779c338f554bc659527939ba0a4b2d7c9f604b1c04e59010b619
 ---
 
 ---
@@ -22,8 +22,10 @@ featureMetadata:
     - claude-fable-5
     - claude-mythos-5
     - claude-mythos-preview
+    - claude-opus-5-6
     - claude-opus-5-5
     - claude-opus-5
+    - claude-sonnet-5-6
     - claude-sonnet-5-5
     - claude-sonnet-5
     - claude-haiku-5-5
@@ -64,7 +66,7 @@ Atur `output_config.effort` pada permintaan. Contoh berikut menjalankan satu per
     -H "anthropic-version: 2026-10-21" \
     -H "content-type: application/json" \
     -d '{
-      "model": "claude-opus-5-5",
+      "model": "claude-opus-5-6",
       "max_tokens": 4096,
       "messages": [{
         "role": "user",
@@ -78,7 +80,7 @@ Atur `output_config.effort` pada permintaan. Contoh berikut menjalankan satu per
 
   ```bash CLI
   ant messages create \
-    --model claude-opus-5-5 \
+    --model claude-opus-5-6 \
     --max-tokens 4096 \
     --output-config '{effort: medium}' \
     --message '{role: user, content: "Analyze the trade-offs between microservices and monolithic architectures"}'
@@ -88,7 +90,7 @@ Atur `output_config.effort` pada permintaan. Contoh berikut menjalankan satu per
   client = anthropic.Anthropic()
 
   response = client.messages.create(
-      model="claude-opus-5-5",
+      model="claude-opus-5-6",
       max_tokens=4096,
       messages=[
           {
@@ -108,7 +110,7 @@ Atur `output_config.effort` pada permintaan. Contoh berikut menjalankan satu per
   const client = new Anthropic();
 
   const response = await client.messages.create({
-    model: "claude-opus-5-5",
+    model: "claude-opus-5-6",
     max_tokens: 4096,
     messages: [
       {
@@ -130,7 +132,7 @@ Atur `output_config.effort` pada permintaan. Contoh berikut menjalankan satu per
 
   var parameters = new MessageCreateParams
   {
-      Model = Model.ClaudeOpus5_5,
+      Model = Model.ClaudeOpus5_6,
       MaxTokens = 4096,
       Messages = [
           new UserMessageParam
@@ -158,7 +160,7 @@ Atur `output_config.effort` pada permintaan. Contoh berikut menjalankan satu per
   client := anthropic.NewClient()
 
   response, err := client.Messages.New(context.TODO(), anthropic.MessageNewParams{
-  	Model:     anthropic.ModelClaudeOpus5_5,
+  	Model:     anthropic.ModelClaudeOpus5_6,
   	MaxTokens: 4096,
   	Messages: []anthropic.MessageParam{
   		anthropic.NewUserMessage(anthropic.NewTextBlock("Analyze the trade-offs between microservices and monolithic architectures")),
@@ -184,7 +186,7 @@ Atur `output_config.effort` pada permintaan. Contoh berikut menjalankan satu per
       AnthropicClient client = AnthropicOkHttpClient.fromEnv();
 
       MessageCreateParams params = MessageCreateParams.builder()
-          .model(Model.CLAUDE_OPUS_5_5)
+          .model(Model.CLAUDE_OPUS_5_6)
           .maxTokens(4096L)
           .addUserMessage("Analyze the trade-offs between microservices and monolithic architectures")
           .outputConfig(OutputConfig.builder()
@@ -211,7 +213,7 @@ Atur `output_config.effort` pada permintaan. Contoh berikut menjalankan satu per
       messages: [
           ['role' => 'user', 'content' => 'Analyze the trade-offs between microservices and monolithic architectures']
       ],
-      model: Model::CLAUDE_OPUS_5_5,
+      model: Model::CLAUDE_OPUS_5_6,
       outputConfig: ['effort' => 'medium'],
   );
 
@@ -226,7 +228,7 @@ Atur `output_config.effort` pada permintaan. Contoh berikut menjalankan satu per
   client = Anthropic::Client.new
 
   message = client.messages.create(
-    model: Anthropic::Model::CLAUDE_OPUS_5_5,
+    model: Anthropic::Model::CLAUDE_OPUS_5_6,
     max_tokens: 4096,
     messages: [
       { role: "user", content: "Analyze the trade-offs between microservices and monolithic architectures" }
@@ -251,7 +253,7 @@ Atur `output_config.effort` pada permintaan. Contoh berikut menjalankan satu per
       "Analyze the trade-offs between microservices and monolithic architectures",
   );
   let params = MessageCreateParams::builder()
-      .model(Model::ClaudeOpus5_5)
+      .model(Model::ClaudeOpus5_6)
       .max_tokens(4096)
       .messages([question])
       .output_config(OutputConfig::new().effort(EffortLevel::Medium))
@@ -291,7 +293,9 @@ Effort adalah sinyal perilaku, bukan anggaran token yang ketat. Pada tingkat yan
 
 Model-model berikut secara default menggunakan `medium`:
 
+* Claude Opus 5.6
 * Claude Opus 5.5
+* Claude Sonnet 5.6
 * Claude Haiku 5.5
 
 Setiap [model lain yang mendukung effort](https://platform.claude.com/docs/id/build-with-claude/effort#feature-availability) secara default menggunakan `high`. Mengatur parameter effort ke nilai default model menghasilkan perilaku yang persis sama dengan menghilangkannya.
@@ -316,31 +320,35 @@ Pada [platform yang didukung](https://platform.claude.com/docs/id/build-with-cla
 
 See also: [Menulis prompt untuk Claude Fable 5.2](https://platform.claude.com/docs/id/build-with-claude/prompt-engineering/prompting-claude-fable-5-2#calibrate-effort)
 
-**[Claude Opus 5.5](https://platform.claude.com/docs/id/models/opus-5-5/overview)** — *For long-running agentic coding and knowledge work*
+**[Claude Opus 5.6](https://platform.claude.com/docs/id/models/opus-5-6/overview)** — *For long-running agentic coding and knowledge work*
 
-Claude Opus 5.5 mendukung kelima tingkat effort. **Mulailah dengan `medium`, yang merupakan default.** Uji beberapa tingkat pada tugas Anda sendiri alih-alih membawa pengaturan dari model sebelumnya. Claude Opus 5 dan model Opus sebelumnya menggunakan default `high`, sehingga permintaan yang tidak menyertakan `effort` (csharp, go: `Effort`) berjalan satu tingkat lebih rendah pada Claude Opus 5.5.
+Claude Opus 5.6 mendukung kelima tingkat effort. **Mulailah dengan `medium`, yang merupakan default.** Atur secara eksplisit, lalu uji tingkat lain pada tugas Anda sendiri. Gunakan `low` jika kualitas tetap terjaga. Gunakan tingkat yang lebih tinggi jika peningkatan kualitas sepadan dengan biayanya.
 
-Pemikiran adaptif selalu aktif dan tidak dapat dimatikan, sehingga effort adalah kontrol utama untuk seberapa banyak model bernalar dan berapa biaya suatu permintaan. Permintaan yang mengatur `thinking: {"type": "disabled"}` mengembalikan error 400 di setiap tingkat effort.
+[Pemikiran adaptif](https://platform.claude.com/docs/id/build-with-claude/thinking) selalu aktif, sehingga effort adalah kontrol utama Anda untuk seberapa banyak model berpikir dan berapa biaya suatu permintaan. Untuk mengubah tingkat di tengah percakapan dan mempertahankan cache prompt, gunakan [effort per pesan](https://platform.claude.com/docs/id/build-with-claude/effort-per-message) pada [platform yang didukung](https://platform.claude.com/docs/id/build-with-claude/effort-per-message#feature-availability).
 
-Pada `xhigh` atau `max`, atur `max_tokens` (java, php: `maxTokens`; csharp, go: `MaxTokens`) yang besar. Ini adalah batas keras pada total output (pemikiran ditambah teks respons).
+Thinking dihitung terhadap `max_tokens` (java, php: `maxTokens`; csharp, go: `MaxTokens`) bahkan ketika kontennya tidak dikembalikan, jadi sisakan ruang untuknya. Untuk coding agentik, atur batasnya ke 128.000 token, yaitu maksimum model. Untuk pekerjaan lain pada effort `xhigh` atau `max`, mulailah dari 64.000. Dengan batas sebesar ini, [lakukan streaming pada respons](https://platform.claude.com/docs/id/build-with-claude/thinking#long-requests).
 
-Claude Opus 5.5 juga mendukung [mengubah effort di tengah percakapan](https://platform.claude.com/docs/id/build-with-claude/effort-per-message) dengan `output_config` per pesan, yang mempertahankan cache prompt.
+Jika Anda beralih dari model sebelumnya, periksa pengaturan berikut:
 
-See also: [Menulis prompt untuk Claude Opus 5.5](https://platform.claude.com/docs/id/build-with-claude/prompt-engineering/prompting-claude-opus-5-5)
+* **Uji ulang tingkat effort Anda.** Suatu tingkat tidak menghasilkan jumlah thinking yang sama seperti pada Claude Opus 5.5. Default-nya juga satu tingkat lebih rendah dibandingkan pada Claude Opus 5 dan model Opus sebelumnya.
+* **Jika Anda menjalankan dengan thinking nonaktif, hilangkan field `thinking` (csharp, go: `Thinking`).** Mengirim `thinking: {"type": "disabled"}` [mengembalikan error 400](https://platform.claude.com/docs/id/build-with-claude/thinking-troubleshooting#error-thinking-type-disabled) di setiap tingkat effort.
 
-**[Claude Sonnet 5.5](https://platform.claude.com/docs/id/models/sonnet-5-5/overview)** — *The best combination of speed and intelligence*
+See also: [Menulis prompt untuk Claude Opus 5.6](https://platform.claude.com/docs/id/build-with-claude/prompt-engineering/prompting-claude-opus-5-6#calibrate-effort)
 
-Claude Sonnet 5.5 mendukung kelima tingkat effort, dan `high` adalah default pada Claude API. Tingkat-tingkatnya dikalibrasi secara berbeda, sehingga suatu tingkat tidak menghasilkan jumlah thinking yang sama seperti pada Claude Sonnet 5. Jalankan sweep effort baru pada eval Anda alih-alih membawa pengaturan yang Anda gunakan pada Claude Sonnet 5.
+**[Claude Sonnet 5.6](https://platform.claude.com/docs/id/models/sonnet-5-6/overview)** — *The best combination of speed and intelligence*
 
-Mulailah dengan `high` kecuali beban kerja Anda bersifat agentik atau sensitif terhadap latensi. Untuk coding agentik dan penggunaan alat multilangkah, mulailah dengan `medium` untuk tugas yang terdefinisi dengan baik dan beralih ke `high` untuk tugas yang lebih sulit atau lebih panjang. Untuk chat dan pekerjaan lain yang sensitif terhadap latensi, mulailah dengan `medium` atau `low`. Gunakan `xhigh` atau `max` hanya jika eval Anda menunjukkan peningkatan kualitas.
+Claude Sonnet 5.6 mendukung kelima tingkat effort. **Mulailah dengan `medium`, yang merupakan default.** Atur secara eksplisit, lalu uji tingkat lain pada tugas Anda sendiri. Pada `low`, model menggunakan lebih sedikit token tetapi lebih jarang memeriksa pekerjaannya. Jika `medium` tidak cukup, coba `high` dan `xhigh` sebelum `max`, yang dapat menggunakan jauh lebih banyak token tanpa peningkatan.
 
-Atur `max_tokens` (java, php: `maxTokens`; csharp, go: `MaxTokens`) dengan ruang untuk thinking dan balasan. Thinking dihitung terhadap batas tersebut bahkan ketika konten thinking tidak dikembalikan. Untuk coding agentik, atur ke 128.000, yaitu maksimum model, dan lakukan streaming pada respons (lihat [Streaming pesan](https://platform.claude.com/docs/id/build-with-claude/streaming)).
+[Pemikiran adaptif](https://platform.claude.com/docs/id/build-with-claude/thinking) selalu aktif, sehingga effort adalah kontrol utama Anda untuk seberapa banyak model berpikir dan berapa biaya suatu permintaan. Untuk mengubah tingkat di tengah percakapan dan mempertahankan cache prompt, gunakan [effort per pesan](https://platform.claude.com/docs/id/build-with-claude/effort-per-message) pada [platform yang didukung](https://platform.claude.com/docs/id/build-with-claude/effort-per-message#feature-availability).
 
-Agar model merespons tanpa berpikir terlebih dahulu, kirim `thinking: {"type": "between_tools"}`, bukan `"disabled"`. Ini berfungsi pada effort `low`, `medium`, dan `high`. Pada `xhigh` atau `max`, ini mengembalikan error 400, jadi gunakan pemikiran adaptif, yang merupakan default, pada tingkat tersebut. Lihat [Berjalan tanpa thinking di awal](https://platform.claude.com/docs/id/build-with-claude/prompt-engineering/prompting-claude-sonnet-5-5#running-without-up-front-thinking).
+Thinking dihitung terhadap `max_tokens` (java, php: `maxTokens`; csharp, go: `MaxTokens`), jadi sisakan ruang untuknya. Model dapat [mencapai batas tersebut sebelum menjawab](https://platform.claude.com/docs/id/build-with-claude/thinking-troubleshooting#stopped-at-max-tokens), terutama pada effort `max`. Jika itu terjadi, turunkan tingkat effort atau naikkan batasnya, hingga 128.000 token. Dengan batas yang besar, [lakukan streaming pada respons](https://platform.claude.com/docs/id/build-with-claude/thinking#long-requests).
 
-Pada [platform yang didukung](https://platform.claude.com/docs/id/build-with-claude/effort-per-message#feature-availability), Claude Sonnet 5.5 juga mendukung [mengubah effort di tengah percakapan](https://platform.claude.com/docs/id/build-with-claude/effort-per-message) dengan `output_config` per pesan, yang mempertahankan cache prompt. Dengan `between_tools`, effort tidak dapat diubah di tengah percakapan: `output_config.effort` per pesan pada tingkat yang berbeda mengembalikan error 400. Untuk memvariasikan effort di setiap giliran, gunakan pemikiran adaptif.
+Jika Anda beralih dari model sebelumnya, periksa pengaturan berikut:
 
-See also: [Prompting untuk Claude Sonnet 5.5](https://platform.claude.com/docs/id/build-with-claude/prompt-engineering/prompting-claude-sonnet-5-5#calibrate-effort)
+* **Uji ulang tingkat effort Anda.** Kalibrasi tingkat-tingkatnya berbeda dari Claude Sonnet 5.5. Default-nya juga satu tingkat lebih rendah dibandingkan pada model Sonnet sebelumnya yang mendukung effort.
+* **Jika Anda menjalankan dengan thinking nonaktif, hilangkan field `thinking` (csharp, go: `Thinking`) dan mulailah dengan effort `low`.** Tipe thinking `"disabled"` atau `"between_tools"` mengembalikan error 400 di setiap tingkat effort. Untuk langkah lengkapnya, lihat [panduan migrasi Claude Sonnet 5.6](https://platform.claude.com/docs/id/models/sonnet-5-6/migration-guide#turn-off-up-front-thinking).
+
+See also: [Menulis prompt untuk Claude Sonnet 5.6](https://platform.claude.com/docs/id/build-with-claude/prompt-engineering/prompting-claude-sonnet-5-6#calibrate-effort)
 
 **[Claude Haiku 5.5](https://platform.claude.com/docs/id/models/haiku-5-5/overview)** — *For high-volume, latency-sensitive tasks such as classification, extraction, and routing*
 
@@ -348,7 +356,7 @@ Claude Haiku 5.5 mendukung kelima tingkat effort, dan `medium` adalah default-ny
 
 * Gunakan `low`, tingkat termurah dan tercepat, untuk chat, tugas alat singkat, dan permintaan sederhana bervolume tinggi. Dalam prompt agen yang panjang, model lebih cenderung melewatkan pencarian, berhenti lebih awal, atau melewatkan pemeriksaan pada `low`.
 * Gunakan `high` untuk pekerjaan berbasis pengetahuan, tugas agen yang lebih panjang, dan kepatuhan instruksi yang ketat.
-* Gunakan `xhigh` atau `max` hanya jika eval Anda menunjukkan peningkatan kualitas. Pada tingkat tersebut, bandingkan juga kinerja, biaya, dan kecepatan dengan Claude Sonnet 5.5.
+* Gunakan `xhigh` atau `max` hanya jika eval Anda menunjukkan peningkatan kualitas. Pada tingkat tersebut, bandingkan juga kinerja, biaya, dan kecepatan dengan Claude Sonnet 5.6.
 
 Thinking aktif secara default dan dihitung terhadap `max_tokens` (java, php: `maxTokens`; csharp, go: `MaxTokens`), jadi sisakan ruang untuknya. Untuk mendapatkan lebih sedikit thinking, turunkan tingkat effort. Anda juga dapat mengirim `thinking: {"type": "disabled"}` pada effort `high` atau di bawahnya. Pada `xhigh` atau `max`, ini mengembalikan error 400, jadi gunakan pemikiran adaptif di sana: hilangkan field `thinking` (csharp, go: `Thinking`) atau kirim `thinking: {"type": "adaptive"}`.
 
@@ -371,6 +379,18 @@ Effort adalah kontrol utama untuk menyeimbangkan kecerdasan, latensi, dan biaya 
 Kurangi effort jika suatu tugas selesai tetapi memakan waktu lebih lama dari yang diperlukan, atau jika Anda menginginkan gaya kerja yang lebih cepat dan lebih interaktif.
 
 See also: [Menulis prompt untuk Claude Fable 5](https://platform.claude.com/docs/id/build-with-claude/prompt-engineering/prompting-claude-fable-5)
+
+**[Claude Opus 5.5](https://platform.claude.com/docs/id/models/opus-5-5/overview)**
+
+Claude Opus 5.5 mendukung kelima tingkat effort. **Mulailah dengan `medium`, yang merupakan default.** Uji beberapa tingkat pada tugas Anda sendiri alih-alih membawa pengaturan dari model sebelumnya. Claude Opus 5 dan model Opus sebelumnya menggunakan default `high`, sehingga permintaan yang tidak menyertakan `effort` (csharp, go: `Effort`) berjalan satu tingkat lebih rendah pada Claude Opus 5.5.
+
+Pemikiran adaptif selalu aktif dan tidak dapat dimatikan, sehingga effort adalah kontrol utama untuk seberapa banyak model bernalar dan berapa biaya suatu permintaan. Permintaan yang mengatur `thinking: {"type": "disabled"}` mengembalikan error 400 di setiap tingkat effort.
+
+Pada `xhigh` atau `max`, atur `max_tokens` (java, php: `maxTokens`; csharp, go: `MaxTokens`) yang besar. Ini adalah batas keras pada total output (pemikiran ditambah teks respons).
+
+Claude Opus 5.5 juga mendukung [mengubah effort di tengah percakapan](https://platform.claude.com/docs/id/build-with-claude/effort-per-message) dengan `output_config` per pesan, yang mempertahankan cache prompt.
+
+See also: [Menulis prompt untuk Claude Opus 5.5](https://platform.claude.com/docs/id/build-with-claude/prompt-engineering/prompting-claude-opus-5-5)
 
 **[Claude Opus 5](https://platform.claude.com/docs/id/models/opus-5/overview)**
 
@@ -413,6 +433,20 @@ Claude Opus 4.7 juga mematuhi tingkat effort secara lebih ketat dibandingkan Cla
 Saat menjalankan Claude Opus 4.7 pada effort `xhigh` atau `max`, atur `max_tokens` yang besar agar model memiliki ruang untuk berpikir dan bertindak di seluruh subagen dan pemanggilan alat. Memulai dari 64k token dan menyesuaikan dari sana adalah default yang wajar.
 
 See also: [Praktik terbaik prompting](https://platform.claude.com/docs/id/build-with-claude/prompt-engineering/claude-prompting-best-practices)
+
+**[Claude Sonnet 5.5](https://platform.claude.com/docs/id/models/sonnet-5-5/overview)**
+
+Claude Sonnet 5.5 mendukung kelima tingkat effort, dan `high` adalah default pada Claude API. Tingkat-tingkatnya dikalibrasi secara berbeda, sehingga suatu tingkat tidak menghasilkan jumlah thinking yang sama seperti pada Claude Sonnet 5. Jalankan sweep effort baru pada eval Anda alih-alih membawa pengaturan yang Anda gunakan pada Claude Sonnet 5.
+
+Mulailah dengan `high` kecuali beban kerja Anda bersifat agentik atau sensitif terhadap latensi. Untuk coding agentik dan penggunaan alat multilangkah, mulailah dengan `medium` untuk tugas yang terdefinisi dengan baik dan beralih ke `high` untuk tugas yang lebih sulit atau lebih panjang. Untuk chat dan pekerjaan lain yang sensitif terhadap latensi, mulailah dengan `medium` atau `low`. Gunakan `xhigh` atau `max` hanya jika eval Anda menunjukkan peningkatan kualitas.
+
+Atur `max_tokens` (java, php: `maxTokens`; csharp, go: `MaxTokens`) dengan ruang untuk thinking dan balasan. Thinking dihitung terhadap batas tersebut bahkan ketika konten thinking tidak dikembalikan. Untuk coding agentik, atur ke 128.000, yaitu maksimum model, dan lakukan streaming pada respons (lihat [Streaming pesan](https://platform.claude.com/docs/id/build-with-claude/streaming)).
+
+Agar model merespons tanpa berpikir terlebih dahulu, kirim `thinking: {"type": "between_tools"}`, bukan `"disabled"`. Ini berfungsi pada effort `low`, `medium`, dan `high`. Pada `xhigh` atau `max`, ini mengembalikan error 400, jadi gunakan pemikiran adaptif, yang merupakan default, pada tingkat tersebut. Lihat [Berjalan tanpa thinking di awal](https://platform.claude.com/docs/id/build-with-claude/prompt-engineering/prompting-claude-sonnet-5-5#running-without-up-front-thinking).
+
+Pada [platform yang didukung](https://platform.claude.com/docs/id/build-with-claude/effort-per-message#feature-availability), Claude Sonnet 5.5 juga mendukung [mengubah effort di tengah percakapan](https://platform.claude.com/docs/id/build-with-claude/effort-per-message) dengan `output_config` per pesan, yang mempertahankan cache prompt. Dengan `between_tools`, effort tidak dapat diubah di tengah percakapan: `output_config.effort` per pesan pada tingkat yang berbeda mengembalikan error 400. Untuk memvariasikan effort di setiap giliran, gunakan pemikiran adaptif.
+
+See also: [Prompting untuk Claude Sonnet 5.5](https://platform.claude.com/docs/id/build-with-claude/prompt-engineering/prompting-claude-sonnet-5-5#calibrate-effort)
 
 **[Claude Sonnet 5](https://platform.claude.com/docs/id/models/sonnet-5/overview)**
 
@@ -513,8 +547,8 @@ Effort tersedia di model tertentu dan layak untuk retensi data nol dan kesiapan 
 
 | API | Status | Model |
 | ----- | ----- | ----- |
-| [Messages API](https://platform.claude.com/docs/id/build-with-claude/working-with-messages) | Tersedia | [Claude Fable 5.2](https://platform.claude.com/docs/id/models/fable-5-2/overview), [Claude Mythos 5.2](https://platform.claude.com/docs/id/models/mythos-5-2/overview), [Claude Fable 5.1](https://platform.claude.com/docs/id/models/fable-5-1/overview), [Claude Mythos 5.1](https://platform.claude.com/docs/id/models/mythos-5-1/overview), [Claude Fable 5](https://platform.claude.com/docs/id/models/fable-5/overview), [Claude Mythos 5](https://platform.claude.com/docs/id/models/mythos-5/overview), Claude Mythos Preview, [Claude Opus 5.5](https://platform.claude.com/docs/id/models/opus-5-5/overview), [Claude Opus 5](https://platform.claude.com/docs/id/models/opus-5/overview), [Claude Opus 4.8](https://platform.claude.com/docs/id/models/opus-4-8/overview), [Claude Opus 4.7](https://platform.claude.com/docs/id/models/opus-4-7/overview), [Claude Opus 4.6](https://platform.claude.com/docs/id/models/opus-4-6/overview), [Claude Opus 4.5](https://platform.claude.com/docs/id/models/opus-4-5/overview), [Claude Sonnet 5.5](https://platform.claude.com/docs/id/models/sonnet-5-5/overview), [Claude Sonnet 5](https://platform.claude.com/docs/id/models/sonnet-5/overview), [Claude Sonnet 4.6](https://platform.claude.com/docs/id/models/sonnet-4-6/overview), [Claude Haiku 5.5](https://platform.claude.com/docs/id/models/haiku-5-5/overview) |
-| [Managed Agents](https://platform.claude.com/docs/id/managed-agents/overview) | Tersedia | Claude Fable 5.2, Claude Mythos 5.2, Claude Fable 5.1, Claude Mythos 5.1, Claude Fable 5, Claude Mythos 5, Claude Mythos Preview, Claude Opus 5.5, Claude Opus 5, Claude Opus 4.8, Claude Opus 4.7, Claude Opus 4.6, Claude Opus 4.5, Claude Sonnet 5.5, Claude Sonnet 5, Claude Sonnet 4.6, Claude Haiku 5.5 |
+| [Messages API](https://platform.claude.com/docs/id/build-with-claude/working-with-messages) | Tersedia | [Claude Fable 5.2](https://platform.claude.com/docs/id/models/fable-5-2/overview), [Claude Mythos 5.2](https://platform.claude.com/docs/id/models/mythos-5-2/overview), [Claude Fable 5.1](https://platform.claude.com/docs/id/models/fable-5-1/overview), [Claude Mythos 5.1](https://platform.claude.com/docs/id/models/mythos-5-1/overview), [Claude Fable 5](https://platform.claude.com/docs/id/models/fable-5/overview), [Claude Mythos 5](https://platform.claude.com/docs/id/models/mythos-5/overview), Claude Mythos Preview, [Claude Opus 5.6](https://platform.claude.com/docs/id/models/opus-5-6/overview), [Claude Opus 5.5](https://platform.claude.com/docs/id/models/opus-5-5/overview), [Claude Opus 5](https://platform.claude.com/docs/id/models/opus-5/overview), [Claude Opus 4.8](https://platform.claude.com/docs/id/models/opus-4-8/overview), [Claude Opus 4.7](https://platform.claude.com/docs/id/models/opus-4-7/overview), [Claude Opus 4.6](https://platform.claude.com/docs/id/models/opus-4-6/overview), [Claude Opus 4.5](https://platform.claude.com/docs/id/models/opus-4-5/overview), [Claude Sonnet 5.6](https://platform.claude.com/docs/id/models/sonnet-5-6/overview), [Claude Sonnet 5.5](https://platform.claude.com/docs/id/models/sonnet-5-5/overview), [Claude Sonnet 5](https://platform.claude.com/docs/id/models/sonnet-5/overview), [Claude Sonnet 4.6](https://platform.claude.com/docs/id/models/sonnet-4-6/overview), [Claude Haiku 5.5](https://platform.claude.com/docs/id/models/haiku-5-5/overview) |
+| [Managed Agents](https://platform.claude.com/docs/id/managed-agents/overview) | Tersedia | Claude Fable 5.2, Claude Mythos 5.2, Claude Fable 5.1, Claude Mythos 5.1, Claude Fable 5, Claude Mythos 5, Claude Mythos Preview, Claude Opus 5.6, Claude Opus 5.5, Claude Opus 5, Claude Opus 4.8, Claude Opus 4.7, Claude Opus 4.6, Claude Opus 4.5, Claude Sonnet 5.6, Claude Sonnet 5.5, Claude Sonnet 5, Claude Sonnet 4.6, Claude Haiku 5.5 |
 
 #### [Amazon Bedrock](https://platform.claude.com/docs/id/build-with-claude/claude-in-amazon-bedrock)
 
@@ -527,33 +561,33 @@ Effort tersedia di model tertentu dan layak untuk retensi data nol dan kesiapan 
 
 | API | Status | Model |
 | ----- | ----- | ----- |
-| [Messages API](https://platform.claude.com/docs/id/build-with-claude/working-with-messages) | Tersedia | Claude Fable 5.2, Claude Mythos 5.2, Claude Fable 5.1, Claude Mythos 5.1, Claude Fable 5, Claude Opus 5.5, Claude Opus 5, Claude Opus 4.8, Claude Opus 4.7, Claude Opus 4.6, Claude Opus 4.5, Claude Sonnet 5.5, Claude Sonnet 5, Claude Sonnet 4.6, Claude Haiku 5.5 |
+| [Messages API](https://platform.claude.com/docs/id/build-with-claude/working-with-messages) | Tersedia | Claude Fable 5.2, Claude Mythos 5.2, Claude Fable 5.1, Claude Mythos 5.1, Claude Fable 5, Claude Opus 5.6, Claude Opus 5.5, Claude Opus 5, Claude Opus 4.8, Claude Opus 4.7, Claude Opus 4.6, Claude Opus 4.5, Claude Sonnet 5.6, Claude Sonnet 5.5, Claude Sonnet 5, Claude Sonnet 4.6, Claude Haiku 5.5 |
 
 #### [Claude Platform on AWS](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws)
 
 | API | Status | Model |
 | ----- | ----- | ----- |
-| [Messages API](https://platform.claude.com/docs/id/build-with-claude/working-with-messages) | Tersedia | Claude Fable 5.2, Claude Fable 5.1, Claude Fable 5, Claude Opus 5.5, Claude Opus 5, Claude Opus 4.8, Claude Opus 4.7, Claude Opus 4.6, Claude Opus 4.5, Claude Sonnet 5.5, Claude Sonnet 5, Claude Sonnet 4.6, Claude Haiku 5.5 |
-| [Managed Agents](https://platform.claude.com/docs/id/managed-agents/overview) | Tersedia | Claude Fable 5.2, Claude Fable 5.1, Claude Fable 5, Claude Opus 5.5, Claude Opus 5, Claude Opus 4.8, Claude Opus 4.7, Claude Opus 4.6, Claude Opus 4.5, Claude Sonnet 5.5, Claude Sonnet 5, Claude Sonnet 4.6, Claude Haiku 5.5 |
+| [Messages API](https://platform.claude.com/docs/id/build-with-claude/working-with-messages) | Tersedia | Claude Fable 5.2, Claude Fable 5.1, Claude Fable 5, Claude Opus 5.6, Claude Opus 5.5, Claude Opus 5, Claude Opus 4.8, Claude Opus 4.7, Claude Opus 4.6, Claude Opus 4.5, Claude Sonnet 5.6, Claude Sonnet 5.5, Claude Sonnet 5, Claude Sonnet 4.6, Claude Haiku 5.5 |
+| [Managed Agents](https://platform.claude.com/docs/id/managed-agents/overview) | Tersedia | Claude Fable 5.2, Claude Fable 5.1, Claude Fable 5, Claude Opus 5.6, Claude Opus 5.5, Claude Opus 5, Claude Opus 4.8, Claude Opus 4.7, Claude Opus 4.6, Claude Opus 4.5, Claude Sonnet 5.6, Claude Sonnet 5.5, Claude Sonnet 5, Claude Sonnet 4.6, Claude Haiku 5.5 |
 
 #### [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed)
 
 | API | Status | Model |
 | ----- | ----- | ----- |
-| [Messages API](https://platform.claude.com/docs/id/build-with-claude/working-with-messages) | Tersedia | Claude Fable 5.2, Claude Mythos 5.2, Claude Fable 5.1, Claude Mythos 5.1, Claude Fable 5, Claude Mythos 5, Claude Opus 5.5, Claude Opus 5, Claude Opus 4.8, Claude Opus 4.7, Claude Opus 4.6, Claude Opus 4.5, Claude Sonnet 5.5, Claude Sonnet 5, Claude Sonnet 4.6, Claude Haiku 5.5 |
-| [Managed Agents](https://platform.claude.com/docs/id/managed-agents/overview) | Tersedia | Claude Fable 5.2, Claude Mythos 5.2, Claude Fable 5.1, Claude Mythos 5.1, Claude Fable 5, Claude Mythos 5, Claude Opus 5.5, Claude Opus 5, Claude Opus 4.8, Claude Opus 4.7, Claude Opus 4.6, Claude Opus 4.5, Claude Sonnet 5.5, Claude Sonnet 5, Claude Sonnet 4.6, Claude Haiku 5.5 |
+| [Messages API](https://platform.claude.com/docs/id/build-with-claude/working-with-messages) | Tersedia | Claude Fable 5.2, Claude Mythos 5.2, Claude Fable 5.1, Claude Mythos 5.1, Claude Fable 5, Claude Mythos 5, Claude Opus 5.6, Claude Opus 5.5, Claude Opus 5, Claude Opus 4.8, Claude Opus 4.7, Claude Opus 4.6, Claude Opus 4.5, Claude Sonnet 5.6, Claude Sonnet 5.5, Claude Sonnet 5, Claude Sonnet 4.6, Claude Haiku 5.5 |
+| [Managed Agents](https://platform.claude.com/docs/id/managed-agents/overview) | Tersedia | Claude Fable 5.2, Claude Mythos 5.2, Claude Fable 5.1, Claude Mythos 5.1, Claude Fable 5, Claude Mythos 5, Claude Opus 5.6, Claude Opus 5.5, Claude Opus 5, Claude Opus 4.8, Claude Opus 4.7, Claude Opus 4.6, Claude Opus 4.5, Claude Sonnet 5.6, Claude Sonnet 5.5, Claude Sonnet 5, Claude Sonnet 4.6, Claude Haiku 5.5 |
 
 #### [Claude Models on Google Cloud (Google managed)](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/google-managed), [Microsoft Foundry (hosted on Anthropic)](https://platform.claude.com/docs/id/build-with-claude/claude-in-microsoft-foundry)
 
 | API | Status | Model |
 | ----- | ----- | ----- |
-| [Messages API](https://platform.claude.com/docs/id/build-with-claude/working-with-messages) | Tersedia | Claude Fable 5.2, Claude Mythos 5.2, Claude Fable 5.1, Claude Mythos 5.1, Claude Fable 5, Claude Mythos 5, Claude Opus 5.5, Claude Opus 5, Claude Opus 4.8, Claude Opus 4.7, Claude Opus 4.6, Claude Opus 4.5, Claude Sonnet 5.5, Claude Sonnet 5, Claude Sonnet 4.6, Claude Haiku 5.5 |
+| [Messages API](https://platform.claude.com/docs/id/build-with-claude/working-with-messages) | Tersedia | Claude Fable 5.2, Claude Mythos 5.2, Claude Fable 5.1, Claude Mythos 5.1, Claude Fable 5, Claude Mythos 5, Claude Opus 5.6, Claude Opus 5.5, Claude Opus 5, Claude Opus 4.8, Claude Opus 4.7, Claude Opus 4.6, Claude Opus 4.5, Claude Sonnet 5.6, Claude Sonnet 5.5, Claude Sonnet 5, Claude Sonnet 4.6, Claude Haiku 5.5 |
 
 #### [Microsoft Foundry (hosted on Azure)](https://platform.claude.com/docs/id/build-with-claude/claude-in-microsoft-foundry)
 
 | API | Status | Model |
 | ----- | ----- | ----- |
-| [Messages API](https://platform.claude.com/docs/id/build-with-claude/working-with-messages) | Tersedia | Claude Opus 5.5, Claude Opus 5, Claude Opus 4.8, Claude Sonnet 5.5, Claude Sonnet 5, Claude Haiku 5.5 |
+| [Messages API](https://platform.claude.com/docs/id/build-with-claude/working-with-messages) | Tersedia | Claude Opus 5.5, Claude Opus 5, Claude Opus 4.8, Claude Sonnet 5.6, Claude Sonnet 5.5, Claude Sonnet 5, Claude Haiku 5.5 |
 
 ### Penanganan data
 

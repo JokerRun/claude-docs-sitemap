@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/cli-sdks-libraries/cli/quickstart
-fetched_at: 2026-12-19T02:10:55.234426Z
-sha256: cb47821cce3fbb509f779bf69ae4e9f51af18e9deb0963c96a83a7e162ed11f9
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: dcd354808a2337c742643e0ff17fb14cb8778d107bca698b07cfb1e1696e0596
 ---
 
 ---
@@ -67,7 +67,7 @@ ant --version
 Untuk memperbarui instalasi curl, jalankan kembali perintah instalasi. Untuk menginstal versi tertentu dari [halaman rilis GitHub](https://github.com/anthropics/anthropic-cli/releases), tambahkan versi tersebut ke perintah:
 
 ```bash
-curl -fsSL https://platform.claude.com/install/ant.sh | sh -s 2.22.0
+curl -fsSL https://platform.claude.com/install/ant.sh | sh -s 2.23.0
 ```
 
 ## Autentikasi
@@ -86,14 +86,14 @@ Dengan biner yang sudah terinstal dan terautentikasi, panggil [Messages API](htt
 
 ```bash
 ant messages create \
-  --model claude-opus-5-5 \
+  --model claude-opus-5-6 \
   --max-tokens 1024 \
   --message '{role: user, content: "Hello, Claude"}'
 ```
 
 ```json Output
 {
-  "model": "claude-opus-5-5",
+  "model": "claude-opus-5-6",
   "id": "msg_01YMmR5XodC5nTqMxLZMKaq6",
   "type": "message",
   "role": "assistant",

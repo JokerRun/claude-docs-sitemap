@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/build-with-claude/thinking/faq
-fetched_at: 2026-12-21T02:13:29.159046Z
-sha256: 1a1689041b7443ae890efc619e5805e5549910240b8a0714869a6dbaa098f37c
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: bdb29925cf297a2296fa48e00b43dfe7b2bb91ae51294c6941a774f56055b04d
 ---
 
 ---
@@ -22,8 +22,10 @@ featureMetadata:
     - claude-fable-5
     - claude-mythos-5
     - claude-mythos-preview
+    - claude-opus-5-6
     - claude-opus-5-5
     - claude-opus-5
+    - claude-sonnet-5-6
     - claude-sonnet-5-5
     - claude-sonnet-5
     - claude-haiku-5-5

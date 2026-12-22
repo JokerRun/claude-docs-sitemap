@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/managed-agents/mcp-connector
-fetched_at: 2026-12-17T02:12:45.298633Z
-sha256: 1bd956b2d92b5e234279aef7789e3c92c1dbb96f654542876d90b82f19b762f8
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: 2f0a7b81eed236260e6caaa31b415be3267e42316e8f79ba1e13e5b60e0cbc62
 ---
 
 ---
@@ -26,8 +26,10 @@ featureMetadata:
     - claude-fable-5
     - claude-mythos-5
     - claude-mythos-preview
+    - claude-opus-5-6
     - claude-opus-5-5
     - claude-opus-5
+    - claude-sonnet-5-6
     - claude-sonnet-5-5
     - claude-sonnet-5
     - claude-haiku-5-5
@@ -70,7 +72,7 @@ Setiap server yang dideklarasikan juga memerlukan entri `mcp_toolset` yang sesua
     -H "content-type: application/json" \
     -d '{
       "name": "GitHub Assistant",
-      "model": "claude-opus-5-5",
+      "model": "claude-opus-5-6",
       "mcp_servers": [
         {
           "type": "url",
@@ -94,7 +96,7 @@ Setiap server yang dideklarasikan juga memerlukan entri `mcp_toolset` yang sesua
       ```markdown
       ---
       name: GitHub Assistant
-      model: claude-opus-5-5
+      model: claude-opus-5-6
       mcp_servers:
         - type: url
           name: github
@@ -111,7 +113,7 @@ Setiap server yang dideklarasikan juga memerlukan entri `mcp_toolset` yang sesua
   ```python Python
   agent = client.beta.agents.create(
       name="GitHub Assistant",
-      model="claude-opus-5-5",
+      model="claude-opus-5-6",
       mcp_servers=[
           {
               "type": "url",
@@ -129,7 +131,7 @@ Setiap server yang dideklarasikan juga memerlukan entri `mcp_toolset` yang sesua
   ```typescript TypeScript
   const agent = await client.beta.agents.create({
     name: "GitHub Assistant",
-    model: "claude-opus-5-5",
+    model: "claude-opus-5-6",
     mcp_servers: [
       {
         type: "url",
@@ -148,7 +150,7 @@ Setiap server yang dideklarasikan juga memerlukan entri `mcp_toolset` yang sesua
   var agent = await client.Beta.Agents.Create(new()
   {
       Name = "GitHub Assistant",
-      Model = BetaManagedAgentsModel.ClaudeOpus5_5,
+      Model = BetaManagedAgentsModel.ClaudeOpus5_6,
       McpServers =
       [
           new() { Name = "github", Url = "https://api.githubcopilot.com/mcp/" },
@@ -165,7 +167,7 @@ Setiap server yang dideklarasikan juga memerlukan entri `mcp_toolset` yang sesua
   agent, err := client.Beta.Agents.New(ctx, anthropic.BetaAgentNewParams{
   	Name: "GitHub Assistant",
   	Model: anthropic.BetaManagedAgentsModelConfigParams{
-  		ID: anthropic.BetaManagedAgentsModelClaudeOpus5_5,
+  		ID: anthropic.BetaManagedAgentsModelClaudeOpus5_6,
   	},
   	MCPServers: []anthropic.BetaManagedAgentsURLMCPServerParams{{
   		Name: "github",
@@ -191,7 +193,7 @@ Setiap server yang dideklarasikan juga memerlukan entri `mcp_toolset` yang sesua
   var agent = client.beta().agents().create(
       AgentCreateParams.builder()
           .name("GitHub Assistant")
-          .model(BetaManagedAgentsModel.CLAUDE_OPUS_5_5)
+          .model(BetaManagedAgentsModel.CLAUDE_OPUS_5_6)
           .addMcpServer(
               BetaManagedAgentsUrlMcpServerParams.builder()
                   .name("github")
@@ -211,7 +213,7 @@ Setiap server yang dideklarasikan juga memerlukan entri `mcp_toolset` yang sesua
   ```php PHP
   $agent = $client->beta->agents->create(
       name: 'GitHub Assistant',
-      model: BetaManagedAgentsModel::CLAUDE_OPUS_5_5,
+      model: BetaManagedAgentsModel::CLAUDE_OPUS_5_6,
       mcpServers: [
           BetaManagedAgentsURLMCPServerParams::with(
               name: 'github',
@@ -230,7 +232,7 @@ Setiap server yang dideklarasikan juga memerlukan entri `mcp_toolset` yang sesua
   ```ruby Ruby
   agent = client.beta.agents.create(
     name: "GitHub Assistant",
-    model: "claude-opus-5-5",
+    model: "claude-opus-5-6",
     mcp_servers: [
       {
         type: "url",
@@ -252,7 +254,7 @@ Setiap server yang dideklarasikan juga memerlukan entri `mcp_toolset` yang sesua
       .build();
   let params = AgentCreateParams::builder()
       .name("GitHub Assistant")
-      .model(BetaManagedAgentsModel::ClaudeOpus5_5)
+      .model(BetaManagedAgentsModel::ClaudeOpus5_6)
       .add_mcp_server(server)
       .add_tool(BetaManagedAgentsAgentToolParams::agent_toolset_20260401())
       .add_tool(BetaManagedAgentsAgentToolParams::mcp_toolset("github"))
@@ -263,7 +265,7 @@ Setiap server yang dideklarasikan juga memerlukan entri `mcp_toolset` yang sesua
   ```hcl Terraform
   resource "anthropic_beta_agent" "github_assistant" {
     name  = "GitHub Assistant"
-    model = { id = "claude-opus-5-5" }
+    model = { id = "claude-opus-5-6" }
     mcp_servers = [
       { url = { name = "github", url = "https://api.githubcopilot.com/mcp/" } },
     ]

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/environments/work/update
-fetched_at: 2026-12-19T02:10:55.234426Z
-sha256: 1397b94bd88fc5db96f74cb025683c5d9dd39a276fad033d813ffaa67b61d693
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: a821b95ba9d58494db47980640373b896941e686735ec99325d015854c2e8b29
 ---
 
 ---
@@ -145,6 +145,8 @@ This endpoint accepts a Claude API key. It rejects the environment key and the w
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 

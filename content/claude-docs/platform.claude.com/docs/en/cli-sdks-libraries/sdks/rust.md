@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/rust
-fetched_at: 2026-12-18T02:11:50.851957Z
-sha256: 6c16c334dee2601c20d614c153c2a2a9d02f39a25e3d083cbdcf14dfba8a585b
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: def425b7d0fbd581bcfdca404c5b80b928cb2472c8b6bba0b245d53b53da8e4d
 ---
 
 ---
@@ -41,7 +41,7 @@ async fn main() -> anthropic::Result<()> {
     let client = Client::from_env()?;
 
     let params = MessageCreateParams::new(
-        "claude-opus-5-5",
+        "claude-opus-5-6",
         [MessageParam::user("Hello, Claude")],
         1024, // max_tokens
     );
@@ -69,7 +69,7 @@ For authentication options, including Workload Identity Federation, see [Authent
 use anthropic::types::messages::{EffortLevel, OutputConfig, ThinkingConfigAdaptive};
 
 let question = MessageParam::user("Hello, Claude");
-let params = MessageCreateParams::new("claude-opus-5-5", [question], 1024)
+let params = MessageCreateParams::new("claude-opus-5-6", [question], 1024)
     .system("Be brief.")
     .thinking(ThinkingConfigAdaptive::new())
     .output_config(OutputConfig::new().effort(EffortLevel::High));
@@ -167,7 +167,7 @@ let tool = Tool::new("get_weather", schema).description("Get the weather in a ci
 
 let question = MessageParam::user("What's the weather in Paris?");
 let mut params =
-    MessageCreateParams::new("claude-opus-5-5", [question], 1024).add_tool(tool);
+    MessageCreateParams::new("claude-opus-5-6", [question], 1024).add_tool(tool);
 let mut reply = client.messages().create(&params).await?;
 
 // Answer tool calls until Claude is done
@@ -200,7 +200,7 @@ struct Order {
 }
 
 let question = MessageParam::user("Extract the order: one notebook for $4.50");
-let params = MessageCreateParams::new("claude-opus-5-5", [question], 1024);
+let params = MessageCreateParams::new("claude-opus-5-6", [question], 1024);
 let reply = client.messages().parse::<Order>(params).await?;
 
 let order = reply.parsed_output?;
@@ -374,7 +374,7 @@ use anthropic::types::beta::AnthropicBeta;
 use anthropic::types::beta::messages::{BetaMessageParam, MessageCreateParams};
 
 let question = BetaMessageParam::user("Hello, Claude");
-let params = MessageCreateParams::new("claude-opus-5-5", [question], 1024)
+let params = MessageCreateParams::new("claude-opus-5-6", [question], 1024)
     .add_beta(AnthropicBeta::ContextManagement2025_06_27);
 let message = client.beta().messages().create(params).await?;
 ```

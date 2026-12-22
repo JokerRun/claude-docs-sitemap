@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/structured-outputs/raw-json-schema
-fetched_at: 2026-12-20T02:11:22.297106Z
-sha256: 0fadb287aac539342f41221353a672e0845d98d839b6c0c42ddefe3f20feaf0d
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: 1cf3fb58132161e8b7de1e318b9728b1678fcd6659232ab21cde6bbc5e78e8d7
 ---
 
 ---
@@ -22,8 +22,10 @@ featureMetadata:
     - claude-fable-5
     - claude-mythos-5
     - claude-mythos-preview
+    - claude-opus-5-6
     - claude-opus-5-5
     - claude-opus-5
+    - claude-sonnet-5-6
     - claude-sonnet-5-5
     - claude-sonnet-5
     - claude-haiku-5-5
@@ -47,7 +49,7 @@ featureMetadata:
 
 ## Meneruskan skema dalam permintaan
 
-Atur `additionalProperties` ke `false` pada setiap objek, dan hapus semua [fitur yang tidak didukung](https://platform.claude.com/docs/id/build-with-claude/structured-outputs/schema-rules#unsupported-features), yang mengembalikan error 400. Kemudian, teruskan skema dalam `output_config.format`:
+Atur `additionalProperties` ke `false` pada setiap objek, dan hapus semua [fitur yang tidak didukung](https://platform.claude.com/docs/id/build-with-claude/structured-outputs/schema-rules#unsupported-features), yang mengembalikan error 400. Pada model yang lebih baru dari Claude 5.5, hapus juga [kata kunci yang bukan bagian dari JSON Schema](https://platform.claude.com/docs/id/build-with-claude/structured-outputs/later-models#schema-keywords), seperti `nullable` milik OpenAPI. Kemudian, teruskan skema dalam `output_config.format`:
 
 <Tabs>
   <Tab title="cURL">
@@ -59,7 +61,7 @@ Atur `additionalProperties` ke `false` pada setiap objek, dan hapus semua [fitur
       -H "Authorization: Bearer $(ant auth print-credentials --access-token)" \
       -H "anthropic-version: 2026-10-21" \
       -d '{
-        "model": "claude-opus-5-5",
+        "model": "claude-opus-5-6",
         "max_tokens": 1024,
         "messages": [
           {
@@ -101,7 +103,7 @@ Atur `additionalProperties` ke `false` pada setiap objek, dan hapus semua [fitur
   <Tab title="CLI">
     ```bash
     ant messages create <<'YAML'
-    model: claude-opus-5-5
+    model: claude-opus-5-6
     max_tokens: 1024
     messages:
       - role: user
@@ -141,7 +143,7 @@ Atur `additionalProperties` ke `false` pada setiap objek, dan hapus semua [fitur
     client = anthropic.Anthropic()
 
     response = client.messages.create(
-        model="claude-opus-5-5",
+        model="claude-opus-5-6",
         max_tokens=1024,
         messages=[
             {
@@ -191,7 +193,7 @@ Atur `additionalProperties` ke `false` pada setiap objek, dan hapus semua [fitur
     const client = new Anthropic();
 
     const response = await client.messages.parse({
-      model: "claude-opus-5-5",
+      model: "claude-opus-5-6",
       max_tokens: 1024,
       messages: [
         {
@@ -248,7 +250,7 @@ Atur `additionalProperties` ke `false` pada setiap objek, dan hapus semua [fitur
 
     var response = await client.Messages.Create(new MessageCreateParams
     {
-        Model = Model.ClaudeOpus5_5,
+        Model = Model.ClaudeOpus5_6,
         MaxTokens = 1024,
         Messages = [
             new UserMessageParam
@@ -307,7 +309,7 @@ Atur `additionalProperties` ke `false` pada setiap objek, dan hapus semua [fitur
     	client := anthropic.NewClient()
 
     	message, _ := client.Messages.New(context.TODO(), anthropic.MessageNewParams{
-    		Model:     anthropic.ModelClaudeOpus5_5,
+    		Model:     anthropic.ModelClaudeOpus5_6,
     		MaxTokens: 1024,
     		Messages: []anthropic.MessageParam{
     			anthropic.NewUserMessage(anthropic.NewTextBlock(
@@ -386,7 +388,7 @@ Atur `additionalProperties` ke `false` pada setiap objek, dan hapus semua [fitur
             .build();
 
         MessageCreateParams createParams = MessageCreateParams.builder()
-            .model(Model.CLAUDE_OPUS_5_5)
+            .model(Model.CLAUDE_OPUS_5_6)
             .maxTokens(1024)
             .outputConfig(outputConfig)
             .addUserMessage("Extract the key information from this email: "
@@ -431,7 +433,7 @@ Atur `additionalProperties` ke `false` pada setiap objek, dan hapus semua [fitur
                     . 'and wants to schedule a demo for next Tuesday at 2pm.',
             ],
         ],
-        model: 'claude-opus-5-5',
+        model: 'claude-opus-5-6',
         outputConfig: OutputConfig::with(format: JSONOutputFormat::with(schema: [
             'type' => 'object',
             'properties' => [
@@ -474,7 +476,7 @@ Atur `additionalProperties` ke `false` pada setiap objek, dan hapus semua [fitur
     client = Anthropic::Client.new
 
     response = client.messages.create(
-      model: Anthropic::Model::CLAUDE_OPUS_5_5,
+      model: Anthropic::Model::CLAUDE_OPUS_5_6,
       max_tokens: 1024,
       messages: [
         {
@@ -543,7 +545,7 @@ Atur `additionalProperties` ke `false` pada setiap objek, dan hapus semua [fitur
             and wants to schedule a demo for next Tuesday at 2pm.";
         let question = MessageParam::user(prompt);
         let params = MessageCreateParams::builder()
-            .model(Model::ClaudeOpus5_5)
+            .model(Model::ClaudeOpus5_6)
             .max_tokens(1024)
             .messages([question])
             .output_config(OutputConfig::new().format(format))

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/external_storage/retrieve
-fetched_at: 2026-12-19T02:10:55.234426Z
-sha256: b6d87009bcb6429a67674f81d5c4900e8fbc5cd26fcd40df62bbb908ad8a68e2
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: 0b7bd6d030bac4a12b366c546c46a625bd73cb1968329da37434b86c0d6a1960
 ---
 
 ---
@@ -143,6 +143,8 @@ Get one External Storage in the organization.
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/federation/rules/workspaces/remove
-fetched_at: 2026-12-19T02:10:55.234426Z
-sha256: fcf6d55ea6986cbcf032110011fba07e53b191ea62942f515c42c2d5a56cc759
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: e285707aaa7c40a6196318fd9964d22b4260eaafa457933b5bd5e878cc59e3fa
 ---
 
 ---
@@ -154,6 +154,8 @@ Console session.
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 

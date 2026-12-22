@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/claude_tag/slack_channels/list
-fetched_at: 2026-12-19T02:10:55.234426Z
-sha256: 8895a0d0cefaa20378f720a10477dbb8f40b06fb8aa39e74eb1d692c0686d16c
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: 43255bdb501d3eb989a7712aebf3905cabd1e69c249529d2538ba3909f05774a
 ---
 
 ---
@@ -161,6 +161,8 @@ List the set-up Slack channels of one Slack workspace, newest first by `created_
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 

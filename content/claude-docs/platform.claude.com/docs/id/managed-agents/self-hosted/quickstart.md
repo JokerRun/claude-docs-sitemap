@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/managed-agents/self-hosted/quickstart
-fetched_at: 2026-12-17T02:12:45.298633Z
-sha256: e34a06ce744f03839bd9a986e837756675a55eed559e5299b6b6dd018a658bc6
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: ca4791f2d03358043603a8454c94ca59d446b709454dd1e807bc8ed4540b76be
 ---
 
 ---
@@ -125,7 +125,7 @@ Buat agen dan mengobrollah dengannya dari terminal Anda menggunakan CLI `ant`.
           ```markdown
           ---
           name: Quickstart agent
-          model: claude-opus-5-5
+          model: claude-opus-5-6
           tools:
             - type: agent_toolset_20260401
           ---
@@ -218,7 +218,20 @@ Di terminal pertama, jalankan perintah ini:
 docker compose down --remove-orphans
 ```
 
-Perintah ini menghapus container dan mempertahankan database. Untuk juga menghapus database, beserta setiap agen, sesi, dan riwayat sesi di dalamnya, jalankan `docker compose down --remove-orphans -v`.
+Perintah ini menghapus container. Perintah ini mempertahankan database dan [volume yang menyimpan file sesi Anda](https://platform.claude.com/docs/id/managed-agents/self-hosted/sandbox-files#how-long-files-last).
+
+### Menghapus data
+
+<Warning>
+  Jika Anda menetapkan nama proyek Compose Anda sendiri, ekspor nama tersebut sebagai `COMPOSE_PROJECT_NAME`. Pada perintah kedua dari perintah-perintah berikut, ganti juga `cma-server` setelah `project=` dengan nama tersebut. Jika tidak, perintah-perintah tersebut dapat menghapus data stack lain.
+</Warning>
+
+Untuk menghapus agen, sesi, dan file-filenya secara permanen, hapus database lalu volume sesi:
+
+```bash
+docker compose down --remove-orphans -v
+docker volume rm $(docker volume ls -q --filter label=cma-server.project=cma-server)
+```
 
 ## Pemecahan masalah
 
@@ -233,7 +246,7 @@ Perintah ini menghapus container dan mempertahankan database. Untuk juga menghap
 * **Pemeriksaan kesiapan menjawab `not_ready`:** Dalam jawaban tersebut, temukan pemeriksaan dengan status `failed`:
 
   * **`upstream`:** Claude API menolak kunci API Claude Anda. Perbaiki `ANTHROPIC_API_KEY` di `.env`, lalu jalankan `docker compose up -d` lagi di terminal pertama. Jika shell Anda juga mengatur `ANTHROPIC_API_KEY`, Compose menggunakan nilai dari shell, jadi jalankan `unset ANTHROPIC_API_KEY` terlebih dahulu.
-  * **`database`:** Database menolak login server, misalnya karena kata sandi salah, atau koneksi terbuka ke database terputus. Untuk mengetahui penyebabnya, jalankan `docker compose logs -f cma-server` lagi.
+  * **`database`:** Database menolak login server, misalnya karena kata sandi salah, atau koneksi terbuka ke database terputus. Untuk mengetahui penyebabnya, jalankan `docker compose logs -f cma-server` lagi. Jika log tidak menunjukkan keduanya, periksa apakah server dapat menjangkau database.
 
 * **Agen membalas tetapi panggilan alatnya tidak pernah selesai:** Tidak ada worker yang melakukan polling ke environment. Periksa log worker dengan `docker compose logs sandbox`. Worker yang tidak dapat menjangkau socket daemon Docker keluar dengan pesan yang menyebutkan `CMA_DOCKER_SOCKET`. Atur variabel tersebut di `.env` ke path socket daemon Anda, lalu jalankan `docker compose up -d` lagi di terminal pertama.
 

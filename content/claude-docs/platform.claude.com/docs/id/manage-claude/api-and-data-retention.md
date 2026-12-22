@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/api-and-data-retention
-fetched_at: 2026-12-21T02:13:29.159046Z
-sha256: d0908f9c0445488e660861ce67641e3ab9d0d004cb861b69c579cfae0f46dada
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: 5678b9ce78892aa8d97feb9cab89b7632b1b1484817a8224366e5b8abd514a61
 ---
 
 ---
@@ -24,7 +24,7 @@ Anthropic kini menawarkan tiga pengaturan penanganan data untuk Claude API: [“
 API dan fitur yang berbeda memiliki kebutuhan penyimpanan yang berbeda. Jika suatu fitur tidak memerlukan penyimpanan prompt atau respons pelanggan, fitur tersebut mungkin memenuhi syarat untuk ZDR. Jika suatu fitur memang harus menyimpan data, Anthropic merancangnya dengan jejak retensi sekecil mungkin berdasarkan komitmen berikut:
 
 * Data yang disimpan tidak pernah digunakan untuk pelatihan model tanpa izin tegas dari Anda.
-* Hanya data yang secara teknis diperlukan agar fitur berfungsi yang disimpan. Konten percakapan (prompt Anda dan output Claude) tidak disimpan secara default. Pengecualiannya adalah [Covered Models](https://platform.claude.com/docs/id/manage-claude/api-and-data-retention#model-specific-data-retention-requirements), yang memerlukan retensi 30 hari.
+* Hanya data yang secara teknis diperlukan agar fitur berfungsi yang disimpan. Konten percakapan (prompt Anda dan output Claude) tidak disimpan secara default. Pengecualiannya adalah [Covered Models](https://platform.claude.com/docs/id/manage-claude/api-and-data-retention#model-specific-data-retention-requirements), yang memerlukan retensi 30 hari kecuali organisasi Anda memenuhi syarat untuk menggunakannya dengan zero data retention.
 * Data yang disimpan dihapus berdasarkan “time to live” (masa berlaku), atau TTL, sesingkat mungkin secara praktis, dan Anthropic berupaya memberikan kendali kepada pelanggan atas berapa lama data disimpan. Apa yang disimpan, dan durasi retensi jika TTL tertentu berlaku, didokumentasikan di halaman masing-masing fitur.
 
 Beberapa model retensi berada di luar pengaturan Legacy ZDR dan HIPAA yang dijelaskan di halaman ini. Data yang dapat diakses melalui [Compliance API](https://platform.claude.com/docs/id/manage-claude/compliance-api) mengikuti model retensinya sendiri:
@@ -65,7 +65,7 @@ Organisasi dengan pengaturan ZDR tidak dapat memanggil Claude API secara langsun
 * **Produk konsumen Claude:** Paket Claude Free, Pro, Max, dan Ultra, termasuk ketika pelanggan pada paket tersebut menggunakan aplikasi web, desktop, atau seluler Claude atau Claude Code.
 * **Antarmuka produk Claude Teams dan Claude Enterprise:** Antarmuka ini tidak memenuhi syarat ZDR. Satu-satunya pengecualian adalah Claude Code di Claude Enterprise, yang memiliki penawaran ZDR tersendiri, terpisah dari pengaturan Legacy ZDR yang dijelaskan di halaman ini. Penawaran tersebut hanya tersedia untuk akun yang memenuhi syarat di Claude Enterprise dan memerlukan pengaktifan terpisah oleh Anthropic. Lihat [dokumentasi ZDR Claude Code](https://code.claude.com/docs/en/zero-data-retention), yang hanya berlaku untuk organisasi Claude Enterprise.
 * **Claude for Excel:** Saat ini tidak memenuhi syarat ZDR.
-* **Claude Fable 5.2, Claude Mythos 5.2, Claude Fable 5.1, Claude Mythos 5.1, Claude Fable 5, dan Claude Mythos 5:** Model-model ini memerlukan retensi data 30 hari dan tidak tersedia di bawah Legacy ZDR kecuali diizinkan secara tegas oleh Anthropic. Lihat [Persyaratan retensi data khusus model](https://platform.claude.com/docs/id/manage-claude/api-and-data-retention#model-specific-data-retention-requirements).
+* **Covered Models:** Model-model ini memerlukan retensi data 30 hari kecuali organisasi Anda memenuhi syarat untuk menggunakannya dengan zero data retention. Untuk daftar model dan aturan Legacy ZDR untuk masing-masing, lihat [Persyaratan retensi data khusus model](https://platform.claude.com/docs/id/manage-claude/api-and-data-retention#model-specific-data-retention-requirements).
 * **Integrasi pihak ketiga:** Data yang diproses oleh situs web, alat, atau integrasi pihak ketiga lainnya tidak tercakup, meskipun beberapa mungkin memiliki penawaran serupa. Tinjau praktik penanganan data dari setiap layanan.
 * **Konten yang ditandai dan penahanan hukum:** Lihat [Retensi terlepas dari pengaturan](https://platform.claude.com/docs/id/manage-claude/api-and-data-retention#retention-regardless-of-arrangement).
 
@@ -182,7 +182,26 @@ Jalur mana pun yang Anda gunakan, pastikan fitur mana yang didukung dalam [tabel
 
 ## Persyaratan retensi data khusus model
 
-Claude Fable 5.2, Claude Mythos 5.2, Claude Fable 5.1, Claude Mythos 5.1, Claude Fable 5, dan Claude Mythos 5 ditetapkan sebagai Covered Models. Lihat [artikel dukungan Covered Models](https://support.claude.com/en/articles/15425695). Model-model ini memerlukan retensi data 30 hari. Oleh karena itu Legacy ZDR tidak tersedia untuk model mana pun di antaranya kecuali diizinkan secara tegas oleh Anthropic. Dengan [Enterprise Frontier Safeguards](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/overview), organisasi yang memenuhi syarat dapat menggunakan model-model ini di bawah ZDR Enterprise Frontier Safeguards. Di Claude API, permintaan ke Claude Fable 5 dari organisasi yang konfigurasi retensi datanya tidak memenuhi persyaratan ini akan mengembalikan `400 invalid_request_error`:
+Covered Models memerlukan retensi data 30 hari kecuali organisasi Anda memenuhi syarat untuk menggunakannya dengan zero data retention. Lihat [artikel dukungan Covered Models](https://support.claude.com/en/articles/15425695). Model-model berikut ditetapkan sebagai Covered Models:
+
+* Claude Fable 5.2, Claude Fable 5.1, dan Claude Fable 5
+* Claude Mythos 5.2, Claude Mythos 5.1, dan Claude Mythos 5
+* Claude Opus 5.6
+
+Anda dapat menggunakan Covered Model dengan cara-cara berikut:
+
+* **Dengan retensi 30 hari:** Jika organisasi Anda memiliki pengaturan Legacy ZDR, [aktifkan retensi untuk workspace](https://platform.claude.com/docs/id/manage-claude/api-and-data-retention#enable-30-day-retention-for-a-workspace).
+
+* **Di bawah EFS ZDR:** Siapkan [Enterprise Frontier Safeguards](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/overview) jika organisasi Anda memenuhi syarat untuk itu. Jangan kirim informasi kesehatan yang dilindungi (PHI) ke workspace yang menggunakan EFS.
+
+* **Di bawah Legacy ZDR:** Aturannya bergantung pada model:
+
+  * Model Claude Fable dan Claude Mythos yang tercantum tidak tersedia kecuali diizinkan secara tegas oleh Anthropic.
+  * Untuk Claude Opus 5.6, [periksa apakah organisasi Anda memenuhi syarat](https://platform.claude.com/docs/id/manage-claude/api-and-data-retention#legacy-zdr-eligibility).
+
+Organisasi Claude API dengan retensi data standar sudah memenuhi persyaratan 30 hari.
+
+Di Claude API, jika konfigurasi retensi data Anda tidak memenuhi persyaratan suatu Covered Model, permintaan ke model tersebut akan mengembalikan 400 `invalid_request_error`:
 
 ```json
 {
@@ -193,6 +212,8 @@ Claude Fable 5.2, Claude Mythos 5.2, Claude Fable 5.1, Claude Mythos 5.1, Claude
   }
 }
 ```
+
+Untuk model Claude Mythos, error-nya adalah 404 `not_found_error`. Error 404 juga dapat berarti bahwa Anda tidak memiliki akses ke model tersebut, jadi minta tim akun Anda untuk mengonfirmasi akses Anda sebelum Anda mengaktifkan retensi.
 
 Persyaratan retensi data 30 hari berlaku di mana pun Covered Models ditawarkan. Di Claude API (termasuk Claude Platform on AWS), Anthropic menangani data yang disimpan. Di Amazon Bedrock dan Google Cloud’s Agent Platform, data yang disimpan tetap berada di dalam lingkungan penyedia cloud Anda; tinjau dokumentasi setiap platform untuk langkah-langkah pengaktifan.
 
@@ -232,13 +253,26 @@ Beberapa aplikasi memungkinkan orang masuk dengan akun Claude Console tanpa memi
 
 Jika Claude Console menyatakan bahwa retensi workspace default dikelola di tingkat organisasi, gunakan workspace lain.
 
+### Gunakan Claude Opus 5.6 di bawah Legacy ZDR
+
+Tidak setiap organisasi dengan pengaturan Legacy ZDR memenuhi syarat untuk menggunakan Claude Opus 5.6 di bawah pengaturan tersebut. Bagian ini tidak berlaku untuk [permintaan yang menggunakan EFS](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/overview).
+
+Ikuti kasus pertama yang sesuai dengan kondisi Anda:
+
+* **Anda menjalankan platform yang menawarkan Claude kepada pelanggan Anda sendiri:** Minta tim akun Anda untuk mengonfirmasi kelayakan Anda. Anda juga harus menerima ketentuan Platform Zero Data Retention, kecuali ketentuan yang Anda tandatangani sebelumnya sudah mencakup model tersebut. Lihat [Periksa pelanggan akhir mana yang memenuhi syarat](https://platform.claude.com/docs/id/manage-claude/user-profiles/check-eligibility). Jika tim akun Anda mengonfirmasi bahwa Anda hanya memiliki [penawaran non-promptable](https://platform.claude.com/docs/id/manage-claude/user-profiles/promptable-offerings), Anda tidak memerlukan ketentuan Platform Zero Data Retention untuk penawaran tersebut.
+* **Anda menggunakan Claude melalui penyedia cloud:** Tanyakan kepada tim akun Anda apakah Anda dapat menggunakan model tersebut di sana dengan zero data retention. Kecuali Anthropic telah mengonfirmasi bahwa Anda memenuhi syarat, gunakan model tersebut dengan retensi 30 hari. Di Amazon Bedrock, [AWS juga dapat mengonfirmasi kelayakan Anda](https://platform.claude.com/docs/id/build-with-claude/claude-on-amazon-bedrock-legacy#data-retention). Jika tim akun Anthropic Anda mengonfirmasi bahwa Anda memenuhi syarat, Anda tidak perlu menandatangani ketentuan tambahan dengan Anthropic untuk penggunaan internal Anda sendiri atau untuk [penawaran non-promptable](https://platform.claude.com/docs/id/manage-claude/user-profiles/promptable-offerings). Untuk penawaran promptable, Anda harus terlebih dahulu menerima ketentuan Platform Zero Data Retention, kecuali ketentuan yang sudah Anda tandatangani mencakup model tersebut.
+* **Anda memiliki tim akun Anthropic:** Minta mereka untuk mengonfirmasi kelayakan Anda. Anda dapat menggunakan model tersebut di bawah Legacy ZDR untuk penggunaan internal Anda sendiri dan untuk [penawaran non-promptable](https://platform.claude.com/docs/id/manage-claude/user-profiles/promptable-offerings) setelah mereka mengonfirmasi bahwa Anda memenuhi syarat. Anda tidak perlu menandatangani ketentuan tambahan untuk penggunaan ini. Untuk penawaran promptable, Anda harus terlebih dahulu menerima ketentuan Platform Zero Data Retention, kecuali ketentuan yang sudah Anda tandatangani mencakup model tersebut.
+* **Anda tidak memiliki tim akun:** Kecuali Anda sudah memenuhi syarat untuk Enterprise Frontier Safeguards, [ajukan permohonan di Verification Portal](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/apply). Tidak setiap pemohon disetujui. Jika Anda perlu mengajukan permohonan, pengaturan Anda saat ini mencakup model tersebut hanya setelah Anthropic menyetujui permohonan Anda.
+
+Kelayakan Anda mungkin tidak mencakup permintaan yang Anda buat di bawah Cyber Verification Program. Lihat [aturan program untuk Legacy ZDR](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/cyber-verification-program#legacy-zdr).
+
 ## Kelayakan fitur
 
 Tabel berikut mencantumkan fitur Claude API mana yang memenuhi syarat untuk pengaturan Legacy ZDR, [Enterprise Frontier Safeguards ZDR (EFS ZDR)](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/overview), dan kesiapan HIPAA. Tabel-tabel ini membagi fitur dengan cara yang sama seperti [Ikhtisar fitur](https://platform.claude.com/docs/id/build-with-claude/overview).
 
 Setiap kolom kelayakan menggunakan tiga nilai:
 
-* **Ya:** Fitur sepenuhnya memenuhi syarat dalam pengaturan tersebut. Untuk Legacy ZDR, “Ya” juga mengasumsikan bahwa Anda menggunakan model yang tidak memerlukan retensi data 30 hari; [Covered Models](https://platform.claude.com/docs/id/manage-claude/api-and-data-retention#model-specific-data-retention-requirements) tidak tersedia di bawah Legacy ZDR terlepas dari kelayakan fitur, kecuali diizinkan secara tegas oleh Anthropic atau digunakan di workspace di [Enterprise Frontier Safeguards](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/overview).
+* **Ya:** Fitur sepenuhnya memenuhi syarat dalam pengaturan tersebut. Untuk Legacy ZDR, “Ya” berlaku untuk [Covered Model](https://platform.claude.com/docs/id/manage-claude/api-and-data-retention#model-specific-data-retention-requirements) hanya jika organisasi Anda memenuhi syarat untuk menggunakan model tersebut di bawah Legacy ZDR.
 
 * **Ya (bersyarat):** Prompt Anda dan output Claude tidak disimpan, tetapi artefak teknis terbatas (disebutkan di kolom Detail) disimpan sebentar agar fitur dapat berfungsi. Lihat [Bagaimana Anthropic menangani retensi data](https://platform.claude.com/docs/id/manage-claude/api-and-data-retention#how-anthropic-approaches-data-retention) untuk komitmen yang mengatur fitur-fitur ini.
 
@@ -276,8 +310,9 @@ Bagian ini mencantumkan fitur yang terkait dengan [Messages API](https://platfor
 | ↳ [Diagnostik cache](https://platform.claude.com/docs/id/build-with-claude/cache-diagnostics) | `/v1/messages` dengan `diagnostics` | Ya (bersyarat) | Tidak | Prompt Anda dan output Claude tidak disimpan. Fingerprint berupa hash kriptografis dan estimasi jumlah token disimpan sebentar untuk memungkinkan perbandingan dengan permintaan berikutnya. [Pelajari lebih lanjut](https://platform.claude.com/docs/id/build-with-claude/cache-diagnostics#data-retention) |
 | [Hasil pencarian](https://platform.claude.com/docs/id/build-with-claude/search-results) | `/v1/messages` dengan sumber `search_results` | Ya | Ya |  |
 | [Output terstruktur](https://platform.claude.com/docs/id/build-with-claude/structured-outputs) | `/v1/messages` | Ya (bersyarat) | Ya | Prompt Anda dan output Claude tidak disimpan. Hanya JSON schema yang di-cache, hingga 24 jam sejak terakhir digunakan. Ini juga mencakup penggunaan alat ketat (`strict: true` pada alat), yang menggunakan pipeline grammar yang sama. [Pelajari lebih lanjut](https://platform.claude.com/docs/id/build-with-claude/structured-outputs#data-retention) Dengan EFS ZDR, kunci yang dikelola pelanggan menonaktifkan output terstruktur pada model Claude Fable dan Claude Mythos. [Pelajari lebih lanjut](https://platform.claude.com/docs/id/manage-claude/cmek-coverage-claude-platform#turned-off-or-changed) PHI tidak boleh disertakan dalam definisi JSON schema; lihat panduan penanganan PHI. [Pelajari lebih lanjut](https://platform.claude.com/docs/id/manage-claude/api-and-data-retention#phi-handling-guidelines) |
-| [Pemikiran](https://platform.claude.com/docs/id/build-with-claude/thinking) | `/v1/messages` dengan `thinking` | Ya | Ya |  |
+| [Pemikiran](https://platform.claude.com/docs/id/build-with-claude/thinking) | `/v1/messages` dengan `thinking` | Ya | Ya | Judul pemikiran tidak memiliki kelayakan HIPAA. Permintaan dari organisasi yang mengaktifkan HIPAA yang mengirim header beta `thinking-display-titles-2026-12-01` akan menghasilkan error 400. |
 | ↳ [Pemikiran adaptif](https://platform.claude.com/docs/id/build-with-claude/thinking/adaptive) | `/v1/messages` | Ya | Ya |  |
+| ↳ [Thinking titles](https://platform.claude.com/docs/id/build-with-claude/thinking/titles) | `/v1/messages` with `display: "titles"` | Ya | Tidak | A request from a HIPAA-enabled organization that sends the beta header returns a 400 error. |
 | [Compaction ambang batas](https://platform.claude.com/docs/id/build-with-claude/compaction-threshold) | `/v1/messages` dengan `context_management` | Ya | Tidak | Hasil compaction sisi server dikembalikan dan dikirim bolak-balik secara stateless melalui respons API. |
 | [Penghitungan token](https://platform.claude.com/docs/id/build-with-claude/token-counting) | `/v1/messages/count_tokens` | Ya | Ya | Hitung token sebelum mengirim permintaan. |
 | [Alat pencarian alat](https://platform.claude.com/docs/id/agents-and-tools/tool-use/tool-search-tool) | `/v1/messages` dengan alat `tool_search` | Ya | Tidak | Alat sisi server yang dijalankan oleh Anthropic; definisi alat dalam permintaan dicari di memori per panggilan dan tidak ada yang disimpan setelah respons. |

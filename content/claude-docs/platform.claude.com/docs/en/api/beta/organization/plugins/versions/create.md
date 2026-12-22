@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/plugins/versions/create
-fetched_at: 2026-12-19T02:10:55.234426Z
-sha256: 170c2c7ed7eed89040714906bbe592552a8376ab4910866764e90db593076b03
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: e60a8c1fd0f05065dcc467e3d1435f08bc911730d722fd2974fb3872dde7e16c
 ---
 
 ---
@@ -167,6 +167,8 @@ The `anthropic-beta: ce-plugins-2026-09-01` header is accepted but not required.
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 

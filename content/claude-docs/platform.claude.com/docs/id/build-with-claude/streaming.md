@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/streaming
-fetched_at: 2026-12-20T02:11:22.297106Z
-sha256: bdb0449eb4d343bc86da175f2c1487716f593a7fb71c6d47ca69878757a42967
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: dcf623e4262669d4d1d39d66b5229112dd24ca74d6664503c8da86c934568571
 ---
 
 ---
@@ -19,8 +19,10 @@ featureMetadata:
     - claude-fable-5
     - claude-mythos-5
     - claude-mythos-preview
+    - claude-opus-5-6
     - claude-opus-5-5
     - claude-opus-5
+    - claude-sonnet-5-6
     - claude-sonnet-5-5
     - claude-sonnet-5
     - claude-haiku-5-5
@@ -51,7 +53,7 @@ Saat membuat sebuah Message, Anda dapat mengatur `"stream": true` untuk melakuka
 <CodeGroup exclude="shell:cURL">
   ```bash CLI
   ant messages create --stream \
-    --model claude-opus-5-5 \
+    --model claude-opus-5-6 \
     --max-tokens 1024 \
     --message '{role: user, content: "Hello"}'
   ```
@@ -62,7 +64,7 @@ Saat membuat sebuah Message, Anda dapat mengatur `"stream": true` untuk melakuka
   with client.messages.stream(
       max_tokens=1024,
       messages=[{"role": "user", "content": "Hello"}],
-      model="claude-opus-5-5",
+      model="claude-opus-5-6",
   ) as stream:
       for text in stream.text_stream:
           print(text, end="", flush=True)
@@ -74,7 +76,7 @@ Saat membuat sebuah Message, Anda dapat mengatur `"stream": true` untuk melakuka
   await client.messages
     .stream({
       messages: [{ role: "user", content: "Hello" }],
-      model: "claude-opus-5-5",
+      model: "claude-opus-5-6",
       max_tokens: 1024
     })
     .on("text", (text) => {
@@ -87,7 +89,7 @@ Saat membuat sebuah Message, Anda dapat mengatur `"stream": true` untuk melakuka
 
   var parameters = new MessageCreateParams
   {
-      Model = Model.ClaudeOpus5_5,
+      Model = Model.ClaudeOpus5_6,
       MaxTokens = 1024,
       Messages = [new UserMessageParam { Content = "Hello" }]
   };
@@ -102,7 +104,7 @@ Saat membuat sebuah Message, Anda dapat mengatur `"stream": true` untuk melakuka
   client := anthropic.NewClient()
 
   stream := client.Messages.NewStreaming(context.TODO(), anthropic.MessageNewParams{
-  	Model:     anthropic.ModelClaudeOpus5_5,
+  	Model:     anthropic.ModelClaudeOpus5_6,
   	MaxTokens: 1024,
   	Messages: []anthropic.MessageParam{
   		anthropic.NewUserMessage(anthropic.NewTextBlock("Hello")),
@@ -128,7 +130,7 @@ Saat membuat sebuah Message, Anda dapat mengatur `"stream": true` untuk melakuka
   AnthropicClient client = AnthropicOkHttpClient.fromEnv();
 
   MessageCreateParams params = MessageCreateParams.builder()
-      .model(Model.CLAUDE_OPUS_5_5)
+      .model(Model.CLAUDE_OPUS_5_6)
       .maxTokens(1024L)
       .addUserMessage("Hello")
       .build();
@@ -152,7 +154,7 @@ Saat membuat sebuah Message, Anda dapat mengatur `"stream": true` untuk melakuka
       messages: [
           ['role' => 'user', 'content' => 'Hello']
       ],
-      model: Model::CLAUDE_OPUS_5_5,
+      model: Model::CLAUDE_OPUS_5_6,
   );
 
   foreach ($stream as $message) {
@@ -164,7 +166,7 @@ Saat membuat sebuah Message, Anda dapat mengatur `"stream": true` untuk melakuka
   client = Anthropic::Client.new
 
   stream = client.messages.stream(
-    model: Anthropic::Model::CLAUDE_OPUS_5_5,
+    model: Anthropic::Model::CLAUDE_OPUS_5_6,
     max_tokens: 1024,
     messages: [{ role: "user", content: "Hello" }]
   )
@@ -176,7 +178,7 @@ Saat membuat sebuah Message, Anda dapat mengatur `"stream": true` untuk melakuka
   let client = anthropic::Client::from_env()?;
 
   let question = MessageParam::user("Hello");
-  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024);
+  let params = MessageCreateParams::new(Model::ClaudeOpus5_6, [question], 1024);
 
   let mut stream = client.messages().create_stream(params).await?;
   while let Some(event) = stream.try_next().await? {
@@ -198,7 +200,7 @@ Jika Anda tidak perlu memproses teks saat teks tersebut tiba, SDK menyediakan ca
   # mengakumulasikannya menjadi Message akhir. Untuk generasi panjang, lakukan streaming
   # event mentah:
   ant messages create --stream --format jsonl <<'YAML'
-  model: claude-opus-5-5
+  model: claude-opus-5-6
   max_tokens: 128000
   messages:
     - role: user
@@ -212,7 +214,7 @@ Jika Anda tidak perlu memproses teks saat teks tersebut tiba, SDK menyediakan ca
   with client.messages.stream(
       max_tokens=128000,
       messages=[{"role": "user", "content": "Write a detailed analysis..."}],
-      model="claude-opus-5-5",
+      model="claude-opus-5-6",
   ) as stream:
       message = stream.get_final_message()
 
@@ -227,7 +229,7 @@ Jika Anda tidak perlu memproses teks saat teks tersebut tiba, SDK menyediakan ca
   const stream = client.messages.stream({
     max_tokens: 128000,
     messages: [{ role: "user", content: "Write a detailed analysis..." }],
-    model: "claude-opus-5-5"
+    model: "claude-opus-5-6"
   });
 
   const message = await stream.finalMessage();
@@ -242,7 +244,7 @@ Jika Anda tidak perlu memproses teks saat teks tersebut tiba, SDK menyediakan ca
 
   var parameters = new MessageCreateParams
   {
-      Model = Model.ClaudeOpus5_5,
+      Model = Model.ClaudeOpus5_6,
       MaxTokens = 128000,
       Messages = [new UserMessageParam { Content = "Write a detailed analysis..." }]
   };
@@ -256,7 +258,7 @@ Jika Anda tidak perlu memproses teks saat teks tersebut tiba, SDK menyediakan ca
   client := anthropic.NewClient()
 
   stream := client.Messages.NewStreaming(context.TODO(), anthropic.MessageNewParams{
-  	Model:     anthropic.ModelClaudeOpus5_5,
+  	Model:     anthropic.ModelClaudeOpus5_6,
   	MaxTokens: 128000,
   	Messages: []anthropic.MessageParam{
   		anthropic.NewUserMessage(anthropic.NewTextBlock("Write a detailed analysis...")),
@@ -285,7 +287,7 @@ Jika Anda tidak perlu memproses teks saat teks tersebut tiba, SDK menyediakan ca
   AnthropicClient client = AnthropicOkHttpClient.fromEnv();
 
   MessageCreateParams params = MessageCreateParams.builder()
-      .model(Model.CLAUDE_OPUS_5_5)
+      .model(Model.CLAUDE_OPUS_5_6)
       .maxTokens(128000L)
       .addUserMessage("Write a detailed analysis...")
       .build();
@@ -311,7 +313,7 @@ Jika Anda tidak perlu memproses teks saat teks tersebut tiba, SDK menyediakan ca
       messages: [
           ['role' => 'user', 'content' => 'Write a detailed analysis...']
       ],
-      model: 'claude-opus-5-5',
+      model: 'claude-opus-5-6',
   );
 
   $accumulator = MessageAccumulator::forMessages();
@@ -327,7 +329,7 @@ Jika Anda tidak perlu memproses teks saat teks tersebut tiba, SDK menyediakan ca
   client = Anthropic::Client.new
 
   message = client.messages.stream(
-    model: Anthropic::Model::CLAUDE_OPUS_5_5,
+    model: Anthropic::Model::CLAUDE_OPUS_5_6,
     max_tokens: 128000,
     messages: [{ role: "user", content: "Write a detailed analysis..." }]
   ).accumulated_message
@@ -341,7 +343,7 @@ Jika Anda tidak perlu memproses teks saat teks tersebut tiba, SDK menyediakan ca
   let client = anthropic::Client::from_env()?;
 
   let question = MessageParam::user("Write a detailed analysis...");
-  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 128_000);
+  let params = MessageCreateParams::new(Model::ClaudeOpus5_6, [question], 128_000);
 
   let stream = client.messages().create_stream(params).accumulate().await?;
   let message = stream.final_message().await?;
@@ -358,7 +360,7 @@ Setiap server-sent event menyertakan jenis event bernama dan data JSON terkait. 
 Setiap stream menggunakan alur event berikut:
 
 1. `message_start`: berisi objek `Message` dengan `content` kosong. Di bawah header beta [`thinking-binding-controls-2026-08-01`](https://platform.claude.com/docs/id/build-with-claude/preserved-thinking/prefix-checks#preserved-thinking-controls), objek `Message` ini juga membawa array `input_transformations`. Setelah [fallback sisi server](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback#server-side-fallback) di tengah stream, event `message_delta` terakhir membawa array tersebut lagi dengan entri dari model yang melayani.
-2. Serangkaian blok konten, yang masing-masing memiliki event `content_block_start`, sejumlah event `content_block_delta` (berapa pun jumlahnya), dan event `content_block_stop`. Setiap blok konten memiliki `index` yang sesuai dengan indeksnya dalam array `content` Message akhir. Beberapa blok tiba secara utuh, tanpa delta: blok `redacted_thinking`, hasil alat server seperti `web_search_tool_result`, dan blok `fallback` di setiap batas model dari [fallback sisi server](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback#server-side-fallback).
+2. Serangkaian blok konten, yang masing-masing memiliki event `content_block_start`, sejumlah event `content_block_delta` (berapa pun jumlahnya), dan event `content_block_stop`. Setiap blok konten memiliki `index` yang sesuai dengan indeksnya dalam array `content` Message akhir. Beberapa blok tiba secara utuh, tanpa delta: blok `redacted_thinking` (kecuali Anda [meminta estimasi token](https://platform.claude.com/docs/id/build-with-claude/thinking#showing-progress)), hasil alat server seperti `web_search_tool_result`, dan blok `fallback` di setiap batas model dari [fallback sisi server](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback#server-side-fallback).
 3. Satu atau lebih event `message_delta`, yang menunjukkan perubahan tingkat atas pada objek `Message` akhir.
 4. Event `message_stop` terakhir.
 
@@ -413,6 +415,8 @@ data: {"type": "content_block_delta","index": 1,"delta": {"type": "input_json_de
 
 Secara default, API melakukan buffering pada setiap kunci dan nilai dalam `input` hingga lengkap. Dengan alat, mungkin ada jeda antar-event streaming selama model menghasilkan sebuah nilai. Setelah API memiliki kunci dan nilai `input` yang lengkap, API mengirimkannya sebagai beberapa event `content_block_delta` dengan JSON parsial yang dipecah-pecah.
 
+Pada [model yang lebih baru dari Claude 5.5](https://platform.claude.com/docs/id/build-with-claude/structured-outputs/later-models), input dari [pemanggilan alat ketat](https://platform.claude.com/docs/id/agents-and-tools/tool-use/strict-tool-use#streaming-strict-tool-calls) mungkin tiba sekaligus di akhir pemanggilan. Blok `tool_use` juga dapat tetap terbuka, tanpa event `content_block_stop`. Tidak ada blok yang mengikuti blok yang terbuka. Jalankan pemanggilan alat hanya ketika alasan berhentinya adalah `tool_use`.
+
 ### Delta thinking
 
 Saat Anda [melakukan streaming respons dengan thinking](https://platform.claude.com/docs/id/build-with-claude/thinking#streaming-thinking), event `thinking_delta` membawa teks dari field `thinking` setiap blok thinking:
@@ -432,10 +436,11 @@ data: {"type": "content_block_delta", "index": 0, "delta": {"type": "signature_d
 [Pengaturan tampilan thinking](https://platform.claude.com/docs/id/build-with-claude/thinking#controlling-thinking-display) menentukan teks apa yang dibawa oleh delta thinking:
 
 * `"omitted"`: Tanpa teks. Ini adalah default pada model Claude 4.7 dan setelahnya serta Claude Mythos Preview.
-* `"summarized"`: Ringkasan penalaran Claude.
+* `"summarized"`: Ringkasan penalaran Claude. Tergantung modelnya, ringkasan ini di-stream saat Claude berpikir atau [tiba setelah penalaran berakhir](https://platform.claude.com/docs/id/build-with-claude/thinking#summaries-that-dont-stream).
 * `"updates"` (beta): Hanya [pembaruan progres](https://platform.claude.com/docs/id/build-with-claude/thinking#progress-updates) yang ditulis oleh beberapa model di antara pemanggilan alat.
+* `"titles"` (beta): [Judul pemikiran](https://platform.claude.com/docs/id/build-with-claude/thinking#thinking-titles) singkat yang menyatakan apa yang sedang dikerjakan Claude, paling banyak satu di setiap delta.
 
-Dengan `"omitted"` atau `"updates"`, blok thinking yang berisi penalaran tetap men-stream setidaknya satu `thinking_delta` dengan string `thinking` kosong, lalu signature-nya.
+Dengan `"omitted"` atau `"updates"`, blok thinking yang berisi penalaran tetap men-stream setidaknya satu `thinking_delta` dengan string `thinking` kosong, lalu signature-nya. Blok yang memiliki teks juga dapat dimulai dengan delta kosong.
 
 ## Respons stream HTTP lengkap
 
@@ -466,7 +471,7 @@ Mungkin juga ada event `ping` yang tersebar di sepanjang respons. Lihat [Jenis e
     -H "content-type: application/json" \
     -H "x-api-key: $ANTHROPIC_API_KEY" \
     -d '{
-      "model": "claude-opus-5-5",
+      "model": "claude-opus-5-6",
       "messages": [{"role": "user", "content": "Hello"}],
       "max_tokens": 256,
       "stream": true
@@ -475,7 +480,7 @@ Mungkin juga ada event `ping` yang tersebar di sepanjang respons. Lihat [Jenis e
 
   ```bash CLI
   ant messages create --stream --format jsonl \
-    --model claude-opus-5-5 \
+    --model claude-opus-5-6 \
     --max-tokens 256 \
     --message '{role: user, content: Hello}'
   ```
@@ -484,7 +489,7 @@ Mungkin juga ada event `ping` yang tersebar di sepanjang respons. Lihat [Jenis e
   client = anthropic.Anthropic()
 
   with client.messages.stream(
-      model="claude-opus-5-5",
+      model="claude-opus-5-6",
       messages=[{"role": "user", "content": "Hello"}],
       max_tokens=256,
   ) as stream:
@@ -496,7 +501,7 @@ Mungkin juga ada event `ping` yang tersebar di sepanjang respons. Lihat [Jenis e
   const client = new Anthropic();
 
   const stream = client.messages.stream({
-    model: "claude-opus-5-5",
+    model: "claude-opus-5-6",
     messages: [{ role: "user", content: "Hello" }],
     max_tokens: 256
   });
@@ -513,7 +518,7 @@ Mungkin juga ada event `ping` yang tersebar di sepanjang respons. Lihat [Jenis e
 
   var parameters = new MessageCreateParams
   {
-      Model = Model.ClaudeOpus5_5,
+      Model = Model.ClaudeOpus5_6,
       MaxTokens = 256,
       Messages = [new UserMessageParam { Content = "Hello" }]
   };
@@ -528,7 +533,7 @@ Mungkin juga ada event `ping` yang tersebar di sepanjang respons. Lihat [Jenis e
   client := anthropic.NewClient()
 
   stream := client.Messages.NewStreaming(context.TODO(), anthropic.MessageNewParams{
-  	Model:     anthropic.ModelClaudeOpus5_5,
+  	Model:     anthropic.ModelClaudeOpus5_6,
   	MaxTokens: 256,
   	Messages: []anthropic.MessageParam{
   		anthropic.NewUserMessage(anthropic.NewTextBlock("Hello")),
@@ -554,7 +559,7 @@ Mungkin juga ada event `ping` yang tersebar di sepanjang respons. Lihat [Jenis e
   AnthropicClient client = AnthropicOkHttpClient.fromEnv();
 
   MessageCreateParams params = MessageCreateParams.builder()
-      .model(Model.CLAUDE_OPUS_5_5)
+      .model(Model.CLAUDE_OPUS_5_6)
       .maxTokens(256L)
       .addUserMessage("Hello")
       .build();
@@ -578,7 +583,7 @@ Mungkin juga ada event `ping` yang tersebar di sepanjang respons. Lihat [Jenis e
       messages: [
           ['role' => 'user', 'content' => 'Hello']
       ],
-      model: Model::CLAUDE_OPUS_5_5,
+      model: Model::CLAUDE_OPUS_5_6,
   );
 
   foreach ($stream as $message) {
@@ -590,7 +595,7 @@ Mungkin juga ada event `ping` yang tersebar di sepanjang respons. Lihat [Jenis e
   client = Anthropic::Client.new
 
   stream = client.messages.stream(
-    model: Anthropic::Model::CLAUDE_OPUS_5_5,
+    model: Anthropic::Model::CLAUDE_OPUS_5_6,
     messages: [{ role: "user", content: "Hello" }],
     max_tokens: 256
   )
@@ -602,7 +607,7 @@ Mungkin juga ada event `ping` yang tersebar di sepanjang respons. Lihat [Jenis e
   let client = anthropic::Client::from_env()?;
 
   let question = MessageParam::user("Hello");
-  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 256);
+  let params = MessageCreateParams::new(Model::ClaudeOpus5_6, [question], 256);
 
   let mut stream = client.messages().create_stream(params).await?;
   while let Some(event) = stream.try_next().await? {
@@ -616,7 +621,7 @@ Mungkin juga ada event `ping` yang tersebar di sepanjang respons. Lihat [Jenis e
 
 ```sse Response
 event: message_start
-data: {"type": "message_start", "message": {"id": "msg_1nZdL29xx5MUA1yADyHTEsnR8uuvGzszyY", "type": "message", "role": "assistant", "content": [], "model": "claude-opus-5-5", "stop_reason": null, "stop_sequence": null, "usage": {"input_tokens": 25, "output_tokens": 1}}}
+data: {"type": "message_start", "message": {"id": "msg_1nZdL29xx5MUA1yADyHTEsnR8uuvGzszyY", "type": "message", "role": "assistant", "content": [], "model": "claude-opus-5-6", "stop_reason": null, "stop_sequence": null, "usage": {"input_tokens": 25, "output_tokens": 1}}}
 
 event: content_block_start
 data: {"type": "content_block_start", "index": 0, "content_block": {"type": "text", "text": ""}}
@@ -1077,7 +1082,7 @@ Permintaan ini men-stream respons dengan [pemikiran adaptif](https://platform.cl
     -H "anthropic-version: 2026-10-21" \
     -H "content-type: application/json" \
     -d '{
-      "model": "claude-opus-5-5",
+      "model": "claude-opus-5-6",
       "max_tokens": 20000,
       "stream": true,
       "thinking": {
@@ -1095,7 +1100,7 @@ Permintaan ini men-stream respons dengan [pemikiran adaptif](https://platform.cl
 
   ```bash CLI
   ant messages create --stream --format jsonl \
-    --model claude-opus-5-5 \
+    --model claude-opus-5-6 \
     --max-tokens 20000 \
     --thinking '{type: adaptive, display: summarized}' \
     --message '{role: user, content: Plan a no-downtime move of a 2 TB orders table.}'
@@ -1105,7 +1110,7 @@ Permintaan ini men-stream respons dengan [pemikiran adaptif](https://platform.cl
   client = anthropic.Anthropic()
 
   with client.messages.stream(
-      model="claude-opus-5-5",
+      model="claude-opus-5-6",
       max_tokens=20000,
       thinking={"type": "adaptive", "display": "summarized"},
       messages=[
@@ -1129,7 +1134,7 @@ Permintaan ini men-stream respons dengan [pemikiran adaptif](https://platform.cl
   const client = new Anthropic();
 
   const stream = client.messages.stream({
-    model: "claude-opus-5-5",
+    model: "claude-opus-5-6",
     max_tokens: 20000,
     thinking: { type: "adaptive", display: "summarized" },
     messages: [
@@ -1162,7 +1167,7 @@ Permintaan ini men-stream respons dengan [pemikiran adaptif](https://platform.cl
 
   var parameters = new MessageCreateParams
   {
-      Model = Model.ClaudeOpus5_5,
+      Model = Model.ClaudeOpus5_6,
       MaxTokens = 20000,
       Thinking = new ThinkingConfigAdaptive { Display = Display.Summarized },
       Messages = [new UserMessageParam { Content = "Plan a no-downtime move of a 2 TB orders table." }]
@@ -1178,7 +1183,7 @@ Permintaan ini men-stream respons dengan [pemikiran adaptif](https://platform.cl
   client := anthropic.NewClient()
 
   stream := client.Messages.NewStreaming(context.TODO(), anthropic.MessageNewParams{
-  	Model:     anthropic.ModelClaudeOpus5_5,
+  	Model:     anthropic.ModelClaudeOpus5_6,
   	MaxTokens: 20000,
   	Thinking: anthropic.ThinkingConfigParamUnion{
   		OfAdaptive: &anthropic.ThinkingConfigAdaptiveParam{
@@ -1211,7 +1216,7 @@ Permintaan ini men-stream respons dengan [pemikiran adaptif](https://platform.cl
   AnthropicClient client = AnthropicOkHttpClient.fromEnv();
 
   MessageCreateParams params = MessageCreateParams.builder()
-      .model(Model.CLAUDE_OPUS_5_5)
+      .model(Model.CLAUDE_OPUS_5_6)
       .maxTokens(20000L)
       .thinking(ThinkingConfigAdaptive.builder()
           .display(ThinkingConfigAdaptive.Display.SUMMARIZED)
@@ -1241,7 +1246,7 @@ Permintaan ini men-stream respons dengan [pemikiran adaptif](https://platform.cl
       messages: [
           ['role' => 'user', 'content' => 'Plan a no-downtime move of a 2 TB orders table.']
       ],
-      model: Model::CLAUDE_OPUS_5_5,
+      model: Model::CLAUDE_OPUS_5_6,
       thinking: ['type' => 'adaptive', 'display' => 'summarized'],
   );
 
@@ -1254,7 +1259,7 @@ Permintaan ini men-stream respons dengan [pemikiran adaptif](https://platform.cl
   client = Anthropic::Client.new
 
   stream = client.messages.stream(
-    model: "claude-opus-5-5",
+    model: "claude-opus-5-6",
     max_tokens: 20000,
     thinking: { type: "adaptive", display: "summarized" },
     messages: [
@@ -1286,7 +1291,7 @@ Permintaan ini men-stream respons dengan [pemikiran adaptif](https://platform.cl
   let client = anthropic::Client::from_env()?;
 
   let question = MessageParam::user("Plan a no-downtime move of a 2 TB orders table.");
-  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 20_000)
+  let params = MessageCreateParams::new(Model::ClaudeOpus5_6, [question], 20_000)
       .thinking(ThinkingConfigAdaptive::new().display(ThinkingDisplayMode::Summarized));
 
   let mut stream = client.messages().create_stream(params).await?;
@@ -1307,7 +1312,7 @@ Claude menentukan apakah akan berpikir. Saat Claude berpikir, blok thinking di-s
 
 ```sse Response
 event: message_start
-data: {"type": "message_start", "message": {"id": "msg_01...", "type": "message", "role": "assistant", "content": [], "model": "claude-opus-5-5", "stop_reason": null, "stop_sequence": null}}
+data: {"type": "message_start", "message": {"id": "msg_01...", "type": "message", "role": "assistant", "content": [], "model": "claude-opus-5-6", "stop_reason": null, "stop_sequence": null}}
 
 event: content_block_start
 data: {"type": "content_block_start", "index": 0, "content_block": {"type": "thinking", "thinking": "", "signature": ""}}
@@ -1337,6 +1342,8 @@ event: message_stop
 data: {"type": "message_stop"}
 ```
 
+Pada Claude Opus 5.6 dan Claude Sonnet 5.6, ringkasan [tiba setelah penalaran berakhir](https://platform.claude.com/docs/id/build-with-claude/thinking#summaries-that-dont-stream), jadi perkirakan adanya jeda sebelum ringkasan tersebut. Setiap event `thinking_delta` selama jeda tersebut bersifat kosong.
+
 ### Permintaan streaming dengan penggunaan alat pencarian web
 
 Permintaan ini meminta Claude mencari informasi cuaca terkini di web.
@@ -1348,7 +1355,7 @@ Permintaan ini meminta Claude mencari informasi cuaca terkini di web.
     -H "anthropic-version: 2026-10-21" \
     -H "content-type: application/json" \
     -d '{
-      "model": "claude-opus-5-5",
+      "model": "claude-opus-5-6",
       "max_tokens": 1024,
       "stream": true,
       "tools": [
@@ -1369,7 +1376,7 @@ Permintaan ini meminta Claude mencari informasi cuaca terkini di web.
 
   ```bash CLI
   ant messages create --stream --format jsonl \
-    --model claude-opus-5-5 \
+    --model claude-opus-5-6 \
     --max-tokens 1024 \
     --tool '{type: web_search_20250305, name: web_search, max_uses: 5}' \
     --message '{role: user, content: What is the weather like in New York City today?}'
@@ -1379,7 +1386,7 @@ Permintaan ini meminta Claude mencari informasi cuaca terkini di web.
   client = anthropic.Anthropic()
 
   with client.messages.stream(
-      model="claude-opus-5-5",
+      model="claude-opus-5-6",
       max_tokens=1024,
       tools=[{"type": "web_search_20250305", "name": "web_search", "max_uses": 5}],
       messages=[
@@ -1394,7 +1401,7 @@ Permintaan ini meminta Claude mencari informasi cuaca terkini di web.
   const client = new Anthropic();
 
   const stream = client.messages.stream({
-    model: "claude-opus-5-5",
+    model: "claude-opus-5-6",
     max_tokens: 1024,
     tools: [{ type: "web_search_20250305", name: "web_search", max_uses: 5 }],
     messages: [{ role: "user", content: "What is the weather like in New York City today?" }]
@@ -1415,7 +1422,7 @@ Permintaan ini meminta Claude mencari informasi cuaca terkini di web.
 
   var parameters = new MessageCreateParams
   {
-      Model = Model.ClaudeOpus5_5,
+      Model = Model.ClaudeOpus5_6,
       MaxTokens = 1024,
       Tools = [new ToolUnion(new WebSearchTool20250305() { MaxUses = 5 })],
       Messages = [new UserMessageParam { Content = "What is the weather like in New York City today?" }]
@@ -1431,7 +1438,7 @@ Permintaan ini meminta Claude mencari informasi cuaca terkini di web.
   client := anthropic.NewClient()
 
   stream := client.Messages.NewStreaming(context.TODO(), anthropic.MessageNewParams{
-  	Model:     anthropic.ModelClaudeOpus5_5,
+  	Model:     anthropic.ModelClaudeOpus5_6,
   	MaxTokens: 1024,
   	Tools: []anthropic.ToolUnionParam{
   		{
@@ -1464,7 +1471,7 @@ Permintaan ini meminta Claude mencari informasi cuaca terkini di web.
   AnthropicClient client = AnthropicOkHttpClient.fromEnv();
 
   MessageCreateParams params = MessageCreateParams.builder()
-      .model(Model.CLAUDE_OPUS_5_5)
+      .model(Model.CLAUDE_OPUS_5_6)
       .maxTokens(1024L)
       .addTool(WebSearchTool20250305.builder()
           .maxUses(5L)
@@ -1491,7 +1498,7 @@ Permintaan ini meminta Claude mencari informasi cuaca terkini di web.
       messages: [
           ['role' => 'user', 'content' => 'What is the weather like in New York City today?']
       ],
-      model: 'claude-opus-5-5',
+      model: 'claude-opus-5-6',
       tools: [
           ['type' => 'web_search_20250305', 'name' => 'web_search', 'max_uses' => 5]
       ],
@@ -1506,7 +1513,7 @@ Permintaan ini meminta Claude mencari informasi cuaca terkini di web.
   client = Anthropic::Client.new
 
   stream = client.messages.stream(
-    model: Anthropic::Model::CLAUDE_OPUS_5_5,
+    model: Anthropic::Model::CLAUDE_OPUS_5_6,
     max_tokens: 1024,
     tools: [
       {
@@ -1536,7 +1543,7 @@ Permintaan ini meminta Claude mencari informasi cuaca terkini di web.
   let client = anthropic::Client::from_env()?;
 
   let question = MessageParam::user("What is the weather like in New York City today?");
-  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024)
+  let params = MessageCreateParams::new(Model::ClaudeOpus5_6, [question], 1024)
       .add_tool(WebSearchTool20250305::new().max_uses(5));
 
   let mut stream = client.messages().create_stream(params).await?;
@@ -1551,7 +1558,7 @@ Permintaan ini meminta Claude mencari informasi cuaca terkini di web.
 
 ```sse Response
 event: message_start
-data: {"type":"message_start","message":{"id":"msg_01G...","type":"message","role":"assistant","model":"claude-opus-5-5","content":[],"stop_reason":null,"stop_sequence":null,"usage":{"input_tokens":2679,"cache_creation_input_tokens":0,"cache_read_input_tokens":0,"output_tokens":3}}}
+data: {"type":"message_start","message":{"id":"msg_01G...","type":"message","role":"assistant","model":"claude-opus-5-6","content":[],"stop_reason":null,"stop_sequence":null,"usage":{"input_tokens":2679,"cache_creation_input_tokens":0,"cache_read_input_tokens":0,"output_tokens":3}}}
 
 event: content_block_start
 data: {"type":"content_block_start","index":0,"content_block":{"type":"text","text":""}}
@@ -1658,6 +1665,8 @@ Untuk model Claude 4.6 dan setelahnya, strategi tangkap-dan-lanjutkan yang sama 
 
 1. **Gunakan fitur SDK:** Andalkan kemampuan akumulasi pesan dan penanganan error bawaan SDK.
 2. **Tangani jenis konten:** Perhatikan bahwa pesan dapat berisi beberapa blok konten (`text`, `tool_use`, `thinking`). Blok penggunaan alat dan pemikiran tidak dapat dipulihkan sebagian. Anda dapat melanjutkan streaming dari blok teks terbaru.
+
+Jika stream dengan [output terstruktur](https://platform.claude.com/docs/id/build-with-claude/structured-outputs/later-models#streaming-structured-outputs) atau alat ketat terputus pada model yang lebih baru dari Claude 5.5, jangan melanjutkan dari output parsial. Buang output tersebut dan kirim ulang permintaannya.
 
 ## Langkah selanjutnya
 

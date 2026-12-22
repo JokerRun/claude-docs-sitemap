@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/usage-cost-analytics-api
-fetched_at: 2026-12-19T02:10:55.234426Z
-sha256: 86ad62089a8a2d9683e88cfddad8819710e3c157905f471ae33f4f1f44a0be9e
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: 2f67e6f43ffe9c0445a4281cb34ca6268f63b61a87679bf0b16fbd8e9c416f1d
 ---
 
 ---
@@ -314,7 +314,7 @@ Jika Anda memanggil endpoint ini dengan kunci Admin API, berikan layanan yang me
 * **Bucket waktu bersifat opsional:** Atur `time_bucket_width` ke `1m`, `1h`, atau `1d` untuk membagi setiap kombinasi berdasarkan bucket UTC; `starting_at` dan `ending_at` setiap baris kemudian menjadi batas bucket-nya. Bucket tanpa penggunaan atau biaya tidak menghasilkan baris.
 * **Diurutkan berdasarkan peringkat secara default:** Metrik `order_by` mengurutkan baris berdasarkan peringkat di seluruh rentang, dari yang terbesar terlebih dahulu secara default. `order=asc` membalikkan urutannya. Untuk membangun deret waktu, atur `time_bucket_width` dan `order_by=time`. Baris kemudian dikembalikan satu bucket waktu demi satu bucket waktu, dengan bucket terbaru terlebih dahulu secara default. `order=asc` menempatkan yang terlama terlebih dahulu. Di dalam setiap bucket, baris terbesar muncul terlebih dahulu. Bucket-bucket terbaru mungkin juga tidak memiliki baris karena datanya belum tiba (lihat [Kesegaran data](https://platform.claude.com/docs/id/manage-claude/usage-cost-analytics-api#data-freshness)).
 * **Filter berfungsi dengan atau tanpa pengelompokan:** Sebagian besar dimensi yang dapat Anda kelompokkan memiliki filter daftar yang sesuai. Nama model yang salah eja tidak cocok dengan apa pun dan tidak mengembalikan error.
-* **Filter dapat digabungkan:** Setiap filter menerima hingga 100 nilai. Dalam query string, gunakan notasi kurung siku, seperti `models[]=claude-opus-5-5`, dan ulangi filter untuk setiap nilai. API menggabungkan nilai-nilai dari satu filter dengan OR, dan menggabungkan filter yang berbeda dengan AND.
+* **Filter dapat digabungkan:** Setiap filter menerima hingga 100 nilai. Dalam query string, gunakan notasi kurung siku, seperti `models[]=claude-opus-5-6`, dan ulangi filter untuk setiap nilai. API menggabungkan nilai-nilai dari satu filter dengan OR, dan menggabungkan filter yang berbeda dengan AND.
 
 Dimensi seperti `model` dan `actor` berlaku untuk setiap organisasi. Beberapa, seperti `api_key_id`, hanya berlaku untuk organisasi Claude Console, dan yang lainnya, seperti `slack_channel_id`, hanya berlaku untuk organisasi Claude Enterprise. Dimensi yang tidak berlaku untuk organisasi Anda bernilai `null` di setiap baris dan filternya tidak cocok dengan apa pun. Dimensi-dimensi berikut justru mengembalikan error:
 

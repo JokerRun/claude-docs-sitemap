@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/build-with-claude/claude-in-microsoft-foundry
-fetched_at: 2026-12-21T02:13:29.159046Z
-sha256: 6aa2ff9e9c00c276b965157c938d865a79234e230050628ca703a8aaddd9a3f7
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: bea2d422c2d82c313daf791c407e0d4f08be41e9d56f030c6de8dff68df5d606
 ---
 
 ---
@@ -85,8 +85,8 @@ Anthropic’s [client SDKs](https://platform.claude.com/docs/en/cli-sdks-librari
     <Tabs>
       <Tab title="Gradle">
         ```kotlin
-        implementation("com.anthropic:anthropic-java:3.25.0")
-        implementation("com.anthropic:anthropic-java-foundry:3.25.0")
+        implementation("com.anthropic:anthropic-java:3.26.0")
+        implementation("com.anthropic:anthropic-java-foundry:3.26.0")
         ```
       </Tab>
 
@@ -95,12 +95,12 @@ Anthropic’s [client SDKs](https://platform.claude.com/docs/en/cli-sdks-librari
         <dependency>
             <groupId>com.anthropic</groupId>
             <artifactId>anthropic-java</artifactId>
-            <version>3.25.0</version>
+            <version>3.26.0</version>
         </dependency>
         <dependency>
             <groupId>com.anthropic</groupId>
             <artifactId>anthropic-java-foundry</artifactId>
-            <version>3.25.0</version>
+            <version>3.26.0</version>
         </dependency>
         ```
       </Tab>
@@ -152,11 +152,13 @@ To restrict network access, you can [add your resource to a private network](htt
 
 After creating your resource, deploy a Claude model to make it available for API calls.
 
+Before you deploy Claude Opus 5.6, check its [data retention requirement](https://platform.claude.com/docs/en/build-with-claude/claude-in-microsoft-foundry#models-that-require-data-retention). That model is [hosted on Anthropic](https://platform.claude.com/docs/en/build-with-claude/claude-in-microsoft-foundry#hosting-options) only. If you need Azure hosting or a US Data Zone deployment, choose a [model hosted on Azure](https://platform.claude.com/docs/en/build-with-claude/claude-in-microsoft-foundry#api-model-ids-and-deployments).
+
 To deploy a model in the new Foundry portal (the **New Foundry** toggle is on), follow these steps:
 
 1. Sign in to the Foundry portal. From the portal homepage, select **Discover** in the upper-right navigation, then **Models** in the left pane to open the model catalog.
 
-2. Search for and select a Claude model (for example, `claude-opus-5-5`). Each model appears once in the catalog regardless of how many hosting options it supports.
+2. Search for and select a Claude model (for example, `claude-opus-5-6`). Each model appears once in the catalog regardless of how many hosting options it supports.
 
 3. On the model card, select **Deploy**, then **Custom settings** to open the deployment settings pane. If you select **Default settings** instead, the deployment is automatically configured as Hosted on Azure for models available in both hosting options.
 
@@ -210,7 +212,7 @@ The following example authenticates with an API key. Replace any `{resource}` or
     -H "api-key: YOUR_AZURE_API_KEY" \
     -H "anthropic-version: 2026-10-21" \
     -d '{
-      "model": "claude-opus-5-5",
+      "model": "claude-opus-5-6",
       "max_tokens": 1024,
       "messages": [
         {"role": "user", "content": "Hello!"}
@@ -224,7 +226,7 @@ The following example authenticates with an API key. Replace any `{resource}` or
 
   ant messages create \
     --base-url https://example-resource.services.ai.azure.com/anthropic \
-    --model claude-opus-5-5 \
+    --model claude-opus-5-6 \
     --max-tokens 1024 \
     --message '{role: user, content: "Hello!"}'
   ```
@@ -239,7 +241,7 @@ The following example authenticates with an API key. Replace any `{resource}` or
   )
 
   message = client.messages.create(
-      model="claude-opus-5-5",
+      model="claude-opus-5-6",
       max_tokens=1024,
       messages=[{"role": "user", "content": "Hello!"}],
   )
@@ -255,7 +257,7 @@ The following example authenticates with an API key. Replace any `{resource}` or
   });
 
   const message = await client.messages.create({
-    model: "claude-opus-5-5",
+    model: "claude-opus-5-6",
     max_tokens: 1024,
     messages: [{ role: "user", content: "Hello!" }]
   });
@@ -277,7 +279,7 @@ The following example authenticates with an API key. Replace any `{resource}` or
 
   var response = await client.Messages.Create(new MessageCreateParams
   {
-      Model = "claude-opus-5-5",
+      Model = "claude-opus-5-6",
       MaxTokens = 1024,
       Messages = [new UserMessageParam { Content = "Hello!" }],
   });
@@ -311,7 +313,7 @@ The following example authenticates with an API key. Replace any `{resource}` or
   	}
 
   	message, err := client.Messages.New(context.Background(), anthropic.MessageNewParams{
-  		Model:     "claude-opus-5-5",
+  		Model:     "claude-opus-5-6",
   		MaxTokens: 1024,
   		Messages: []anthropic.MessageParam{
   			anthropic.NewUserMessage(anthropic.NewTextBlock("Hello!")),
@@ -337,7 +339,7 @@ The following example authenticates with an API key. Replace any `{resource}` or
           .build();
 
       MessageCreateParams params = MessageCreateParams.builder()
-          .model("claude-opus-5-5")
+          .model("claude-opus-5-6")
           .maxTokens(1024)
           .addUserMessage("Hello!")
           .build();
@@ -361,7 +363,7 @@ The following example authenticates with an API key. Replace any `{resource}` or
       messages: [
           ['role' => 'user', 'content' => 'Hello!']
       ],
-      model: 'claude-opus-5-5',
+      model: 'claude-opus-5-6',
   );
   echo array_find($message->content, fn ($block) => $block->type === 'text')->text;
   ```
@@ -375,7 +377,7 @@ The following example authenticates with an API key. Replace any `{resource}` or
   )
 
   message = client.messages.create(
-    model: "claude-opus-5-5",
+    model: "claude-opus-5-6",
     max_tokens: 1024,
     messages: [{role: "user", content: "Hello!"}]
   )
@@ -395,7 +397,7 @@ The following example authenticates with an API key. Replace any `{resource}` or
       .build()?;
 
   let question = MessageParam::user("Hello!");
-  let params = MessageCreateParams::new("claude-opus-5-5", [question], 1024);
+  let params = MessageCreateParams::new("claude-opus-5-6", [question], 1024);
   let message = client.messages().create(params).await?;
   println!("{}", message.text());
   ```
@@ -423,7 +425,7 @@ The following example authenticates with an Entra ID token. Replace any `{resour
     -H "Authorization: Bearer $(az account get-access-token --resource https://ai.azure.com --query accessToken -o tsv)" \
     -H "anthropic-version: 2026-10-21" \
     -d '{
-      "model": "claude-opus-5-5",
+      "model": "claude-opus-5-6",
       "max_tokens": 1024,
       "messages": [
         {"role": "user", "content": "Hello!"}
@@ -438,7 +440,7 @@ The following example authenticates with an Entra ID token. Replace any `{resour
     ANTHROPIC_AUTH_TOKEN="$(az account get-access-token --resource https://ai.azure.com --query accessToken -o tsv)" \
     ant messages create \
       --base-url https://{resource}.services.ai.azure.com/anthropic \
-      --model claude-opus-5-5 \
+      --model claude-opus-5-6 \
       --max-tokens 1024 \
       --message '{role: user, content: "Hello!"}'
   ```
@@ -460,7 +462,7 @@ The following example authenticates with an Entra ID token. Replace any `{resour
 
   # Make request
   message = client.messages.create(
-      model="claude-opus-5-5",
+      model="claude-opus-5-6",
       max_tokens=1024,
       messages=[{"role": "user", "content": "Hello!"}],
   )
@@ -483,7 +485,7 @@ The following example authenticates with an Entra ID token. Replace any `{resour
 
   // Make request
   const message = await client.messages.create({
-    model: "claude-opus-5-5",
+    model: "claude-opus-5-6",
     max_tokens: 1024,
     messages: [{ role: "user", content: "Hello!" }]
   });
@@ -504,7 +506,7 @@ The following example authenticates with an Entra ID token. Replace any `{resour
 
   var response = await client.Messages.Create(new MessageCreateParams
   {
-      Model = "claude-opus-5-5",
+      Model = "claude-opus-5-6",
       MaxTokens = 1024,
       Messages = [new UserMessageParam { Content = "Hello!" }],
   });
@@ -551,7 +553,7 @@ The following example authenticates with an Entra ID token. Replace any `{resour
   	}
 
   	message, err := client.Messages.New(context.Background(), anthropic.MessageNewParams{
-  		Model:     "claude-opus-5-5",
+  		Model:     "claude-opus-5-6",
   		MaxTokens: 1024,
   		Messages: []anthropic.MessageParam{
   			anthropic.NewUserMessage(anthropic.NewTextBlock("Hello!")),
@@ -587,7 +589,7 @@ The following example authenticates with an Entra ID token. Replace any `{resour
           .build();
 
       MessageCreateParams params = MessageCreateParams.builder()
-          .model("claude-opus-5-5")
+          .model("claude-opus-5-6")
           .maxTokens(1024)
           .addUserMessage("Hello!")
           .build();
@@ -616,7 +618,7 @@ The following example authenticates with an Entra ID token. Replace any `{resour
       messages: [
           ['role' => 'user', 'content' => 'Hello!']
       ],
-      model: 'claude-opus-5-5',
+      model: 'claude-opus-5-6',
   );
   echo array_find($message->content, fn ($block) => $block->type === 'text')->text;
   ```
@@ -637,7 +639,7 @@ The following example authenticates with an Entra ID token. Replace any `{resour
   )
 
   message = client.messages.create(
-    model: "claude-opus-5-5",
+    model: "claude-opus-5-6",
     max_tokens: 1024,
     messages: [{role: "user", content: "Hello!"}]
   )
@@ -670,7 +672,7 @@ The following example authenticates with an Entra ID token. Replace any `{resour
           .build()?;
 
       let question = MessageParam::user("Hello!");
-      let params = MessageCreateParams::new("claude-opus-5-5", [question], 1024);
+      let params = MessageCreateParams::new("claude-opus-5-6", [question], 1024);
       let message = client.messages().create(params).await?;
       println!("{}", message.text());
       Ok(())
@@ -721,12 +723,18 @@ Deployments hosted on Azure also replace [images from MCP tools](https://platfor
 
 ## Legacy zero data retention and HIPAA readiness
 
-You can request two data handling arrangements under either [hosting option](https://platform.claude.com/docs/en/build-with-claude/claude-in-microsoft-foundry#hosting-options):
+You can request two data handling arrangements:
 
 * **[Legacy zero data retention (Legacy ZDR)](https://platform.claude.com/docs/en/manage-claude/microsoft-foundry-data-handling#legacy-zero-data-retention):** Available to eligible customers, on request and subject to Anthropic’s approval.
 * **[HIPAA readiness](https://platform.claude.com/docs/en/manage-claude/microsoft-foundry-data-handling#hipaa-readiness):** Use this arrangement if your organization handles protected health information (PHI). Claude in Microsoft Foundry is an eligible service if you meet the requirements.
 
 For the requirements and whom to ask, see [Data handling on Claude in Microsoft Foundry](https://platform.claude.com/docs/en/manage-claude/microsoft-foundry-data-handling).
+
+### Models that require data retention
+
+[Covered Models](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention#model-specific-data-retention-requirements), including Claude Opus 5.6, require 30-day data retention unless you qualify to use them with zero data retention. If you need zero data retention, ask your account team whether you qualify.
+
+To use these models from an Azure subscription that has Legacy ZDR, see [Legacy zero data retention on Foundry](https://platform.claude.com/docs/en/manage-claude/microsoft-foundry-data-handling#legacy-zero-data-retention).
 
 ## API responses
 
@@ -748,12 +756,14 @@ The following Claude models are available through Foundry:
 | Claude Mythos 5.1 ([limited availability](https://support.claude.com/articles/14604842)) | `claude-mythos-5-1` |  | ✓ |
 | Claude Fable 5 | `claude-fable-5` |  | ✓ |
 | Claude Mythos 5 ([limited availability](https://support.claude.com/articles/14604842)) | `claude-mythos-5` |  | ✓ |
+| Claude Opus 5.6 | `claude-opus-5-6` |  | ✓ |
 | Claude Opus 5.5 | `claude-opus-5-5` | ✓ | ✓ |
 | Claude Opus 5 | `claude-opus-5` | ✓ | ✓ |
 | Claude Opus 4.8 | `claude-opus-4-8` | ✓ | ✓ |
 | Claude Opus 4.7 | `claude-opus-4-7` |  | ✓ |
 | Claude Opus 4.6 | `claude-opus-4-6` |  | ✓ |
 | Claude Opus 4.5 ([deprecated](https://platform.claude.com/docs/en/about-claude/model-deprecations)) | `claude-opus-4-5` |  | ✓ |
+| Claude Sonnet 5.6 | `claude-sonnet-5-6` | ✓ | ✓ |
 | Claude Sonnet 5.5 | `claude-sonnet-5-5` | ✓ | ✓ |
 | Claude Sonnet 5 | `claude-sonnet-5` | ✓ | ✓ |
 | Claude Sonnet 4.6 | `claude-sonnet-4-6` |  | ✓ |
@@ -832,7 +842,7 @@ Foundry does not include Anthropic’s standard rate limit headers (`anthropic-r
 
 **Error:** `Model not found` or `Deployment not found`
 
-* **Solution:** Check that you’ve [deployed the model](https://platform.claude.com/docs/en/build-with-claude/claude-in-microsoft-foundry#creating-foundry-deployments) and that `model` (csharp, go: `Model`) is your deployment name. The default name is the model ID (for example, `claude-opus-5-5`).
+* **Solution:** Check that you’ve [deployed the model](https://platform.claude.com/docs/en/build-with-claude/claude-in-microsoft-foundry#creating-foundry-deployments) and that `model` (csharp, go: `Model`) is your deployment name. The default name is the model ID (for example, `claude-opus-5-6`).
 * **Solution:** Check that the model or deployment is available in your Azure region.
 
 **Error:** `Invalid model parameter`

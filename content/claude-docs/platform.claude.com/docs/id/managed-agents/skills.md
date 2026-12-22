@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/managed-agents/skills
-fetched_at: 2026-12-18T02:11:50.851957Z
-sha256: 3b47373efcf523fa55bb52a07f939cfebb2bdc6ca5ee6ae93fe2155146f23c19
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: c2e19903254a7118e95ee20e3ae5305176c52785ecf37badb6f7c0b4b44f1dc2
 ---
 
 ---
@@ -26,8 +26,10 @@ featureMetadata:
     - claude-fable-5
     - claude-mythos-5
     - claude-mythos-preview
+    - claude-opus-5-6
     - claude-opus-5-5
     - claude-opus-5
+    - claude-sonnet-5-6
     - claude-sonnet-5-5
     - claude-sonnet-5
     - claude-haiku-5-5
@@ -292,7 +294,7 @@ Setiap entri dalam array `skills` (csharp, go: `Skills`) menggunakan field berik
     -H "anthropic-beta: managed-agents-2026-04-01" \
     --json '{
       "name": "Financial Analyst",
-      "model": "claude-opus-5-5",
+      "model": "claude-opus-5-6",
       "system": "You are a financial analysis agent.",
       "skills": [
         {"type": "anthropic", "skill_id": "xlsx"},
@@ -310,7 +312,7 @@ Setiap entri dalam array `skills` (csharp, go: `Skills`) menggunakan field berik
       ```markdown
       ---
       name: Financial Analyst
-      model: claude-opus-5-5
+      model: claude-opus-5-6
       skills:
         - type: anthropic
           skill_id: xlsx
@@ -327,7 +329,7 @@ Setiap entri dalam array `skills` (csharp, go: `Skills`) menggunakan field berik
   ```python Python
   agent = client.beta.agents.create(
       name="Financial Analyst",
-      model="claude-opus-5-5",
+      model="claude-opus-5-6",
       system="You are a financial analysis agent.",
       skills=[
           {
@@ -346,7 +348,7 @@ Setiap entri dalam array `skills` (csharp, go: `Skills`) menggunakan field berik
   ```typescript TypeScript
   const agent = await client.beta.agents.create({
     name: "Financial Analyst",
-    model: "claude-opus-5-5",
+    model: "claude-opus-5-6",
     system: "You are a financial analysis agent.",
     skills: [
       {
@@ -368,7 +370,7 @@ Setiap entri dalam array `skills` (csharp, go: `Skills`) menggunakan field berik
   var agent = await client.Beta.Agents.Create(new()
   {
       Name = "Financial Analyst",
-      Model = BetaManagedAgentsModel.ClaudeOpus5_5,
+      Model = BetaManagedAgentsModel.ClaudeOpus5_6,
       System = "You are a financial analysis agent.",
       Skills =
       [
@@ -382,7 +384,7 @@ Setiap entri dalam array `skills` (csharp, go: `Skills`) menggunakan field berik
   agent, err := client.Beta.Agents.New(ctx, anthropic.BetaAgentNewParams{
   	Name: "Financial Analyst",
   	Model: anthropic.BetaManagedAgentsModelConfigParams{
-  		ID: anthropic.BetaManagedAgentsModelClaudeOpus5_5,
+  		ID: anthropic.BetaManagedAgentsModelClaudeOpus5_6,
   	},
   	System: anthropic.String("You are a financial analysis agent."),
   	Skills: []anthropic.BetaManagedAgentsSkillParamsUnion{
@@ -406,7 +408,7 @@ Setiap entri dalam array `skills` (csharp, go: `Skills`) menggunakan field berik
   var agent = client.beta().agents().create(
       AgentCreateParams.builder()
           .name("Financial Analyst")
-          .model(BetaManagedAgentsModel.CLAUDE_OPUS_5_5)
+          .model(BetaManagedAgentsModel.CLAUDE_OPUS_5_6)
           .system("You are a financial analysis agent.")
           .addSkill(
               BetaManagedAgentsAnthropicSkillParams.builder()
@@ -428,7 +430,7 @@ Setiap entri dalam array `skills` (csharp, go: `Skills`) menggunakan field berik
 
   $agent = $client->beta->agents->create(
       name: 'Financial Analyst',
-      model: BetaManagedAgentsModel::CLAUDE_OPUS_5_5,
+      model: BetaManagedAgentsModel::CLAUDE_OPUS_5_6,
       system: 'You are a financial analysis agent.',
       skills: [
           ['type' => 'anthropic', 'skillID' => 'xlsx'],
@@ -440,7 +442,7 @@ Setiap entri dalam array `skills` (csharp, go: `Skills`) menggunakan field berik
   ```ruby Ruby
   agent = client.beta.agents.create(
     name: "Financial Analyst",
-    model: Anthropic::Beta::BetaManagedAgentsModel::CLAUDE_OPUS_5_5,
+    model: Anthropic::Beta::BetaManagedAgentsModel::CLAUDE_OPUS_5_6,
     system_: "You are a financial analysis agent.",
     skills: [
       {type: "anthropic", skill_id: "xlsx"},
@@ -466,7 +468,7 @@ Setiap entri dalam array `skills` (csharp, go: `Skills`) menggunakan field berik
           BetaManagedAgentsCustomSkillParams::new("skill_01AbCdEfGhIjKlMnOpQrStUv").version("latest");
       let params = AgentCreateParams::builder()
           .name("Financial Analyst")
-          .model(BetaManagedAgentsModel::ClaudeOpus5_5)
+          .model(BetaManagedAgentsModel::ClaudeOpus5_6)
           .system("You are a financial analysis agent.")
           .add_skill(BetaManagedAgentsAnthropicSkillParams::new("xlsx"))
           .add_skill(custom_skill)
@@ -479,7 +481,7 @@ Setiap entri dalam array `skills` (csharp, go: `Skills`) menggunakan field berik
   ```hcl Terraform
   resource "anthropic_beta_agent" "financial_analyst" {
     name  = "Financial Analyst"
-    model = { id = "claude-opus-5-5" }
+    model = { id = "claude-opus-5-6" }
     skills = [
       {
         anthropic = {

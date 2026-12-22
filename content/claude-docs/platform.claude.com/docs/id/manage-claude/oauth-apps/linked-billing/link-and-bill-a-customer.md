@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/oauth-apps/linked-billing/link-and-bill-a-customer
-fetched_at: 2026-12-18T02:11:50.851957Z
-sha256: a4979cad40dfb44f72025bafb8ddfd172b78e3d0da91105e1d4490915f4d12ab
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: 4221c27bf05fc2f7124d69114b36fc30ec2cb68cb6292a9edfe67bc4b58c66a1
 ---
 
 ---
@@ -20,8 +20,10 @@ featureMetadata:
     - claude-fable-5
     - claude-mythos-5
     - claude-mythos-preview
+    - claude-opus-5-6
     - claude-opus-5-5
     - claude-opus-5
+    - claude-sonnet-5-6
     - claude-sonnet-5-5
     - claude-sonnet-5
     - claude-haiku-5-5
@@ -1162,7 +1164,7 @@ Periksa ID profil setiap permintaan. Pelanggan uji Anda membayar uang sungguhan 
     -H "anthropic-user-profile-id: uprof_01HV9Z" \
     -H "content-type: application/json" \
     -d '{
-      "model": "claude-opus-5-5",
+      "model": "claude-opus-5-6",
       "max_tokens": 1024,
       "messages": [{"role": "user", "content": "Hello, Claude"}],
       "billing_policy": {"type": "billing_policy", "bill_to": "user_profile"}
@@ -1173,7 +1175,7 @@ Periksa ID profil setiap permintaan. Pelanggan uji Anda membayar uang sungguhan 
   ant beta:messages create \
     --beta user-profiles-billing-2026-10-01 \
     --user-profile-id uprof_01HV9Z \
-    --model claude-opus-5-5 \
+    --model claude-opus-5-6 \
     --max-tokens 1024 \
     --message '{role: user, content: "Hello, Claude"}' \
     --billing-policy '{type: billing_policy, bill_to: user_profile}'
@@ -1183,7 +1185,7 @@ Periksa ID profil setiap permintaan. Pelanggan uji Anda membayar uang sungguhan 
   client = anthropic.Anthropic()
 
   message = client.beta.messages.create(
-      model="claude-opus-5-5",
+      model="claude-opus-5-6",
       max_tokens=1024,
       messages=[{"role": "user", "content": "Hello, Claude"}],
       betas=["user-profiles-billing-2026-10-01"],
@@ -1200,7 +1202,7 @@ Periksa ID profil setiap permintaan. Pelanggan uji Anda membayar uang sungguhan 
   const client = new Anthropic();
 
   const message = await client.beta.messages.create({
-    model: "claude-opus-5-5",
+    model: "claude-opus-5-6",
     max_tokens: 1024,
     messages: [{ role: "user", content: "Hello, Claude" }],
     betas: ["user-profiles-billing-2026-10-01"],
@@ -1224,7 +1226,7 @@ Periksa ID profil setiap permintaan. Pelanggan uji Anda membayar uang sungguhan 
   var message = await client.Beta.Messages.Create(
       new MessageCreateParams
       {
-          Model = Model.ClaudeOpus5_5,
+          Model = Model.ClaudeOpus5_6,
           MaxTokens = 1024,
           Messages = [new BetaUserMessageParam { Content = "Hello, Claude" }],
           Betas = ["user-profiles-billing-2026-10-01"],
@@ -1246,7 +1248,7 @@ Periksa ID profil setiap permintaan. Pelanggan uji Anda membayar uang sungguhan 
   client := anthropic.NewClient()
 
   message, err := client.Beta.Messages.New(context.Background(), anthropic.BetaMessageNewParams{
-  	Model:     anthropic.ModelClaudeOpus5_5,
+  	Model:     anthropic.ModelClaudeOpus5_6,
   	MaxTokens: 1024,
   	Messages: []anthropic.BetaMessageParam{
   		anthropic.NewBetaUserMessage(anthropic.NewBetaTextBlock("Hello, Claude")),
@@ -1276,7 +1278,7 @@ Periksa ID profil setiap permintaan. Pelanggan uji Anda membayar uang sungguhan 
       AnthropicClient client = AnthropicOkHttpClient.fromEnv();
 
       var params = MessageCreateParams.builder()
-          .model(Model.CLAUDE_OPUS_5_5)
+          .model(Model.CLAUDE_OPUS_5_6)
           .maxTokens(1024)
           .addUserMessage("Hello, Claude")
           .addBeta("user-profiles-billing-2026-10-01")
@@ -1304,7 +1306,7 @@ Periksa ID profil setiap permintaan. Pelanggan uji Anda membayar uang sungguhan 
   $message = $client->beta->messages->create(
       maxTokens: 1024,
       messages: [['role' => 'user', 'content' => 'Hello, Claude']],
-      model: Model::CLAUDE_OPUS_5_5,
+      model: Model::CLAUDE_OPUS_5_6,
       betas: ['user-profiles-billing-2026-10-01'],
       userProfileID: 'uprof_01HV9Z',
       billingPolicy: BetaBillingPolicy::with(billTo: BetaBillTo::USER_PROFILE),
@@ -1321,7 +1323,7 @@ Periksa ID profil setiap permintaan. Pelanggan uji Anda membayar uang sungguhan 
   client = Anthropic::Client.new
 
   message = client.beta.messages.create(
-    model: Anthropic::Model::CLAUDE_OPUS_5_5,
+    model: Anthropic::Model::CLAUDE_OPUS_5_6,
     max_tokens: 1024,
     messages: [{ role: "user", content: "Hello, Claude" }],
     betas: ["user-profiles-billing-2026-10-01"],
@@ -1352,7 +1354,7 @@ Periksa ID profil setiap permintaan. Pelanggan uji Anda membayar uang sungguhan 
 
       let question = BetaMessageParam::user("Hello, Claude");
       let params = MessageCreateParams::builder()
-          .model(Model::ClaudeOpus5_5)
+          .model(Model::ClaudeOpus5_6)
           .max_tokens(1024)
           .messages([question])
           .add_beta(AnthropicBeta::UserProfilesBilling2026_10_01)
@@ -1389,7 +1391,7 @@ Tanpa `billing_policy`, beta header bersifat opsional:
     -H "anthropic-user-profile-id: uprof_01HV9Z" \
     -H "content-type: application/json" \
     -d '{
-      "model": "claude-opus-5-5",
+      "model": "claude-opus-5-6",
       "max_tokens": 1024,
       "messages": [{"role": "user", "content": "Hello, Claude"}]
     }'
@@ -1398,7 +1400,7 @@ Tanpa `billing_policy`, beta header bersifat opsional:
   ```bash CLI
   ant messages create \
     --user-profile-id uprof_01HV9Z \
-    --model claude-opus-5-5 \
+    --model claude-opus-5-6 \
     --max-tokens 1024 \
     --message '{role: user, content: "Hello, Claude"}'
   ```
@@ -1407,7 +1409,7 @@ Tanpa `billing_policy`, beta header bersifat opsional:
   client = anthropic.Anthropic()
 
   message = client.messages.create(
-      model="claude-opus-5-5",
+      model="claude-opus-5-6",
       max_tokens=1024,
       messages=[{"role": "user", "content": "Hello, Claude"}],
       user_profile_id="uprof_01HV9Z",
@@ -1422,7 +1424,7 @@ Tanpa `billing_policy`, beta header bersifat opsional:
   const client = new Anthropic();
 
   const message = await client.messages.create({
-    model: "claude-opus-5-5",
+    model: "claude-opus-5-6",
     max_tokens: 1024,
     messages: [{ role: "user", content: "Hello, Claude" }],
     user_profile_id: "uprof_01HV9Z"
@@ -1443,7 +1445,7 @@ Tanpa `billing_policy`, beta header bersifat opsional:
   var message = await client.Messages.Create(
       new MessageCreateParams
       {
-          Model = Model.ClaudeOpus5_5,
+          Model = Model.ClaudeOpus5_6,
           MaxTokens = 1024,
           Messages = [new UserMessageParam { Content = "Hello, Claude" }],
           UserProfileID = "uprof_01HV9Z",
@@ -1463,7 +1465,7 @@ Tanpa `billing_policy`, beta header bersifat opsional:
   client := anthropic.NewClient()
 
   message, err := client.Messages.New(context.Background(), anthropic.MessageNewParams{
-  	Model:     anthropic.ModelClaudeOpus5_5,
+  	Model:     anthropic.ModelClaudeOpus5_6,
   	MaxTokens: 1024,
   	Messages: []anthropic.MessageParam{
   		anthropic.NewUserMessage(anthropic.NewTextBlock("Hello, Claude")),
@@ -1489,7 +1491,7 @@ Tanpa `billing_policy`, beta header bersifat opsional:
       AnthropicClient client = AnthropicOkHttpClient.fromEnv();
 
       var params = MessageCreateParams.builder()
-          .model(Model.CLAUDE_OPUS_5_5)
+          .model(Model.CLAUDE_OPUS_5_6)
           .maxTokens(1024)
           .addUserMessage("Hello, Claude")
           .userProfileId("uprof_01HV9Z")
@@ -1511,7 +1513,7 @@ Tanpa `billing_policy`, beta header bersifat opsional:
   $message = $client->messages->create(
       maxTokens: 1024,
       messages: [['role' => 'user', 'content' => 'Hello, Claude']],
-      model: Model::CLAUDE_OPUS_5_5,
+      model: Model::CLAUDE_OPUS_5_6,
       userProfileID: 'uprof_01HV9Z',
   );
 
@@ -1526,7 +1528,7 @@ Tanpa `billing_policy`, beta header bersifat opsional:
   client = Anthropic::Client.new
 
   message = client.messages.create(
-    model: Anthropic::Model::CLAUDE_OPUS_5_5,
+    model: Anthropic::Model::CLAUDE_OPUS_5_6,
     max_tokens: 1024,
     messages: [{ role: "user", content: "Hello, Claude" }],
     user_profile_id: "uprof_01HV9Z"
@@ -1549,7 +1551,7 @@ Tanpa `billing_policy`, beta header bersifat opsional:
 
       let question = MessageParam::user("Hello, Claude");
       let params = MessageCreateParams::builder()
-          .model(Model::ClaudeOpus5_5)
+          .model(Model::ClaudeOpus5_6)
           .max_tokens(1024)
           .messages([question])
           .user_profile_id("uprof_01HV9Z")
@@ -1572,7 +1574,7 @@ Dengan `bill_to` diatur ke `"self"`, permintaan memerlukan beta header:
     -H "anthropic-user-profile-id: uprof_01HV9Z" \
     -H "content-type: application/json" \
     -d '{
-      "model": "claude-opus-5-5",
+      "model": "claude-opus-5-6",
       "max_tokens": 1024,
       "messages": [{"role": "user", "content": "Hello, Claude"}],
       "billing_policy": {"type": "billing_policy", "bill_to": "self"}
@@ -1583,7 +1585,7 @@ Dengan `bill_to` diatur ke `"self"`, permintaan memerlukan beta header:
   ant beta:messages create \
     --beta user-profiles-billing-2026-10-01 \
     --user-profile-id uprof_01HV9Z \
-    --model claude-opus-5-5 \
+    --model claude-opus-5-6 \
     --max-tokens 1024 \
     --message '{role: user, content: "Hello, Claude"}' \
     --billing-policy '{type: billing_policy, bill_to: self}'
@@ -1593,7 +1595,7 @@ Dengan `bill_to` diatur ke `"self"`, permintaan memerlukan beta header:
   client = anthropic.Anthropic()
 
   message = client.beta.messages.create(
-      model="claude-opus-5-5",
+      model="claude-opus-5-6",
       max_tokens=1024,
       messages=[{"role": "user", "content": "Hello, Claude"}],
       betas=["user-profiles-billing-2026-10-01"],
@@ -1610,7 +1612,7 @@ Dengan `bill_to` diatur ke `"self"`, permintaan memerlukan beta header:
   const client = new Anthropic();
 
   const message = await client.beta.messages.create({
-    model: "claude-opus-5-5",
+    model: "claude-opus-5-6",
     max_tokens: 1024,
     messages: [{ role: "user", content: "Hello, Claude" }],
     betas: ["user-profiles-billing-2026-10-01"],
@@ -1634,7 +1636,7 @@ Dengan `bill_to` diatur ke `"self"`, permintaan memerlukan beta header:
   var message = await client.Beta.Messages.Create(
       new MessageCreateParams
       {
-          Model = Model.ClaudeOpus5_5,
+          Model = Model.ClaudeOpus5_6,
           MaxTokens = 1024,
           Messages = [new BetaUserMessageParam { Content = "Hello, Claude" }],
           Betas = ["user-profiles-billing-2026-10-01"],
@@ -1656,7 +1658,7 @@ Dengan `bill_to` diatur ke `"self"`, permintaan memerlukan beta header:
   client := anthropic.NewClient()
 
   message, err := client.Beta.Messages.New(context.Background(), anthropic.BetaMessageNewParams{
-  	Model:     anthropic.ModelClaudeOpus5_5,
+  	Model:     anthropic.ModelClaudeOpus5_6,
   	MaxTokens: 1024,
   	Messages: []anthropic.BetaMessageParam{
   		anthropic.NewBetaUserMessage(anthropic.NewBetaTextBlock("Hello, Claude")),
@@ -1686,7 +1688,7 @@ Dengan `bill_to` diatur ke `"self"`, permintaan memerlukan beta header:
       AnthropicClient client = AnthropicOkHttpClient.fromEnv();
 
       var params = MessageCreateParams.builder()
-          .model(Model.CLAUDE_OPUS_5_5)
+          .model(Model.CLAUDE_OPUS_5_6)
           .maxTokens(1024)
           .addUserMessage("Hello, Claude")
           .addBeta("user-profiles-billing-2026-10-01")
@@ -1714,7 +1716,7 @@ Dengan `bill_to` diatur ke `"self"`, permintaan memerlukan beta header:
   $message = $client->beta->messages->create(
       maxTokens: 1024,
       messages: [['role' => 'user', 'content' => 'Hello, Claude']],
-      model: Model::CLAUDE_OPUS_5_5,
+      model: Model::CLAUDE_OPUS_5_6,
       betas: ['user-profiles-billing-2026-10-01'],
       userProfileID: 'uprof_01HV9Z',
       billingPolicy: BetaBillingPolicy::with(billTo: BetaBillTo::SELF),
@@ -1731,7 +1733,7 @@ Dengan `bill_to` diatur ke `"self"`, permintaan memerlukan beta header:
   client = Anthropic::Client.new
 
   message = client.beta.messages.create(
-    model: Anthropic::Model::CLAUDE_OPUS_5_5,
+    model: Anthropic::Model::CLAUDE_OPUS_5_6,
     max_tokens: 1024,
     messages: [{ role: "user", content: "Hello, Claude" }],
     betas: ["user-profiles-billing-2026-10-01"],
@@ -1762,7 +1764,7 @@ Dengan `bill_to` diatur ke `"self"`, permintaan memerlukan beta header:
 
       let question = BetaMessageParam::user("Hello, Claude");
       let params = MessageCreateParams::builder()
-          .model(Model::ClaudeOpus5_5)
+          .model(Model::ClaudeOpus5_6)
           .max_tokens(1024)
           .messages([question])
           .add_beta(AnthropicBeta::UserProfilesBilling2026_10_01)

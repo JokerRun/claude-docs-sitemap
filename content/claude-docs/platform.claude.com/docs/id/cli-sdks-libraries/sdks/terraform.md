@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/cli-sdks-libraries/sdks/terraform
-fetched_at: 2026-12-04T02:15:15.330594Z
-sha256: 04878da3a8e140eabae24fcf96964ee402489b13a555f29788d3fd005f838ce9
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: a50c557bd85308ff292f9b4968a75193aa0bd39aef3ede74bf04ceaaf702d439
 ---
 
 ---
@@ -84,7 +84,7 @@ resource "anthropic_beta_agent" "assistant" {
   description = "General-purpose assistant with the built-in toolset."
 
   model = {
-    id = "claude-opus-5-5"
+    id = "claude-opus-5-6"
   }
 
   system = "You are a concise, careful assistant."

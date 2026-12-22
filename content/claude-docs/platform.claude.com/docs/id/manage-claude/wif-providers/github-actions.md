@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/wif-providers/github-actions
-fetched_at: 2026-12-17T02:12:45.298633Z
-sha256: 2059baf6aa675c158ee3eeb0c33c680e0d77552719bba90c6dc686458dca47d1
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: 21c731d49ca4af9f03ef66387afb445af40e3323a53c3567e30a14be399cdfd8
 ---
 
 ---
@@ -173,7 +173,7 @@ Kemudian panggil Claude API dari skrip Anda. Klien SDK yang Anda buat tanpa kred
     -H "anthropic-version: 2026-10-21" \
     -H "content-type: application/json" \
     -d '{
-      "model": "claude-opus-5-5",
+      "model": "claude-opus-5-6",
       "max_tokens": 1024,
       "messages": [{"role": "user", "content": "Hello, Claude"}]
     }'
@@ -186,7 +186,7 @@ Kemudian panggil Claude API dari skrip Anda. Klien SDK yang Anda buat tanpa kred
   # Untuk aturan yang aktif di semua workspace atau lebih dari satu, atur ANTHROPIC_PROFILE
   # ke profil federasi yang menetapkan workspace_id.
   ant messages create \
-    --model claude-opus-5-5 \
+    --model claude-opus-5-6 \
     --max-tokens 1024 \
     --message '{role: user, content: "Hello, Claude"}'
   ```
@@ -200,7 +200,7 @@ Kemudian panggil Claude API dari skrip Anda. Klien SDK yang Anda buat tanpa kred
   client = anthropic.Anthropic()
 
   message = client.messages.create(
-      model="claude-opus-5-5",
+      model="claude-opus-5-6",
       max_tokens=1024,
       messages=[{"role": "user", "content": "Hello, Claude"}],
   )
@@ -216,7 +216,7 @@ Kemudian panggil Claude API dari skrip Anda. Klien SDK yang Anda buat tanpa kred
   const client = new Anthropic();
 
   const message = await client.messages.create({
-    model: "claude-opus-5-5",
+    model: "claude-opus-5-6",
     max_tokens: 1024,
     messages: [{ role: "user", content: "Hello, Claude" }]
   });
@@ -235,7 +235,7 @@ Kemudian panggil Claude API dari skrip Anda. Klien SDK yang Anda buat tanpa kred
 
   var message = await client.Messages.Create(new()
   {
-      Model = Model.ClaudeOpus5_5,
+      Model = Model.ClaudeOpus5_6,
       MaxTokens = 1024,
       Messages = [new UserMessageParam { Content = "Hello, Claude" }],
   });
@@ -255,7 +255,7 @@ Kemudian panggil Claude API dari skrip Anda. Klien SDK yang Anda buat tanpa kred
   client := anthropic.NewClient()
 
   message, err := client.Messages.New(context.TODO(), anthropic.MessageNewParams{
-  	Model:     anthropic.ModelClaudeOpus5_5,
+  	Model:     anthropic.ModelClaudeOpus5_6,
   	MaxTokens: 1024,
   	Messages: []anthropic.MessageParam{
   		anthropic.NewUserMessage(anthropic.NewTextBlock("Hello, Claude")),
@@ -276,7 +276,7 @@ Kemudian panggil Claude API dari skrip Anda. Klien SDK yang Anda buat tanpa kred
   AnthropicClient client = AnthropicOkHttpClient.fromEnv();
 
   var message = client.messages().create(MessageCreateParams.builder()
-      .model(Model.CLAUDE_OPUS_5_5)
+      .model(Model.CLAUDE_OPUS_5_6)
       .maxTokens(1024)
       .addUserMessage("Hello, Claude")
       .build());
@@ -293,7 +293,7 @@ Kemudian panggil Claude API dari skrip Anda. Klien SDK yang Anda buat tanpa kred
   $client = new Client();
 
   $message = $client->messages->create(
-      model: 'claude-opus-5-5',
+      model: 'claude-opus-5-6',
       maxTokens: 1024,
       messages: [['role' => 'user', 'content' => 'Hello, Claude']],
   );
@@ -310,7 +310,7 @@ Kemudian panggil Claude API dari skrip Anda. Klien SDK yang Anda buat tanpa kred
   client = Anthropic::Client.new
 
   message = client.messages.create(
-    model: "claude-opus-5-5",
+    model: "claude-opus-5-6",
     max_tokens: 1024,
     messages: [{role: "user", content: "Hello, Claude"}]
   )
@@ -324,7 +324,7 @@ Kemudian panggil Claude API dari skrip Anda. Klien SDK yang Anda buat tanpa kred
   let client = anthropic::Client::from_env()?;
 
   let question = MessageParam::user("Hello, Claude");
-  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024);
+  let params = MessageCreateParams::new(Model::ClaudeOpus5_6, [question], 1024);
   let message = client.messages().create(params).await?;
   println!("{}", message.text());
   ```

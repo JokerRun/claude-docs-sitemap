@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/environments/create
-fetched_at: 2026-12-19T02:10:55.234426Z
-sha256: c33eac61352ffaa3f151c1173673968a60b1cc608b4dc60abf5d0d08fc2908cb
+fetched_at: 2026-12-22T02:12:03.361829Z
+sha256: 75e9934e3d3bad91a6f5ea33723b7801ba575791107a426cea9b0c444eae3aad
 ---
 
 ---
@@ -137,6 +137,8 @@ Create a new environment with the specified configuration.
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 
