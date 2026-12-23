@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/manage-claude/claude-tag-api/read-only-mode
-fetched_at: 2026-12-22T02:12:03.361829Z
-sha256: bc9953895bc853d35c773c7971b13cada1e62517dbe708cf1484e5095d221852
+fetched_at: 2026-12-23T02:12:19.958008Z
+sha256: d2e629c626dec620421ca29b7d2971bf3b16ecccb5607b3f1b16a56911790679
 ---
 
 ---
@@ -51,7 +51,7 @@ No endpoint reads or changes the mode, so an owner checks it or turns it off the
 
 Read-only mode has two limits to plan for:
 
-* **People can still widen Claude’s access:** Read-only mode allows some [Bundle changes](https://platform.claude.com/docs/en/manage-claude/claude-tag-api/read-only-mode-rules#bundle-changes). To catch some of them, have your pipeline compare each Bundle’s repositories and plugins with what it set.
+* **People can still widen Claude’s access:** Read-only mode allows some [Bundle changes](https://platform.claude.com/docs/en/manage-claude/claude-tag-api/read-only-mode-rules#bundle-changes). To catch some of them, have your pipeline compare each Bundle’s repositories, plugins, credentials, and domains with what it set.
 * **Some refused changes have no endpoint:** For [changes that the API can’t make either](https://platform.claude.com/docs/en/manage-claude/claude-tag-api/read-only-mode-rules#needs-mode-off), such as disconnecting a workspace, an owner must turn read-only mode off. It refuses nothing until an owner turns it back on.
 
 ## Reference

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/usage_report/retrieve_messages
-fetched_at: 2026-12-22T02:12:03.361829Z
-sha256: c89920ad15c3cd87f6319f4084c35d80c76a93e5a6b175b4f62e96e67257bd03
+fetched_at: 2026-12-23T02:12:19.958008Z
+sha256: eedd5663980b7bd24d2a90b10747ba36710316db3c1355626af6c87809b27a2f
 ---
 
 ---
@@ -268,6 +268,8 @@ This endpoint is part of the legacy Usage and Cost API. For new integrations, us
 
   - `"user-profiles-billing-2026-10-01"`
 
+  - `"resumption-2026-10-08"`
+
 ## Returns
 
 - `BetaMessagesUsageReport object`
@@ -446,4 +448,13 @@ curl -G https://api.anthropic.com/v1/organizations/usage_report/messages \
   "has_more": true,
   "next_page": "page_MjAyNS0wNS0xNFQwMDowMDowMFo="
 }
+```
+
+## Example (Google Cloud, Anthropic managed)
+
+```bash
+curl -G https://claude.googleapis.com/v1/projects/$ANTHROPIC_GOOGLE_CLOUD_PROJECT/locations/global/claudeOrganization/invoke/v1/organizations/usage_report/messages \
+    -H 'anthropic-version: 2026-10-21' \
+    -H "Authorization: Bearer $(gcloud auth application-default print-access-token)" \
+    -d 'starting_at=2024-10-30T23:58:27.427722Z'
 ```

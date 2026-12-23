@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/organization/workspaces/rate_limits
-fetched_at: 2026-11-21T02:12:50.066053Z
-sha256: f593c9312451868e4607b3ef83f10c4b7d3ce5ebcf37c366a255531e38420fd9
+fetched_at: 2026-12-23T02:12:19.958008Z
+sha256: b8c5c6cc3740d63918122b4a285039a9948266d76a920e52212d6ff44b3bad0e
 ---
 
 ---
@@ -261,6 +261,25 @@ curl https://api.anthropic.com/v1/organizations/workspaces/$WORKSPACE_ID/rate_li
   ],
   "next_page": "next_page"
 }
+```
+
+### Example (Claude Platform on AWS)
+
+```bash
+curl https://aws-external-anthropic.$AWS_REGION.api.aws/v1/organizations/workspaces/$WORKSPACE_ID/rate_limits \
+    -H 'anthropic-version: 2026-10-21' \
+    --aws-sigv4 "aws:amz:$AWS_REGION:aws-external-anthropic" \
+    --user "$AWS_ACCESS_KEY_ID:$AWS_SECRET_ACCESS_KEY" \
+    -H "x-amz-security-token: $AWS_SESSION_TOKEN" \
+    -H "anthropic-workspace-id: $ANTHROPIC_AWS_WORKSPACE_ID"
+```
+
+### Example (Google Cloud, Anthropic managed)
+
+```bash
+curl https://claude.googleapis.com/v1/projects/$ANTHROPIC_GOOGLE_CLOUD_PROJECT/locations/global/claudeOrganization/invoke/v1/organizations/workspaces/$WORKSPACE_ID/rate_limits \
+    -H 'anthropic-version: 2026-10-21' \
+    -H "Authorization: Bearer $(gcloud auth application-default print-access-token)"
 ```
 
 ## Set Workspace Rate Limits
@@ -524,6 +543,26 @@ curl https://api.anthropic.com/v1/organizations/workspaces/$WORKSPACE_ID/rate_li
   "type": "workspace_rate_limit",
   "workspace_id": "workspace_id"
 }
+```
+
+### Example (Claude Platform on AWS)
+
+```bash
+curl https://aws-external-anthropic.$AWS_REGION.api.aws/v1/organizations/workspaces/$WORKSPACE_ID/rate_limits/$RATE_LIMIT_ID \
+    -H 'Content-Type: application/json' \
+    -H 'anthropic-version: 2026-10-21' \
+    --aws-sigv4 "aws:amz:$AWS_REGION:aws-external-anthropic" \
+    --user "$AWS_ACCESS_KEY_ID:$AWS_SECRET_ACCESS_KEY" \
+    -H "x-amz-security-token: $AWS_SESSION_TOKEN" \
+    -H "anthropic-workspace-id: $ANTHROPIC_AWS_WORKSPACE_ID" \
+    -d '{
+          "limits": [
+            {
+              "type": "fast_itpmca",
+              "value": 0
+            }
+          ]
+        }'
 ```
 
 ## Domain types

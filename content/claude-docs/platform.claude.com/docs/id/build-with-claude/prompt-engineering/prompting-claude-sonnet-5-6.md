@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/prompt-engineering/prompting-claude-sonnet-5-6
-fetched_at: 2026-12-22T02:12:03.361829Z
-sha256: d8eb61d19ac01d20f7eb1026e3e00f18820e7a9b27da82341c130f36eb43d17a
+fetched_at: 2026-12-23T02:12:19.958008Z
+sha256: 0cd6f0bfde6311a430db316e55d63b4d49bd7f9e7ee0645d7f1e40b6314c3ad0
 ---
 
 ---
@@ -20,7 +20,7 @@ Biarkan Claude Code memperbarui prompt Anda untuk Anda
 Jalankan prompt Anda yang sudah ada terlebih dahulu. Kemudian, tambahkan teks dari panduan ini hanya jika Anda melihat perilaku yang dijelaskannya. [Praktik terbaik prompting](https://platform.claude.com/docs/id/build-with-claude/prompt-engineering/claude-prompting-best-practices) berisi teknik-teknik yang tidak khusus untuk satu model. Untuk benchmark dan evaluasi keamanan, lihat pengumuman dan system card, yang ditautkan dari halaman model [Claude Sonnet 5.6](https://platform.claude.com/docs/id/models/sonnet-5-6/overview).
 
 <Note>
-  Beberapa permintaan yang berfungsi pada Claude Sonnet 5.5 mengembalikan error 400 pada Claude Sonnet 5.6. Sebelum Anda beralih, baca tentang perubahan pada [menonaktifkan thinking](https://platform.claude.com/docs/id/models/sonnet-5-6/migration-guide#turn-off-up-front-thinking) dan [mengedit giliran sebelumnya](https://platform.claude.com/docs/id/models/sonnet-5-6/migration-guide#keep-earlier-turns-unchanged). Baca juga tentang perubahan pada [output terstruktur](https://platform.claude.com/docs/id/models/sonnet-5-6/migration-guide#schema-checks). Aplikasi Anda mungkin juga tidak menampilkan apa pun selama thinking, karena [ringkasan thinking tidak di-stream](https://platform.claude.com/docs/id/build-with-claude/thinking/reference/blocks#summaries-that-dont-stream).
+  Beberapa permintaan yang berfungsi pada Claude Sonnet 5.5 mengembalikan error 400 pada Claude Sonnet 5.6. Sebelum Anda beralih, baca tentang perubahan pada [menonaktifkan thinking](https://platform.claude.com/docs/id/models/sonnet-5-6/migration-guide#turn-off-up-front-thinking) dan [mengedit giliran sebelumnya](https://platform.claude.com/docs/id/models/sonnet-5-6/migration-guide#keep-earlier-turns-unchanged). Baca juga tentang perubahan pada [output terstruktur](https://platform.claude.com/docs/id/models/sonnet-5-6/migration-guide#schema-checks).
 </Note>
 
 ## Tempat memulai
@@ -29,6 +29,7 @@ Jalankan prompt Anda yang sudah ada terlebih dahulu. Kemudian, tambahkan teks da
 | ----- | ----- |
 | Anda tidak yakin tingkat effort mana yang harus digunakan, atau respons kembali kosong. | [Kalibrasi effort](https://platform.claude.com/docs/id/build-with-claude/prompt-engineering/prompting-claude-sonnet-5-6#calibrate-effort) |
 | Integrasi Anda berjalan dengan thinking dinonaktifkan, atau Anda membutuhkan balasan yang lebih cepat. | [Migrasi dari thinking yang dinonaktifkan](https://platform.claude.com/docs/id/build-with-claude/prompt-engineering/prompting-claude-sonnet-5-6#migrate-from-thinking-off) |
+| Aplikasi Anda tidak menampilkan apa pun saat model sedang berpikir. | [Ringkasan yang tidak di-stream](https://platform.claude.com/docs/id/build-with-claude/thinking/reference/blocks#summaries-that-dont-stream) |
 | Model mengajukan terlalu banyak pertanyaan atau membuat perubahan yang tidak diminta siapa pun. | [Batasi pertanyaan dan perubahan yang tidak diminta](https://platform.claude.com/docs/id/build-with-claude/prompt-engineering/prompting-claude-sonnet-5-6#questions-and-changes) |
 | Agen riset mencari terlalu lama atau berhenti terlalu dini. | [Batasi riset web yang panjang](https://platform.claude.com/docs/id/build-with-claude/prompt-engineering/prompting-claude-sonnet-5-6#long-web-research) |
 | Model berhenti sejenak di antara tindakan penggunaan komputer. | [Kurangi jeda dalam penggunaan komputer](https://platform.claude.com/docs/id/build-with-claude/prompt-engineering/prompting-claude-sonnet-5-6#computer-use) |

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/bedrock/sessions/threads/archive
-fetched_at: 2026-12-22T02:12:03.361829Z
-sha256: ee0520d874fa77ea0b3cdd0b1ba627be5415706ec8bef76ed69ad3a7bd3ff743
+fetched_at: 2026-12-23T02:12:19.958008Z
+sha256: 4afa1bd0618b87227f9d18874cc27d5d4560b0c05ad51598734f71b9a16d3607
 ---
 
 ---
@@ -151,6 +151,8 @@ Archive Session Thread
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
+
+  - `"resumption-2026-10-08"`
 
 ## Returns
 

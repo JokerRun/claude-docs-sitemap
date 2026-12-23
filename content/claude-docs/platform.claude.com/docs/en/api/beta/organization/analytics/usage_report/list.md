@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/analytics/usage_report/list
-fetched_at: 2026-12-19T02:10:55.234426Z
-sha256: 8fda1112fac71552cf15f68ea3ea440e60c22b01d37fdfc9c4cc2306dded1e6f
+fetched_at: 2026-12-23T02:12:19.958008Z
+sha256: 9987d8ef7a9e62585a45c47c83e37bae394163fb41d5e9d56c0079334f15ab5f
 ---
 
 ---
@@ -74,7 +74,7 @@ This endpoint is one of the legacy Claude Enterprise usage and cost reports. For
 
 - `ending_at: optional string`
 
-  End of range, exclusive. When omitted, defaults to the earlier of now and `starting_at` + 31 days. The range may span at most 31 days.
+  End of range, exclusive. When omitted, defaults to the earlier of now and `starting_at` + 31 days. The range may span at most 31 days. A `starting_at` or `ending_at` in the last second of a minute, such as 23:59:59, counts as the start of the next minute.
 
   format: date-time
 

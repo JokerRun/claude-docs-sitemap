@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/providers/google/projects/data_controls/retrieve
-fetched_at: 2026-12-22T02:12:03.361829Z
-sha256: 74267d46ff7dcc489492be9f22cf7f49df89654dca7930b6a54dde99daf5e66e
+fetched_at: 2026-12-23T02:12:19.958008Z
+sha256: 525e67d65d884dc293f38c1c064d7d71fbf4c69dbda2f2a8cb1ecabdad79ca13
 ---
 
 ---
@@ -149,6 +149,8 @@ Your organization must have proved that it owns the project.
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
+
+  - `"resumption-2026-10-08"`
 
 ## Returns
 

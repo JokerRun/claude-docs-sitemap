@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/build-with-claude/thinking/reference/configuration
-fetched_at: 2026-12-22T02:12:03.361829Z
-sha256: 39c98968f76c5b7d92220c03a399f72510c1b53ea960fd352af67ad9760f82b6
+fetched_at: 2026-12-23T02:12:19.958008Z
+sha256: 78890e4a16634d7184580953db5fd7c9b45a6c6ae93b12480729e1b5f03d0a3c
 ---
 
 ---
@@ -152,6 +152,8 @@ To check a model in code, read [`capabilities.thinking.types`](https://platform.
 | Claude Sonnet 4.6 | 128K | 300K |
 | Claude Haiku 5.5 | 128K | 300K |
 | Claude Haiku 4.5 | 64K | Not available |
+
+With [Resumable Messages](https://platform.claude.com/docs/en/build-with-claude/resumption) turned on, an unfinished `thinking` block is left out of `content`, has no signature, and can’t be sent back. Only the token continues it.
 
 ## Long requests
 

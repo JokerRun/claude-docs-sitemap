@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/agents/versions/list
-fetched_at: 2026-12-22T02:12:03.361829Z
-sha256: 49b6239177e64adeb2e2946985efff638e580329e9d2a34e41d2cf34853c067a
+fetched_at: 2026-12-23T02:12:19.958008Z
+sha256: 36a03d71627eefd95ef857cc76dbcd9437c74e085e9e09b3a625b8b5a72d833f
 ---
 
 ---
@@ -161,6 +161,8 @@ List Agent Versions
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
+
+  - `"resumption-2026-10-08"`
 
 - `"anthropic-workspace-id": optional string`
 
@@ -1056,4 +1058,25 @@ curl https://api.anthropic.com/v1/agents/$AGENT_ID/versions \
   ],
   "next_page": "next_page"
 }
+```
+
+## Example (Claude Platform on AWS)
+
+```bash
+curl https://aws-external-anthropic.$AWS_REGION.api.aws/v1/agents/$AGENT_ID/versions \
+    -H 'anthropic-version: 2026-10-21' \
+    -H 'anthropic-beta: managed-agents-2026-04-01' \
+    --aws-sigv4 "aws:amz:$AWS_REGION:aws-external-anthropic" \
+    --user "$AWS_ACCESS_KEY_ID:$AWS_SECRET_ACCESS_KEY" \
+    -H "x-amz-security-token: $AWS_SESSION_TOKEN" \
+    -H "anthropic-workspace-id: $ANTHROPIC_AWS_WORKSPACE_ID"
+```
+
+## Example (Google Cloud, Anthropic managed)
+
+```bash
+curl https://claude.googleapis.com/v1/projects/$ANTHROPIC_GOOGLE_CLOUD_PROJECT/locations/global/workspaces/$ANTHROPIC_GOOGLE_CLOUD_WORKSPACE_ID/invoke/v1/agents/$AGENT_ID/versions \
+    -H 'anthropic-version: 2026-10-21' \
+    -H 'anthropic-beta: managed-agents-2026-04-01' \
+    -H "Authorization: Bearer $(gcloud auth application-default print-access-token)"
 ```

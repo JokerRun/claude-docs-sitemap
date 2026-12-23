@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/managed-agents/self-hosted/upgrade
-fetched_at: 2026-12-22T02:12:03.361829Z
-sha256: bd3565ca21bd0823e882a247c574766c73178e129ac6e16c5590f21e710af9d9
+fetched_at: 2026-12-23T02:12:19.958008Z
+sha256: 8a2010e4526507bb2a6cc5b2fa32a966eacd15d1e346070b2509b4a7031eba7d
 ---
 
 ---
@@ -30,7 +30,7 @@ A patch release, where only the third number changes, has no migration. You can 
 You need the following on the machine where you run the upgrade:
 
 * **The new release’s archive:** Each release comes as a `.tar.gz` file.
-* **`age`:** The backup commands use the [`age` encryption tool](https://age-encryption.org).
+* **`age`:** The backup commands use the [`age` encryption tool](https://age-encryption.org). Use version 1.4.0 or later.
 * **`pg_dump`, if you deploy on Kubernetes:** Use the same major version as your database server (16 or later), or a restore can fail. Check that it can connect to your database. The default install keeps the password in the `cma-server-db` Secret.
 
 ## Prepare the new release

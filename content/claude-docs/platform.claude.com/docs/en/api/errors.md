@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/errors
-fetched_at: 2026-12-22T02:12:03.361829Z
-sha256: 99f74e189f1876e7381110c658be4c80900712039e84274fe708b4a3c7a648a9
+fetched_at: 2026-12-23T02:12:19.958008Z
+sha256: 9ed7fd4a474dddc2e4253916abd0fd45483c003e21c9ed6332aa1c6688737828
 ---
 
 ---
@@ -19,7 +19,7 @@ The API follows a predictable HTTP error code format:
 
 * 400 - `invalid_request_error`: There’s an issue with the format or content of your request. The API might also use this error type for other 4XX status codes not listed in this section. The API also returns a 400 when usage reaches an organization or workspace [spend limit you set](https://platform.claude.com/docs/en/api/rate-limits#setting-your-own-spend-limit). Limits on the [Claude Code workspace](https://platform.claude.com/docs/en/manage-claude/workspaces#claude-code-workspace) are the exception: they can return a 429 instead. If the message names a problem with your request, look for it in [Common validation errors](https://platform.claude.com/docs/en/api/errors#common-validation-errors).
 
-  On [models later than Claude 5.5](https://platform.claude.com/docs/en/build-with-claude/structured-outputs/later-models), output that never matches your schema usually returns a 200 with `stop_reason: "schema_enforcement_failed"`. Some requests return an error instead. See [Where the result differs](https://platform.claude.com/docs/en/build-with-claude/structured-outputs/output-that-never-matches#where-the-result-differs).
+  A response that stops with `schema_enforcement_failed` has a 200 status. For output that doesn’t match your schema, some requests return an error instead. See [Where the result differs](https://platform.claude.com/docs/en/build-with-claude/structured-outputs/output-that-never-matches#where-the-result-differs).
 
 * 401 - `authentication_error`: There’s an issue with your credential (for example, an API key that’s malformed, revoked, or expired; see [Key expiration](https://platform.claude.com/docs/en/manage-claude/api-keys#key-expiration)). On Claude Platform on AWS, this can also indicate a problem with your AWS credentials or SigV4 signature. For the credentials you can send, see [Authentication](https://platform.claude.com/docs/en/manage-claude/authentication). To create a key, see [Get your Claude API key](https://platform.claude.com/docs/en/get-api-key).
 
@@ -30,6 +30,8 @@ The API follows a predictable HTTP error code format:
 * 402 - `billing_error`: There’s an issue with your billing or payment information. Check your payment details in the [Claude Console](https://platform.claude.com), or in AWS Marketplace if you’re using Claude Platform on AWS.
 
 * 403 - `permission_error`: Your API key does not have permission to use the specified resource. Check your organization’s access and workspace settings in the [Claude Console](https://platform.claude.com).
+
+  In Claude Code and the Claude Agent SDK, continuing a conversation from another organization can cause a 403. For the fix, see [A 403 error for a conversation from another organization](https://platform.claude.com/docs/en/build-with-claude/preserved-thinking#another-organization-403).
 
   On Claude Models on Google Cloud (Anthropic managed), Google Cloud checks each request before forwarding it to Anthropic. To fix a 403, do the following:
 
@@ -732,6 +734,8 @@ If you don’t need to process events incrementally, the SDK can consume the str
 </CodeGroup>
 
 See [Get the final message without handling events](https://platform.claude.com/docs/en/build-with-claude/streaming#get-the-final-message-without-handling-events) for more details.
+
+If a request can reach the server’s time limit, you can enable Resumable Messages, which are in beta. A request that reaches the limit then ends in a 200 response with `stop_reason: "server_timeout"` instead of a `timeout_error`. To enable them, see [Resumable Messages](https://platform.claude.com/docs/en/build-with-claude/resumption). For the limit and the exceptions, see [Server timeout](https://platform.claude.com/docs/en/build-with-claude/resumption-requests#server-timeout).
 
 ## Common validation errors
 

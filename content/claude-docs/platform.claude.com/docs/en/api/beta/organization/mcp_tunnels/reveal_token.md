@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/mcp_tunnels/reveal_token
-fetched_at: 2026-12-22T02:12:03.361829Z
-sha256: 937ca879d951ca5cb0afde03c4b0a56a1e2a65fa9e653aa0c906d1f4710fc5cd
+fetched_at: 2026-12-23T02:12:19.958008Z
+sha256: 6be04e71e4b54bcb4ca3de007fad9038d5e43a6c8da1167331e483fe67166d74
 ---
 
 ---
@@ -156,6 +156,8 @@ access logs.
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
+
+  - `"resumption-2026-10-08"`
 
 ## Returns
 

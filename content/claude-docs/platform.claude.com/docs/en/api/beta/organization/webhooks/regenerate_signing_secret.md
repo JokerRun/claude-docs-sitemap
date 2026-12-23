@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/webhooks/regenerate_signing_secret
-fetched_at: 2026-12-22T02:12:03.361829Z
-sha256: 858c8c11a55aaa86f1ea658787c0a5dcb3c2164eb71f9a119d6cab19d4e4d11c
+fetched_at: 2026-12-23T02:12:19.958008Z
+sha256: a92f6079dd9bb5ec8374e10f1fd06d14844b484bafd1b8a4e55f94ef07ff76af
 ---
 
 ---
@@ -152,6 +152,8 @@ Every request must include the beta header `anthropic-beta: webhooks-2026-10-07`
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
+
+  - `"resumption-2026-10-08"`
 
 ## Returns
 

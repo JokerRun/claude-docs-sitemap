@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/claude_tag/slack_workspaces/retrieve
-fetched_at: 2026-12-22T02:12:03.361829Z
-sha256: 4a283fcabd1dadb7d47a892026ea2f0ef4ef51f857c28cc6fc38f932612e7bd9
+fetched_at: 2026-12-23T02:12:19.958008Z
+sha256: 6e748b75842978a2ef93d3ddb15afc2d0483c17f827e476284f3f79b38a856f0
 ---
 
 ---
@@ -153,6 +153,8 @@ Get one Slack workspace and its settings. By default `settings` holds what the w
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
+
+  - `"resumption-2026-10-08"`
 
 ## Returns
 

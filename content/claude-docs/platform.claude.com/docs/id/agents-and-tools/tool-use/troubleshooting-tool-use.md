@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/agents-and-tools/tool-use/troubleshooting-tool-use
-fetched_at: 2026-12-22T02:12:03.361829Z
-sha256: 2ff55a20b2695c2d9c7d664986e7afb99efc5a3e537c7f98e26403f91f098796
+fetched_at: 2026-12-23T02:12:19.958008Z
+sha256: cf4700ad91fea1504b0c24429b5d6164876bc160ed38564302725a43c87b51b4
 ---
 
 ---
@@ -39,7 +39,7 @@ Temukan gejala atau kesalahan yang Anda lihat, lalu terapkan perbaikan yang terc
 
 | Gejala | Kemungkinan penyebab | Perbaikan |
 | ----- | ----- | ----- |
-| Setiap permintaan adalah cache miss | `tool_choice`, konfigurasi thinking, atau `output_config.effort` bervariasi antarpermintaan | Jaga `tool_choice` tetap stabil atau tempatkan breakpoint `cache_control` sebelum titik variasi; pertahankan konfigurasi thinking dan tingkat effort konstan selama masa hidup percakapan yang di-cache. Lihat [Penggunaan alat dengan caching prompt](https://platform.claude.com/docs/id/agents-and-tools/tool-use/tool-use-with-prompt-caching) dan [Thinking dan caching prompt](https://platform.claude.com/docs/id/build-with-claude/thinking#thinking-and-prompt-caching). |
+| Setiap permintaan adalah cache miss | `tool_choice`, konfigurasi thinking, atau `output_config.effort` bervariasi antarpermintaan | Jaga `tool_choice` tetap stabil atau tempatkan breakpoint `cache_control` sebelum titik variasi; pertahankan konfigurasi thinking dan tingkat effort konstan selama masa hidup percakapan yang di-cache. Lihat [Penggunaan alat dengan caching prompt](https://platform.claude.com/docs/id/agents-and-tools/tool-use/tool-use-with-prompt-caching) dan [Konteks dan caching pemikiran](https://platform.claude.com/docs/id/build-with-claude/thinking/reference/context-and-caching#prompt-caching). |
 | Menambahkan alat di tengah percakapan merusak cache | Alat ditambahkan di awal array tools | Deklarasikan alat dengan `defer_loading: true` sejak permintaan pertama dan biarkan pencarian alat memuatnya secara inline, alih-alih menambahkannya ke array di kemudian waktu. |
 
 ## Kesalahan pada saat permintaan

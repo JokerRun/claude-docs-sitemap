@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/connector_requests/deny
-fetched_at: 2026-12-22T02:12:03.361829Z
-sha256: 5fec57ae13429f70be756409959f8c246d0da64172a406d5f5b2f80315327257
+fetched_at: 2026-12-23T02:12:19.958008Z
+sha256: a8af3d6315b61126ba02833ad828c06b9132ca30171a68db15af4fb5ebcc0b6c
 ---
 
 ---
@@ -159,6 +159,8 @@ Every request must include the beta header `anthropic-beta: ce-connectors-2026-0
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
+
+  - `"resumption-2026-10-08"`
 
 ## Body parameters
 

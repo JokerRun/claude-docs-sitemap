@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/microsoft-foundry-data-handling
-fetched_at: 2026-12-22T02:12:03.361829Z
-sha256: f3ac6ff3a6acf31fe1ab0bfccaedd66f829fa74ad75dc0748851351b5e27d0e9
+fetched_at: 2026-12-23T02:12:19.958008Z
+sha256: fc59a102f87e461bd7b79b9f67f2a022e0721202656df94a57c50411610433b3
 ---
 
 ---
@@ -46,7 +46,7 @@ Di Foundry, [Legacy ZDR](https://platform.claude.com/docs/id/manage-claude/api-a
 
 Jika organisasi Anda menangani “protected health information” (informasi kesehatan yang dilindungi), atau PHI, [kesiapan HIPAA](https://platform.claude.com/docs/id/manage-claude/api-and-data-retention#hipaa-readiness) adalah pengaturan yang perlu digunakan. Anda tidak perlu juga menggunakan Legacy ZDR.
 
-Claude di Microsoft Foundry merupakan layanan yang memenuhi syarat untuk kesiapan HIPAA di opsi hosting mana pun jika Anda memiliki hal-hal berikut:
+Claude di Microsoft Foundry merupakan layanan yang memenuhi syarat untuk kesiapan HIPAA jika Anda memiliki hal-hal berikut:
 
 * “Business Associate Agreement” (Perjanjian Rekanan Bisnis), atau BAA, dengan Anthropic
 * Konfigurasi HIPAA yang diaktifkan pada langganan Azure

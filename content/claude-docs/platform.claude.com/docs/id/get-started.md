@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/get-started
-fetched_at: 2026-12-22T02:12:03.361829Z
-sha256: f7d71e3c2829a9be36e1821cb5f3c0fd52a4854e22fc56869b9a3550132c04ab
+fetched_at: 2026-12-23T02:12:19.958008Z
+sha256: d2df87e3423ec770f4fc3b7a9b809c215ae6520c9933f28302f8ed0dd646e696
 ---
 
 ---
@@ -502,7 +502,7 @@ Di akhir panduan mulai cepat ini, Anda sudah mengirimkan pertanyaan kepada Claud
             }
 
             dependencies {
-                implementation("com.anthropic:anthropic-java:3.26.0")
+                implementation("com.anthropic:anthropic-java:3.27.0")
             }
 
             application {
@@ -528,7 +528,7 @@ Di akhir panduan mulai cepat ini, Anda sudah mengirimkan pertanyaan kepada Claud
                 <dependency>
                   <groupId>com.anthropic</groupId>
                   <artifactId>anthropic-java</artifactId>
-                  <version>3.26.0</version>
+                  <version>3.27.0</version>
                 </dependency>
               </dependencies>
             </project>

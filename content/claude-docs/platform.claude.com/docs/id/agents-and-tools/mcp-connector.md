@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/agents-and-tools/mcp-connector
-fetched_at: 2026-12-22T02:12:03.361829Z
-sha256: 6465abdb44e8e9399c690c98f983aa84316b5a19dfd4a4e1293a1d112e927e9c
+fetched_at: 2026-12-23T02:12:19.958008Z
+sha256: 1996ee5909eb2d13b44dd52ca5de2734b2461cf64f0bc9132982e2d51754c9f8
 ---
 
 ---
@@ -1639,7 +1639,7 @@ API juga dapat menghilangkannya dalam kasus seperti berikut:
 
 * Gambar bersifat animasi, sangat kecil, atau dalam format selain JPEG, PNG, GIF, atau WebP.
 * Gambar terlalu besar, atau jumlahnya terlalu banyak.
-* Alat mengembalikan gambar setelah [model fallback](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback#server-side-fallback) mengambil alih.
+* Alat mengembalikan gambar setelah [model fallback](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback/server-side-fallback) mengambil alih.
 * Permintaan mengaktifkan [pembersihan hasil alat](https://platform.claude.com/docs/id/build-with-claude/context-editing#tool-result-clearing).
 * Permintaan menyertakan alat atau server MCP yang dikenali API sebagai layanan kesehatan atau keuangan.
 * Organisasi atau workspace Anda menggunakan [kunci enkripsi yang dikelola pelanggan](https://platform.claude.com/docs/id/manage-claude/cmek), [Access Transparency](https://platform.claude.com/docs/id/manage-claude/access-transparency), atau [“zero data retention” (retensi data nol)](https://platform.claude.com/docs/id/manage-claude/api-and-data-retention).
@@ -1787,8 +1787,8 @@ Instal Anthropic SDK dan MCP SDK:
     <Tabs>
       <Tab title="Gradle">
         ```kotlin
-        implementation("com.anthropic:anthropic-java:3.26.0")
-        implementation("com.anthropic:anthropic-java-mcp:3.26.0")
+        implementation("com.anthropic:anthropic-java:3.27.0")
+        implementation("com.anthropic:anthropic-java-mcp:3.27.0")
         ```
       </Tab>
 
@@ -1797,12 +1797,12 @@ Instal Anthropic SDK dan MCP SDK:
         <dependency>
             <groupId>com.anthropic</groupId>
             <artifactId>anthropic-java</artifactId>
-            <version>3.26.0</version>
+            <version>3.27.0</version>
         </dependency>
         <dependency>
             <groupId>com.anthropic</groupId>
             <artifactId>anthropic-java-mcp</artifactId>
-            <version>3.26.0</version>
+            <version>3.27.0</version>
         </dependency>
         ```
       </Tab>

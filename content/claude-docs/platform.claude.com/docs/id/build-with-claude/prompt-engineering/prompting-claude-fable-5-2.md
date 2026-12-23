@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/prompt-engineering/prompting-claude-fable-5-2
-fetched_at: 2026-12-20T02:11:22.297106Z
-sha256: d9b1fda7f926ff6d9ef3f171df9f0f573d939c04e130350ff90ff609b44f662d
+fetched_at: 2026-12-23T02:12:19.958008Z
+sha256: 34033b8aaec8ed3848e5c78594de45b5cfdf7087b0e7b56103533abb1d4afb4e
 ---
 
 ---
@@ -102,7 +102,7 @@ Jangan sertakan kalimat kepemilikan ketika pengguna adalah pemilik kode dan ingi
 
 Terkadang Claude Fable 5.2 menulis sedikit teks yang ditujukan kepada pengguna selama rangkaian panggilan alat yang panjang. Selain itu, model mungkin membuat panggilan alat pertamanya tanpa mengatakan apa yang akan dilakukannya.
 
-Pertama, periksa bahwa klien Anda menerima pembaruan dari model. Pada Claude Fable 5.2, pembaruan yang ditulis model di antara panggilan alat dikembalikan sebagai [blok `thinking` pembaruan progres](https://platform.claude.com/docs/id/build-with-claude/thinking#progress-updates). Pembaruan ini menyatakan apa yang ditemukan model dan apa yang akan dilakukannya selanjutnya. Teksnya kosong pada `thinking.display` default yaitu `"omitted"`. Jadi klien yang hanya merender blok `text` dapat terlihat senyap selama giliran agentik yang panjang. Tetapkan `display: "updates"` (beta, header `thinking-display-updates-2026-08-18`) untuk menerima ringkasan singkat dari setiap pembaruan, atau `"summarized"` untuk menerima pembaruan beserta ringkasan penalaran. Kemudian render blok `thinking` yang tidak kosong di antara panggilan alat.
+Pertama, periksa bahwa klien Anda menerima pembaruan dari model. Pada Claude Fable 5.2, pembaruan yang ditulis model di antara panggilan alat dikembalikan sebagai [blok `thinking` pembaruan progres](https://platform.claude.com/docs/id/build-with-claude/thinking/progress-updates). Pembaruan ini menyatakan apa yang ditemukan model dan apa yang akan dilakukannya selanjutnya. Teksnya kosong pada `thinking.display` default yaitu `"omitted"`. Jadi klien yang hanya merender blok `text` dapat terlihat senyap selama giliran agentik yang panjang. Tetapkan `display: "updates"` (beta, header `thinking-display-updates-2026-08-18`) untuk menerima ringkasan singkat dari setiap pembaruan, atau `"summarized"` untuk menerima pembaruan beserta ringkasan penalaran. Kemudian render blok `thinking` yang tidak kosong di antara panggilan alat.
 
 Pembaruan yang sering paling penting dalam pengaturan interaktif. Jika itu kasus penggunaan Anda, coba langkah-langkah berikut:
 
@@ -198,7 +198,7 @@ Dalam pengujian Anthropic pada tugas agentik, teks ini membuat laporan akhir tid
 
 ## Penolakan safeguard
 
-Claude Fable 5.2 menjalankan classifier keamanan yang dapat menolak permintaan. Permintaan yang ditolak mengembalikan `stop_reason: "refusal"`, dan `stop_details.category` menyebutkan [kategori penolakan](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback#refusal-response):
+Claude Fable 5.2 menjalankan classifier keamanan yang dapat menolak permintaan. Permintaan yang ditolak mengembalikan `stop_reason: "refusal"`, dan `stop_details.category` menyebutkan [kategori penolakan](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback/reference/categories):
 
 * `cyber`: permintaan dapat memungkinkan bahaya siber, seperti pengembangan malware atau exploit.
 * `cryptanalysis`: permintaan dapat membantu riset yang bertujuan membobol kriptografi yang digunakan secara luas dan diterapkan dalam sistem dunia nyata, termasuk skema lama atau yang tidak lagi direkomendasikan. Kategori ini juga mencakup riset yang bertujuan memecahkan masalah matematika yang menjadi dasar kriptografi tersebut.
@@ -208,11 +208,11 @@ Claude Fable 5.2 menjalankan classifier keamanan yang dapat menolak permintaan. 
 * `general_harms`: permintaan termasuk dalam area kebijakan penggunaan lainnya.
 * `null`: penolakan tidak terpetakan ke kategori bernama mana pun.
 
-Pekerjaan keamanan siber dan ilmu hayati yang tidak berbahaya juga dapat memicu classifier `cyber` dan `bio`. Jika hal tersebut memblokir pekerjaan sah organisasi Anda, lihat [Cyber Verification Program](https://support.claude.com/en/articles/14604842) dan [Life Sciences Verification Program](https://www.anthropic.com/news/life-sciences-verification-program) dari Anthropic. [Claude Mythos 5.2](https://platform.claude.com/docs/id/models/mythos-5-2/overview) menawarkan kemampuan yang sama dengan Claude Fable 5.2 hanya kepada organisasi yang terverifikasi melalui program-program ini.
+Pekerjaan keamanan siber dan ilmu hayati yang tidak berbahaya juga dapat memicu classifier `cyber` dan `bio`. Jika hal tersebut memblokir pekerjaan keamanan sah organisasi Anda, lihat [Cyber Verification Program](https://support.claude.com/en/articles/14604842) dari Anthropic. Untuk pekerjaan ilmu hayati di Claude API, lihat [Life Sciences Verification Program](https://www.anthropic.com/news/life-sciences-verification-program). [Claude Mythos 5.2](https://platform.claude.com/docs/id/models/mythos-5-2/overview) menawarkan kemampuan yang sama dengan Claude Fable 5.2 hanya kepada organisasi yang terverifikasi melalui program-program ini.
 
 Pada Claude Fable 5.2 dan Claude Mythos 5.2, safeguard yang sempit dapat mengembalikan penolakan `cryptanalysis` untuk riset yang bertujuan membobol kriptografi yang digunakan secara luas dan diterapkan dalam sistem dunia nyata, termasuk skema lama atau yang tidak lagi direkomendasikan. Sebagian riset matematika yang tidak berbahaya juga dapat terkena penolakan ini. Safeguard ini tidak dimaksudkan untuk menolak penggunaan kriptografi dalam perangkat lunak, meskipun safeguard lain mungkin tetap berlaku. Cyber Verification Program tidak mencabutnya.
 
-Jika prompt, skill, atau deskripsi alat Anda meminta model untuk menuliskan penalarannya dalam respons, hapus instruksi tersebut. Untuk melihat bagaimana model bernalar, tetapkan `display: "summarized"` dan baca blok pemikiran. Lihat [Simpan penalaran di blok thinking](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback#keep-reasoning-in-thinking-blocks).
+Jika prompt, skill, atau deskripsi alat Anda meminta model untuk menuliskan penalarannya dalam respons, hapus instruksi tersebut. Untuk melihat bagaimana model bernalar, tetapkan `display: "summarized"` dan baca blok pemikiran. Lihat [Ekstraksi penalaran](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback/reference/categories#reasoning-extraction).
 
 Untuk mencoba ulang permintaan yang ditolak pada model lain, lihat [Penolakan, fallback, dan penagihan](https://platform.claude.com/docs/id/models/fable-5-2/whats-new-fable-5-2#refusals-fallback-and-billing).
 

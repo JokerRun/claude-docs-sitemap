@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/server-side-fallback/requests
-fetched_at: 2026-12-22T02:12:03.361829Z
-sha256: 35acc05bf5a7f4c58cb4b1d192494214ce90f02d16cd2e58b0eab1c21bc6850f
+fetched_at: 2026-12-23T02:12:19.958008Z
+sha256: 67f073faf767f146f5a653a1c825c61672f3ba6107a6834104e7a0c97d5e2b26
 ---
 
 ---
@@ -113,6 +113,7 @@ With any other `server-side-fallback` beta, `fallbacks` returns a 400 error. Bot
 | [Token counting](https://platform.claude.com/docs/en/build-with-claude/token-counting) | Not accepted. Count with each model’s ID |
 | [Service tiers](https://platform.claude.com/docs/en/api/service-tiers) | Each attempt uses the request’s `service_tier` |
 | [Images from MCP tools](https://platform.claude.com/docs/en/agents-and-tools/mcp-connector#handle-images-that-the-api-leaves-out) | Left out after a fallback model takes over, with no error |
+| [Resumable Messages](https://platform.claude.com/docs/en/build-with-claude/resumption-refusals#server-side-fallback) | The fallback model starts the interrupted text again. No fallback runs on a request that resumes after `max_tokens` or the server timeout |
 
 ## More on server-side fallback
 

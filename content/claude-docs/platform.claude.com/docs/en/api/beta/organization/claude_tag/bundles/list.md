@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/claude_tag/bundles/list
-fetched_at: 2026-12-22T02:12:03.361829Z
-sha256: e0dd386bc2f53d892635d7a48d440c0cd9a04ba3e983d5b34f856f958517ffb6
+fetched_at: 2026-12-23T02:12:19.958008Z
+sha256: 79f9dc4f3df395fb2b553d6152d04fe7d055d5a7117bfb03758023858af67273
 ---
 
 ---
@@ -154,6 +154,8 @@ List the organization's Bundles, newest first by `created_at`. A Bundle that Cla
 
   - `"user-profiles-billing-2026-10-01"`
 
+  - `"resumption-2026-10-08"`
+
 ## Returns
 
 - `data: array of BetaClaudeTagBundle`
@@ -174,11 +176,11 @@ List the organization's Bundles, newest first by `created_at`. A Bundle that Cla
 
   - `description: string or null`
 
-    What the Bundle is for. Null when it has none. Read-only.
+    What the Bundle is for. Null when it has none.
 
   - `display_name: string`
 
-    The Bundle's name. Always set. Read-only.
+    The Bundle's name. Always set.
 
   - `instructions: string or null`
 

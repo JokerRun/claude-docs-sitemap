@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/build-with-claude/structured-outputs/later-models
-fetched_at: 2026-12-22T02:12:03.361829Z
-sha256: 2ba9fe3ad18f4023bf97b925078048f9784e9b95a60de0e07208a6c55d9d2491
+fetched_at: 2026-12-23T02:12:19.958008Z
+sha256: 84b996b17741b2a960e45bddee3fccd2c5aafa0aae5b3ff4a88a85b02dd4d1ad
 ---
 
 ---
@@ -53,7 +53,7 @@ A request with a schema runs on a later model only if you name that model in `mo
 
 Plan for these differences in the response:
 
-* **Output might never match:** The response can then stop with `stop_reason: "schema_enforcement_failed"`. See [Handling output that never matches a schema](https://platform.claude.com/docs/en/build-with-claude/structured-outputs/output-that-never-matches).
+* **Stop reason:** A response that doesn’t match your schema has the stop reason `schema_enforcement_failed`, unless it [stops early](https://platform.claude.com/docs/en/build-with-claude/structured-outputs/later-models#early-stops). This stop reason is rare. For the next steps and the requests that get an error instead, see [Handling output that doesn’t match a schema](https://platform.claude.com/docs/en/build-with-claude/structured-outputs/output-that-never-matches). For refusals and other exceptions, see [Structured outputs considerations](https://platform.claude.com/docs/en/build-with-claude/structured-outputs#important-considerations).
 * **Missing values:** Claude might make up a value. If your input might lack one, keep the property required and allow `null`. Claude might skip an optional property, even when your input has a value for it.
 * **Short arrays:** In JSON outputs, an array might stop after its first item. This can happen when the last property of each item is long free text, such as a note. Make that property required, allowing `null` if your input might lack it, and list a short required property after it.
 * **Server tools:** Read the JSON from the last `text` block. An earlier block can hold JSON or text that Claude wrote around a tool call, such as a web search. The Python and TypeScript parse helpers read the first `text` block, so call `client.messages.create()` for these requests.
@@ -129,7 +129,7 @@ Plan for these costs:
 ## Next steps
 
 <CardGroup cols={2}>
-  <Card title="Handling output that never matches a schema" icon="triangle-alert" href="https://platform.claude.com/docs/en/build-with-claude/structured-outputs/output-that-never-matches">
+  <Card title="Handling output that doesn’t match a schema" icon="triangle-alert" href="https://platform.claude.com/docs/en/build-with-claude/structured-outputs/output-that-never-matches">
     Detect the stop reason and recover.
   </Card>
 

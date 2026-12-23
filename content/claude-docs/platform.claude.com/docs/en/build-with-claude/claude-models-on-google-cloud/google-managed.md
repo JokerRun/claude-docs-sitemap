@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/google-managed
-fetched_at: 2026-12-22T02:12:03.361829Z
-sha256: b699fdd41930bce4dd0092c32764c682c17f2b54f521ce010318fe2071b58fdc
+fetched_at: 2026-12-23T02:12:19.958008Z
+sha256: fd0c0821c3072013eb84f41a7b4df1cdde763c531b06eecd9af308502a1ff8a7
 ---
 
 ---
@@ -64,8 +64,8 @@ The [client SDK](https://platform.claude.com/docs/en/cli-sdks-libraries/overview
     <Tabs>
       <Tab title="Gradle">
         ```kotlin
-        implementation("com.anthropic:anthropic-java:3.26.0")
-        implementation("com.anthropic:anthropic-java-vertex:3.26.0")
+        implementation("com.anthropic:anthropic-java:3.27.0")
+        implementation("com.anthropic:anthropic-java-vertex:3.27.0")
         ```
       </Tab>
 
@@ -74,12 +74,12 @@ The [client SDK](https://platform.claude.com/docs/en/cli-sdks-libraries/overview
         <dependency>
             <groupId>com.anthropic</groupId>
             <artifactId>anthropic-java</artifactId>
-            <version>3.26.0</version>
+            <version>3.27.0</version>
         </dependency>
         <dependency>
             <groupId>com.anthropic</groupId>
             <artifactId>anthropic-java-vertex</artifactId>
-            <version>3.26.0</version>
+            <version>3.27.0</version>
         </dependency>
         ```
       </Tab>
@@ -530,6 +530,8 @@ Features supported on Claude Models on Google Cloud (Google managed) include the
 * [Citations](https://platform.claude.com/docs/en/build-with-claude/citations)
 
 * [Structured outputs](https://platform.claude.com/docs/en/build-with-claude/structured-outputs)
+
+* [Resumable Messages](https://platform.claude.com/docs/en/build-with-claude/resumption), in beta
 
 * [Fast mode](https://platform.claude.com/docs/en/build-with-claude/fast-mode) on [supported models](https://platform.claude.com/docs/en/build-with-claude/fast-mode#feature-availability)
 

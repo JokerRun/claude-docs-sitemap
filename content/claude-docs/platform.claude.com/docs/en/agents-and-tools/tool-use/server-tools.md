@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/agents-and-tools/tool-use/server-tools
-fetched_at: 2026-12-22T02:12:03.361829Z
-sha256: 6e4f2a46ebf047d0f3d5140bcafeec9d561d1b0160d7cb3302939a1e8b65e867
+fetched_at: 2026-12-23T02:12:19.958008Z
+sha256: bae00b3403daf11d51b90b99c0f7b583777c4347081bdf41a0746098a56a217c
 ---
 
 ---
@@ -428,6 +428,8 @@ When handling `pause_turn`:
 * **Preserve tool state:** Include the same tools in the continuation request. A paused turn can end with a `server_tool_use` block whose tool has not run yet, and the API returns a validation error if that tool is missing from the continuation.
 * **Keep the container:** If the response includes a `container`, as it does with the [code execution tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/code-execution-tool), send its ID back in the continuation request. Without it, the request runs in a new container, and files from earlier in the turn are lost.
 * **Repeat as needed:** A continued turn can pause again. Check `stop_reason` on each response and continue until you get a different stop reason, capping the number of continuations as you would any retry loop. Keep every paused response in `messages`, in order. A continuation holds only new content, so a request that leaves out an earlier paused response loses that work and can return a 400 error.
+
+If the request enables Resumable Messages, which are in beta, continue a `pause_turn` response with its resumption token. A continuation request that enables Resumable Messages and has no token can return a 400 error. For the steps, see [Server tools](https://platform.claude.com/docs/en/build-with-claude/resumption-special-cases#server-tools) in Resumable Messages with other features.
 
 For the other `stop_reason` values and general handling patterns, see [Stop reasons and fallback](https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons).
 
@@ -1178,6 +1180,8 @@ See [Streaming messages](https://platform.claude.com/docs/en/build-with-claude/s
 ## Batch requests
 
 All server tools support batch processing. In a batch, the agentic loop runs just as it does for synchronous requests, with a higher per-turn iteration limit. If the loop reaches that limit, the response ends with `stop_reason: "pause_turn"`; you can continue it by submitting a follow-up request with the returned content. See [Server tools and the agentic loop](https://platform.claude.com/docs/en/build-with-claude/batch-processing#server-tools-and-the-agentic-loop) for details.
+
+Resumable Messages, which are in beta, aren’t available in batch requests. See [Message Batches](https://platform.claude.com/docs/en/build-with-claude/resumption-special-cases#message-batches) in Resumable Messages with other features.
 
 Common batch workloads include enriching a dataset with information from the web, checking a large set of documents against current sources, and running analysis code over many files.
 

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/token-counting
-fetched_at: 2026-12-22T02:12:03.361829Z
-sha256: 29e48e96ec848095085e97c8a9ae7b3147a29ab94bc0c0e88418d6dd09995f93
+fetched_at: 2026-12-23T02:12:19.958008Z
+sha256: 43e5700d9c9daa26cddc91dff50b8e6427fb5f8a67c6ad2d2bda41570f10356d
 ---
 
 ---
@@ -909,9 +909,9 @@ Blok gambar tersemat yang menetapkan [`"oversized_image": "error"`](https://plat
 ### Menghitung token dalam pesan dengan thinking
 
 <Note>
-  Lihat [Pemikiran dan jendela konteks](https://platform.claude.com/docs/id/build-with-claude/thinking#thinking-and-the-context-window) untuk detail lebih lanjut.
+  Lihat [Konteks dan caching pemikiran](https://platform.claude.com/docs/id/build-with-claude/thinking/reference/context-and-caching#context-window) untuk detail lebih lanjut.
 
-  * Blok thinking dari giliran asisten **sebelumnya** dihitung sebagai token input Anda pada model yang [menyimpan semua giliran sebelumnya](https://platform.claude.com/docs/id/build-with-claude/thinking#thinking-block-preservation-by-model); pada model yang hanya menyimpan giliran terakhir, API menghapusnya dan blok tersebut **tidak** dihitung.
+  * Blok thinking dari giliran asisten **sebelumnya** dihitung sebagai token input Anda pada model yang [menyimpan semua giliran sebelumnya](https://platform.claude.com/docs/id/build-with-claude/thinking/reference/context-and-caching#blocks-kept-by-model); pada model yang hanya menyimpan giliran terakhir, API menghapusnya dan blok tersebut **tidak** dihitung.
   * Thinking pada giliran asisten **saat ini** **dihitung** sebagai token input Anda.
 </Note>
 

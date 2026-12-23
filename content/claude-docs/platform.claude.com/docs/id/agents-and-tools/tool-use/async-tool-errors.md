@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/agents-and-tools/tool-use/async-tool-errors
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: fbd20213765ba336467a6405c1fd863495593c86ed20559588e5eee2cc16288a
+fetched_at: 2026-12-23T02:12:19.958008Z
+sha256: 442290e00f5144e9ed2c3001138d3c187d08589c96d2e388b9dce2fdc5e744e8
 ---
 
 ---
@@ -108,7 +108,7 @@ Untuk tetap menggunakan model tersebut, [ubah panggilan asinkron menjadi panggil
 
 ### `uses async tools, which that model does not support`
 
-Untuk setiap model dalam [daftar `fallbacks`](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback#naming-your-own-fallback-models) yang tidak mendukung alat asinkron, hapus model tersebut atau ganti dengan [model yang mendukung alat asinkron](https://platform.claude.com/docs/id/agents-and-tools/tool-use/async-tools#availability-feature-support). Jika tidak ada yang tersisa, hilangkan `fallbacks`.
+Untuk setiap model dalam [daftar `fallbacks`](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback/server-side-fallback#name-your-own-fallback-models) yang tidak mendukung alat asinkron, hapus model tersebut atau ganti dengan [model yang mendukung alat asinkron](https://platform.claude.com/docs/id/agents-and-tools/tool-use/async-tools#availability-feature-support). Jika tidak ada yang tersisa, hilangkan `fallbacks`.
 
 **Penyebab:** Permintaan menggunakan alat asinkron, dan salah satu model fallback-nya tidak mendukungnya.
 
@@ -183,7 +183,7 @@ Pertahankan `status` dan hapus `is_error` dari blok. Untuk hasil yang gagal, atu
 
 Jika helper SDK mengatur `is_error` untuk Anda, buat blok `tool_result` sendiri tanpa helper tersebut.
 
-**Penyebab:** Satu blok memiliki kedua field tersebut. `is_error: false` juga dihitung.
+**Penyebab:** Satu blok memiliki kedua field tersebut. `is_error: false` tetap dihitung.
 
 ### ``content cannot be empty if `is_error` is true``
 

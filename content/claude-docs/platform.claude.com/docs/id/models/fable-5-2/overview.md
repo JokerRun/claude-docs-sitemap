@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/models/fable-5-2/overview
-fetched_at: 2026-12-22T02:12:03.361829Z
-sha256: eedc00b78702b5a2e2c41e65656185ff02d9753dfb3e9f136df79a29132f2716
+fetched_at: 2026-12-23T02:12:19.958008Z
+sha256: 8861fa63a3433c9d50fead52771fcddbd99edf0592217988483e2dee75f59107
 ---
 
 ---
@@ -98,7 +98,7 @@ Claude Fable 5.2 dirancang untuk penalaran yang menuntut dan pekerjaan agentik j
 
 * “Adaptive thinking” (pemikiran adaptif) selalu aktif dan tidak dapat dinonaktifkan. Kendalikan kedalaman pemikiran dengan [parameter effort](https://platform.claude.com/docs/id/build-with-claude/effort).
 * “Forced tool use” (penggunaan alat yang dipaksakan) (`tool_choice` dengan tipe `any` dan `tool`) mengembalikan error 400. Lihat [Thinking dan pilihan alat](https://platform.claude.com/docs/id/models/fable-5-2/whats-new-fable-5-2#thinking-and-tool-choice).
-* Hilangkan `temperature`, `top_p`, dan `top_k`. Lihat [Parameter sampling](https://platform.claude.com/docs/id/build-with-claude/thinking#sampling-parameters) untuk nilai-nilai yang mengembalikan error 400.
+* Hilangkan `temperature`, `top_p`, dan `top_k`. Lihat [Parameter sampling](https://platform.claude.com/docs/id/build-with-claude/thinking/reference/configuration#sampling-parameters) untuk nilai-nilai yang mengembalikan error 400.
 * Claude Fable 5.2 memerlukan retensi data 30 hari dan tidak tersedia dengan “legacy zero data retention” (retensi data nol lama), atau Legacy ZDR, kecuali diizinkan secara tegas oleh Anthropic. Lihat [Persyaratan retensi data khusus model](https://platform.claude.com/docs/id/manage-claude/api-and-data-retention#model-specific-data-retention-requirements).
 * Kueri batas dan kemampuan secara terprogram dengan [Models API](https://platform.claude.com/docs/id/api/models/list).
 
@@ -117,7 +117,7 @@ Claude Fable 5.2 dirancang untuk penalaran yang menuntut dan pekerjaan agentik j
     Mengedit giliran sebelumnya membatalkan blok pemikiran.
   </Card>
 
-  <Card title="Pemikiran adaptif" icon="brain" href="https://platform.claude.com/docs/id/build-with-claude/thinking">
+  <Card title="Pemikiran adaptif" icon="brain" href="https://platform.claude.com/docs/id/build-with-claude/thinking/adaptive">
     Cara kerja pemikiran adaptif. Ini adalah satu-satunya mode pemikiran pada Claude Fable 5.2.
   </Card>
 

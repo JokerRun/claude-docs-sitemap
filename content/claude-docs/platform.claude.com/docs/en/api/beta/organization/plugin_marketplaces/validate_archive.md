@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/plugin_marketplaces/validate_archive
-fetched_at: 2026-12-22T02:12:03.361829Z
-sha256: 2839a0906eca4436af615cfdbd871ab9396bf201dc86b3aac471ff788aaf1413
+fetched_at: 2026-12-23T02:12:19.958008Z
+sha256: 239b3d0fe150723c387c7311d72ff5dc11d9695ba06adcae3c5609fb15db9c61
 ---
 
 ---
@@ -162,6 +162,8 @@ The `anthropic-beta: ce-plugins-2026-09-01` header is accepted but not required.
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
+
+  - `"resumption-2026-10-08"`
 
 ## Body parameters (form-data)
 

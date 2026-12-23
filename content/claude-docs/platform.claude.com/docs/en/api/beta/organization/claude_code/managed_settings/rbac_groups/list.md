@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/claude_code/managed_settings/rbac_groups/list
-fetched_at: 2026-12-22T02:12:03.361829Z
-sha256: b03777e4a7488e4553bf1a7d0449aae22bc9ed7597245b9b75759c8f81769bcc
+fetched_at: 2026-12-23T02:12:19.958008Z
+sha256: b9e8792e603751c1df203f094f2a9e5ccbb64cf533c1478cc8d7362043f433c1
 ---
 
 ---
@@ -161,6 +161,8 @@ Every request must include the beta header `anthropic-beta: ce-claude-code-manag
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
+
+  - `"resumption-2026-10-08"`
 
 ## Returns
 

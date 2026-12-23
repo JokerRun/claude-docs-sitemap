@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/agents-and-tools/tool-use/async-tools-with-other-features
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: 3e546157a8154e6a837698bf3f275ffa64532e9f70ad746e9ecf43e15a9435b7
+fetched_at: 2026-12-23T02:12:19.958008Z
+sha256: 4e51308f7b07c1aac0767ed4284f23941016304cdf7ede131327e7fceeb32699
 ---
 
 ---
@@ -31,7 +31,7 @@ Tabel ini menunjukkan fitur lain mana yang bekerja dengan alat asinkron dan baga
 | [Compaction pada ambang batas token](https://platform.claude.com/docs/id/build-with-claude/compaction-threshold) | Didukung. Suntingan `compact_20260112` bukan parameter `compaction`. Lihat [pesan mana yang perlu dipertahankan](https://platform.claude.com/docs/id/agents-and-tools/tool-use/async-tools-with-other-features#compaction-at-a-token-threshold). |
 | [Thread pesan](https://platform.claude.com/docs/id/build-with-claude/message-threads) | Didukung dengan batasan: lihat [Alat asinkron pada thread pesan](https://platform.claude.com/docs/id/agents-and-tools/tool-use/async-tools-with-other-features#async-tools-on-a-message-thread). |
 | [Perubahan alat di tengah percakapan](https://platform.claude.com/docs/id/build-with-claude/mid-conversation-system-messages#mid-conversation-tool-changes) | Didukung: lihat [apa yang berlaku untuk alat yang Anda tambahkan atau tarik](https://platform.claude.com/docs/id/agents-and-tools/tool-use/async-tools-with-other-features#mid-conversation-tool-changes). |
-| [Fallback sisi server](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback#server-side-fallback) | Didukung dengan batasan: lihat [Model fallback](https://platform.claude.com/docs/id/agents-and-tools/tool-use/async-tools-with-other-features#fallback-models). |
+| [Fallback sisi server](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback/server-side-fallback) | Didukung dengan batasan: lihat [Model fallback](https://platform.claude.com/docs/id/agents-and-tools/tool-use/async-tools-with-other-features#fallback-models). |
 | [Alat server](https://platform.claude.com/docs/id/agents-and-tools/tool-use/server-tools), [konektor MCP](https://platform.claude.com/docs/id/agents-and-tools/mcp-connector), dan [pemanggilan alat secara programatik](https://platform.claude.com/docs/id/agents-and-tools/tool-use/programmatic-tool-calling) | Didukung dengan batasan. Panggilan-panggilannya [tidak dapat menjadi asinkron](https://platform.claude.com/docs/id/agents-and-tools/tool-use/make-tool-calls-async#which-calls-can-be-async). Untuk apa yang dikirim di sampingnya, lihat [Dengan alat server dalam permintaan](https://platform.claude.com/docs/id/agents-and-tools/tool-use/async-tools-with-other-features#with-server-tools-in-the-request). |
 | [Alat advisor](https://platform.claude.com/docs/id/agents-and-tools/tool-use/advisor-tool) | Didukung. `model` advisor harus [mendukung alat asinkron](https://platform.claude.com/docs/id/agents-and-tools/tool-use/async-tools#availability-feature-support) jika request memiliki alat wait, hasil running, atau hasil susulan. Jika tidak, request mengembalikan error 400. |
 | [Inference hooks](https://platform.claude.com/docs/id/manage-claude/inference-hooks) | Hanya tersedia untuk organisasi Claude Enterprise: lihat [Batasan saat ini](https://platform.claude.com/docs/id/manage-claude/inference-hooks#current-limitations). Untuk apa yang diterima server keamanan AI, lihat [Isi transkrip](https://platform.claude.com/docs/id/manage-claude/inference-hooks-endpoint#what-the-transcript-contains). |
@@ -102,7 +102,7 @@ Aturan berikut berlaku untuk permintaan dengan alat wait, hasil running, atau ha
 
 * Setiap model yang Anda cantumkan dalam `fallbacks` harus [mendukung alat asinkron](https://platform.claude.com/docs/id/agents-and-tools/tool-use/async-tools#availability-feature-support), atau permintaan akan mengembalikan error 400.
 * Dengan `fallbacks: "default"`, API melewati model fallback yang tidak mendukungnya. Jika hal itu menyebabkan tidak ada model fallback untuk kategori penolakan tersebut, penolakan tetap berlaku.
-* Model yang Anda [gunakan sebagai fallback di sisi klien](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback#client-side-fallback) juga harus mendukungnya.
+* Model yang Anda [gunakan sebagai fallback di sisi klien](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback/client-side-fallback) juga harus mendukungnya.
 
 ## Dengan alat server dalam permintaan
 

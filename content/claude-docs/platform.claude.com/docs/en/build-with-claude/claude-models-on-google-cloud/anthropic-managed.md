@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed
-fetched_at: 2026-12-22T02:12:03.361829Z
-sha256: 6a3aeac5f9e288126c90882b8ce5c9b1932cafcf5d4d46c7f151a14d8b64fb2b
+fetched_at: 2026-12-23T02:12:19.958008Z
+sha256: 128680e35553b218138128a776d1b2afcf6d9d5b1a0912cc1ca7305558fc7d0d
 ---
 
 ---
@@ -236,8 +236,8 @@ Install the package that provides the client:
     <Tabs>
       <Tab title="Gradle">
         ```kotlin
-        implementation("com.anthropic:anthropic-java:3.26.0")
-        implementation("com.anthropic:anthropic-java-google-cloud:3.26.0")
+        implementation("com.anthropic:anthropic-java:3.27.0")
+        implementation("com.anthropic:anthropic-java-google-cloud:3.27.0")
         ```
       </Tab>
 
@@ -246,12 +246,12 @@ Install the package that provides the client:
         <dependency>
             <groupId>com.anthropic</groupId>
             <artifactId>anthropic-java</artifactId>
-            <version>3.26.0</version>
+            <version>3.27.0</version>
         </dependency>
         <dependency>
             <groupId>com.anthropic</groupId>
             <artifactId>anthropic-java-google-cloud</artifactId>
-            <version>3.26.0</version>
+            <version>3.27.0</version>
         </dependency>
         ```
       </Tab>
@@ -677,6 +677,7 @@ The [Messages API](https://platform.claude.com/docs/en/api/messages/create), the
   * [Automatic caching](https://platform.claude.com/docs/en/build-with-claude/prompt-caching#automatic-caching)
   * [Cache diagnostics](https://platform.claude.com/docs/en/build-with-claude/cache-diagnostics)
   * [Explicit cache breakpoints](https://platform.claude.com/docs/en/build-with-claude/prompt-caching#explicit-cache-breakpoints)
+* [Resumable Messages](https://platform.claude.com/docs/en/build-with-claude/resumption) (Beta)
 * [SDK middleware](https://platform.claude.com/docs/en/cli-sdks-libraries/middleware)
 * [Search results](https://platform.claude.com/docs/en/build-with-claude/search-results)
 * [Streaming refusals](https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/handle-streaming-refusals)

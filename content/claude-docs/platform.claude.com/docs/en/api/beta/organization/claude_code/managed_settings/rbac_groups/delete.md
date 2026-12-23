@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/claude_code/managed_settings/rbac_groups/delete
-fetched_at: 2026-12-22T02:12:03.361829Z
-sha256: cf62eccbd02971c005477c1a8983dc9fd75f7b176d7f61afb144fc9fd7871da9
+fetched_at: 2026-12-23T02:12:19.958008Z
+sha256: 5e103952ad0bfc58b2615494f8c4ea3e68709959c4a668c2bb006f279af6af52
 ---
 
 ---
@@ -155,6 +155,8 @@ A write that returns `503` may have applied. Retrying it is safe.
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
+
+  - `"resumption-2026-10-08"`
 
 ## Returns
 

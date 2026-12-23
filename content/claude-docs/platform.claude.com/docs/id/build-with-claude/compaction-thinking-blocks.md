@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/compaction-thinking-blocks
-fetched_at: 2026-12-22T02:12:03.361829Z
-sha256: 873afd443e82b17e36399f8263986df998a1cf19a7b6fbeed13acdbd1a388161
+fetched_at: 2026-12-23T02:12:19.958008Z
+sha256: 0c4b73d38efe4c6a4ed8290b6376caa66fb41bc7566e050b98555b3ea56bb371
 ---
 
 ---
@@ -83,7 +83,7 @@ Jika kode Anda yang menulis ringkasan, thinking dalam giliran yang Anda pertahan
 
 Hal yang sama berlaku untuk giliran yang Anda pertahankan dengan [menjeda setelah compaction](https://platform.claude.com/docs/id/build-with-claude/compaction-threshold#pausing-after-compaction) pada ambang token, giliran yang dihasilkan Claude saat kode Anda meringkas di latar belakang, dan giliran setelah pemotongan.
 
-Hapus blok `thinking` dan [`redacted_thinking`](https://platform.claude.com/docs/id/build-with-claude/thinking#redacted-thinking-blocks) dari giliran tersebut dan pertahankan blok lainnya, atau kirim [`"drop_block"`](https://platform.claude.com/docs/id/build-with-claude/preserved-thinking/prefix-checks#preserved-thinking-controls) pada setiap permintaan yang menyertakannya. Apa pun caranya, Claude membaca giliran tersebut tanpa thinking itu, dan [token output dapat meningkat](https://platform.claude.com/docs/id/build-with-claude/preserved-thinking/fix-bound-to-a-different-conversation#drop-block-cost).
+Hapus blok `thinking` dan [`redacted_thinking`](https://platform.claude.com/docs/id/build-with-claude/thinking/reference/blocks#redacted-thinking-blocks) dari giliran tersebut dan pertahankan blok lainnya, atau kirim [`"drop_block"`](https://platform.claude.com/docs/id/build-with-claude/preserved-thinking/prefix-checks#preserved-thinking-controls) pada setiap permintaan yang menyertakannya. Apa pun caranya, Claude membaca giliran tersebut tanpa thinking itu, dan [token output dapat meningkat](https://platform.claude.com/docs/id/build-with-claude/preserved-thinking/fix-bound-to-a-different-conversation#drop-block-cost).
 
 Jika Anda hanya mengirim ringkasan Anda dan instruksi berikutnya, sebagai satu pesan user, tidak ada thinking sebelumnya yang dikirim, dan thinking berikutnya valid.
 

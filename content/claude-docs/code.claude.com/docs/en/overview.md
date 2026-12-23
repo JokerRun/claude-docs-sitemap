@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/overview
-fetched_at: 2026-12-22T02:12:03.361829Z
-sha256: 5afee52561057afaef050667808115a9b962622f2f9027a691d9ff90a2a83d13
+fetched_at: 2026-12-23T02:12:19.958008Z
+sha256: dc2068ffd6050d8306c7d257538b57245014027f2141d88b7b282a077bbea808
 ---
 
 ---
@@ -37,7 +37,7 @@ Claude Code runs on several surfaces: the terminal, IDE extensions, a desktop ap
 > >
 > > **macOS, Linux, WSL:**
 > >
-> > ```bash theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null}
+> > ```bash theme={null}
 > > curl -fsSL https://claude.ai/install.sh | bash
 > > ```
 > >
@@ -45,13 +45,13 @@ Claude Code runs on several surfaces: the terminal, IDE extensions, a desktop ap
 > >
 > > **Windows PowerShell:**
 > >
-> > ```powershell theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null}
+> > ```powershell theme={null}
 > > irm https://claude.ai/install.ps1 | iex
 > > ```
 > >
 > > **Windows CMD:**
 > >
-> > ```batch theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null}
+> > ```batch theme={null}
 > > curl -fsSL https://claude.ai/install.cmd -o install.cmd && install.cmd && del install.cmd
 > > ```
 > >
@@ -69,7 +69,7 @@ Claude Code runs on several surfaces: the terminal, IDE extensions, a desktop ap
 >
 > > [tab] Homebrew
 > >
-> > ```bash theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null}
+> > ```bash theme={null}
 > > brew install --cask claude-code
 > > ```
 > >
@@ -81,7 +81,7 @@ Claude Code runs on several surfaces: the terminal, IDE extensions, a desktop ap
 >
 > > [tab] WinGet
 > >
-> > ```powershell theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null}
+> > ```powershell theme={null}
 > > winget install Anthropic.ClaudeCode
 > > ```
 > >

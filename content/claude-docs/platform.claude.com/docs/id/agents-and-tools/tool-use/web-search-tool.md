@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/agents-and-tools/tool-use/web-search-tool
-fetched_at: 2026-12-22T02:12:03.361829Z
-sha256: d05c960695112ec1d05e02d9b1dd8dd126fb68066d55b0bc4de9e7432ccded15
+fetched_at: 2026-12-23T02:12:19.958008Z
+sha256: dcb2ff7bd73a671f2692bc9d1082d9e7ce197812930dd788b457823eec8bacef
 ---
 
 ---
@@ -518,6 +518,8 @@ Pencarian yang gagal turut dihitung terhadap batas. Jika Claude memanggil pencar
 
 Satu giliran dapat mencakup beberapa permintaan. Sebuah permintaan melanjutkan giliran ketika permintaan tersebut dilanjutkan setelah [`pause_turn`](https://platform.claude.com/docs/id/agents-and-tools/tool-use/server-tools#the-server-side-loop-and-pause-turn) atau ketika pesan terakhirnya hanya berisi blok `tool_result`. Pencarian dari permintaan sebelumnya dalam giliran tersebut dihitung terhadap batas, kecuali Claude menjalankannya dari eksekusi kode melalui [pemfilteran dinamis](https://platform.claude.com/docs/id/agents-and-tools/tool-use/web-search-tool#dynamic-filtering).
 
+Jika Anda melanjutkan giliran dengan token pelanjutan, `max_uses` berlaku untuk setiap permintaan, bukan untuk seluruh giliran. Giliran tersebut kemudian dapat melakukan lebih dari `max_uses` pemanggilan. Untuk Resumable Messages, yang masih dalam versi beta, lihat [Mengendalikan pengeluaran](https://platform.claude.com/docs/id/build-with-claude/resumption-pricing#controlling-spend) di Harga Resumable Messages.
+
 ### Pemfilteran domain
 
 Berikan `allowed_domains` atau `blocked_domains`, bukan keduanya. Jika permintaan menyertakan keduanya, API mengembalikan error 400. Entri berupa domain polos dengan path opsional, misalnya `example.com` atau `example.com/blog`, tanpa skema.
@@ -686,6 +688,8 @@ API dapat menjeda giliran pencarian yang berjalan lama dan mengembalikan `stop_r
 Jika Claude memanggil pencarian web dan salah satu alat klien Anda dalam grup panggilan alat paralel yang sama, API justru mengembalikan `stop_reason: "tool_use"` dan belum menjalankan pencarian. Untuk melanjutkan, kembalikan hasil alat klien, dan API menjalankan pencarian pada permintaan berikutnya. Lihat [Menggabungkan alat server dan alat klien dalam satu giliran](https://platform.claude.com/docs/id/agents-and-tools/tool-use/server-tools#mixing-server-tools-and-client-tools-in-one-turn).
 
 Untuk loop sisi server dan penanganan `pause_turn`, lihat [Loop sisi server dan pause\_turn](https://platform.claude.com/docs/id/agents-and-tools/tool-use/server-tools#the-server-side-loop-and-pause-turn) di panduan Alat server.
+
+Jika permintaan mengaktifkan Resumable Messages, yang masih dalam beta, lanjutkan respons `pause_turn` dengan token pelanjutannya. Permintaan lanjutan yang mengaktifkan Resumable Messages dan tidak memiliki token dapat mengembalikan error 400. Untuk langkah-langkahnya, lihat [Alat server](https://platform.claude.com/docs/id/build-with-claude/resumption-special-cases#server-tools) di Resumable Messages dengan fitur lain.
 
 ## Caching prompt
 

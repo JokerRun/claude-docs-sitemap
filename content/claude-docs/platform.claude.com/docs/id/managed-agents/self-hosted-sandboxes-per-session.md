@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/managed-agents/self-hosted-sandboxes-per-session
-fetched_at: 2026-12-22T02:12:03.361829Z
-sha256: a8e69ecc35ff16cf0003738336c48cd76674ec8a8f5ec5e8720e343309032169
+fetched_at: 2026-12-23T02:12:19.958008Z
+sha256: da9c7988324ae75bf1e47f30f4f5ba244a106939d345eaa8a613a8211f114052
 ---
 
 ---
@@ -142,7 +142,7 @@ Poller di host mengklaim pekerjaan dan memanggil skrip Anda sekali untuk setiap 
     <File filename="Dockerfile">
       ```dockerfile
       FROM your-base-image
-      ARG ANT_VERSION=2.23.0
+      ARG ANT_VERSION=2.24.0
       ARG TARGETARCH
       RUN ARCH=$([ "$TARGETARCH" = "arm64" ] && echo arm64 || echo amd64) && \
           curl -fsSL "https://github.com/anthropics/anthropic-cli/releases/download/v${ANT_VERSION}/ant_${ANT_VERSION}_linux_${ARCH}.tar.gz" \

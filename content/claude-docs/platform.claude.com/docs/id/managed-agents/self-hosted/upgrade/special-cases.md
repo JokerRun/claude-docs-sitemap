@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/managed-agents/self-hosted/upgrade/special-cases
-fetched_at: 2026-12-22T02:12:03.361829Z
-sha256: 881a3f25b3cdf9bfdcd33a9176d60b212c2b6053c849b8976caba1584c64e2e4
+fetched_at: 2026-12-23T02:12:19.958008Z
+sha256: 2d895a382e7ee0e771b5ce3e5e5acc6fe96624657ba8dfcbf6a624498b8c981a
 ---
 
 ---
@@ -285,10 +285,10 @@ Nilai tersebut diketahui publik, dan rilis baru tidak dapat dimulai dengannya. G
 
     Kemudian, ganti kuncinya:
 
-    1. Hentikan klien Anda dan worker milik Anda sendiri, seperti pada langkah 1 dan 2 dari [Menghentikan pekerjaan yang berjalan](https://platform.claude.com/docs/id/managed-agents/self-hosted/upgrade#run-the-upgrade). Tunggu 1 menit lebih lama dari `CMA_SANDBOX_MAX_IDLE` di `.env` lama agar sandbox menyimpan file memory store mereka. Secara default, waktu tunggunya adalah 2 menit.
+    1. Hentikan klien Anda dan worker milik Anda sendiri, seperti pada langkah 1 dan 2 dari [Menghentikan pekerjaan yang berjalan](https://platform.claude.com/docs/id/managed-agents/self-hosted/upgrade#run-the-upgrade). Tunggu 1 menit lebih lama dari `CMA_SANDBOX_MAX_IDLE` di `.env` rilis yang sedang berjalan agar sandbox menyimpan file memory store mereka. Secara default, waktu tunggunya adalah 2 menit.
     2. Buat kunci dengan `openssl rand -hex 32`.
     3. Atur sebagai `CMA_SERVER__API_KEY` di `.env` lama maupun yang baru.
-    4. Di terminal tempat Anda menjalankan perintah Compose, buka direktori Compose lama dan jalankan `docker compose logs --no-color > incident.log`. Proses restart menghapus log, yang Anda perlukan untuk memeriksa penyalahgunaan.
+    4. Di terminal tempat Anda menjalankan perintah Compose, buka direktori Compose rilis yang sedang berjalan. Setelah peningkatan versi, itu adalah direktori yang baru. Jalankan `docker compose logs --no-color > incident.log`. Proses restart menghapus log, yang Anda perlukan untuk memeriksa penyalahgunaan.
     5. Jalankan `docker compose up -d` untuk memulai ulang server.
     6. Berikan kunci tersebut kepada klien Anda. Kemudian, mulai kembali klien dan worker milik Anda sendiri.
   </Tab>

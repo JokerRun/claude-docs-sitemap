@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/bedrock/agents/list
-fetched_at: 2026-12-22T02:12:03.361829Z
-sha256: 69dc0ea6c223bd5a09970cebca1b5f5426ee265ad782f206f928282d31531b95
+fetched_at: 2026-12-23T02:12:19.958008Z
+sha256: 5bc89c3fa3849bb91bf73530c1fada49ae087acf1efae37dc78fa5b66bee7511
 ---
 
 ---
@@ -169,6 +169,8 @@ List Agents
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
+
+  - `"resumption-2026-10-08"`
 
 ## Returns
 

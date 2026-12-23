@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/plugins/installation_settings/list
-fetched_at: 2026-12-22T02:12:03.361829Z
-sha256: 200132aa8fadf43ce1243491b02786c5a838ed367d04470b5927857344be9b99
+fetched_at: 2026-12-23T02:12:19.958008Z
+sha256: 82977ab3684d4d68bd676426de0f1e181b8e5d7f84bd5c0199822cfbe9b8fe41
 ---
 
 ---
@@ -186,6 +186,8 @@ The `anthropic-beta: ce-plugins-2026-09-01` header is accepted but not required.
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
+
+  - `"resumption-2026-10-08"`
 
 ## Returns
 

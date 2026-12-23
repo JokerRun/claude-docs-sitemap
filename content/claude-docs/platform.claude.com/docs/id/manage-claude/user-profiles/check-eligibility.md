@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/user-profiles/check-eligibility
-fetched_at: 2026-12-22T02:12:03.361829Z
-sha256: 3531bc3a7e0d4239078d5185f382a8b5cb943e8259863a09e0ae590665849188
+fetched_at: 2026-12-23T02:12:19.958008Z
+sha256: b3ff6f4c0d40463aaf920f66ebd6ca0371f4f676140133e1c636967085f6812d
 ---
 
 ---
@@ -703,7 +703,7 @@ Anthropic dapat menambahkan perusahaan ke daftar dan menghapus perusahaan dari d
 
 Anthropic juga dapat menghentikan suatu versi. Jika Anda mengirimkan ID versi yang sudah dihentikan untuk menandai pelanggan akhir, permintaan mengembalikan error `400`. Cocokkan pelanggan akhir dengan versi terbaru dan tandai mereka dengan ID versi tersebut.
 
-Versi baru atau versi yang sudah dihentikan tidak mengubah tanda yang telah Anda buat, jadi Anda tidak perlu mengirimkannya lagi. Pelanggan akhir yang memenuhi syarat saat Anda pertama kali melayani mereka dengan ZDR tetap memenuhi syarat, meskipun mereka dihapus dari daftar, kecuali Anthropic memberi tahu Anda sebaliknya. Untuk Claude Opus 5.6, pelanggan akhir harus memenuhi syarat saat Anda pertama kali melayani mereka dengan ZDR pada atau setelah 1 Februari 2027.
+Versi baru atau versi yang sudah dihentikan tidak mengubah tanda yang telah Anda buat, jadi Anda tidak perlu mengirimkannya lagi. Pelanggan akhir yang memenuhi syarat saat Anda pertama kali melayani mereka dengan ZDR tetap memenuhi syarat, meskipun mereka dihapus dari daftar. Hal itu berlaku kecuali Anthropic memberi tahu Anda sebaliknya. Untuk Claude Opus 5.6, pelanggan akhir harus memenuhi syarat saat Anda pertama kali melayani mereka dengan ZDR pada atau setelah 1 Februari 2027.
 
 Untuk mengakhiri ZDR bagi pelanggan akhir, hentikan pengiriman permintaan mereka dengan ZDR. [Hapus tanda mereka](https://platform.claude.com/docs/id/manage-claude/user-profiles/check-eligibility#remove-a-mark) hanya jika mereka tidak juga [memiliki Enterprise Frontier Safeguards melalui Anda](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/platforms-eligibility-rules#customers-with-zdr).
 

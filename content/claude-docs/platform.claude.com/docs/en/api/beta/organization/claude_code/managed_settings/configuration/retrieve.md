@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/claude_code/managed_settings/configuration/retrieve
-fetched_at: 2026-12-22T02:12:03.361829Z
-sha256: ea538d183be6be1f3ae102b16faa641aa9f75dd16d70a10cca2b2440a5d0b50c
+fetched_at: 2026-12-23T02:12:19.958008Z
+sha256: 8cc0e9573c1d4dfbab37fe53433dde287dc0c9f77f7e7672557e49de78837a8a
 ---
 
 ---
@@ -145,6 +145,8 @@ Every request must include the beta header `anthropic-beta: ce-claude-code-manag
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
+
+  - `"resumption-2026-10-08"`
 
 ## Returns
 

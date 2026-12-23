@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/prompt-caching
-fetched_at: 2026-12-22T02:12:03.361829Z
-sha256: ad5154b98532b9a8c516138239c9f9cd7339a61e5b65c4208e03ec9e3d708355
+fetched_at: 2026-12-23T02:12:19.958008Z
+sha256: b9f2883a15900da42a570da33d46eaf1596b07b0625bb1b52ebe8b4e3db5281b
 ---
 
 ---
@@ -723,10 +723,10 @@ Tabel berikut menunjukkan bagian cache mana yang dibatalkan oleh berbagai jenis 
 | **Pengaturan kecepatan** | ✓ | ✘ | ✘ | Beralih antara [`speed: "fast"` dan kecepatan standar](https://platform.claude.com/docs/id/build-with-claude/fast-mode) membatalkan cache sistem dan pesan |
 | **Pilihan alat** | ✓ | ✓ | ✘ | Perubahan pada parameter `tool_choice` hanya memengaruhi blok pesan |
 | **Gambar** | ✓ | ✓ | ✘ | Menambahkan/menghapus gambar di mana pun dalam prompt memengaruhi blok pesan |
-| **Parameter pemikiran** | Spesifik model | Spesifik model | ✘ | Konfigurasi pemikiran (mode, dan `budget_tokens` dalam mode diperpanjang) dirender ke dalam prompt, sehingga mengubahnya selalu membatalkan blok pesan; cache alat dan sistem juga dibatalkan pada model yang merender konfigurasi sebelum keduanya. Lihat [Pemikiran dan caching prompt](https://platform.claude.com/docs/id/build-with-claude/thinking#thinking-and-prompt-caching). |
-| **Pengaturan effort** | Spesifik model | Spesifik model | ✘ | Mengubah nilai [`output_config.effort`](https://platform.claude.com/docs/id/build-with-claude/effort) dapat membatalkan blok pesan, dan pada beberapa model juga cache alat dan sistem (lihat [Pemikiran dan caching prompt](https://platform.claude.com/docs/id/build-with-claude/thinking#thinking-and-prompt-caching)). Mengatur effort secara eksplisit ke nilai default model setara dengan menghilangkannya dan tidak membatalkan cache. Pada model yang mendukung [effort per pesan](https://platform.claude.com/docs/id/build-with-claude/effort-per-message), perubahan effort yang dibawa dalam pesan `role: "system"` di dalam `messages` membiarkan prefiks yang di-cache tetap utuh. |
+| **Parameter pemikiran** | Spesifik model | Spesifik model | ✘ | Konfigurasi pemikiran (mode, dan `budget_tokens` dalam mode diperpanjang) dirender ke dalam prompt, sehingga mengubahnya selalu membatalkan blok pesan; cache alat dan sistem juga dibatalkan pada model yang merender konfigurasi sebelum keduanya. Lihat [Konteks dan caching pemikiran](https://platform.claude.com/docs/id/build-with-claude/thinking/reference/context-and-caching#prompt-caching). |
+| **Pengaturan effort** | Spesifik model | Spesifik model | ✘ | Mengubah nilai [`output_config.effort`](https://platform.claude.com/docs/id/build-with-claude/effort) dapat membatalkan blok pesan, dan pada beberapa model juga cache alat dan sistem (lihat [Konteks dan caching pemikiran](https://platform.claude.com/docs/id/build-with-claude/thinking/reference/context-and-caching#prompt-caching)). Mengatur effort secara eksplisit ke nilai default model setara dengan menghilangkannya dan tidak membatalkan cache. Pada model yang mendukung [effort per pesan](https://platform.claude.com/docs/id/build-with-claude/effort-per-message), perubahan effort yang dibawa dalam pesan `role: "system"` di dalam `messages` membiarkan prefiks yang di-cache tetap utuh. |
 | **Hasil non-alat yang diteruskan ke permintaan dengan pemikiran** | ✓ | ✓ | Spesifik model | Pada Claude Opus 4.5 dan model Opus yang lebih baru, Claude Sonnet 4.6 dan model Sonnet yang lebih baru, Claude Haiku 5.5, serta setiap model Claude Fable dan Claude Mythos, blok pemikiran dipertahankan secara default, sehingga cache tetap valid (✓). Pada model lain, semua blok pemikiran yang sebelumnya di-cache dihapus dari konteks, dan pesan apa pun yang mengikuti blok pemikiran tersebut dihapus dari cache (✘). Untuk detail lebih lanjut, lihat [Caching dengan blok pemikiran](https://platform.claude.com/docs/id/build-with-claude/prompt-caching#caching-with-thinking-blocks). |
-| **Blok pemikiran yang tidak disertakan** | ✓ | ✓ | ✘ | Ketika API tidak menyertakan blok pemikiran yang tidak [dipertahankan](https://platform.claude.com/docs/id/build-with-claude/thinking#preserved-thinking) pada permintaan tersebut, prefiks yang di-cache berubah mulai dari posisi blok tersebut dan seterusnya pada permintaan tersebut. Blok yang dapat dibaca oleh model penerima, yang diteruskan kembali tanpa perubahan, menjaga cache tetap utuh. |
+| **Blok pemikiran yang tidak disertakan** | ✓ | ✓ | ✘ | Ketika API tidak menyertakan blok pemikiran yang tidak [dipertahankan](https://platform.claude.com/docs/id/build-with-claude/preserved-thinking) pada permintaan tersebut, prefiks yang di-cache berubah mulai dari posisi blok tersebut dan seterusnya pada permintaan tersebut. Blok yang dapat dibaca oleh model penerima, yang diteruskan kembali tanpa perubahan, menjaga cache tetap utuh. |
 
 #### Mengubah instruksi atau alat dan mempertahankan cache
 
@@ -816,7 +816,7 @@ User: [Text response, cache=True]
 
 Pada [model yang mempertahankan pemikiran sebelumnya](https://platform.claude.com/docs/id/build-with-claude/prompt-caching#caching-with-thinking-blocks), blok pemikiran sebelumnya tetap berada dalam konteks secara default dan tetap menjadi bagian dari prefiks yang di-cache. Pada model lain, semua blok pemikiran sebelumnya dihapus dari konteks pada titik ini.
 
-Untuk informasi lebih rinci, lihat [Pemikiran dan caching prompt](https://platform.claude.com/docs/id/build-with-claude/thinking#thinking-and-prompt-caching).
+Untuk informasi lebih rinci, lihat [Konteks dan caching pemikiran](https://platform.claude.com/docs/id/build-with-claude/thinking/reference/context-and-caching#prompt-caching).
 
 ### Penyimpanan dan berbagi cache
 
@@ -3714,7 +3714,7 @@ Entri cache diisolasi antarorganisasi dan, pada [beberapa platform](https://plat
 
     Untuk detail lebih lanjut tentang pembatalan cache, lihat [Apa yang membatalkan cache](https://platform.claude.com/docs/id/build-with-claude/prompt-caching#what-invalidates-the-cache).
 
-    Untuk informasi lebih lanjut tentang pemikiran, termasuk interaksinya dengan penggunaan alat dan caching prompt, lihat [Pemikiran dan caching prompt](https://platform.claude.com/docs/id/build-with-claude/thinking#thinking-and-prompt-caching).
+    Untuk informasi lebih lanjut tentang pemikiran, termasuk interaksinya dengan penggunaan alat dan caching prompt, lihat [Konteks dan caching pemikiran](https://platform.claude.com/docs/id/build-with-claude/thinking/reference/context-and-caching#prompt-caching).
   </Accordion>
 
   <Accordion title="Bagaimana cara mengaktifkan caching prompt?">

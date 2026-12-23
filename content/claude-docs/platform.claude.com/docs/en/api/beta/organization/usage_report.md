@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/usage_report
-fetched_at: 2026-12-22T02:12:03.361829Z
-sha256: dff4ec8b275fac0a5e4fa73f2420f3a05d0489b90042d2c54e9697ab3b128fb3
+fetched_at: 2026-12-23T02:12:19.958008Z
+sha256: fe2f5769e6383f28d2ac1d34438fba35d272879ecb66828efdd7566e63e71522
 ---
 
 ---
@@ -448,6 +448,15 @@ curl -G https://api.anthropic.com/v1/organizations/usage_report/messages \
   "has_more": true,
   "next_page": "page_MjAyNS0wNS0xNFQwMDowMDowMFo="
 }
+```
+
+### Example (Google Cloud, Anthropic managed)
+
+```bash
+curl -G https://claude.googleapis.com/v1/projects/$ANTHROPIC_GOOGLE_CLOUD_PROJECT/locations/global/claudeOrganization/invoke/v1/organizations/usage_report/messages \
+    -H 'anthropic-version: 2026-10-21' \
+    -H "Authorization: Bearer $(gcloud auth application-default print-access-token)" \
+    -d 'starting_at=2024-10-30T23:58:27.427722Z'
 ```
 
 ## Get Claude Code Usage Report

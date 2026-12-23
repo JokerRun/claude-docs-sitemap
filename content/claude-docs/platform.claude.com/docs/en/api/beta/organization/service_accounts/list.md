@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/service_accounts/list
-fetched_at: 2026-12-22T02:12:03.361829Z
-sha256: 07767ae6407000f7fc9e7b999e529ce7e29cd6c9b2b14b4bf5ed0db2dd881221
+fetched_at: 2026-12-23T02:12:19.958008Z
+sha256: 6cd8f14f3992e5257ce208abc96592791f94fbf0d59ed5bfb4bbe28946f76a17
 ---
 
 ---
@@ -165,6 +165,8 @@ archived service accounts.
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
+
+  - `"resumption-2026-10-08"`
 
 ## Returns
 

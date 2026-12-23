@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/messages/batches/create
-fetched_at: 2026-12-22T02:12:03.361829Z
-sha256: 794d54379fa3e0c78270bbb7268231dbfa791279d90add7f468df0f0817cb1b7
+fetched_at: 2026-12-23T02:12:19.958008Z
+sha256: c04569659f0f0d5b13693f470ebd6f2c33003a24d14c5fb5c126c68bf97560e0
 ---
 
 ---
@@ -145,6 +145,8 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
+
+  - `"resumption-2026-10-08"`
 
 - `"anthropic-user-profile-id": optional string`
 
@@ -4112,6 +4114,32 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
 
       Configuration options for the model's output, such as the output format.
 
+    - `resumption: optional BetaResumptionParam or null`
+
+      With `{"type": "enabled"}`, a response that stops at `max_tokens`, the server timeout, `pause_turn` or a refusal leaves any incomplete block out of `content`, and `stop_details.resumption` says whether a token continues the turn. After a refusal, the token is for another model. `{"type": "disabled"}`, the default, returns no token.
+
+      - `BetaResumptionEnabled object`
+
+        Pause the turn at a limit.
+
+        - `type: "enabled"`
+
+        - `token: optional string or null`
+
+          The token in `stop_details.resumption` of the response that this request continues.
+
+      - `BetaResumptionDisabled object`
+
+        End the response at a limit.
+
+        - `type: "disabled"`
+
+    - `server_timeout_minutes: optional number or null`
+
+      How many minutes the server works on the request: an integer from 15 to 60. The default is 60. The value is an upper bound and is not precise. A request that is still running at the timeout ends in a `timeout_error`. With `resumption` enabled, it ends with `stop_reason: "server_timeout"` instead, unless it has no new output or the server cannot stop it cleanly. A client that enables `resumption` can set its own timeout to the same value.
+
+      minimum: 15, maximum: 60
+
     - `service_tier: optional "auto" or "standard_only"`
 
       Determines whether to use priority capacity (if available) or standard capacity for this request.
@@ -4611,4 +4639,59 @@ curl https://api.anthropic.com/v1/messages/batches \
   "results_url": "https://api.anthropic.com/v1/messages/batches/msgbatch_013Zva2CMHLNnXjNJJKqJ2EF/results",
   "type": "message_batch"
 }
+```
+
+## Example (Claude Platform on AWS)
+
+```bash
+curl https://aws-external-anthropic.$AWS_REGION.api.aws/v1/messages/batches \
+    -H 'Content-Type: application/json' \
+    -H 'anthropic-version: 2026-10-21' \
+    --aws-sigv4 "aws:amz:$AWS_REGION:aws-external-anthropic" \
+    --user "$AWS_ACCESS_KEY_ID:$AWS_SECRET_ACCESS_KEY" \
+    -H "x-amz-security-token: $AWS_SESSION_TOKEN" \
+    -H "anthropic-workspace-id: $ANTHROPIC_AWS_WORKSPACE_ID" \
+    -d '{
+          "requests": [
+            {
+              "custom_id": "my-custom-id-1",
+              "params": {
+                "max_tokens": 1024,
+                "messages": [
+                  {
+                    "content": "Hello, world",
+                    "role": "user"
+                  }
+                ],
+                "model": "claude-opus-5-5"
+              }
+            }
+          ]
+        }'
+```
+
+## Example (Google Cloud, Anthropic managed)
+
+```bash
+curl https://claude.googleapis.com/v1/projects/$ANTHROPIC_GOOGLE_CLOUD_PROJECT/locations/global/workspaces/$ANTHROPIC_GOOGLE_CLOUD_WORKSPACE_ID/invoke/v1/messages/batches \
+    -H 'Content-Type: application/json' \
+    -H 'anthropic-version: 2026-10-21' \
+    -H "Authorization: Bearer $(gcloud auth application-default print-access-token)" \
+    -d '{
+          "requests": [
+            {
+              "custom_id": "my-custom-id-1",
+              "params": {
+                "max_tokens": 1024,
+                "messages": [
+                  {
+                    "content": "Hello, world",
+                    "role": "user"
+                  }
+                ],
+                "model": "claude-opus-5-5"
+              }
+            }
+          ]
+        }'
 ```

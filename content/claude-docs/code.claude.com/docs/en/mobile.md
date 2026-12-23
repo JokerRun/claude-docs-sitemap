@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/mobile
-fetched_at: 2026-12-22T02:12:03.361829Z
-sha256: 69cb0ea0d17ebd3f5ce9cad9c27470607fed6a72d4d31953a27c0f7bf3119f8e
+fetched_at: 2026-12-23T02:12:19.958008Z
+sha256: 38216eb8f2b5794d66f2fcff192032b7e149537e767bf2249f16712b63008761
 ---
 
 ---
@@ -114,7 +114,7 @@ If the app isn't installed, the link opens in the browser instead, which reads t
 
 The mobile client covers most of what a session needs, with a few limitations:
 
-* **Local-only commands**: commands that only run in the terminal interface, such as `/plugin` and `/resume`, don't work from the app. The [Remote Control limitations](https://code.claude.com/docs/en/remote-control.md#limitations) list the commands that do work from mobile and how their behavior differs.
+* **Local-only commands**: commands such as `/resume` don't work from the app. The [Remote Control limitations](https://code.claude.com/docs/en/remote-control.md#limitations) list the commands that do work from mobile and how their behavior differs.
 * **Permission modes**: cloud sessions offer Accept edits, Plan, and Auto, and Remote Control sessions offer Manual, Accept edits, Plan, and Auto. You can't select Bypass permissions from the app in either case. See [switch permission modes](https://code.claude.com/docs/en/permission-modes.md#switch-permission-modes) for when Auto is available.
 
 ## Related resources

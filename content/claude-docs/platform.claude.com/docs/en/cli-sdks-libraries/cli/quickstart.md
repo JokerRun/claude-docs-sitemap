@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/cli-sdks-libraries/cli/quickstart
-fetched_at: 2026-12-22T02:12:03.361829Z
-sha256: af88dc3c0e1bcb5aa63aab7fc371b290ae6257d8085b8e57718cadb46fad2063
+fetched_at: 2026-12-23T02:12:19.958008Z
+sha256: 5fcfb9f655e27291f99e880822ef16b237e2ede305d93c6cd028b024ae74fbd5
 ---
 
 ---
@@ -67,7 +67,7 @@ ant --version
 To update a curl installation, run the install command again. To install a specific version from the [GitHub releases page](https://github.com/anthropics/anthropic-cli/releases), add the version to the command:
 
 ```bash
-curl -fsSL https://platform.claude.com/install/ant.sh | sh -s 2.23.0
+curl -fsSL https://platform.claude.com/install/ant.sh | sh -s 2.24.0
 ```
 
 ## Authentication

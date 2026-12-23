@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/models/sonnet-5-6/whats-new-sonnet-5-6
-fetched_at: 2026-12-22T02:12:03.361829Z
-sha256: 6a66629b8421a87e35418275d38734e872f2b7f3b8d7cdbe85c27ec5039c9a00
+fetched_at: 2026-12-23T02:12:19.958008Z
+sha256: 8d597accb79aa5fd3240eadfd90dac20823b9b19bdda348784e8b4eadcbaca34
 ---
 
 ---
@@ -110,7 +110,7 @@ Dengan `display: "titles"`, Claude Sonnet 5.6 dapat melakukan streaming judul si
 
 Saat pengklasifikasi keamanan menolak permintaan, Anda mendapatkan respons normal dengan `stop_reason: "refusal"`. Respons juga dapat menyebutkan [kategori penolakan](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback/reference/categories). Antisipasi perbedaan berikut dari Claude Sonnet 5.5:
 
-* **Biologi:** Claude Sonnet 5.6 dapat menolak lebih banyak permintaan biologi dibandingkan Claude Sonnet 5.5. Penolakan ini memiliki kategori `"bio"`, yang juga dapat dipicu oleh pekerjaan ilmu hayati yang bermanfaat. Jika penolakan ini menghambat pekerjaan organisasi Anda, ajukan permohonan ke [Life Sciences Verification Program](https://www.anthropic.com/news/life-sciences-verification-program).
+* **Biologi:** Claude Sonnet 5.6 dapat menolak lebih banyak permintaan biologi dibandingkan Claude Sonnet 5.5. Penolakan ini memiliki kategori `"bio"`, yang juga dapat dipicu oleh pekerjaan ilmu hayati yang bermanfaat. Jika penolakan ini menghambat pekerjaan organisasi Anda di Claude API, ajukan permohonan ke [Life Sciences Verification Program](https://www.anthropic.com/news/life-sciences-verification-program).
 
 * **Riset kriptografi dan matematika:** Pengaman Claude Sonnet 5.6 dapat menolak riset yang bertujuan membobol kriptografi yang banyak digunakan dan diterapkan dalam sistem dunia nyata, termasuk skema lama atau yang sudah usang.
 

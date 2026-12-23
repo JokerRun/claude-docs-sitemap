@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/claude-on-amazon-bedrock-legacy
-fetched_at: 2026-12-22T02:12:03.361829Z
-sha256: 51c5e36dd1900c404547282d4fe4ebda9ff9a8323e905dcc18cb9ca9066ecd98
+fetched_at: 2026-12-23T02:12:19.958008Z
+sha256: 6254c99ebc25b7511fcd85c404aae6877c127b7fd8614f7d183a5c33e5d3c297
 ---
 
 ---
@@ -1194,6 +1194,7 @@ Untuk memeriksa fitur yang tidak tercantum di sini, temukan fitur tersebut di [I
 * [Kutipan](https://platform.claude.com/docs/id/build-with-claude/citations)
 * [Compaction sesuai permintaan di Bedrock](https://platform.claude.com/docs/id/build-with-claude/claude-on-amazon-bedrock-legacy#compaction-on-demand-on-bedrock), dalam beta pada [model yang didukung](https://platform.claude.com/docs/id/build-with-claude/compaction-on-demand#feature-availability) melalui InvokeModel API
 * [Output terstruktur](https://platform.claude.com/docs/id/build-with-claude/structured-outputs)
+* [Resumable Messages](https://platform.claude.com/docs/id/build-with-claude/resumption), dalam beta, melalui InvokeModel API
 * [Profil pengguna](https://platform.claude.com/docs/id/manage-claude/user-profiles), pada [model yang menerima ID profil pengguna](https://platform.claude.com/docs/id/manage-claude/user-profiles/platforms#amazon-bedrock-models) (kirim ID di [body permintaan](https://platform.claude.com/docs/id/manage-claude/user-profiles/platforms#send-the-id-on-amazon-bedrock), bukan di header)
 
 ### Fitur yang tidak didukung

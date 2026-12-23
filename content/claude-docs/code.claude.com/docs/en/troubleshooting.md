@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/troubleshooting
-fetched_at: 2026-12-18T02:11:50.851957Z
-sha256: e1db08514d3e5901674d455e059b2f688d32dfd81ad9b21ac851a21a49a4b163
+fetched_at: 2026-12-23T02:12:19.958008Z
+sha256: 32104d13e973ebfb4716571630f690d832e46d310b2d19d466904c6805344fc9
 ---
 
 ---
@@ -201,10 +201,6 @@ To confirm the switch took effect, run `claude doctor` in your terminal and chec
 ### Slow or incomplete search results on WSL
 
 Disk read performance penalties when [working across file systems on WSL](https://learn.microsoft.com/en-us/windows/wsl/filesystems) may result in fewer-than-expected matches when using Claude Code on WSL.
-
-> [!NOTE]
->
-> `claude doctor` shows Search as OK in this case.
 
 **Solutions:**
 

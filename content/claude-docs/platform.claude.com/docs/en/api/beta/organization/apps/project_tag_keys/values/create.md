@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/apps/project_tag_keys/values/create
-fetched_at: 2026-12-22T02:12:03.361829Z
-sha256: ad598384dd2dba2238ea5bd7d20c74177028274689c2e08224c512a52a73cc67
+fetched_at: 2026-12-23T02:12:19.958008Z
+sha256: 2471c305987fac6d1546b2e9ba6c68e5fa64eeb3ac96133db05cc4c931b7c453
 ---
 
 ---
@@ -155,6 +155,8 @@ A write that returns `503` may have applied. Retrying it is safe.
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
+
+  - `"resumption-2026-10-08"`
 
 ## Body parameters
 

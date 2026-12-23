@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/agents-and-tools/tool-use/computer-use-tool
-fetched_at: 2026-12-22T02:12:03.361829Z
-sha256: 5c7b0c5b6e76f2db25134811e86195cad83b26f06191555462f03f9a7278d282
+fetched_at: 2026-12-23T02:12:19.958008Z
+sha256: 37b33b1c48bd1d2a4ac113f9123c9587fc02ad54d8d9bf55201e7013161023cd
 ---
 
 ---
@@ -1993,7 +1993,7 @@ Jika Anda harus memangkas pada model dengan pemikiran yang dipertahankan, [buang
 
 #### Buang pemikiran yang dibatalkan oleh pemangkasan
 
-Pada model dengan pemikiran yang dipertahankan, menghapus screenshot [membatalkan setiap blok pemikiran berikutnya yang sudah ada dalam riwayat](https://platform.claude.com/docs/id/build-with-claude/thinking#preserved-in-conversation). Permintaan yang menyertakan blok-blok tersebut dapat menerima error 400. Jika Anda tidak dapat menggunakan compaction, [pangkas beberapa screenshot sekaligus](https://platform.claude.com/docs/id/agents-and-tools/tool-use/computer-use-tool#pruning-without-preserved-thinking) dan buang blok yang tidak valid. Claude melanjutkan tanpa penalaran tersebut, yang [dapat menghabiskan lebih banyak token output](https://platform.claude.com/docs/id/build-with-claude/preserved-thinking/fix-bound-to-a-different-conversation#drop-block-cost).
+Pada model dengan pemikiran yang dipertahankan, menghapus screenshot [membatalkan setiap blok pemikiran berikutnya yang sudah ada dalam riwayat](https://platform.claude.com/docs/id/build-with-claude/preserved-thinking/prefix-checks#prefix-check). Permintaan yang menyertakan blok-blok tersebut dapat menerima error 400. Jika Anda tidak dapat menggunakan compaction, [pangkas beberapa screenshot sekaligus](https://platform.claude.com/docs/id/agents-and-tools/tool-use/computer-use-tool#pruning-without-preserved-thinking) dan buang blok yang tidak valid. Claude melanjutkan tanpa penalaran tersebut, yang [dapat menghabiskan lebih banyak token output](https://platform.claude.com/docs/id/build-with-claude/preserved-thinking/fix-bound-to-a-different-conversation#drop-block-cost).
 
 Agar API membuang blok-blok tersebut, lakukan hal berikut pada permintaan pertama yang dipangkas dan setiap permintaan berikutnya:
 
@@ -2001,7 +2001,7 @@ Agar API membuang blok-blok tersebut, lakukan hal berikut pada permintaan pertam
 2. Atur `thinking.type` ke `"adaptive"`.
 3. Atur [`thinking.block_binding.prefix_mismatch_behavior`](https://platform.claude.com/docs/id/build-with-claude/preserved-thinking/prefix-checks#preserved-thinking-controls) ke `"drop_block"`.
 
-Pengaturan `"drop_block"` tidak berfungsi dengan `thinking.type` bernilai `"disabled"` atau `"between_tools"`. Jika Anda menggunakan salah satunya pada [model yang menerimanya](https://platform.claude.com/docs/id/build-with-claude/thinking#configuring-thinking), hapus setiap blok `thinking` dan `redacted_thinking` setelah screenshot paling awal yang dipangkas sebagai gantinya.
+Pengaturan `"drop_block"` tidak berfungsi dengan `thinking.type` bernilai `"disabled"` atau `"between_tools"`. Jika Anda menggunakan salah satunya pada [model yang menerimanya](https://platform.claude.com/docs/id/build-with-claude/thinking/reference/configuration#thinking-types-by-model), hapus setiap blok `thinking` dan `redacted_thinking` setelah screenshot paling awal yang dipangkas sebagai gantinya.
 
 ### Diagnosis masalah klik
 
@@ -2396,7 +2396,7 @@ Di Amazon Bedrock, Claude Fable 5.2, Claude Mythos 5.2, Claude Opus 5.5, Claude 
 ## Keterbatasan
 
 1. **Latensi:** “Latency” (latensi) penggunaan komputer untuk interaksi manusia-AI mungkin terlalu lambat dibandingkan dengan aksi komputer reguler yang diarahkan manusia. Fokus pada kasus penggunaan di mana kecepatan tidak kritis (misalnya, pengumpulan informasi latar belakang, pengujian perangkat lunak otomatis) di lingkungan tepercaya.
-2. **Akurasi dan keandalan computer vision:** Claude mungkin membuat kesalahan atau berhalusinasi saat mengeluarkan koordinat tertentu ketika menghasilkan aksi. Output [pemikiran yang diringkas](https://platform.claude.com/docs/id/build-with-claude/thinking#summarized-thinking) Claude dapat membantu Anda memahami penalaran model dan mengidentifikasi potensi masalah; atur `display: "summarized"` pada konfigurasi pemikiran, karena model yang mendukung toolset menghilangkan teks pemikiran secara default.
+2. **Akurasi dan keandalan computer vision:** Claude mungkin membuat kesalahan atau berhalusinasi saat mengeluarkan koordinat tertentu ketika menghasilkan aksi. Output [pemikiran yang diringkas](https://platform.claude.com/docs/id/build-with-claude/thinking/reference/blocks#summaries) Claude dapat membantu Anda memahami penalaran model dan mengidentifikasi potensi masalah; atur `display: "summarized"` pada konfigurasi pemikiran, karena model yang mendukung toolset menghilangkan teks pemikiran secara default.
 3. **Akurasi dan keandalan pemilihan alat:** Claude mungkin membuat kesalahan atau berhalusinasi saat memilih alat ketika menghasilkan aksi atau mengambil aksi yang tidak terduga untuk menyelesaikan masalah. Selain itu, keandalan mungkin lebih rendah saat berinteraksi dengan aplikasi khusus atau beberapa aplikasi sekaligus. Berikan prompt kepada model dengan hati-hati saat meminta tugas yang kompleks.
 4. **Keandalan scrolling:** Aksi gulir mendukung kontrol arah (atas, bawah, kiri, kanan) dan jumlah yang ditentukan. Dalam aplikasi di mana scrolling tidak berpengaruh, alternatif keyboard seperti Page Down dapat membantu.
 5. **Interaksi spreadsheet:** Gunakan aksi kontrol mouse yang lebih terperinci (`left_mouse_down`, `left_mouse_up`) dan kombinasi tombol modifier untuk memilih sel individual. Operasi spreadsheet yang kompleks mungkin masih memerlukan beberapa kali percobaan.

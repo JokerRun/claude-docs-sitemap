@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/cli-sdks-libraries/sdks/terraform/behavior
-fetched_at: 2026-12-19T02:10:55.234426Z
-sha256: 116b497b221fb1e99f16e44d086789ca39df133002107508e7986f66edf34541
+fetched_at: 2026-12-23T02:12:19.958008Z
+sha256: 619bf650aff2a0439ff0c78a5655afae7c0ea757e39863b52c01f9b50a172a6c
 ---
 
 ---
@@ -89,9 +89,9 @@ Resource organisasi mengelola [workspace](https://platform.claude.com/docs/id/ma
 | `anthropic_external_key` | Menghapus konfigurasi kunci, tetapi hanya selama tidak ada workspace, diarsipkan atau tidak, yang menggunakan kunci tersebut. Melampirkan kunci ke workspace bersifat satu arah. Untuk berhenti mengelola kunci, gunakan blok `removed` dengan `lifecycle { destroy = false }`. |
 | `anthropic_telemetry_destination` | Menghapus tujuan. |
 
-Resource `anthropic_beta_claude_tag_*` mengelola Claude Tag di Slack untuk organisasi Claude Enterprise. Resource ini menggunakan kunci Admin API Enterprise, bukan kredensial di bawah [Kredensial untuk setiap resource](https://platform.claude.com/docs/id/cli-sdks-libraries/sdks/terraform/behavior#credentials-for-each-resource). Berikan resource ini konfigurasi atau blok provider tersendiri, yang disematkan ke organisasi Claude Enterprise. Jika blok provider lain berbagi konfigurasi tersebut, tetapkan `profile` di setiap blok, sehingga blok tersebut tidak mengambil kunci itu dari `ANTHROPIC_API_KEY` (lihat [Beberapa identitas](https://platform.claude.com/docs/id/cli-sdks-libraries/sdks/terraform/authentication#multiple-identities)). Lihat [Mengelola pengaturan dengan Terraform](https://platform.claude.com/docs/id/manage-claude/claude-tag-api#manage-settings-with-terraform).
-
 Gunakan `anthropic_workspace_member` untuk orang dengan peran organisasi seperti user atau developer. Admin dan anggota penagihan organisasi sudah memiliki peran di setiap workspace. API menolak penambahan mereka ke workspace maupun penghapusan mereka dari workspace.
+
+Resource `anthropic_beta_claude_tag_*` mengelola Claude Tag di Slack untuk organisasi Claude Enterprise. Resource ini menggunakan kunci Admin API Enterprise, bukan kredensial di bawah [Kredensial untuk setiap resource](https://platform.claude.com/docs/id/cli-sdks-libraries/sdks/terraform/behavior#credentials-for-each-resource). Berikan resource ini konfigurasi atau blok provider tersendiri, yang disematkan ke organisasi Claude Enterprise. Jika blok provider lain berbagi konfigurasi tersebut, tetapkan `profile` di masing-masing blok. Jika tidak, blok-blok tersebut berisiko mengambil kunci Admin API Enterprise dari `ANTHROPIC_API_KEY` (lihat [Beberapa identitas](https://platform.claude.com/docs/id/cli-sdks-libraries/sdks/terraform/authentication#multiple-identities)). Lihat [Mengelola Claude Tag dengan Terraform](https://platform.claude.com/docs/id/manage-claude/claude-tag-api/terraform).
 
 ### Resource Managed Agents
 

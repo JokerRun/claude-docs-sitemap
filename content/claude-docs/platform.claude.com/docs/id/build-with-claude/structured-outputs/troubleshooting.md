@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/structured-outputs/troubleshooting
-fetched_at: 2026-12-22T02:12:03.361829Z
-sha256: 750e1e81a6429e6d6cc0a16ece2e22a702acd354134a5c9b5fdf70456511e497
+fetched_at: 2026-12-23T02:12:19.958008Z
+sha256: cf51b9f48ee314ee3ebeda3f2c561f591f92c872efe1b14118f63338601399c2
 ---
 
 ---
@@ -49,7 +49,7 @@ Output terstruktur menjamin kepatuhan terhadap skema dalam sebagian besar kasus.
 
 ## JSON terpotong
 
-Coba lagi dengan nilai `max_tokens` (java, php: `maxTokens`; csharp, go: `MaxTokens`) yang lebih tinggi untuk mendapatkan output terstruktur yang lengkap. Sisakan ruang untuk pemikiran maupun JSON: token pemikiran dihitung terhadap batas tersebut, dan [pemikiran aktif secara default untuk banyak model](https://platform.claude.com/docs/id/build-with-claude/thinking#configuring-thinking).
+Coba lagi dengan nilai `max_tokens` (java, php: `maxTokens`; csharp, go: `MaxTokens`) yang lebih tinggi untuk mendapatkan output terstruktur yang lengkap. Sisakan ruang untuk pemikiran maupun JSON: token pemikiran dihitung terhadap batas tersebut, dan [pemikiran aktif secara default untuk banyak model](https://platform.claude.com/docs/id/build-with-claude/thinking/reference/configuration#thinking-types-by-model).
 
 Respons yang mencapai batas memiliki `stop_reason: "max_tokens"`. Output-nya mungkin tidak lengkap dan tidak cocok dengan skema Anda.
 
@@ -65,7 +65,7 @@ Coba lagi nanti. Model yang lebih baru dari Claude 5.5 dapat mengembalikan kesal
 
 ## Claude menolak permintaan
 
-Jika sebuah properti meminta pemikiran model atau penalaran langkah demi langkah, mintalah penjelasan singkat sebagai gantinya. Properti seperti itu dapat menyebabkan penolakan `reasoning_extraction`. Untuk detailnya, lihat [Simpan penalaran di blok thinking](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback#keep-reasoning-in-thinking-blocks) di Penolakan dan fallback.
+Jika sebuah properti meminta pemikiran model atau penalaran langkah demi langkah, mintalah penjelasan singkat sebagai gantinya. Properti seperti itu dapat menyebabkan penolakan `reasoning_extraction`. Untuk detailnya, lihat [Ekstraksi penalaran](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback/reference/categories#reasoning-extraction) di Kategori penolakan.
 
 Claude mempertahankan properti keamanan dan kebermanfaatannya dengan output terstruktur. Jika Claude menolak permintaan karena alasan keamanan:
 

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/bedrock/memory_stores/update
-fetched_at: 2026-12-22T02:12:03.361829Z
-sha256: 73adfd831f10be95a3aef24cec225280e6e006dcd4ea1e8f6f4c79b74bd9fb65
+fetched_at: 2026-12-23T02:12:19.958008Z
+sha256: 30a340ed05e09347bfcf5494d89a2cf7e5c2c07a5b7e136aba73136fb10d0223
 ---
 
 ---
@@ -147,6 +147,8 @@ Update a Memory Store
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
+
+  - `"resumption-2026-10-08"`
 
 ## Body parameters
 

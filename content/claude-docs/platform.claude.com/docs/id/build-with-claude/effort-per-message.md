@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/effort-per-message
-fetched_at: 2026-12-22T02:12:03.361829Z
-sha256: ecdb925aabe03cf8dff0f044efd14f1e4b80719a1de68771369ce8e9b5addac9
+fetched_at: 2026-12-23T02:12:19.958008Z
+sha256: 797e6c08bcf4df62379fc6ec59956a8d48bc2b9501bed2ad6a537504dd218371
 ---
 
 ---
@@ -387,7 +387,7 @@ Perubahan effort per pesan dapat mengembalikan error 400 karena alasan-alasan be
 
 * **Model tidak [mendukung effort per pesan](https://platform.claude.com/docs/id/build-with-claude/effort-per-message#feature-availability).** Model yang tidak mendukungnya, seperti Claude Fable 5, mengembalikan `output_config.effort requires a model that supports per-turn effort; this model does not`. Di Amazon Bedrock, model-model tersebut dan Claude Opus 5 mengembalikan `Extra inputs are not permitted` sebagai gantinya.
 
-* **[Thinking dinonaktifkan](https://platform.claude.com/docs/id/build-with-claude/thinking#turning-thinking-off).** Error menyatakan bahwa [effort tidak dapat berubah ketika thinking dinonaktifkan](https://platform.claude.com/docs/id/build-with-claude/thinking-troubleshooting#error-effort-cannot-change). Untuk memvariasikan effort, hilangkan field `thinking` (csharp, go: `Thinking`) atau kirim `thinking: {"type": "adaptive"}`. Error ini berlaku untuk model-model berikut:
+* **[Thinking dinonaktifkan](https://platform.claude.com/docs/id/build-with-claude/thinking/turn-off).** Error menyatakan bahwa [effort tidak dapat berubah ketika thinking dinonaktifkan](https://platform.claude.com/docs/id/build-with-claude/thinking/turn-off/troubleshooting#effort-changed-during-the-conversation). Untuk memvariasikan effort, hilangkan field `thinking` (csharp, go: `Thinking`) atau kirim `thinking: {"type": "adaptive"}`. Error ini berlaku untuk model-model berikut:
 
   * Claude Opus 5 dan Claude Haiku 5.5, dengan `thinking: {"type": "disabled"}`
   * Claude Sonnet 5.5, dengan `thinking: {"type": "between_tools"}`

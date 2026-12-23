@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/bedrock/memory_stores/archive
-fetched_at: 2026-12-22T02:12:03.361829Z
-sha256: 9f3d6c34f17d1e826bd5a56bfbf84e5c843952c8f3bf2b330937529d5f4a66e6
+fetched_at: 2026-12-23T02:12:19.958008Z
+sha256: e07ef17b3617d4d736f91fa050791c4d67ef2ebdf680592055ffcb6cfc98e0dd
 ---
 
 ---
@@ -147,6 +147,8 @@ Archive a Memory Store
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
+
+  - `"resumption-2026-10-08"`
 
 ## Returns
 

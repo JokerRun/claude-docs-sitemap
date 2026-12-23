@@ -1,14 +1,14 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/fallback-credit
-fetched_at: 2026-12-22T02:12:03.361829Z
-sha256: b7b37aa0e080c5aff716862666962d88a7170f3046864ffb5a877a197eb89d66
+fetched_at: 2026-12-23T02:12:19.958008Z
+sha256: f2e8fd44d2fff23b96f896e1658badeaccb24bbba2147b3513ae56bf5744af59
 ---
 
 ---
 title: Kredit fallback
 url: https://platform.claude.com/docs/id/build-with-claude/fallback-credit
-description: Hindari membayar biaya prompt-cache dua kali saat Anda mencoba ulang permintaan yang ditolak pada model lain.
+description: Coba ulang permintaan yang ditolak pada model lain tanpa membayar dua kali untuk meng-cache percakapan.
 featureMetadata:
   status: beta
   betaHeader: fallback-credit-2026-07-01
@@ -39,698 +39,667 @@ featureMetadata:
     Microsoft Foundry: beta
 ---
 
-Cache prompt bersifat per model. Ketika sebuah model menolak permintaan dan Anda mencoba ulang pada model lain, prefiks percakapan yang sudah di-cache untuk model pertama harus ditulis sepenuhnya ke dalam cache model baru. Penulisan cache lebih mahal daripada pembacaan cache. “Fallback credit” (kredit fallback) menghilangkan biaya tambahan tersebut. Penolakan membawa token kredit, Anda mengirimkan kembali token tersebut pada percobaan ulang, dan percobaan ulang ditagih seolah-olah percakapan telah berada di model baru sejak awal.
+> **Kredit fallback masih dalam versi beta:** Kirim beta `fallback-credit-2026-07-01` pada permintaan pertama dan pada percobaan ulang.
 
-Anda memerlukan halaman ini hanya ketika Anda membangun percobaan ulang sendiri: melalui HTTP mentah atau dengan logika percobaan ulang kustom. [Fallback sisi server](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback#server-side-fallback) dan [fallback sisi klien dengan middleware SDK](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback#client-side-fallback) menerapkan kredit fallback secara otomatis. Jika Anda menggunakan salah satunya, lewati halaman ini.
+Biarkan Claude Code menambahkan ini ke proyek Anda
 
-[Penolakan dan fallback](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback) membahas cara mendeteksi penolakan dan memilih pendekatan fallback. [Caching prompt](https://platform.claude.com/docs/id/build-with-claude/prompt-caching) menjelaskan pembacaan cache dan penulisan cache jika istilah-istilah tersebut baru bagi Anda.
+```text
+/claude-api tukarkan kredit fallback dalam percobaan ulang penolakan di proyek ini, seperti yang dijelaskan https://platform.claude.com/docs/id/build-with-claude/fallback-credit
+```
 
-## Alur dasar
+“Fallback credit” (kredit fallback) menurunkan biaya percobaan ulang permintaan yang ditolak pada model lain. Penolakan mengembalikan sebuah token, dan percobaan ulang yang mengirimkan token tersebut ditagih seolah-olah percakapan telah berada di model tersebut sejak awal. Token ini juga dapat memungkinkan model kedua menyelesaikan jawaban parsial.
 
-<Steps>
-  <Step title="Ikut serta dengan header beta">
-    Kirim permintaan yang mungkin ditolak dengan header `anthropic-beta: fallback-credit-2026-07-01`. Header `server-side-fallback-2026-07-01` juga memberikan field yang sama, kecuali di Claude Models on Google Cloud (Google managed) dan Amazon Bedrock, yang mengembalikan error 400 untuk header tersebut. Header `fallback-credit-2026-06-01` diterima dan memberikan field yang sama.
-  </Step>
+## Kapan menggunakan kredit fallback
 
-  <Step title="Baca dua field dari penolakan">
-    Pada penolakan, `stop_details` menyertakan dua field:
+Gunakan kredit fallback ketika Anda:
 
-    * **`fallback_credit_token`:** string buram yang merepresentasikan kredit
-    * **`fallback_has_prefill_claim`:** boolean yang memberi tahu Anda bentuk body percobaan ulang mana yang harus digunakan
+* Menulis percobaan ulang Anda sendiri setelah penolakan
+* Meng-cache percakapan panjang atau prompt sistem
+* Ingin model kedua melanjutkan jawaban alih-alih memulai dari awal
 
-    Keduanya bernilai `null` ketika tidak ada kredit yang tersedia untuk penolakan tersebut.
-  </Step>
+Gunakan [fallback sisi server](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback/server-side-fallback) atau [fallback sisi klien](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback/client-side-fallback) ketika Anda tidak memerlukan logika kustom. Keduanya menerapkan kredit untuk Anda. [Lanjutkan pada model lain](https://platform.claude.com/docs/id/build-with-claude/resumption-refusals#retry-on-another-model) ketika permintaan Anda menggunakan Resumable Messages. Tokennya memberikan kredit yang sama.
 
-  <Step title="Bangun percobaan ulang">
-    Mulai dari body permintaan yang ditolak. Atur `model` ke model fallback dan tambahkan token sebagai parameter tingkat atas `fallback_credit_token`. Jika permintaan menggunakan “fast mode” (mode cepat), hapus `speed` (lihat [Dengan percobaan ulang manual](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback#with-a-manual-retry)). Pilih bentuk body dari tabel berikut.
-  </Step>
+Kredit fallback hanya tersedia di Messages API. Dengan Managed Agents, tangani giliran yang ditolak seperti yang dijelaskan dalam [Penolakan dan fallback](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback#managed-agents).
 
-  <Step title="Kirim percobaan ulang dengan header yang sama">
-    Kirim percobaan ulang dengan header beta `fallback-credit-2026-07-01` yang sama. Percobaan ulang memerlukan header tersebut untuk menukarkan token.
-  </Step>
-</Steps>
+## Apa yang dilakukan kredit fallback
 
-Field `fallback_has_prefill_claim` memberi tahu Anda apakah percobaan ulang dapat melanjutkan output parsial dari model yang menolak alih-alih memulai dari awal:
+Setiap model memiliki cache sendiri untuk prompt. Percobaan ulang pada model lain menulis percakapan ke cache model tersebut, dan penulisan lebih mahal daripada pembacaan. Dengan token, bagian yang dibaca model pertama dari cache-nya ditagih dengan harga pembacaan.
 
-| `fallback_has_prefill_claim` | Body percobaan ulang |
-| ----- | ----- |
-| `true` | Body yang Anda bangun, ditambah satu pesan asisten yang ditambahkan di akhir yang `content`-nya mengulang `content` dari respons yang ditolak. Model percobaan ulang melanjutkan respons dari titik di mana model yang menolak berhenti, dan panggilan alat server yang telah selesai tidak dijalankan lagi. |
-| `false` | Body yang Anda bangun. |
+Misalkan 100.000 token telah di-cache, dan harga input model fallback adalah $5 USD per juta token. Meng-cache token tersebut lagi berbiaya $0,625 USD tanpa token kredit dan $0,05 USD dengannya. Penolakan dan token lain dari percobaan ulang ditagih seperti biasa.
 
-## Contoh
+Lihat [Ketersediaan](https://platform.claude.com/docs/id/build-with-claude/fallback-credit#feature-availability) untuk model yang didukung.
 
-Contoh berikut membuat permintaan yang mungkin ditolak dan menukarkan token kredit pada percobaan ulang terhadap Claude Opus 4.8. Ketika percobaan ulang ditolak, contoh ini menurun melalui tangga penolakan: urutan bentuk percobaan ulang yang semakin sederhana yang dibahas dalam [Ketika percobaan ulang ditolak](https://platform.claude.com/docs/id/build-with-claude/fallback-credit#when-a-retry-is-rejected).
+## Penggunaan dasar
 
-<CodeGroup exclude="shell:cURL, shell:CLI">
+Kirim beta pada kedua permintaan. Pada penolakan, kirim permintaan yang sama ke [model fallback yang diizinkan](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback/reference/fallback-models#permitted-fallback-models) dalam 5 menit, dengan token dari `stop_details`. Token bernilai `null` ketika tidak ada yang perlu dikreditkan, dan percobaan ulang kemudian dikirim tanpanya.
+
+<CodeGroup exclude="shell">
   <CodeGroupItem language="cURL">
-    Alur kerja ini memerlukan logika lebih dari sekadar satu perintah shell. Gunakan [Anthropic SDK](https://platform.claude.com/docs/id/cli-sdks-libraries/overview) untuk menjalankannya.
+    Contoh ini memerlukan logika lebih dari sekadar satu perintah shell. Gunakan [Anthropic SDK](https://platform.claude.com/docs/id/cli-sdks-libraries/overview) untuk menjalankannya.
   </CodeGroupItem>
 
   <CodeGroupItem language="CLI">
-    Alur kerja ini memerlukan logika lebih dari sekadar satu perintah shell. Gunakan [Anthropic SDK](https://platform.claude.com/docs/id/cli-sdks-libraries/overview) untuk menjalankannya.
+    Contoh ini memerlukan logika lebih dari sekadar satu perintah shell. Gunakan [Anthropic SDK](https://platform.claude.com/docs/id/cli-sdks-libraries/overview) untuk menjalankannya.
   </CodeGroupItem>
 
   ```python Python
-  client = Anthropic()
-
-  request = {
-      "max_tokens": 1024,
-      "messages": [{"role": "user", "content": "Hello, Claude"}],
-  }
+  client = anthropic.Anthropic()
+  messages: list[BetaMessageParam] = [
+      {"role": "user", "content": "How do I prevent buffer overflows in C?"}
+  ]
 
 
-  def send(model: str, body: dict[str, object]) -> BetaMessage:
+  def send(
+      model: str, messages: list[BetaMessageParam], token: str | None = None
+  ) -> BetaMessage:
       return client.beta.messages.create(
-          model=model, betas=["fallback-credit-2026-07-01"], **body
+          model=model,
+          max_tokens=1024,
+          cache_control={"type": "ephemeral"},
+          messages=messages,
+          fallback_credit_token=token or anthropic.omit,
+          betas=["fallback-credit-2026-07-01"],
       )
 
 
-  response = send("claude-fable-5", request)
-
-  if (
-      response.stop_reason == "refusal"
-      and (details := response.stop_details)
-      and (token := details.fallback_credit_token)
-  ):
-      exact_body = request | {"fallback_credit_token": token}
-      # Utamakan bentuk kelanjutan kecuali claim bernilai False
-      if details.fallback_has_prefill_claim is not False:
-          echoed = [block.model_dump() for block in response.content]
-          match echoed:
-              case [*_, {"type": "text"} as final_block]:
-                  final_block["text"] = final_block["text"].rstrip()
-          attempt = exact_body | {
-              "messages": [
-                  *request["messages"],
-                  {"role": "assistant", "content": echoed},
-              ]
-          }
-      else:
-          attempt = exact_body
-
-      try:
-          response = send("claude-opus-4-8", attempt)
-      except BadRequestError as error:
-          if "redemption temporarily unavailable" in error.message:
-              raise  # Transient: retry with the token within its five-minute window
-          try:
-              # Kembali ke body yang tidak diubah, tetap dengan token
-              response = send("claude-opus-4-8", exact_body)
-          except BadRequestError as retry_error:
-              if "redemption temporarily unavailable" in retry_error.message:
-                  raise  # Transient: retry with the token within its five-minute window
-              # Token itu sendiri ditolak: lepaskan dan coba lagi tanpanya.
-              response = send("claude-opus-4-8", request)
-
-  print(json.dumps({"stop_reason": response.stop_reason, "model": response.model}))
+  response = send("claude-opus-5-5", messages)
+  details = response.stop_details
+  if details and details.type == "refusal":
+      token = details.fallback_credit_token
+      response = send("claude-opus-4-8", messages, token)
+  print(response.model)
   ```
 
   ```typescript TypeScript
   const client = new Anthropic();
-
   const request: Anthropic.Beta.MessageCreateParamsNonStreaming = {
-    model: "claude-fable-5",
+    model: "claude-opus-5-5",
     max_tokens: 1024,
-    messages: [{ role: "user", content: "Hello, Claude" }],
+    cache_control: { type: "ephemeral" },
+    messages: [{ role: "user", content: "How do I prevent buffer overflows in C?" }],
     betas: ["fallback-credit-2026-07-01"]
   };
 
   let response = await client.beta.messages.create(request);
-
-  if (
-    response.stop_reason === "refusal" &&
-    response.stop_details?.type === "refusal" &&
-    response.stop_details.fallback_credit_token
-  ) {
-    const { fallback_credit_token, fallback_has_prefill_claim } = response.stop_details;
-    const fallbackModel = "claude-opus-4-8";
-
-    const exactRetry: Anthropic.Beta.MessageCreateParamsNonStreaming = {
+  const details = response.stop_details;
+  if (details?.type === "refusal") {
+    response = await client.beta.messages.create({
       ...request,
-      model: fallbackModel,
-      fallback_credit_token
-    };
-
-    // Bentuk terkaya lebih dulu, menurun pada setiap penolakan: bentuk
-    // continuation (kecuali klaimnya bernilai false), body tak berubah yang masih membawa
-    // token, dan terakhir melepaskan token.
-    let attempt = exactRetry;
-    if (fallback_has_prefill_claim !== false) {
-      const finalBlock = response.content.at(-1);
-      const echoed: Anthropic.Beta.BetaContentBlockParam[] =
-        finalBlock?.type === "text"
-          ? [
-              ...response.content.slice(0, -1),
-              { ...finalBlock, text: finalBlock.text.trimEnd() }
-            ]
-          : response.content;
-      attempt = {
-        ...exactRetry,
-        messages: [...request.messages, { role: "assistant", content: echoed }]
-      };
-    }
-
-    try {
-      response = await client.beta.messages.create(attempt);
-    } catch (error) {
-      // Turunkan hanya pada 400 terkait bentuk. "redemption temporarily
-      // unavailable" bersifat sementara: sebagai gantinya, coba lagi dengan cara yang sama
-      // dalam jendela lima menit token tersebut.
-      if (
-        !(error instanceof Anthropic.BadRequestError) ||
-        error.message.includes("redemption temporarily unavailable")
-      ) {
-        throw error;
-      }
-      try {
-        response = await client.beta.messages.create(exactRetry);
-      } catch (retryError) {
-        if (
-          !(retryError instanceof Anthropic.BadRequestError) ||
-          retryError.message.includes("redemption temporarily unavailable")
-        ) {
-          throw retryError;
-        }
-        response = await client.beta.messages.create({ ...request, model: fallbackModel });
-      }
-    }
+      model: "claude-opus-4-8",
+      fallback_credit_token: details.fallback_credit_token ?? undefined
+    });
   }
-
-  const { stop_reason, model } = response;
-  console.log(JSON.stringify({ stop_reason, model }));
+  console.log(response.model);
   ```
 
   ```csharp C#
-  var client = new AnthropicClient();
-  const string beta = "fallback-credit-2026-07-01";
-
-  List<BetaMessageParam> requestMessages = [new BetaUserMessageParam { Content = "Hello, Claude" }];
-  MessageCreateParams Request(Model model) => new()
+  AnthropicClient client = new();
+  MessageCreateParams request = new()
   {
-      Model = model,
+      Model = Model.ClaudeOpus5_5,
       MaxTokens = 1024,
-      Messages = requestMessages,
-      Betas = [beta],
+      CacheControl = new BetaCacheControlEphemeral(),
+      Messages =
+      [
+          new BetaUserMessageParam
+          {
+              Content = "How do I prevent buffer overflows in C?",
+          },
+      ],
+      Betas = [AnthropicBeta.FallbackCredit2026_07_01],
   };
-  var response = await client.Beta.Messages.Create(Request(Model.ClaudeFable5));
 
-  if (
-      response.StopReason == BetaStopReason.Refusal
-      && response.StopDetails is { FallbackCreditToken: string token } details
-  )
+  var response = await client.Beta.Messages.Create(request);
+  if (response.StopDetails is { } stop && stop.TryPickRefusal(out var details))
   {
-      var exactBody = Request(Model.ClaudeOpus4_8) with { FallbackCreditToken = token };
-      var attempt = exactBody;
-      // Utamakan bentuk kelanjutan kecuali klaimnya bernilai false
-      if (details.FallbackHasPrefillClaim is not false)
-      {
-          var echoed = JsonArray.Create(response.RawData["content"])!;
-          if (
-              echoed is [.., JsonObject lastBlock]
-              && lastBlock["type"]?.GetValue<string>() is "text"
-              && lastBlock["text"]?.GetValue<string>() is string text
-          )
-          {
-              lastBlock["text"] = text.TrimEnd();
-          }
-          attempt = exactBody with
-          {
-              Messages =
-              [
-                  .. requestMessages,
-                  new BetaAssistantMessageParam
-                  {
-                      Content = new BetaMessageContentParam(
-                          JsonSerializer.SerializeToElement(echoed)
-                      ),
-                  },
-              ],
-          };
-      }
-      // Penolakan sementara "redemption temporarily unavailable" diteruskan keluar dari
-      // setiap filter catch berikut: coba lagi dengan token dalam jendela lima menitnya.
-      try
-      {
-          response = await client.Beta.Messages.Create(attempt);
-      }
-      catch (AnthropicBadRequestException e)
-          when (!e.Message.Contains("redemption temporarily unavailable"))
-      {
-          try
-          {
-              // Kembali ke body yang tidak diubah, tetap dengan token
-              response = await client.Beta.Messages.Create(exactBody);
-          }
-          catch (AnthropicBadRequestException retryError)
-              when (!retryError.Message.Contains("redemption temporarily unavailable"))
-          {
-              // Token itu sendiri ditolak: lepaskan dan coba lagi tanpanya.
-              response = await client.Beta.Messages.Create(Request(Model.ClaudeOpus4_8));
-          }
-      }
+      var retry = request with { Model = Model.ClaudeOpus4_8 };
+      if (details.FallbackCreditToken is string token)
+          retry = retry with { FallbackCreditToken = token };
+      response = await client.Beta.Messages.Create(retry);
   }
-
-  Console.WriteLine(
-      JsonSerializer.Serialize(
-          new { stop_reason = response.StopReason?.Raw(), model = response.Model.Raw() }
-      )
-  );
+  Console.WriteLine(response.Model.Raw());
   ```
 
   ```go Go
   ctx := context.Background()
   client := anthropic.NewClient()
-
   request := anthropic.BetaMessageNewParams{
-  	MaxTokens: 1024,
-  	Betas:     []anthropic.AnthropicBeta{anthropic.AnthropicBetaFallbackCredit2026_07_01},
+  	Model:        anthropic.ModelClaudeOpus5_5,
+  	MaxTokens:    1024,
+  	CacheControl: anthropic.NewBetaCacheControlEphemeralParam(),
   	Messages: []anthropic.BetaMessageParam{
-  		anthropic.NewBetaUserMessage(anthropic.NewBetaTextBlock("Hello, Claude")),
+  		anthropic.NewBetaUserMessage(
+  			anthropic.NewBetaTextBlock(
+  				"How do I prevent buffer overflows in C?",
+  			),
+  		),
+  	},
+  	Betas: []anthropic.AnthropicBeta{
+  		anthropic.AnthropicBetaFallbackCredit2026_07_01,
   	},
   }
 
-  send := func(model anthropic.Model, body anthropic.BetaMessageNewParams) (*anthropic.BetaMessage, error) {
-  	body.Model = model
-  	return client.Beta.Messages.New(ctx, body)
-  }
-  // 400 yang tidak sementara berarti bentuk percobaan atau token ini ditolak dan
-  // anak tangga berikutnya harus dijalankan. "redemption temporarily
-  // unavailable" bersifat sementara: tampilkan dan coba lagi dengan token dalam
-  // jendela lima menitnya.
-  canFallBack := func(err error) bool {
-  	apiErr, ok := errors.AsType[*anthropic.Error](err)
-  	return ok && apiErr.StatusCode == 400 &&
-  		!strings.Contains(apiErr.Error(), "redemption temporarily unavailable")
-  }
-
-  response, err := send(anthropic.ModelClaudeFable5, request)
+  response, err := client.Beta.Messages.New(ctx, request)
   if err != nil {
   	log.Fatal(err)
   }
-
   if response.StopReason == anthropic.BetaStopReasonRefusal {
   	details := response.StopDetails
+  	retry := request
+  	retry.Model = anthropic.ModelClaudeOpus4_8
   	if token := details.FallbackCreditToken; token != "" {
-  		exactBody := request
-  		exactBody.FallbackCreditToken = anthropic.BetaMessageNewParamsFallbackCreditTokenUnion{
-  			OfString: anthropic.String(token),
-  		}
-  		attempt := exactBody
-  		// Utamakan bentuk lanjutan kecuali klaimnya bernilai false
-  		if details.FallbackHasPrefillClaim || !details.JSON.FallbackHasPrefillClaim.Valid() {
-  			echoed := response.ToParam()
-  			if blocks := echoed.OfAssistant.Content; len(blocks) > 0 {
-  				if text := blocks[len(blocks)-1].OfText; text != nil {
-  					text.Text = strings.TrimRightFunc(text.Text, unicode.IsSpace)
-  				}
-  			}
-  			attempt.Messages = append(slices.Clone(request.Messages), echoed)
-  		}
-  		response, err = send(anthropic.ModelClaudeOpus4_8, attempt)
-  		if err != nil && canFallBack(err) {
-  			// Kembali ke body yang tidak diubah, tetap dengan token
-  			response, err = send(anthropic.ModelClaudeOpus4_8, exactBody)
-  			if err != nil && canFallBack(err) {
-  				// Token itu sendiri ditolak: lepaskan dan coba lagi tanpanya.
-  				response, err = send(anthropic.ModelClaudeOpus4_8, request)
-  			}
-  		}
-  		if err != nil {
-  			log.Fatal(err)
-  		}
+  		retry.FallbackCreditToken.OfString = anthropic.String(token)
+  	}
+  	if response, err = client.Beta.Messages.New(ctx, retry); err != nil {
+  		log.Fatal(err)
   	}
   }
-
-  summary, err := json.Marshal(struct {
-  	StopReason anthropic.BetaStopReason `json:"stop_reason"`
-  	Model      anthropic.Model          `json:"model"`
-  }{response.StopReason, response.Model})
-  if err != nil {
-  	log.Fatal(err)
-  }
-  fmt.Println(string(summary))
+  fmt.Println(response.Model)
   ```
 
   ```java Java
   AnthropicClient client = AnthropicOkHttpClient.fromEnv();
+  MessageCreateParams request = MessageCreateParams.builder()
+      .model(Model.CLAUDE_OPUS_5_5)
+      .maxTokens(1024)
+      .cacheControl(BetaCacheControlEphemeral.builder().build())
+      .addUserMessage("How do I prevent buffer overflows in C?")
+      .addBeta(AnthropicBeta.FALLBACK_CREDIT_2026_07_01)
+      .build();
 
-  MessageCreateParams.Builder request() {
-      return MessageCreateParams.builder()
-          .maxTokens(1024L)
-          .addUserMessage("Hello, Claude")
-          .addBeta(AnthropicBeta.FALLBACK_CREDIT_2026_07_01);
+  BetaMessage response = client.beta().messages().create(request);
+  if (response.stopDetails().flatMap(BetaStopDetails::refusal).orElse(null)
+          instanceof BetaRefusalStopDetails details) {
+      MessageCreateParams.Builder retry = request.toBuilder()
+          .model(Model.CLAUDE_OPUS_4_8);
+      details.fallbackCreditToken().ifPresent(retry::fallbackCreditToken);
+      response = client.beta().messages().create(retry.build());
+  }
+  IO.println(response.model().asString());
+  ```
+
+  ```php PHP
+  $client = new Client();
+  $request = [
+      'model' => Model::CLAUDE_OPUS_5_5,
+      'maxTokens' => 1024,
+      'cacheControl' => ['type' => 'ephemeral'],
+      'messages' => [
+          [
+              'role' => 'user',
+              'content' => 'How do I prevent buffer overflows in C?',
+          ],
+      ],
+      'betas' => [AnthropicBeta::FALLBACK_CREDIT_2026_07_01],
+  ];
+
+  $response = $client->beta->messages->create(...$request);
+  $details = $response->stopDetails;
+  if ($details instanceof \Anthropic\Beta\Messages\BetaRefusalStopDetails) {
+      $retry = [
+          ...$request,
+          'model' => Model::CLAUDE_OPUS_4_8,
+          'fallbackCreditToken' => $details->fallbackCreditToken,
+      ];
+      $response = $client->beta->messages->create(...$retry);
+  }
+  echo $response->model, PHP_EOL;
+  ```
+
+  ```ruby Ruby
+  client = Anthropic::Client.new
+  request = {
+    model: Anthropic::Model::CLAUDE_OPUS_5_5,
+    max_tokens: 1024,
+    cache_control: {type: :ephemeral},
+    messages: [
+      {role: "user", content: "How do I prevent buffer overflows in C?"}
+    ],
+    betas: [Anthropic::AnthropicBeta::FALLBACK_CREDIT_2026_07_01]
   }
 
-  BetaMessage send(Model model, MessageCreateParams.Builder body) {
-      return client.beta().messages().create(body.model(model).build());
+  response = client.beta.messages.create(**request)
+  details = response.stop_details
+  if details.is_a?(Anthropic::Beta::BetaRefusalStopDetails)
+    retry_request = request.merge(
+      model: Anthropic::Model::CLAUDE_OPUS_4_8,
+      fallback_credit_token: details.fallback_credit_token
+    ).compact
+    response = client.beta.messages.create(**retry_request)
+  end
+  puts response.model
+  ```
+
+  ```rust Rust
+  let client = Client::from_env()?;
+  let messages = client.beta().messages();
+  let question = BetaMessageParam::user("How do I prevent buffer overflows in C?");
+  let request = MessageCreateParams::builder()
+      .model(Model::ClaudeOpus5_5)
+      .max_tokens(1024)
+      .messages([question])
+      .cache_control(BetaCacheControlEphemeral::new())
+      .add_beta(AnthropicBeta::FallbackCredit2026_07_01)
+      .build();
+
+  let mut response = messages.create(&request).await?;
+  if let Some(BetaStopDetails::Refusal(details)) = &response.stop_details {
+      let mut retry = request.model(Model::ClaudeOpus4_8);
+      if let Some(token) = &details.fallback_credit_token {
+          retry = retry.fallback_credit_token(token);
+      }
+      response = messages.create(retry).await?;
+  }
+  println!("{}", response.model);
+  ```
+</CodeGroup>
+
+## Melanjutkan respons parsial
+
+Ketika `fallback_has_prefill_claim` bernilai `true`, tambahkan `content` yang ditolak sebagai satu pesan asisten di akhir. Model fallback melanjutkan dari sana, dan alat server yang sudah berjalan tidak dijalankan lagi. Hilangkan panggilan alat yang tidak memiliki hasil, lalu hapus spasi di akhir.
+
+<CodeGroup exclude="shell">
+  ```python Python
+  client = anthropic.Anthropic()
+  messages: list[BetaMessageParam] = [
+      {"role": "user", "content": "How do I prevent buffer overflows in C?"}
+  ]
+
+
+  def send(
+      model: str, messages: list[BetaMessageParam], token: str | None = None
+  ) -> BetaMessage:
+      return client.beta.messages.create(
+          model=model,
+          max_tokens=1024,
+          cache_control={"type": "ephemeral"},
+          messages=messages,
+          fallback_credit_token=token or anthropic.omit,
+          betas=["fallback-credit-2026-07-01"],
+      )
+
+
+  def continuation(content: list[BetaContentBlock]) -> BetaMessageParam:
+      blocks = [block for block in content if block.type != "tool_use"]
+      if blocks and blocks[-1].type == "text":
+          blocks[-1] = blocks[-1].model_copy(update={"text": blocks[-1].text.rstrip()})
+      return {"role": "assistant", "content": blocks}
+
+
+  response = send("claude-opus-5-5", messages)
+  details = response.stop_details
+  if details and details.type == "refusal":
+      token = details.fallback_credit_token
+      if details.fallback_has_prefill_claim:
+          messages = [*messages, continuation(response.content)]
+      response = send("claude-opus-4-8", messages, token)
+  print(response.model)
+  ```
+
+  ```typescript TypeScript
+  const client = new Anthropic();
+  const request: Anthropic.Beta.MessageCreateParamsNonStreaming = {
+    model: "claude-opus-5-5",
+    max_tokens: 1024,
+    cache_control: { type: "ephemeral" },
+    messages: [{ role: "user", content: "How do I prevent buffer overflows in C?" }],
+    betas: ["fallback-credit-2026-07-01"]
+  };
+
+  function continuation(
+    content: Anthropic.Beta.BetaContentBlock[]
+  ): Anthropic.Beta.BetaMessageParam {
+    const blocks = content.filter((block) => block.type !== "tool_use");
+    const last = blocks.at(-1);
+    if (last?.type === "text") {
+      blocks[blocks.length - 1] = { ...last, text: last.text.trimEnd() };
+    }
+    return { role: "assistant", content: blocks };
+  }
+
+  let response = await client.beta.messages.create(request);
+  const details = response.stop_details;
+  if (details?.type === "refusal") {
+    response = await client.beta.messages.create({
+      ...request,
+      model: "claude-opus-4-8",
+      fallback_credit_token: details.fallback_credit_token ?? undefined,
+      messages: details.fallback_has_prefill_claim
+        ? [...request.messages, continuation(response.content)]
+        : request.messages
+    });
+  }
+  console.log(response.model);
+  ```
+
+  ```csharp C#
+  AnthropicClient client = new();
+  MessageCreateParams request = new()
+  {
+      Model = Model.ClaudeOpus5_5,
+      MaxTokens = 1024,
+      CacheControl = new BetaCacheControlEphemeral(),
+      Messages =
+      [
+          new BetaUserMessageParam
+          {
+              Content = "How do I prevent buffer overflows in C?",
+          },
+      ],
+      Betas = [AnthropicBeta.FallbackCredit2026_07_01],
+  };
+
+  static BetaMessageParam Continuation(BetaMessage refused)
+  {
+      var blocks = JsonArray.Create(refused.RawData["content"])!;
+      blocks.RemoveAll(block => (string?)block?["type"] == "tool_use");
+      if (blocks is [.., JsonObject last] && (string?)last["type"] == "text")
+          last["text"] = ((string)last["text"]!).TrimEnd();
+      return new BetaAssistantMessageParam
+      {
+          Content = new BetaMessageContentParam(
+              JsonSerializer.SerializeToElement(blocks)),
+      };
+  }
+
+  var response = await client.Beta.Messages.Create(request);
+  if (response.StopDetails is { } stop && stop.TryPickRefusal(out var details))
+  {
+      var retry = request with { Model = Model.ClaudeOpus4_8 };
+      if (details.FallbackCreditToken is string token)
+          retry = retry with { FallbackCreditToken = token };
+      if (details.FallbackHasPrefillClaim is true)
+          retry = retry with
+          {
+              Messages = [.. request.Messages, Continuation(response)],
+          };
+      response = await client.Beta.Messages.Create(retry);
+  }
+  Console.WriteLine(response.Model.Raw());
+  ```
+
+  ```go Go
+  func continuation(refused *anthropic.BetaMessage) anthropic.BetaMessageParam {
+  	turn := refused.ToParam()
+  	blocks := slices.DeleteFunc(turn.OfAssistant.Content,
+  		func(block anthropic.BetaContentBlockParamUnion) bool {
+  			return block.OfToolUse != nil
+  		})
+  	if len(blocks) > 0 {
+  		if text := blocks[len(blocks)-1].OfText; text != nil {
+  			text.Text = strings.TrimRightFunc(text.Text, unicode.IsSpace)
+  		}
+  	}
+  	turn.OfAssistant.Content = blocks
+  	return turn
+  }
+
+  func main() {
+  	ctx := context.Background()
+  	client := anthropic.NewClient()
+  	request := anthropic.BetaMessageNewParams{
+  		Model:        anthropic.ModelClaudeOpus5_5,
+  		MaxTokens:    1024,
+  		CacheControl: anthropic.NewBetaCacheControlEphemeralParam(),
+  		Messages: []anthropic.BetaMessageParam{
+  			anthropic.NewBetaUserMessage(
+  				anthropic.NewBetaTextBlock(
+  					"How do I prevent buffer overflows in C?",
+  				),
+  			),
+  		},
+  		Betas: []anthropic.AnthropicBeta{
+  			anthropic.AnthropicBetaFallbackCredit2026_07_01,
+  		},
+  	}
+
+  	response, err := client.Beta.Messages.New(ctx, request)
+  	if err != nil {
+  		log.Fatal(err)
+  	}
+  	if response.StopReason == anthropic.BetaStopReasonRefusal {
+  		details := response.StopDetails
+  		retry := request
+  		retry.Model = anthropic.ModelClaudeOpus4_8
+  		if token := details.FallbackCreditToken; token != "" {
+  			retry.FallbackCreditToken.OfString = anthropic.String(token)
+  		}
+  		if details.FallbackHasPrefillClaim {
+  			retry.Messages = append(
+  				slices.Clone(request.Messages),
+  				continuation(response),
+  			)
+  		}
+  		if response, err = client.Beta.Messages.New(ctx, retry); err != nil {
+  			log.Fatal(err)
+  		}
+  	}
+  	fmt.Println(response.Model)
+  }
+  ```
+
+  ```java Java
+  List<BetaContentBlockParam> continuation(BetaMessage refused) {
+      List<BetaContentBlockParam> blocks = new ArrayList<>(
+          refused.content().stream()
+              .filter(block -> !block.isToolUse())
+              .map(BetaContentBlock::toParam)
+              .toList());
+      if (!blocks.isEmpty() && blocks.getLast().isText()) {
+          var last = blocks.removeLast().asText();
+          blocks.add(BetaContentBlockParam.ofText(
+              last.toBuilder().text(last.text().stripTrailing()).build()));
+      }
+      return blocks;
   }
 
   void main() {
-      BetaMessage response = send(Model.CLAUDE_FABLE_5, request());
+      AnthropicClient client = AnthropicOkHttpClient.fromEnv();
+      MessageCreateParams request = MessageCreateParams.builder()
+          .model(Model.CLAUDE_OPUS_5_5)
+          .maxTokens(1024)
+          .cacheControl(BetaCacheControlEphemeral.builder().build())
+          .addUserMessage("How do I prevent buffer overflows in C?")
+          .addBeta(AnthropicBeta.FALLBACK_CREDIT_2026_07_01)
+          .build();
 
-      if (response.stopReason().map(BetaStopReason.REFUSAL::equals).orElse(false)
-              && response.stopDetails().orElse(null) instanceof BetaRefusalStopDetails details
-              && details.fallbackCreditToken().orElse(null) instanceof String creditToken) {
-          MessageCreateParams.Builder attempt = request().fallbackCreditToken(creditToken);
-          // Utamakan bentuk lanjutan kecuali klaimnya bernilai false
-          if (details.fallbackHasPrefillClaim().orElse(true)) {
-              List<BetaContentBlockParam> echoed = new ArrayList<>(
-                  response.content().stream().map(BetaContentBlock::toParam).toList());
-              if (!echoed.isEmpty() && echoed.getLast().isText()) {
-                  var lastText = echoed.removeLast().asText();
-                  echoed.addLast(BetaContentBlockParam.ofText(
-                      lastText.toBuilder()
-                          .text(lastText.text().stripTrailing())
-                          .build()));
-              }
-              attempt.addAssistantMessageOfContentBlockParams(echoed);
+      BetaMessage response = client.beta().messages().create(request);
+      if (response.stopDetails().flatMap(BetaStopDetails::refusal).orElse(null)
+              instanceof BetaRefusalStopDetails details) {
+          MessageCreateParams.Builder retry = request.toBuilder()
+              .model(Model.CLAUDE_OPUS_4_8);
+          details.fallbackCreditToken().ifPresent(retry::fallbackCreditToken);
+          if (details.fallbackHasPrefillClaim().orElse(false)) {
+              retry.addAssistantMessageOfContentBlockParams(
+                  continuation(response));
           }
-          try {
-              response = send(Model.CLAUDE_OPUS_4_8, attempt);
-          } catch (BadRequestException badRequest) {
-              // Sementara: coba lagi dengan token dalam jendela lima menitnya
-              if (badRequest.getMessage().contains("redemption temporarily unavailable")) {
-                  throw badRequest;
-              }
-              try {
-                  // Kembali ke body yang tidak diubah, tetap dengan token
-                  response = send(Model.CLAUDE_OPUS_4_8, request().fallbackCreditToken(creditToken));
-              } catch (BadRequestException retryBadRequest) {
-                  if (retryBadRequest.getMessage().contains("redemption temporarily unavailable")) {
-                      throw retryBadRequest;
-                  }
-                  // Token itu sendiri ditolak: lepaskan dan coba lagi tanpanya.
-                  response = send(Model.CLAUDE_OPUS_4_8, request());
-              }
-          }
+          response = client.beta().messages().create(retry.build());
       }
-
-      IO.println("""
-          {"stop_reason": "%s", "model": "%s"}"""
-          .formatted(response.stopReason().orElseThrow(), response.model()));
+      IO.println(response.model().asString());
   }
   ```
 
   ```php PHP
   $client = new Client();
-  $beta = 'fallback-credit-2026-07-01';
-  $messages = [['role' => 'user', 'content' => 'Hello, Claude']];
-
-  $send = fn (string $model, array $messages, ?string $token = null) => $client->beta->messages->create(
-      maxTokens: 1024,
-      messages: $messages,
-      model: $model,
-      fallbackCreditToken: $token,
-      betas: [$beta],
-  );
-  $response = $send('claude-fable-5', $messages);
-
-  $token = $response->stopReason === 'refusal'
-      ? $response->stopDetails?->fallbackCreditToken
-      : null;
-
-  if ($token !== null) {
-      $attemptMessages = $messages;
-      // Utamakan bentuk lanjutan kecuali klaimnya bernilai false
-      if ($response->stopDetails->fallbackHasPrefillClaim !== false) {
-          $echoed = $response->content
-              |> json_encode(...)
-              |> (fn (string $json): array => json_decode($json, associative: true));
-          $lastIndex = array_key_last($echoed);
-          if ($lastIndex !== null && $echoed[$lastIndex]['type'] === 'text') {
-              $echoed[$lastIndex]['text'] = rtrim($echoed[$lastIndex]['text']);
-          }
-          $attemptMessages[] = ['role' => 'assistant', 'content' => $echoed];
+  $request = [
+      'model' => Model::CLAUDE_OPUS_5_5,
+      'maxTokens' => 1024,
+      'cacheControl' => ['type' => 'ephemeral'],
+      'messages' => [
+          [
+              'role' => 'user',
+              'content' => 'How do I prevent buffer overflows in C?',
+          ],
+      ],
+      'betas' => [AnthropicBeta::FALLBACK_CREDIT_2026_07_01],
+  ];
+  $continuation = function (BetaMessage $refused): BetaAssistantMessageParam {
+      $blocks = array_values(array_filter(
+          $refused->content,
+          fn ($block) => !$block instanceof \Anthropic\Beta\Messages\BetaToolUseBlock,
+      ));
+      $last = end($blocks);
+      if ($last instanceof \Anthropic\Beta\Messages\BetaTextBlock) {
+          $blocks[count($blocks) - 1] = $last->withText(rtrim($last->text));
       }
-      // Sementara: coba lagi dengan token dalam jendela lima menitnya
-      $isTransientRedemption = fn (BadRequestException $error): bool =>
-          str_contains($error->getMessage(), 'redemption temporarily unavailable');
-      try {
-          $response = $send('claude-opus-4-8', $attemptMessages, $token);
-      } catch (BadRequestException $error) {
-          if ($isTransientRedemption($error)) {
-              throw $error;
-          }
-          try {
-              // Kembali ke body yang tidak diubah, tetap dengan token
-              $response = $send('claude-opus-4-8', $messages, $token);
-          } catch (BadRequestException $retryError) {
-              if ($isTransientRedemption($retryError)) {
-                  throw $retryError;
-              }
-              // Token itu sendiri ditolak: lepaskan dan coba lagi tanpanya.
-              $response = $send('claude-opus-4-8', $messages);
-          }
+
+      return BetaAssistantMessageParam::fromArray(['content' => $blocks]);
+  };
+
+  $response = $client->beta->messages->create(...$request);
+  $details = $response->stopDetails;
+  if ($details instanceof \Anthropic\Beta\Messages\BetaRefusalStopDetails) {
+      $retry = [
+          ...$request,
+          'model' => Model::CLAUDE_OPUS_4_8,
+          'fallbackCreditToken' => $details->fallbackCreditToken,
+      ];
+      if ($details->fallbackHasPrefillClaim) {
+          $retry['messages'][] = $continuation($response);
       }
+      $response = $client->beta->messages->create(...$retry);
   }
-
-  echo json_encode(['stop_reason' => $response->stopReason, 'model' => $response->model]), PHP_EOL;
+  echo $response->model, PHP_EOL;
   ```
 
   ```ruby Ruby
   client = Anthropic::Client.new
-
   request = {
+    model: Anthropic::Model::CLAUDE_OPUS_5_5,
     max_tokens: 1024,
-    messages: [{role: "user", content: "Hello, Claude"}]
+    cache_control: {type: :ephemeral},
+    messages: [
+      {role: "user", content: "How do I prevent buffer overflows in C?"}
+    ],
+    betas: [Anthropic::AnthropicBeta::FALLBACK_CREDIT_2026_07_01]
   }
 
-  send_message = ->(model, body) do
-    client.beta.messages.create(model:, betas: ["fallback-credit-2026-07-01"], **body)
+  def continuation(content)
+    blocks = content.map(&:to_h).reject { |block| block[:type] == :tool_use }
+    last = blocks.last
+    if last && last[:type] == :text
+      blocks[-1] = last.merge(text: last[:text].rstrip)
+    end
+    {role: "assistant", content: blocks}
   end
 
-  response = send_message.call(Anthropic::Model::CLAUDE_FABLE_5, request)
-
-  if response in {stop_reason: :refusal,
-                  stop_details: {fallback_credit_token: String => credit_token} => details}
-    exact_body = request.merge(fallback_credit_token: credit_token)
-
-    # Utamakan bentuk lanjutan kecuali klaimnya bernilai false
-    attempt = if details.fallback_has_prefill_claim != false
-      echoed = response.content.map(&:to_h)
-      if echoed.last in {type: :text, text: String => final_text}
-        echoed[-1] = echoed.last.merge(text: final_text.rstrip)
-      end
-      exact_body.merge(
-        messages: [*request[:messages], {role: "assistant", content: echoed}]
-      )
-    else
-      exact_body
+  response = client.beta.messages.create(**request)
+  details = response.stop_details
+  if details.is_a?(Anthropic::Beta::BetaRefusalStopDetails)
+    retry_request = request.merge(
+      model: Anthropic::Model::CLAUDE_OPUS_4_8,
+      fallback_credit_token: details.fallback_credit_token
+    ).compact
+    if details.fallback_has_prefill_claim
+      retry_request[:messages] += [continuation(response.content)]
     end
-
-    begin
-      response = send_message.call(Anthropic::Model::CLAUDE_OPUS_4_8, attempt)
-    rescue Anthropic::Errors::BadRequestError => error
-      # Sementara: coba lagi dengan token dalam jendela lima menitnya
-      raise if error.message.include?("redemption temporarily unavailable")
-      begin
-        # Kembali ke body yang tidak diubah, tetap dengan token
-        response = send_message.call(Anthropic::Model::CLAUDE_OPUS_4_8, exact_body)
-      rescue Anthropic::Errors::BadRequestError => error
-        # Sementara: coba lagi dengan token dalam jendela lima menitnya
-        raise if error.message.include?("redemption temporarily unavailable")
-        # Token itu sendiri ditolak: lepaskan dan coba lagi tanpanya.
-        response = send_message.call(Anthropic::Model::CLAUDE_OPUS_4_8, request)
-      end
-    end
+    response = client.beta.messages.create(**retry_request)
   end
-
-  puts JSON.generate({stop_reason: response.stop_reason, model: response.model})
+  puts response.model
   ```
 
   ```rust Rust
-  fn is_rejection(error: &ApiError) -> bool {
-      // Sementara: coba lagi dengan token tersebut dalam jendela lima menitnya
-      let transient = "redemption temporarily unavailable";
-      error.status() == 400 && !error.message().is_some_and(|text| text.contains(transient))
+  fn continuation(refused: &BetaMessage) -> BetaMessage {
+      let mut turn = refused.clone();
+      turn.content
+          .retain(|block| !matches!(block, BetaContentBlock::ToolUse(_)));
+      if let Some(BetaContentBlock::Text(block)) = turn.content.last_mut() {
+          block.text.truncate(block.text.trim_end().len());
+      }
+      turn
   }
 
   #[tokio::main]
   async fn main() -> anthropic::Result<()> {
       let client = Client::from_env()?;
       let messages = client.beta().messages();
-
-      let question = BetaMessageParam::user("Hello, Claude");
+      let question = BetaMessageParam::user("How do I prevent buffer overflows in C?");
       let request = MessageCreateParams::builder()
-          .model(Model::ClaudeFable5)
+          .model(Model::ClaudeOpus5_5)
           .max_tokens(1024)
           .messages([question])
+          .cache_control(BetaCacheControlEphemeral::new())
           .add_beta(AnthropicBeta::FallbackCredit2026_07_01)
           .build();
+
       let mut response = messages.create(&request).await?;
-
-      if response.stop_reason == Some(BetaStopReason::Refusal)
-          && let Some(BetaStopDetails::Refusal(details)) = &response.stop_details
-          && let Some(token) = &details.fallback_credit_token
-      {
-          let request = request.model(Model::ClaudeOpus4_8);
-          let exact_body = request.clone().fallback_credit_token(token);
-          let mut attempt = exact_body.clone();
-          // Utamakan bentuk lanjutan kecuali klaimnya bernilai false
-          if details.fallback_has_prefill_claim != Some(false) {
-              let mut echoed = response.clone();
-              if let Some(BetaContentBlock::Text(block)) = echoed.content.last_mut() {
-                  block.text.truncate(block.text.trim_end().len());
-              }
-              attempt = attempt.add_message(echoed);
+      if let Some(BetaStopDetails::Refusal(details)) = &response.stop_details {
+          let mut retry = request.model(Model::ClaudeOpus4_8);
+          if let Some(token) = &details.fallback_credit_token {
+              retry = retry.fallback_credit_token(token);
           }
-
-          let mut result = messages.create(attempt).await;
-          if matches!(&result, Err(CallError::Api(error)) if is_rejection(error)) {
-              // Kembali ke body yang tidak diubah, tetap dengan token tersebut
-              result = messages.create(exact_body).await;
+          if details.fallback_has_prefill_claim == Some(true) {
+              retry = retry.add_message(continuation(&response));
           }
-          if matches!(&result, Err(CallError::Api(error)) if is_rejection(error)) {
-              // Token itu sendiri ditolak: lepaskan token dan coba lagi tanpanya.
-              result = messages.create(request).await;
-          }
-          response = result?;
+          response = messages.create(retry).await?;
       }
-
-      if let Some(stop_reason) = &response.stop_reason {
-          println!("stop_reason: {stop_reason}");
-      }
-      println!("model: {}", response.model);
+      println!("{}", response.model);
       Ok(())
   }
   ```
 </CodeGroup>
 
-## Di mana fitur ini berfungsi
-
-Kredit fallback tersedia dalam versi beta di Claude API dan di beberapa platform cloud. Untuk model di setiap platform, lihat [Ketersediaan](https://platform.claude.com/docs/id/build-with-claude/fallback-credit#feature-availability).
-
-Penolakan Claude Mythos 5 atau Claude Haiku 5.5 tidak membawa kredit fallback. Percobaan ulang setelahnya membayar biaya penuh untuk menulis cache prompt model fallback.
-
-Penolakan dalam [pemrosesan batch](https://platform.claude.com/docs/id/build-with-claude/batch-processing) tidak membawa token kredit. Permintaan batch juga tidak dapat menukarkan token: hanya permintaan Messages API langsung yang dapat melakukannya. API menerima token pada permintaan batch tetapi mengabaikannya.
-
-### Target fallback yang diizinkan
-
-Untuk menukarkan kredit, coba ulang pada salah satu target fallback yang diizinkan dari model yang menolak:
-
-| Model yang menolak | Target fallback yang diizinkan |
-| ----- | ----- |
-| Claude Fable 5.2 | Claude Fable 5.1 (`claude-fable-5-1`)<br />Claude Opus 5 (`claude-opus-5`)<br />Claude Opus 4.8 (`claude-opus-4-8`) |
-| Claude Fable 5.1, Claude Fable 5 | Claude Opus 5 (`claude-opus-5`)<br />Claude Opus 4.8 (`claude-opus-4-8`) |
-| Claude Opus 5.6 | Claude Opus 5.5 (`claude-opus-5-5`)<br />Claude Opus 5 (`claude-opus-5`)<br />Claude Opus 4.8 (`claude-opus-4-8`) |
-| Claude Opus 5.5 | Claude Opus 5 (`claude-opus-5`)<br />Claude Opus 4.8 (`claude-opus-4-8`) |
-| Claude Opus 5 | Claude Opus 4.8 (`claude-opus-4-8`) |
-| Claude Sonnet 5.6 | Claude Sonnet 5.5 (`claude-sonnet-5-5`)<br />Claude Sonnet 5 (`claude-sonnet-5`) |
-| Claude Sonnet 5.5 | Claude Sonnet 5 (`claude-sonnet-5`) |
-
-Di Claude Models on Google Cloud (Google managed) dan Amazon Bedrock, percobaan ulang pada Claude Fable 5.1 hanya dapat menukarkan kredit dari [penolakan `"cryptanalysis"`](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback#refusal-response).
-
-<Accordion title="Mencari target fallback yang diizinkan secara terprogram">
-  Di Claude API, Claude Platform on AWS, dan Claude Models on Google Cloud (Anthropic managed), [Models API](https://platform.claude.com/docs/id/api/beta/models/list) mencantumkan target yang diizinkan untuk setiap model di field `allowed_fallback_models`. Untuk mendapatkan field ini, kirim header beta `server-side-fallback-2026-07-01` pada permintaan Models API. Dengan hanya header `fallback-credit-*`, respons tidak menyertakan field tersebut.
-</Accordion>
-
 ## Memeriksa bahwa kredit telah diterapkan
 
-Pengembalian biaya terlihat di `usage` percobaan ulang. Dibandingkan dengan apa yang akan dilaporkan oleh permintaan yang sama tanpa token, `cache_creation_input_tokens` lebih rendah, dan `cache_read_input_tokens` lebih tinggi dengan jumlah yang sama. Pergeseran nol berarti token dihormati tetapi tidak ada yang perlu dihitung ulang harganya, misalnya karena cache model percobaan ulang sudah hangat.
+Baca `usage.fallback_credit` pada percobaan ulang. Ketika nilainya `redeemed`, token yang dikreditkan telah berpindah dari `cache_creation_input_tokens` ke `cache_read_input_tokens`.
 
-## Ketika percobaan ulang ditolak
+```json Response
+{
+  "usage": {
+    "input_tokens": 32,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 100000,
+    "output_tokens": 264,
+    "fallback_credit": { "status": { "type": "redeemed" } }
+  }
+}
+```
 
-Sebagian besar percobaan ulang berhasil ditukarkan pada upaya pertama. Ketika tidak berhasil, API mengembalikan error 400 yang memberi tahu Anda apa yang harus dicoba selanjutnya.
+## Melayani percobaan ulang ketika token gagal
 
-<Steps>
-  <Step title="Kelanjutan ditolak: hapus pesan asisten">
-    Jika percobaan ulang yang menambahkan pesan asisten ditolak dengan error 400, kirim ulang tanpa pesan tersebut, tetap dengan token. Bagian selanjutnya dari halaman ini menyebutnya body tanpa perubahan.
-  </Step>
+Token yang gagal mengembalikan error 400 secara default. Untuk mendapatkan jawaban dengan harga normal sebagai gantinya, kirim `{"token": token, "mode": "best_effort"}` sebagai pengganti string. [Mode penukaran](https://platform.claude.com/docs/id/build-with-claude/fallback-credit/redemption#redemption-modes) membandingkan keduanya. Untuk menangani error di kode Anda sendiri, ikuti [Memulihkan dari percobaan ulang kredit fallback yang ditolak](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback/examples/recovering-from-a-rejected-fallback-credit-retry).
 
-  <Step title="Token ditolak: hapus token">
-    Jika body tanpa perubahan juga ditolak dengan error 400 yang pesannya menyebut `fallback_credit_token`, coba ulang tanpa token. Kredit hangus, tetapi percobaan ulang itu sendiri berhasil.
-  </Step>
-</Steps>
+## Pertimbangan
 
-<Note>
-  Jika permintaan yang ditolak menjalankan alat server, percobaan ulang tanpa token akan menjalankan ulang dan menagih ulang alat-alat tersebut. Dalam kasus itu, teruskan error 400 ke pemanggil Anda alih-alih beralih ke percobaan ulang tanpa token.
-</Note>
+* **Permintaan yang cocok:** Percobaan ulang harus mengulang prompt, alat, dan blok pemikiran secara persis. [Field yang harus cocok](https://platform.claude.com/docs/id/build-with-claude/fallback-credit/redemption#fields-that-must-match) mencantumkan apa saja yang boleh berubah.
+* **Alat server:** Setelah alat server berjalan, token hanya berfungsi ketika Anda melanjutkan respons. Percobaan ulang tanpanya akan menjalankan dan menagih alat-alat tersebut lagi.
+* **Biaya:** Kredit hanya mencakup apa yang dibaca dari cache. [Harga kredit fallback](https://platform.claude.com/docs/id/build-with-claude/fallback-credit/pricing) berisi detailnya.
+* **Konflik:** Percobaan ulang tidak dapat mengatur `fallbacks`, dan [pemrosesan batch](https://platform.claude.com/docs/id/build-with-claude/batch-processing) tidak mengembalikan maupun menukarkan token.
+* **Resumable Messages:** Permintaan yang mengaktifkan `resumption` tidak dapat mengirim `fallback_credit_token`, dan penolakannya mengembalikan `null` di `fallback_credit_token` dan `fallback_has_prefill_claim`.
 
-<Accordion title="Jika error menyatakan ‘redemption temporarily unavailable’">
-  Penolakan ini bersifat sementara, bukan keputusan atas bentuk percobaan ulang Anda. Coba ulang permintaan yang sama, dengan token yang sama, dalam jangka waktu 5 menit token tersebut. Jangan berpindah ke langkah berikutnya dari tangga.
-</Accordion>
+## Selengkapnya tentang kredit fallback
+
+<CardGroup cols={2}>
+  <Card title="Harga kredit fallback" icon="coins" href="https://platform.claude.com/docs/id/build-with-claude/fallback-credit/pricing">
+    Apa yang dikurangi kredit dari tagihan percobaan ulang, dan di mana respons menampilkannya.
+  </Card>
+
+  <Card title="Pemecahan masalah kredit fallback" icon="tool" href="https://platform.claude.com/docs/id/build-with-claude/fallback-credit/troubleshooting">
+    Perbaikan untuk token yang hilang, kredit yang tidak diterapkan, dan setiap error yang dapat dikembalikan percobaan ulang.
+  </Card>
+</CardGroup>
 
 ## Referensi
 
-Bagian-bagian berikut membahas kasus tepi dan aturan penukaran lengkap. Sebagian besar integrasi tidak memerlukannya.
-
-<Accordion title="Field yang harus cocok dengan permintaan yang ditolak">
-  Penukaran membandingkan percobaan ulang dengan permintaan yang ditolak. Setiap field yang membentuk prompt harus cocok persis. Field yang tidak membentuk prompt boleh berubah pada percobaan ulang.
-
-  | Aturan | Field |
-  | ----- | ----- |
-  | Harus cocok persis | `system`, `messages`, `tools`, `tool_choice`, `thinking`, dan `cache_control`, ditambah `output_config`, `mcp_servers`, `context_management`, dan `container` ketika Anda menggunakannya |
-  | Boleh berubah pada percobaan ulang | `model`, `max_tokens`, `stop_sequences`, `stream`, `metadata`, dan `service_tier` |
-  | Boleh dihapus, tidak boleh ditambahkan | `speed`: hapus untuk berjalan pada kecepatan standar. `"fast"` hanya boleh tetap ada jika model percobaan ulang memiliki mode cepat. [Dengan middleware SDK](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback#with-the-sdk-middleware), atur `speed` ke null pada setiap entri fallback sebagai gantinya. |
-
-  Bentuk kelanjutan (`fallback_has_prefill_claim: true`) adalah satu-satunya pengecualian terhadap kecocokan `messages`: bentuk ini menambahkan tepat satu pesan asisten di akhir `messages`.
-
-  Jangan menghapus blok `thinking` atau `redacted_thinking` dari giliran sebelumnya pada percobaan ulang. Body harus cocok dengan permintaan yang ditolak, dan server menangani blok-blok tersebut sendiri.
-</Accordion>
-
-<Accordion title="Header beta juga harus cocok">
-  Kirim header `anthropic-beta` yang sama pada percobaan ulang seperti pada permintaan yang ditolak. Header beta yang ada pada salah satu dari dua permintaan tetapi tidak pada yang lain dapat menggagalkan kecocokan bahkan ketika body-nya identik. Error 400 yang dihasilkan membawa pesan `request body ... does not match` yang sama seperti perbedaan body. Oleh karena itu, perbedaan header mudah disalahartikan sebagai masalah body. Selain tiga jenis berikut, jangan menambah atau menghapus header beta berdasarkan model mana yang ditargetkan permintaan.
-
-  Tiga jenis header dikecualikan dari kecocokan:
-
-  * **`server-side-fallback-*`:** percobaan ulang harus menghapus parameter `fallbacks`, dan menghapus header ini bersamanya tidak menyebabkan ketidakcocokan.
-  * **`fallback-credit-*`:** pertahankan header ini pada kedua permintaan. Percobaan ulang memerlukannya untuk menukarkan token.
-  * **`fast-mode-2026-02-01`:** di Claude API, percobaan ulang dapat menambahkan atau menghapus header ini. Di Claude Models on Google Cloud (Google managed), percobaan ulang harus menghilangkannya.
-
-  <Note>
-    Pada model dengan [context window](https://platform.claude.com/docs/id/build-with-claude/context-windows#context-window-sizes-by-model) (jendela konteks) standar sebesar 1M token, header beta `context-1m-2025-08-07` tidak berpengaruh. Agar kedua permintaan tetap identik, hilangkan header tersebut pada keduanya alih-alih mengirimkannya pada satu permintaan dan tidak pada yang lain.
-  </Note>
-</Accordion>
-
-<Accordion title="Ketika fallback_has_prefill_claim tidak ada">
-  Field ini tidak memiliki nilai hanya ketika token juga tidak memiliki nilai, sehingga selama Anda memegang token, field ini memiliki nilai, kecuali di Amazon Bedrock, Claude Models on Google Cloud (Google managed), dan Microsoft Foundry, di mana field ini masih bisa tidak ada selama dukungan mereka untuk field tersebut diluncurkan. Dalam kasus itu, perlakukan bentuk percobaan ulang sebagai tidak diketahui alih-alih sebagai `false` (python: `False`). Coba bentuk pesan-asisten-yang-ditambahkan terlebih dahulu, dan andalkan penanganan penolakan di [Ketika percobaan ulang ditolak](https://platform.claude.com/docs/id/build-with-claude/fallback-credit#when-a-retry-is-rejected), yang beralih ke body tanpa perubahan.
-</Accordion>
-
-<Accordion title="Menyalin content dari respons yang ditolak">
-  Ketika token penolakan mendukung bentuk kelanjutan, `content` respons hanya membawa output model itu sendiri, dan penjelasan penolakan disampaikan di `stop_details.explanation`. Oleh karena itu, Anda dapat menyalin `content` ke dalam pesan asisten yang ditambahkan apa adanya.
-
-  Dua penyesuaian mungkin masih diperlukan sebelum mengirim:
-
-  * Jika blok terakhir yang Anda kirim adalah blok `text`, hapus spasi di akhirnya.
-  * Hilangkan blok `tool_use` sisi klien apa pun yang tidak memiliki `tool_result` yang cocok.
-
-  Jika content yang disalin menyertakan blok `fallback` dari [fallback sisi server](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback#server-side-fallback) sebelumnya, pertahankan blok tersebut tepat di tempat ia muncul. Blok ini diterima pada permintaan apa pun tanpa header beta. API menggunakan posisinya untuk memvalidasi blok thinking di sekitarnya, sehingga permintaan yang menyalin blok thinking dari kedua sisi batas tersebut akan ditolak jika blok itu dihilangkan atau dipindahkan.
-</Accordion>
-
-<Accordion title="Cakupan dan masa berlaku token">
-  Token hanya dapat ditukarkan dari organisasi dan workspace yang menerima penolakan, termasuk di Microsoft Foundry. Di Claude Models on Google Cloud (Google managed) dan Amazon Bedrock, yang tidak memiliki workspace, token terikat pada identitas pemanggil platform sebagai gantinya.
-
-  Token kedaluwarsa 5 menit setelah penolakan. Setelah itu, kirim percobaan ulang tanpa token. Token juga bersifat stateless: server tidak menyimpan apa pun tentangnya, dan tidak ada endpoint untuk memeriksa atau mencabutnya.
-</Accordion>
-
-<Accordion title="Ketika token tidak dapat ditukarkan dengan bentuk mana pun">
-  Ketika penolakan tiba setelah alat server sudah berjalan dalam permintaan, token hanya dapat ditukarkan dengan melanjutkan respons parsial. Pembatasan itulah yang mencegah panggilan alat yang telah selesai dijalankan, dan ditagih, lagi.
-
-  Oleh karena itu, satu kombinasi dapat membuat token tidak dapat ditukarkan dengan bentuk mana pun, ketika kedua hal berikut benar:
-
-  * Permintaan menggunakan `output_config.format` atau `tool_choice` yang memaksa penggunaan alat. Salah satunya mengesampingkan bentuk pesan-asisten-yang-ditambahkan.
-  * Penolakan tiba setelah alat server berjalan. Hal itu mengesampingkan body tanpa perubahan.
-
-  Jika percobaan ulang body-tanpa-perubahan ditolak dengan error 400 yang menyatakan token harus ditukarkan dengan melanjutkan respons parsial, buang token tersebut. Percobaan ulang tanpanya berhasil, tetapi akan menjalankan ulang dan menagih ulang alat server yang telah selesai. Tampilkan biaya atau error tersebut kepada pemanggil Anda daripada mencoba ulang secara diam-diam.
-</Accordion>
-
-## Langkah selanjutnya
-
-<CardGroup>
-  <Card title="Penolakan dan fallback" icon="shield" href="https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback">
-    Deteksi penolakan dan pilih antara fallback sisi server, middleware SDK, dan percobaan ulang manual.
+<CardGroup cols={2}>
+  <Card title="Penukaran kredit fallback" icon="file" href="https://platform.claude.com/docs/id/build-with-claude/fallback-credit/redemption">
+    Kapan penolakan memiliki token kredit, apa yang harus dicocokkan percobaan ulang, dan bagaimana setiap mode dan platform menanganinya.
   </Card>
+</CardGroup>
 
+## Contoh
+
+<CardGroup cols={2}>
+  <Card title="Memulihkan dari percobaan ulang kredit fallback yang ditolak" icon="scales" href="https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback/examples/recovering-from-a-rejected-fallback-credit-retry">
+    Turun melalui percobaan ulang yang lebih sederhana ketika API menolak token kredit, tanpa menjalankan alat server dua kali.
+  </Card>
+</CardGroup>
+
+## Topik terkait
+
+<CardGroup cols={2}>
   <Card title="Caching prompt" icon="bolt" href="https://platform.claude.com/docs/id/build-with-claude/prompt-caching">
-    Bagaimana pembacaan cache dan penulisan cache ditagih.
-  </Card>
-
-  <Card title="Alasan berhenti dan fallback" icon="code" href="https://platform.claude.com/docs/id/build-with-claude/handling-stop-reasons">
-    Setiap nilai `stop_reason` dan cara menanganinya.
-  </Card>
-
-  <Card title="Middleware SDK" icon="settings" href="https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback#client-side-fallback">
-    Helper SDK yang menerapkan kredit fallback secara otomatis.
+    Gunakan kembali bagian awal prompt di seluruh permintaan, sehingga konten yang berulang lebih murah dan respons dimulai lebih cepat.
   </Card>
 </CardGroup>
 

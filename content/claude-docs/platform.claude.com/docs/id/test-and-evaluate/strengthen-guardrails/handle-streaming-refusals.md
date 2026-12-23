@@ -1,14 +1,14 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/test-and-evaluate/strengthen-guardrails/handle-streaming-refusals
-fetched_at: 2026-12-22T02:12:03.361829Z
-sha256: 84facb5902dee33d2c4115f30aed45faca91c02217ae3dac4dfd2a585e9a2ad4
+fetched_at: 2026-12-23T02:12:19.958008Z
+sha256: 1c9c1b3678137529471d38720159da9cd9737d8924e342425f5d81b0c3054cca
 ---
 
 ---
-title: Menangani penolakan streaming
+title: Penolakan streaming
 url: https://platform.claude.com/docs/id/test-and-evaluate/strengthen-guardrails/handle-streaming-refusals
-description: Deteksi dan tangani alasan berhenti penolakan dalam respons streaming, serta coba ulang permintaan yang ditolak pada model cadangan.
+description: Bagaimana sebuah stream berakhir ketika pengklasifikasi keamanan menghentikannya, dan apa yang harus dilakukan dengan teks yang sudah Anda tampilkan.
 featureMetadata:
   supportedModels:
     - claude-fable-5-2
@@ -46,373 +46,310 @@ featureMetadata:
 * **Messages API**: Stream berakhir dengan `stop_reason` `"refusal"`, dan `stop_details` (`category` dan `explanation`) tiba pada event `message_delta`.
 * **Managed Agents**: Giliran yang ditolak berakhir, dan sesi menjadi idle. Anggap giliran ditolak jika `stop_details.type` atau `stop_reason.type` bernilai `"refusal"`.
 
-Pada model Claude 4 dan yang lebih baru, respons streaming dari Claude API mengembalikan **`stop_reason`: `"refusal"`** ketika pengklasifikasi streaming melakukan intervensi untuk menangani potensi pelanggaran kebijakan. Fitur keamanan ini membantu menjaga kepatuhan konten selama streaming real-time.
+Pengklasifikasi keamanan memeriksa respons selama respons tersebut di-stream dan dapat menghentikannya karena potensi pelanggaran kebijakan. Stream kemudian berakhir sebagai penolakan, terkadang setelah aplikasi Anda menampilkan sebagian teks. Handler stream Anda perlu mendeteksi penolakan tersebut dan membuang teks itu.
 
-<Tip>
-  Halaman ini membahas bagaimana penolakan muncul dalam respons streaming. Untuk setiap nilai `stop_reason` dan cara menanganinya, lihat [Alasan berhenti dan fallback](https://platform.claude.com/docs/id/build-with-claude/handling-stop-reasons). Untuk mencoba ulang permintaan yang ditolak pada model Claude lain, lihat [Penolakan dan fallback](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback).
-</Tip>
+## Kapan penolakan streaming memengaruhi Anda
 
-## Format respons API
+Penolakan streaming penting ketika Anda:
 
-Ketika pengklasifikasi streaming mendeteksi konten yang melanggar kebijakan Anthropic, API mengembalikan respons ini:
+* Menampilkan teks kepada pengguna saat teks tersebut tiba
+* Bertindak berdasarkan output parsial, seperti pemanggilan alat, sebelum respons berakhir
+* Melanjutkan percakapan setelah stream berhenti lebih awal
+* Mengikuti event dari sesi Managed Agents
 
-```json
-{
-  "role": "assistant",
-  "content": [
-    {
-      "type": "text",
-      "text": "Hello.."
-    }
-  ],
-  "stop_reason": "refusal",
-  "stop_details": {
-    "type": "refusal",
-    "category": "cyber",
-    "explanation": "This request was declined because it could enable cyber harm."
-  }
-}
+## Apa yang dilakukan penolakan streaming
+
+Penolakan streaming menutup stream dengan cara normal, tanpa event error. Event yang sudah Anda terima tetap seperti semula, sehingga API tidak dapat menarik kembali teks yang sudah ada di layar. Alasan berhenti hanya datang di akhir.
+
+Giliran yang ditolak memengaruhi sisa percakapan. Selama giliran tersebut tetap ada dalam riwayat, permintaan berikutnya ke model yang sama akan terus mendapatkan penolakan.
+
+## Apa yang akan Anda lihat
+
+Event `message_delta` berisi alasan berhenti beserta detailnya. Kemudian, `message_stop` mengakhiri stream.
+
+```text Stream wrap
+event: content_block_stop
+data: {"type":"content_block_stop","index":0}
+
+event: message_delta
+data: {"type":"message_delta","delta":{"stop_reason":"refusal","stop_sequence":null,"stop_details":{"type":"refusal","category":"cyber","explanation":"This request was declined because it could enable cyber harm."}},"usage":{"output_tokens":18}}
+
+event: message_stop
+data: {"type":"message_stop"}
 ```
 
-Dalam aliran event, `stop_details` tiba pada event `message_delta` bersama dengan `stop_reason`.
+## Apa yang harus dilakukan
 
-<Note>
-  Respons `refusal` dari classifier streaming menyertakan objek `stop_details` dengan `category` dan `explanation` yang dapat dibaca manusia, yang dapat Anda tampilkan kepada pengguna. Lihat [Seperti apa bentuk penolakan](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback#refusal-response) untuk bentuk respons lengkap dan kategori yang tersedia.
+Periksa alasan berhenti ketika stream berakhir. Pada penolakan, ganti teks parsial dengan sebuah pesan dan hapus giliran yang ditolak dari riwayat.
 
-  Pada penolakan, objek `stop_details` selalu ada, tetapi field `category` dan `explanation`-nya bisa bernilai `null`, misalnya ketika penolakan tidak terpetakan ke kategori bernama mana pun. Lakukan percabangan berdasarkan `stop_reason` atau `stop_details.type` alih-alih mengasumsikan `category` dan `explanation` terisi, dan sediakan pesan Anda sendiri untuk pengguna ketika nilainya `null`.
-</Note>
-
-## Reset konteks setelah penolakan
-
-Anda dapat melanjutkan percakapan setelah Anda menerima **`stop_reason`: `refusal`**. API memeriksa setiap permintaan secara terpisah, sehingga permintaan yang masih berisi giliran yang ditolak dapat ditolak lagi. Untuk menghindari hal itu, reset konteks: hapus atau susun ulang giliran yang memicu penolakan, atau hapus riwayat percakapan sepenuhnya.
-
-<Note>
-  Metrik penggunaan tetap disediakan dalam respons, bahkan ketika respons ditolak. Apakah permintaan yang ditolak ditagih bergantung pada kapan penolakan tiba dan kategorinya; lihat [Cara penolakan ditagih](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback#how-refusals-are-billed).
-</Note>
-
-<Tip>
-  Mereset konteks bukan satu-satunya cara untuk memulihkan. Anda juga dapat mencoba ulang permintaan yang ditolak pada model Claude yang berbeda, dan halaman [Penolakan dan fallback](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback) menunjukkan cara menyiapkannya dengan fallback sisi server, middleware SDK, atau percobaan ulang manual.
-</Tip>
-
-Penolakan `reasoning_extraction` merupakan pengecualian: ubahlah prompt alih-alih mencoba ulang pada model lain, seperti yang dijelaskan di [Simpan penalaran di blok thinking](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback#keep-reasoning-in-thinking-blocks).
-
-## Panduan implementasi
-
-Berikut cara mendeteksi dan menangani penolakan streaming dalam aplikasi Anda:
-
-<CodeGroup exclude="shell:cURL, shell:CLI">
-  <CodeGroupItem language="cURL">
-    Mendeteksi penolakan dalam stream dan mereset percakapan memerlukan logika lebih dari sekadar satu perintah shell. Gunakan [Anthropic SDK](https://platform.claude.com/docs/id/cli-sdks-libraries/overview) untuk menjalankannya.
-  </CodeGroupItem>
-
-  <CodeGroupItem language="CLI">
-    Mendeteksi penolakan dalam stream dan mereset percakapan memerlukan logika lebih dari sekadar satu perintah shell. Gunakan [Anthropic SDK](https://platform.claude.com/docs/id/cli-sdks-libraries/overview) untuk menjalankannya.
-  </CodeGroupItem>
-
+<CodeGroup exclude="shell">
   ```python Python
   client = anthropic.Anthropic()
-  messages = []
+  messages: list[anthropic.types.MessageParam] = [
+      {"role": "user", "content": "How do I prevent buffer overflows in C?"}
+  ]
 
+  with client.messages.stream(
+      model="claude-opus-5-6",
+      max_tokens=1024,
+      messages=messages,
+  ) as stream:
+      for text in stream.text_stream:
+          print(text, end="", flush=True)
+      response = stream.get_final_message()
 
-  def reset_conversation():
-      """Reset conversation context after refusal"""
-      global messages
-      messages = []
-      print("Conversation reset due to refusal")
-
-
-  try:
-      with client.messages.stream(
-          max_tokens=1024,
-          messages=messages + [{"role": "user", "content": "Hello"}],
-          model="claude-opus-5-6",
-      ) as stream:
-          for event in stream:
-              # Periksa penolakan dalam delta pesan
-              if event.type == "message_delta":
-                  if event.delta.stop_reason == "refusal":
-                      reset_conversation()
-                      break
-  except Exception as e:
-      print(f"Error: {e}")
+  if response.stop_reason == "refusal":
+      messages.pop()
+      print("\n[This response was stopped. Try rephrasing your message.]")
+  else:
+      messages.append({"role": "assistant", "content": response.content})
   ```
 
   ```typescript TypeScript
   const client = new Anthropic();
-  let messages: Anthropic.MessageParam[] = [];
+  const messages: Anthropic.MessageParam[] = [
+    { role: "user", content: "How do I prevent buffer overflows in C?" }
+  ];
 
-  function resetConversation() {
-    // Atur ulang konteks percakapan setelah penolakan
-    messages = [];
-    console.log("Conversation reset due to refusal");
-  }
+  const stream = client.messages
+    .stream({ model: "claude-opus-5-6", max_tokens: 1024, messages })
+    .on("text", (text) => process.stdout.write(text));
+  const response = await stream.finalMessage();
 
-  try {
-    const stream = await client.messages.stream({
-      messages: [...messages, { role: "user", content: "Hello" }],
-      model: "claude-opus-5-6",
-      max_tokens: 1024
-    });
-
-    for await (const event of stream) {
-      // Periksa penolakan dalam delta pesan
-      if (event.type === "message_delta" && event.delta.stop_reason === "refusal") {
-        resetConversation();
-        break;
-      }
-    }
-  } catch (error) {
-    console.error("Error:", error);
+  if (response.stop_reason === "refusal") {
+    messages.pop();
+    console.log("\n[This response was stopped. Try rephrasing your message.]");
+  } else {
+    messages.push({ role: "assistant", content: response.content });
   }
   ```
 
   ```csharp C#
-  List<Message> messages = new();
   AnthropicClient client = new();
-
-  var parameters = new MessageCreateParams
-  {
-      Model = Model.ClaudeOpus5_6,
-      MaxTokens = 1024,
-      Messages = [new UserMessageParam { Content = "Hello" }]
-  };
-
-  try
-  {
-      await foreach (var streamEvent in client.Messages.CreateStreaming(parameters))
+  List<MessageParam> messages =
+  [
+      new UserMessageParam
       {
-          if (
-              streamEvent.TryPickDelta(out var deltaEvent)
-              && deltaEvent.Delta.StopReason == StopReason.Refusal
-          )
-          {
-              ResetConversation();
-              break;
-          }
-      }
-  }
-  catch (Exception e)
-  {
-      Console.WriteLine($"Error: {e.Message}");
-  }
+          Content = "How do I prevent buffer overflows in C?",
+      },
+  ];
 
-  void ResetConversation()
+  MessageContentAggregator aggregator = new();
+  var events = client.Messages.CreateStreaming(
+      new()
+      {
+          Model = Model.ClaudeOpus5_6,
+          MaxTokens = 1024,
+          Messages = messages,
+      }
+  );
+  await foreach (var streamEvent in events.CollectAsync(aggregator))
   {
-      messages.Clear();
-      Console.WriteLine("Conversation reset due to refusal");
+      if (
+          streamEvent.TryPickContentBlockDelta(out var delta)
+          && delta.Delta.TryPickText(out var text)
+      )
+          Console.Write(text.Text);
+  }
+  var response = aggregator.Message();
+
+  if (response.StopReason == StopReason.Refusal)
+  {
+      messages.RemoveAt(messages.Count - 1);
+      Console.WriteLine(
+          "\n[This response was stopped. Try rephrasing your message.]");
+  }
+  else
+  {
+      messages.Add(
+          new AssistantMessageParam
+          {
+              Content = response.Content
+                  .Select(block => new ContentBlockParam(block.Json))
+                  .ToList(),
+          }
+      );
   }
   ```
 
   ```go Go
-  var messages []anthropic.MessageParam
-
-  func resetConversation() {
-  	messages = []anthropic.MessageParam{}
-  	fmt.Println("Conversation reset due to refusal")
+  client := anthropic.NewClient()
+  messages := []anthropic.MessageParam{
+  	anthropic.NewUserMessage(
+  		anthropic.NewTextBlock("How do I prevent buffer overflows in C?"),
+  	),
   }
-  // ...
-  	client := anthropic.NewClient()
 
-  	stream := client.Messages.NewStreaming(context.TODO(), anthropic.MessageNewParams{
-  		Model:     anthropic.ModelClaudeOpus5_6,
-  		MaxTokens: 1024,
-  		Messages: []anthropic.MessageParam{
-  			anthropic.NewUserMessage(anthropic.NewTextBlock("Hello")),
-  		},
-  	})
-
-  streamLoop:
-  	for stream.Next() {
-  		event := stream.Current()
-  		switch eventVariant := event.AsAny().(type) {
-  		case anthropic.MessageDeltaEvent:
-  			if eventVariant.Delta.StopReason == anthropic.StopReasonRefusal {
-  				resetConversation()
-  				break streamLoop
-  			}
-  		}
-  	}
-
-  	if err := stream.Err(); err != nil {
+  params := anthropic.MessageNewParams{
+  	Model:     anthropic.ModelClaudeOpus5_6,
+  	MaxTokens: 1024,
+  	Messages:  messages,
+  }
+  stream := client.Messages.NewStreaming(context.Background(), params)
+  var response anthropic.Message
+  for stream.Next() {
+  	event := stream.Current()
+  	if err := response.Accumulate(event); err != nil {
   		log.Fatal(err)
   	}
+  	if delta, ok := event.AsAny().(anthropic.ContentBlockDeltaEvent); ok {
+  		fmt.Print(delta.Delta.Text)
+  	}
+  }
+  if err := stream.Err(); err != nil {
+  	log.Fatal(err)
+  }
+
+  if response.StopReason == anthropic.StopReasonRefusal {
+  	messages = messages[:len(messages)-1]
+  	fmt.Println("\n[This response was stopped. Try rephrasing your message.]")
+  } else {
+  	messages = append(messages, response.ToParam())
+  }
   ```
 
   ```java Java
-  import com.anthropic.core.http.StreamResponse;
-  import com.anthropic.models.messages.RawMessageStreamEvent;
-  import com.anthropic.models.messages.StopReason;
-  // ...
-
+  AnthropicClient client = AnthropicOkHttpClient.fromEnv();
   List<MessageParam> messages = new ArrayList<>();
+  messages.add(MessageParam.ofUser(UserMessageParam.builder()
+      .content("How do I prevent buffer overflows in C?")
+      .build()));
 
-  void main() {
-      AnthropicClient client = AnthropicOkHttpClient.fromEnv();
+  MessageCreateParams params = MessageCreateParams.builder()
+      .model(Model.CLAUDE_OPUS_5_6)
+      .maxTokens(1024)
+      .messages(messages)
+      .build();
 
-      MessageCreateParams params = MessageCreateParams.builder()
-          .model(Model.CLAUDE_OPUS_5_6)
-          .maxTokens(1024L)
-          .addUserMessage("Hello")
-          .build();
-
-      try (StreamResponse<RawMessageStreamEvent> stream = client.messages().createStreaming(params)) {
-          stream.stream().forEach(event -> {
-              event.messageDelta().ifPresent(deltaEvent -> {
-                  deltaEvent.delta().stopReason().ifPresent(stopReason -> {
-                      if (stopReason.equals(StopReason.REFUSAL)) {
-                          resetConversation();
-                      }
-                  });
-              });
-          });
-      } catch (Exception e) {
-          System.err.println("Error: " + e.getMessage());
-      }
+  MessageAccumulator accumulator = MessageAccumulator.create();
+  try (StreamResponse<RawMessageStreamEvent> stream =
+          client.messages().createStreaming(params)) {
+      stream.stream()
+          .peek(accumulator::accumulate)
+          .forEach(event -> event.contentBlockDelta()
+              .flatMap(delta -> delta.delta().text())
+              .ifPresent(text -> IO.print(text.text())));
   }
+  Message response = accumulator.message();
 
-  void resetConversation() {
-      messages.clear();
-      IO.println("Conversation reset due to refusal");
+  if (response.stopReason().filter(StopReason.REFUSAL::equals).isPresent()) {
+      messages.removeLast();
+      IO.println("\n[This response was stopped. Try rephrasing your message.]");
+  } else {
+      messages.add(response.toParam());
   }
   ```
 
   ```php PHP
   $client = new Client();
-  $messages = [];
+  $messages = [
+      ['role' => 'user', 'content' => 'How do I prevent buffer overflows in C?'],
+  ];
 
-  function resetConversation(&$messages)
-  {
-      $messages = [];
-      echo "Conversation reset due to refusal\n";
-  }
-
-  try {
-      $stream = $client->messages->createStream(
-          maxTokens: 1024,
-          messages: [
-              ['role' => 'user', 'content' => 'Hello']
-          ],
-          model: 'claude-opus-5-6',
-      );
-
-      foreach ($stream as $event) {
-          if ($event->type === 'message_delta' && $event->delta->stopReason === 'refusal') {
-              resetConversation($messages);
-              break;
-          }
+  $stream = $client->messages->createStream(
+      model: Model::CLAUDE_OPUS_5_6,
+      maxTokens: 1024,
+      messages: $messages,
+  );
+  $accumulator = MessageAccumulator::forMessages();
+  foreach ($stream as $event) {
+      $accumulator->accumulate($event);
+      if (
+          $event instanceof \Anthropic\Messages\RawContentBlockDeltaEvent
+          && $event->delta instanceof \Anthropic\Messages\TextDelta
+      ) {
+          echo $event->delta->text;
       }
-  } catch (\Exception $e) {
-      echo 'Error: ' . $e->getMessage() . "\n";
+  }
+  $response = $accumulator->message();
+
+  if ($response->stopReason === 'refusal') {
+      array_pop($messages);
+      echo "\n[This response was stopped. Try rephrasing your message.]\n";
+  } else {
+      $messages[] = ['role' => 'assistant', 'content' => $response->content];
   }
   ```
 
   ```ruby Ruby
   client = Anthropic::Client.new
-  messages = []
+  messages = [{role: "user", content: "How do I prevent buffer overflows in C?"}]
 
-  def reset_conversation(messages)
-    messages.clear
-    puts "Conversation reset due to refusal"
-  end
+  stream = client.messages.stream(
+    model: Anthropic::Model::CLAUDE_OPUS_5_6,
+    max_tokens: 1024,
+    messages: messages
+  )
+  stream.text.each { |text| print text }
+  response = stream.accumulated_message
 
-  begin
-    stream = client.messages.stream(
-      model: :"claude-opus-5-6",
-      max_tokens: 1024,
-      messages: [{ role: "user", content: "Hello" }]
-    )
-
-    stream.each do |event|
-      if event.type == :message_delta && event.delta.stop_reason == :refusal
-        reset_conversation(messages)
-        break
-      end
-    end
-  rescue => e
-    puts "Error: #{e.message}"
+  if response.stop_reason == :refusal
+    messages.pop
+    puts "\n[This response was stopped. Try rephrasing your message.]"
+  else
+    messages << {role: "assistant", content: response.content}
   end
   ```
 
   ```rust Rust
-  /// Setel ulang konteks percakapan setelah penolakan
-  fn reset_conversation(messages: &mut Vec<MessageParam>) {
-      messages.clear();
-      println!("Conversation reset due to refusal");
-  }
+  let client = Client::from_env()?;
+  let mut messages = vec![MessageParam::user(
+      "How do I prevent buffer overflows in C?",
+  )];
 
-  #[tokio::main]
-  async fn main() -> anthropic::Result<()> {
-      let client = Client::from_env()?;
-      let mut messages = vec![MessageParam::user("Hello")];
-
-      let params = MessageCreateParams::builder()
-          .model(Model::ClaudeOpus5_6)
-          .max_tokens(1024)
-          .messages(messages.clone())
-          .build();
-      let mut stream = client.messages().create_stream(params).await?;
-      while let Some(event) = stream.try_next().await? {
-          // Periksa penolakan dalam delta pesan
-          if let MessageStreamEvent::MessageDelta(event) = event
-              && event.delta.stop_reason == Some(StopReason::Refusal)
-          {
-              reset_conversation(&mut messages);
-              break;
-          }
+  let params = MessageCreateParams::builder()
+      .model(Model::ClaudeOpus5_6)
+      .max_tokens(1024)
+      .messages(messages.clone())
+      .build();
+  let mut stream = client.messages().create_stream(params).accumulate().await?;
+  while let Some(event) = stream.try_next().await? {
+      if let Some(text) = event.text_delta() {
+          print!("{text}");
       }
-      Ok(())
+  }
+  let response = stream.final_message().await?;
+
+  if response.stop_reason == Some(StopReason::Refusal) {
+      messages.pop();
+      println!("\n[This response was stopped. Try rephrasing your message.]");
+  } else {
+      messages.push(response.into());
   }
   ```
 </CodeGroup>
 
-## Jenis penolakan saat ini
+Untuk mendapatkan jawaban, lanjutkan pada model lain. [Fallback sisi server](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback/server-side-fallback) mencoba ulang di dalam API, dan [fallback sisi klien](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback/client-side-fallback) mencoba ulang di SDK. Keduanya menambahkan event dari model kedua ke stream yang sudah terbuka.<sup>[1](https://platform.claude.com/docs/id/test-and-evaluate/strengthen-guardrails/handle-streaming-refusals#user-content-fn-haiku)</sup> Penolakan untuk [ekstraksi penalaran](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback/reference/categories#reasoning-extraction) memerlukan prompt yang berbeda, bukan model yang berbeda.
 
-API saat ini menangani penolakan dengan tiga cara berbeda:
+## Managed Agents
 
-| Jenis penolakan | Format respons | Kapan terjadi |
-| ----- | ----- | ----- |
-| Penolakan pengklasifikasi streaming | **`stop_reason`: `refusal`** | Selama streaming ketika konten melanggar kebijakan |
-| Validasi input dan hak cipta API | Kode error 400 | Ketika input gagal dalam pemeriksaan validasi |
-| Penolakan yang dihasilkan model | Respons teks standar | Ketika model itu sendiri menolak |
+Di Managed Agents, giliran yang ditolak berakhir dengan event `session.status_idle` dalam stream sesi. Periksa `stop_reason.type` dan `stop_details.type` untuk nilai `refusal`, seperti yang dijelaskan di [Respons penolakan](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback/reference/responses#managed-agents).
 
-## Praktik terbaik
+## Pertimbangan
 
-* **Pantau penolakan:** Sertakan pemeriksaan **`stop_reason`: `refusal`** dalam penanganan error Anda.
-* **Reset secara otomatis:** Implementasikan reset konteks otomatis ketika penolakan terdeteksi.
-* **Fallback ke model lain:** Konfigurasikan [fallback sisi server atau middleware SDK](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback) agar permintaan yang ditolak dicoba ulang pada model Claude lain alih-alih menampilkan penolakan kepada pengguna. Claude Mythos 5 dan Claude Haiku 5.5 tidak memiliki fallback sisi server, jadi siapkan percobaan ulangnya di klien Anda.
-* **Tukarkan kredit fallback pada percobaan ulang manual:** Jika Anda membangun percobaan ulang sendiri, teruskan token [kredit fallback](https://platform.claude.com/docs/id/build-with-claude/fallback-credit) dari penolakan agar percobaan ulang tidak membayar biaya cache prompt dua kali. Penolakan Claude Mythos 5 dan Claude Haiku 5.5 tidak membawa kredit fallback.
-* **Sediakan pesan khusus:** Buat pesan yang ramah pengguna untuk UX yang lebih baik ketika penolakan terjadi.
-* **Lacak pola penolakan:** Pantau frekuensi penolakan untuk mengidentifikasi potensi masalah pada prompt Anda.
+* **Pemanggilan alat:** Penolakan dapat datang setelah pemanggilan alat di-stream. Tunggu alasan berhenti sebelum Anda menjalankan alat yang mengubah sesuatu.
+* **Biaya:** Penolakan di tengah stream menagih input dan output sejauh ini. [Harga penolakan dan fallback](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback/pricing) membahas penolakan sebelum ada output apa pun.
+* **Detail yang hilang:** `category` dan `explanation` dapat bernilai `null`, jadi siapkan pesan Anda sendiri.
 
-## Catatan migrasi
-
-Jika Anda menambahkan penanganan penolakan ke integrasi yang sudah ada, periksa hal-hal berikut:
-
-* **Penolakan adalah respons, bukan error.** Penolakan tiba sebagai respons HTTP 200 yang berhasil dengan `stop_reason`: `"refusal"`, sehingga pemantauan yang hanya dibangun berdasarkan tingkat error tidak akan menampilkannya. Lacak penolakan sebagai sinyal tersendiri.
-* **Penolakan menyertakan detail terstruktur.** Pada setiap model, penolakan juga menyertakan objek `stop_details` yang mengidentifikasi kategori kebijakan di balik penolakan tersebut. Lihat [Seperti apa bentuk penolakan](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback#refusal-response) untuk bentuk respons lengkap.
-* **Coba ulang pada model yang berbeda.** Mengirim ulang permintaan yang ditolak ke model yang sama biasanya menghasilkan penolakan lagi. Alih-alih hanya mereset konteks, coba ulang pada model fallback dengan [fallback sisi server, middleware SDK, atau percobaan ulang manual](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback). Ketika Anda membangun percobaan ulang sendiri, tukarkan [kredit fallback](https://platform.claude.com/docs/id/build-with-claude/fallback-credit). Claude Mythos 5 dan Claude Haiku 5.5 tidak memiliki fallback sisi server maupun kredit fallback, jadi siapkan percobaan ulangnya di klien Anda.
-* **Periksa hasil batch untuk penolakan.** Permintaan yang ditolak dalam [Message Batch](https://platform.claude.com/docs/id/build-with-claude/batch-processing) dikembalikan sebagai hasil yang berhasil dengan `stop_reason`: `"refusal"`, bukan sebagai hasil yang error.
-* **Pusatkan penanganan pada `stop_reason`.** Lakukan percabangan berdasarkan `stop_reason`: `"refusal"` alih-alih perilaku spesifik model.
-
-## Langkah selanjutnya
+## Pelajari lebih lanjut
 
 <CardGroup cols={2}>
-  <Card title="Penolakan dan fallback" icon="arrows-clockwise" href="https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback">
-    Coba ulang permintaan yang ditolak pada model Claude lain, di sisi server atau di klien Anda.
-  </Card>
-
-  <Card title="Alasan berhenti dan fallback" icon="code" href="https://platform.claude.com/docs/id/build-with-claude/handling-stop-reasons">
-    Setiap nilai `stop_reason` dan cara menanganinya.
-  </Card>
-
-  <Card title="Streaming pesan" icon="lightning" href="https://platform.claude.com/docs/id/build-with-claude/streaming">
-    Stream respons dan baca `stop_reason` dari event `message_delta` saat tiba.
-  </Card>
-
-  <Card title="Dukungan multibahasa" icon="text-aa" href="https://platform.claude.com/docs/id/build-with-claude/multilingual-support">
-    Layani pengguna lintas bahasa dengan kemampuan lintas bahasa Claude.
+  <Card title="Fallback pengklasifikasi dan penagihan untuk Claude Fable 5" icon="book" href="https://platform.claude.com/cookbook/fable-5-fallback-billing-guide">
+    Deteksi permintaan yang ditolak dan lakukan fallback ke model lain, di server atau di SDK.
   </Card>
 </CardGroup>
+
+## Topik terkait
+
+<CardGroup cols={2}>
+  <Card title="Streaming pesan" icon="lightning" href="https://platform.claude.com/docs/id/build-with-claude/streaming">
+    Terima respons Messages API sepotong demi sepotong saat Claude menuliskannya.
+  </Card>
+</CardGroup>
+
+## Footnotes
+
+1. Pada Claude Haiku 5.5, fallback sisi server tidak tersedia, dan fallback sisi klien hanya mencoba ulang sebagian penolakan dalam stream. [Referensi fallback sisi klien](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback/client-side-fallback/reference#streaming) mencantumkannya untuk setiap SDK. [↩](https://platform.claude.com/docs/id/test-and-evaluate/strengthen-guardrails/handle-streaming-refusals#user-content-fnref-haiku)
 
 ## Ketersediaan
 

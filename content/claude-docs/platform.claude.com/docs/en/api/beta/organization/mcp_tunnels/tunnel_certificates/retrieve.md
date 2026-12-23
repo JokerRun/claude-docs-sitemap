@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/mcp_tunnels/tunnel_certificates/retrieve
-fetched_at: 2026-12-22T02:12:03.361829Z
-sha256: 80bb8d6e878a1824da8d0dd56881910e73b8b2a3857581ded697eb33e273365b
+fetched_at: 2026-12-23T02:12:19.958008Z
+sha256: 3337047b02650df9b92aee7618b364d951cd0c7da3eae72b26151164c754d116
 ---
 
 ---
@@ -155,6 +155,8 @@ Retrieve a single certificate registered on a tunnel by ID.
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
+
+  - `"resumption-2026-10-08"`
 
 ## Returns
 

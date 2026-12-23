@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/federation/rules/workspaces/add
-fetched_at: 2026-12-22T02:12:03.361829Z
-sha256: ed9e169dd51254eb2f2e559da4056f428c245fe224314635b7d5ab7427c838de
+fetched_at: 2026-12-23T02:12:19.958008Z
+sha256: 77e88da9769796006df069948160af6f7b46376433beda0c17159262e122152f
 ---
 
 ---
@@ -158,6 +158,8 @@ other scopes require a Console session.
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
+
+  - `"resumption-2026-10-08"`
 
 ## Body parameters
 

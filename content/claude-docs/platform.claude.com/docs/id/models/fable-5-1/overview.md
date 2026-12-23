@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/models/fable-5-1/overview
-fetched_at: 2026-12-22T02:12:03.361829Z
-sha256: 093118547fdcae2cd5804247abf0b2bdc7ed941eff8b8b92b709d3984b90c1cc
+fetched_at: 2026-12-23T02:12:19.958008Z
+sha256: 2bcf0b6c1be4dcdf15f7be31e555ca798a29fa8b2a0fded51365ef15c0f25da4
 ---
 
 ---
@@ -105,7 +105,7 @@ Context window: 1M tokens · Max output: 128K tokens · Input pricing: $10 / MTo
     Panduan prompting khusus model untuk pekerjaan jangka panjang dan agentik.
   </Card>
 
-  <Card title="Pemikiran yang dipertahankan" icon="brain" href="https://platform.claude.com/docs/id/build-with-claude/thinking#preserved-thinking">
+  <Card title="Pemikiran yang dipertahankan" icon="brain" href="https://platform.claude.com/docs/id/build-with-claude/preserved-thinking">
     Kapan blok pemikiran model ini tetap dapat digunakan: saat berganti model dan saat terjadi perubahan pada percakapan.
   </Card>
 
@@ -117,7 +117,7 @@ Context window: 1M tokens · Max output: 128K tokens · Input pricing: $10 / MTo
     Tangani penolakan classifier dan coba ulang pada model Claude lain.
   </Card>
 
-  <Card title="Pemikiran adaptif" icon="brain" href="https://platform.claude.com/docs/id/build-with-claude/thinking">
+  <Card title="Pemikiran adaptif" icon="brain" href="https://platform.claude.com/docs/id/build-with-claude/thinking/adaptive">
     Satu-satunya mode pemikiran pada Claude Fable 5.1. Atur kedalamannya dengan `effort`.
   </Card>
 </CardGroup>

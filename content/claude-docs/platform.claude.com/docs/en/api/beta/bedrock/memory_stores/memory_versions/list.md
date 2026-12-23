@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/bedrock/memory_stores/memory_versions/list
-fetched_at: 2026-12-22T02:12:03.361829Z
-sha256: 6d1f8a724f49fdb78330fb0b650bd9e2599760caa98f257bd5f7aca1a8a66e10
+fetched_at: 2026-12-23T02:12:19.958008Z
+sha256: a109defd87dc6ad1043f466beaded7c1c92b2d018c29a3e52d520e98524fea69
 ---
 
 ---
@@ -221,6 +221,8 @@ List Memory Versions
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
+
+  - `"resumption-2026-10-08"`
 
 ## Returns
 

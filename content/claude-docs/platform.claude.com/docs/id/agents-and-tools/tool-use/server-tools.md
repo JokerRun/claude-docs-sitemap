@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/agents-and-tools/tool-use/server-tools
-fetched_at: 2026-12-22T02:12:03.361829Z
-sha256: 65fb9f2ca2785b98ac1e01e7ea733e524c4dc68ef2689ce32ba1bd4fec7e09c1
+fetched_at: 2026-12-23T02:12:19.958008Z
+sha256: 27c79e174a64dc5089fe0ae1b90dea80099ee487b33c4fae88962c135d6f0559
 ---
 
 ---
@@ -428,6 +428,8 @@ Saat menangani `pause_turn`:
 * **Pertahankan status alat:** Sertakan alat yang sama dalam permintaan kelanjutan. Giliran yang dijeda dapat berakhir dengan blok `server_tool_use` yang alatnya belum berjalan, dan API mengembalikan error validasi jika alat tersebut tidak ada dalam kelanjutan.
 * **Pertahankan container:** Jika respons menyertakan `container`, seperti halnya dengan [alat eksekusi kode](https://platform.claude.com/docs/id/agents-and-tools/tool-use/code-execution-tool), kirimkan kembali ID-nya dalam permintaan kelanjutan. Tanpanya, permintaan akan berjalan di container baru, dan file dari bagian sebelumnya dalam giliran tersebut akan hilang.
 * **Ulangi sesuai kebutuhan:** Giliran yang dilanjutkan dapat dijeda lagi. Periksa `stop_reason` pada setiap respons dan lanjutkan hingga Anda mendapatkan alasan berhenti yang berbeda, dengan membatasi jumlah kelanjutan seperti yang Anda lakukan pada loop percobaan ulang apa pun. Simpan setiap respons yang dijeda di `messages`, secara berurutan. Kelanjutan hanya berisi konten baru, sehingga permintaan yang tidak menyertakan respons yang dijeda sebelumnya akan kehilangan pekerjaan tersebut dan dapat mengembalikan kesalahan 400.
+
+Jika permintaan mengaktifkan Resumable Messages, yang masih dalam beta, lanjutkan respons `pause_turn` dengan token pelanjutannya. Permintaan lanjutan yang mengaktifkan Resumable Messages dan tidak memiliki token dapat mengembalikan error 400. Untuk langkah-langkahnya, lihat [Alat server](https://platform.claude.com/docs/id/build-with-claude/resumption-special-cases#server-tools) di Resumable Messages dengan fitur lain.
 
 Untuk nilai `stop_reason` lainnya dan pola penanganan umum, lihat [Alasan berhenti dan fallback](https://platform.claude.com/docs/id/build-with-claude/handling-stop-reasons).
 
@@ -1178,6 +1180,8 @@ Lihat [Streaming pesan](https://platform.claude.com/docs/id/build-with-claude/st
 ## Permintaan batch
 
 Semua alat server mendukung pemrosesan batch. Dalam batch, loop agentik berjalan sama seperti pada permintaan sinkron, dengan batas iterasi per giliran yang lebih tinggi. Jika loop mencapai batas tersebut, respons berakhir dengan `stop_reason: "pause_turn"`; Anda dapat melanjutkannya dengan mengirimkan permintaan lanjutan dengan konten yang dikembalikan. Lihat [Alat server dan loop agentik](https://platform.claude.com/docs/id/build-with-claude/batch-processing#server-tools-and-the-agentic-loop) untuk detailnya.
+
+Resumable Messages, yang masih dalam tahap beta, tidak tersedia dalam permintaan batch. Lihat [Message Batches](https://platform.claude.com/docs/id/build-with-claude/resumption-special-cases#message-batches) di Resumable Messages dengan fitur lain.
 
 Beban kerja batch yang umum meliputi memperkaya dataset dengan informasi dari web, memeriksa sekumpulan besar dokumen terhadap sumber terkini, dan menjalankan kode analisis pada banyak file.
 

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/models/haiku-5-5/overview
-fetched_at: 2026-12-22T02:12:03.361829Z
-sha256: 5821105929fffda92110155e3a4ccd41468c2d8f474077044f7d52f6b2575f05
+fetched_at: 2026-12-23T02:12:19.958008Z
+sha256: 7267c0e29a48dca5a6608a999407b561c9f5388abe99e72fdac2a2df55ec8b68
 ---
 
 ---
@@ -115,7 +115,7 @@ Untuk perubahan kode, lihat [panduan migrasi](https://platform.claude.com/docs/i
     Pilih model dan tingkat effort, bentuk prompt, dan lakukan streaming output untuk respons yang lebih cepat.
   </Card>
 
-  <Card title="Pemikiran adaptif" icon="brain" href="https://platform.claude.com/docs/id/build-with-claude/thinking">
+  <Card title="Pemikiran adaptif" icon="brain" href="https://platform.claude.com/docs/id/build-with-claude/thinking/adaptive">
     Claude Haiku 5.5 menentukan kapan dan seberapa banyak berpikir. Arahkan kedalamannya dengan `effort`.
   </Card>
 

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/managed-agents/self-hosted/restore-a-backup
-fetched_at: 2026-12-17T02:12:45.298633Z
-sha256: be891df8bc96f722ddf501f137bac95f1227eadab292b87510fc40b01749ee1f
+fetched_at: 2026-12-23T02:12:19.958008Z
+sha256: 255341dce24b2c364be178d43e41800a02539a52d937b2527d1ffb8fb960e7ab
 ---
 
 ---
@@ -40,6 +40,7 @@ If you use workload authorization grants, a restore can remove their credentials
 To restore a backup, you need the following:
 
 * **The backup and its backup key:** You created both when you [backed up the database](https://platform.claude.com/docs/en/managed-agents/self-hosted/upgrade#back-up-the-database). In the commands, replace `cma_server-<old-version>.dump.age` and `cma-backup.agekey` with their paths.
+* **`age`:** The commands that load the backup decrypt it with the [`age` encryption tool](https://age-encryption.org). Use version 1.4.0 or later.
 * **The old release’s archive and settings:** If you haven’t already, [prepare the old release’s files](https://platform.claude.com/docs/en/managed-agents/self-hosted/roll-back#prepare-the-old-files) and [turn off idle cleanup](https://platform.claude.com/docs/en/managed-agents/self-hosted/roll-back#turn-off-idle-cleanup).
 * **Disk space for two databases:** Your current database stays until you delete it.
 * **A database administrator login, if you deploy on Kubernetes:** You use it to create, rename, and delete databases.
@@ -67,7 +68,7 @@ Any PostgreSQL role can connect to a new database and read its live session text
          | PGSSLMODE=require pg_restore -d '<connection-string-for-restored-database>' --no-owner --exit-on-error
        ```
 
-    A successful load prints nothing. If you get an error, fix its cause, run `DROP DATABASE <database>_restored;`, and repeat steps 2 and 3.
+    If you get an error, fix its cause, run `DROP DATABASE <database>_restored;`, and repeat steps 2 and 3.
   </Tab>
 
   <Tab title="Docker Compose">
@@ -446,7 +447,7 @@ In the commands, replace `cma_server-<old-version>.dump.age` and `cma-backup.age
          | PGSSLMODE=require pg_restore -d '<connection-string-for-restored-database>' --no-owner --exit-on-error
        ```
 
-    A successful load prints nothing. If you get an error, fix its cause, run `DROP DATABASE <database>_restored;`, and repeat steps 2 and 3.
+    If you get an error, fix its cause, run `DROP DATABASE <database>_restored;`, and repeat steps 2 and 3.
 
     When you’re done, delete the second database as the database administrator:
 

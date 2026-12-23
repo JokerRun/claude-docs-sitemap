@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/claude_api_primer
-fetched_at: 2026-12-22T02:12:03.361829Z
-sha256: 6613d49158f1b1146f8f2a079e9a7bad4f22c5229664e8586a1d0f9028324c16
+fetched_at: 2026-12-23T02:12:19.958008Z
+sha256: 664e17de3bd69aa2819c1c8b26df3dde4e21a1e3f41cacd0ac3341e314c3042d
 ---
 
 ---
@@ -349,7 +349,7 @@ Bergantung pada modelnya, thinking selalu aktif, aktif secara default, atau nona
 * Claude Sonnet 4.5 (sudah dipensiunkan, kecuali di [Amazon Bedrock (`bedrock-runtime`)](https://platform.claude.com/docs/id/build-with-claude/claude-on-amazon-bedrock-legacy#api-model-ids)): hanya pemikiran diperpanjang manual
 * Claude Haiku 4.5 (`claude-haiku-4-5-20251001`): hanya pemikiran diperpanjang manual
 
-Untuk apa yang dilakukan setiap model, termasuk Claude Mythos Preview, dengan setiap nilai `thinking`, lihat bagian [Mengonfigurasi pemikiran](https://platform.claude.com/docs/id/build-with-claude/thinking#configuring-thinking) di halaman Pemikiran.
+Untuk apa yang dilakukan setiap model, termasuk Claude Mythos Preview, dengan setiap nilai `thinking`, lihat [Tipe thinking berdasarkan model](https://platform.claude.com/docs/id/build-with-claude/thinking/reference/configuration#thinking-types-by-model) di Konfigurasi pemikiran.
 
 <Note>
   Pada model Claude 4.7 dan yang lebih baru, pemikiran diperpanjang manual (`type: enabled` dengan nilai `budget_tokens`) tidak didukung dan mengembalikan error 400. Gunakan [pemikiran adaptif](https://platform.claude.com/docs/id/build-with-claude/thinking) (`type: adaptive`) sebagai gantinya.
@@ -871,7 +871,7 @@ Dengan `display: "summarized"`, event `thinking_delta` membawa ringkasan thinkin
 
 Dengan nilai `display` mana pun, delta terakhir blok adalah `signature_delta`. Simpan `signature`-nya bersama blok tersebut.
 
-Pada Claude Opus 5.6 dan Claude Sonnet 5.6, [ringkasan tidak di-stream](https://platform.claude.com/docs/id/build-with-claude/thinking#summaries-that-dont-stream) saat Claude berpikir. Ringkasan sebuah blok, jika ada, tiba setelah thinking-nya berakhir. Hingga saat itu, hitung event `thinking_delta` yang kosong sebagai progres agar klien Anda tidak mengalami timeout.
+Pada Claude Opus 5.6 dan Claude Sonnet 5.6, [ringkasan tidak di-stream](https://platform.claude.com/docs/id/build-with-claude/thinking/reference/blocks#summaries-that-dont-stream) saat Claude berpikir. Ringkasan sebuah blok, jika ada, tiba setelah thinking-nya berakhir. Hingga saat itu, hitung event `thinking_delta` yang kosong sebagai progres agar klien Anda tidak mengalami timeout.
 
 ### Contoh stream event
 

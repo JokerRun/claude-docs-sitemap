@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/hooks
-fetched_at: 2026-12-22T02:12:03.361829Z
-sha256: f6820567253f00461f5220ce718e20b1e4453e4df9e3682614441ad657dc6ab8
+fetched_at: 2026-12-23T02:12:19.958008Z
+sha256: f5dee278129a78283263fdd8115914ac9d0b2a3a5f70093a2f34e1d347f69055
 ---
 
 ---
@@ -2262,7 +2262,9 @@ When a hook returns `"ask"`, the permission prompt displayed to the user include
 
 #### PreToolUse `updatedInput` in auto mode
 
-When your hook returns `updatedInput` with no `permissionDecision` in [auto mode](https://code.claude.com/docs/en/permission-modes.md#eliminate-prompts-with-auto-mode), Claude Code can deny the changed call. [The server reviewed](https://code.claude.com/docs/en/permission-modes.md#server-side-classifier-review) the input Claude wrote, not the input your hook returned. In interactive terminal sessions and VS Code sessions on a direct connection to the Anthropic API, the denial includes this text:
+When your hook returns the `updatedInput` field with no `permissionDecision` field in [auto mode](https://code.claude.com/docs/en/permission-modes.md#eliminate-prompts-with-auto-mode), Claude Code can deny the call if [server-side classifier review](https://code.claude.com/docs/en/permission-modes.md#server-side-classifier-review) hasn't covered the changed input.
+
+In interactive terminal sessions and VS Code sessions on a direct connection to the Anthropic API, the denial includes this text:
 
 ```text theme={null}
 a hook changed this call's input after auto mode reviewed it

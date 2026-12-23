@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/plugins/create
-fetched_at: 2026-12-22T02:12:03.361829Z
-sha256: 2adf35a040508f9cd1f6330d768713398cdae580fb256a573ef6ce144b40459c
+fetched_at: 2026-12-23T02:12:19.958008Z
+sha256: 8a8f4e85c401322c97721a51846600b98c2ce6b25b878d2ddc4bde3cdf13e08b
 ---
 
 ---
@@ -172,6 +172,8 @@ The `anthropic-beta: ce-plugins-2026-09-01` header is accepted but not required.
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
+
+  - `"resumption-2026-10-08"`
 
 ## Body parameters (form-data)
 

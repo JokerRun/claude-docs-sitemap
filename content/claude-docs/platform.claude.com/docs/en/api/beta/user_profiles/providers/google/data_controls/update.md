@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/user_profiles/providers/google/data_controls/update
-fetched_at: 2026-12-22T02:12:03.361829Z
-sha256: c523fbebce0c3cbc9475cb911039ff4bf52758d52253b12f73e7112eb720d8be
+fetched_at: 2026-12-23T02:12:19.958008Z
+sha256: bd0908199bc45864ba22ecb7538f63d6672dbae158d894419588dbbc938af8d0
 ---
 
 ---
@@ -147,6 +147,8 @@ Turn a control on or off, or change the key or bucket set for a region. Controls
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
+
+  - `"resumption-2026-10-08"`
 
 - `"anthropic-workspace-id": optional string`
 

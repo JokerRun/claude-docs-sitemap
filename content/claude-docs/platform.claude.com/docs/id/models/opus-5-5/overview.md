@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/models/opus-5-5/overview
-fetched_at: 2026-12-22T02:12:03.361829Z
-sha256: 9b458890763c27884c25bfa8df514b62ae4ea02a5b31217f1585a8556f47c0da
+fetched_at: 2026-12-23T02:12:19.958008Z
+sha256: 6cbfbc638ce7d908fc4041b984cb0d0f22dccb559af9cbcaeebe641c672e1cab
 ---
 
 ---
@@ -21,11 +21,7 @@ Context window: 1M tokens · Max output: 128K tokens · Input pricing: $4 / MTok
 
 [Announcement](https://www.anthropic.com/claude-opus-5-5)
 
-## Ikhtisar
-
-Claude Opus 5.5 dibuat untuk pekerjaan coding agentik dan pekerjaan pengetahuan yang berjalan lama. Penggunaan umumnya mencakup agen coding otonom yang berjalan berjam-jam, refactoring skala besar, rekayasa sistem yang kompleks, alur kerja yang banyak melibatkan visi, dan penggunaan komputer.
-
-## Perbandingannya
+## Perbandingannya dengan jajaran model saat ini
 
 | Model | Context | Max output | Price / MTok | Thinking | Default effort | Knowledge cutoff |
 | :---- | :---- | :---- | :---- | :---- | :---- | :---- |
@@ -111,14 +107,6 @@ Claude Opus 5.5 dibuat untuk pekerjaan coding agentik dan pekerjaan pengetahuan 
 
   <Card title="Menulis prompt untuk Claude Opus 5.5" icon="lightbulb" href="https://platform.claude.com/docs/id/build-with-claude/prompt-engineering/prompting-claude-opus-5-5">
     Perbedaan perilaku dan pola prompting yang khusus untuk Claude Opus 5.5.
-  </Card>
-
-  <Card title="Effort" icon="sliders" href="https://platform.claude.com/docs/id/build-with-claude/effort">
-    Kontrol untuk kedalaman pemikiran, latensi, dan biaya. Pilih level untuk setiap beban kerja.
-  </Card>
-
-  <Card title="Pemikiran adaptif" icon="brain" href="https://platform.claude.com/docs/id/build-with-claude/thinking">
-    Cara kerja pemikiran adaptif dan cara blok pemikiran dipertahankan.
   </Card>
 
   <Card title="Mode cepat" icon="lightning" href="https://platform.claude.com/docs/id/build-with-claude/fast-mode">

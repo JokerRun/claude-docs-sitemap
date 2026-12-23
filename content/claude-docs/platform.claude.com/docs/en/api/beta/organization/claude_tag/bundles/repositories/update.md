@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/claude_tag/bundles/repositories/update
-fetched_at: 2026-12-22T02:12:03.361829Z
-sha256: f00b1126e49f190e191c35f0fa320db82800daed8871c946917ceb937b16e47b
+fetched_at: 2026-12-23T02:12:19.958008Z
+sha256: 68b7104d46389a8f11ce565aa72634750716777e4be600549e645f90a0edc7aa
 ---
 
 ---
@@ -147,6 +147,8 @@ Replace the GitHub repositories a Bundle grants Claude write access or read-only
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
+
+  - `"resumption-2026-10-08"`
 
 ## Body parameters
 

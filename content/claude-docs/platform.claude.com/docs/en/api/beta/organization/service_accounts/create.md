@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/service_accounts/create
-fetched_at: 2026-12-22T02:12:03.361829Z
-sha256: 065bc3eabd8497d6f3c76460934f240dc890bc4bde88a3add88134f6fbd04ebe
+fetched_at: 2026-12-23T02:12:19.958008Z
+sha256: bfda3af2dde4a349282aa2db6dd40d209042008fd9dd14b4885b65c7fc15a042
 ---
 
 ---
@@ -150,6 +150,8 @@ create `developer`-role service accounts.
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
+
+  - `"resumption-2026-10-08"`
 
 ## Body parameters
 

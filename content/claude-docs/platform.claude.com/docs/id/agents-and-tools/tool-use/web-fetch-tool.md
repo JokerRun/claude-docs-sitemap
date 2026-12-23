@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/agents-and-tools/tool-use/web-fetch-tool
-fetched_at: 2026-12-22T02:12:03.361829Z
-sha256: 0e7e95b1a35ddf206ad4b2c65bbc7dc48985a038497e0f14a712215c0c02c286
+fetched_at: 2026-12-23T02:12:19.958008Z
+sha256: b46577d041367b23bfbe900308295f6cc9f865aa24a2e3f69388fabf43e530e0
 ---
 
 ---
@@ -78,6 +78,8 @@ Untuk kelayakan Zero Data Retention dan solusi `allowed_callers`, lihat [Alat se
   * Menggunakan parameter [`max_uses`](https://platform.claude.com/docs/id/agents-and-tools/tool-use/web-fetch-tool#max-uses) untuk membatasi jumlah fetch dalam satu giliran
   * Menggunakan parameter `allowed_domains` untuk membatasi ke domain yang diketahui aman
   * Menggunakan parameter `url_sources` untuk menghentikan hasil alat sisi klien agar tidak dihitung sebagai sumber (lihat [Sumber URL](https://platform.claude.com/docs/id/agents-and-tools/tool-use/web-fetch-tool#url-sources))
+
+  Dengan [Resumable Messages](https://platform.claude.com/docs/id/build-with-claude/resumption), yang masih dalam beta, giliran yang Anda lanjutkan dengan “resumption token” (token pelanjutan) dapat melebihi [`max_uses`](https://platform.claude.com/docs/id/agents-and-tools/tool-use/web-fetch-tool#max-uses).
 </Warning>
 
 Untuk dukungan model, lihat [Referensi alat](https://platform.claude.com/docs/id/agents-and-tools/tool-use/tool-reference).
@@ -521,6 +523,8 @@ Versi alat yang lebih baru menambahkan dua parameter opsional lagi: `use_cache` 
 Parameter `max_uses` membatasi jumlah web fetch dalam satu giliran. Fetch yang gagal dihitung terhadap batas tersebut. Jika Claude memanggil web fetch secara langsung lebih banyak dari yang diizinkan, `web_fetch_tool_result` akan berupa error dengan kode error `max_uses_exceeded`. Jika Claude memanggil web fetch dari eksekusi kode lebih banyak dari yang diizinkan, proses eksekusi kode berakhir dengan error. Tidak ada batas default.
 
 Satu giliran dapat mencakup beberapa permintaan. Sebuah permintaan melanjutkan giliran ketika permintaan tersebut dilanjutkan setelah [`pause_turn`](https://platform.claude.com/docs/id/agents-and-tools/tool-use/server-tools#the-server-side-loop-and-pause-turn) atau ketika pesan terakhirnya hanya berisi blok `tool_result`. Fetch dari permintaan sebelumnya dalam giliran tersebut dihitung terhadap batas, kecuali Claude menjalankannya dari eksekusi kode melalui [pemfilteran dinamis](https://platform.claude.com/docs/id/agents-and-tools/tool-use/web-fetch-tool#dynamic-filtering).
+
+Jika Anda melanjutkan giliran dengan token pelanjutan, `max_uses` berlaku untuk setiap permintaan, bukan untuk seluruh giliran. Giliran tersebut kemudian dapat melakukan lebih dari `max_uses` pemanggilan. Untuk Resumable Messages, yang masih dalam versi beta, lihat [Mengendalikan pengeluaran](https://platform.claude.com/docs/id/build-with-claude/resumption-pricing#controlling-spend) di Harga Resumable Messages.
 
 ### Pemfilteran domain
 

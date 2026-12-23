@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/mid-conversation-system-messages
-fetched_at: 2026-12-22T02:12:03.361829Z
-sha256: 75b6d3c95f3cc5868672c20ce1919c0f19d037a6ffcc37c2ca14351f22a7516d
+fetched_at: 2026-12-23T02:12:19.958008Z
+sha256: 284920ec4eca4bf67790bd40e34613360842146bfb6c5d7779e2ab8410272412
 ---
 
 ---
@@ -2563,7 +2563,7 @@ Kegunaan utama pesan berlingkup giliran adalah sebagai pengingat per giliran dal
 }
 ```
 
-Biarkan setiap salinan sebelumnya tetap di tempatnya. Model hanya melihat salinan yang muncul setelah pesan pengguna terakhir, sehingga pengingat tidak pernah menumpuk. Karena pesan-pesan sebelumnya tidak berubah, [cache prompt](https://platform.claude.com/docs/id/build-with-claude/prompt-caching) tetap cocok. Pada [model dengan pemikiran yang dipertahankan](https://platform.claude.com/docs/id/build-with-claude/preserved-thinking/prefix-checks#outcomes), [blok pemikiran](https://platform.claude.com/docs/id/build-with-claude/thinking#preserved-in-conversation) di giliran berikutnya juga tetap valid.
+Biarkan setiap salinan sebelumnya tetap di tempatnya. Model hanya melihat salinan yang muncul setelah pesan pengguna terakhir, sehingga pengingat tidak pernah menumpuk. Karena pesan-pesan sebelumnya tidak berubah, [cache prompt](https://platform.claude.com/docs/id/build-with-claude/prompt-caching) tetap cocok. Pada [model dengan pemikiran yang dipertahankan](https://platform.claude.com/docs/id/build-with-claude/preserved-thinking/prefix-checks#outcomes), [blok pemikiran](https://platform.claude.com/docs/id/build-with-claude/preserved-thinking/prefix-checks#prefix-check) di giliran berikutnya juga tetap valid.
 
 Contoh ini adalah langkah selanjutnya dari sebuah loop agen. Pesan-pesannya dirender sebagai berikut:
 
@@ -2678,7 +2678,7 @@ Pesan sistem di tengah percakapan dan [caching prompt](https://platform.claude.c
 * **Tambahkan pesan sistem setelah breakpoint.** Karena pesan tersebut muncul setelah prefiks yang di-cache, pesan tersebut tidak mengubah hash prefiks dan cache tetap mengenai.
 * **Pesan sistem di tengah percakapan itu sendiri dapat di-cache.** Begitu berada dalam percakapan, pesan tersebut menjadi bagian dari riwayat yang stabil. Pada giliran berikutnya Anda dapat memindahkan breakpoint cache melewatinya (atau mengandalkan [caching otomatis](https://platform.claude.com/docs/id/build-with-claude/prompt-caching#automatic-caching) untuk melakukannya) dan pesan sistem dibaca dari cache seperti giliran lainnya.
 
-Untuk mengubah instruksi, tambahkan pesan sistem baru. Mengedit atau menghapus pesan yang sudah Anda kirim akan membatalkan cache mulai dari titik tersebut. Pada [model dengan pemikiran yang dipertahankan](https://platform.claude.com/docs/id/build-with-claude/preserved-thinking/prefix-checks#outcomes), hal itu juga membatalkan setiap [blok pemikiran](https://platform.claude.com/docs/id/build-with-claude/thinking#preserved-in-conversation) berikutnya, dan permintaan dapat menerima error 400.
+Untuk mengubah instruksi, tambahkan pesan sistem baru. Mengedit atau menghapus pesan yang sudah Anda kirim akan membatalkan cache mulai dari titik tersebut. Pada [model dengan pemikiran yang dipertahankan](https://platform.claude.com/docs/id/build-with-claude/preserved-thinking/prefix-checks#outcomes), hal itu juga membatalkan setiap [blok pemikiran](https://platform.claude.com/docs/id/build-with-claude/preserved-thinking/prefix-checks#prefix-check) berikutnya, dan permintaan dapat menerima error 400.
 
 Jika panduan hanya berlaku untuk satu giliran, kirimkan sebagai [pesan sistem berlingkup giliran](https://platform.claude.com/docs/id/build-with-claude/mid-conversation-system-messages#turn-scoped-system-messages) sejak awal dan biarkan tetap di tempatnya.
 

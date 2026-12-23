@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/build-with-claude/fallback-credit
-fetched_at: 2026-12-22T02:12:03.361829Z
-sha256: e6a47947a085bf6da0106e270ca8d8c34e99d6b2cd275681d69c92a7af889f5e
+fetched_at: 2026-12-23T02:12:19.958008Z
+sha256: 3053aa88a8988d0e71e3f66c7c45eefc65f092755ff26fb961394eb4cf068269
 ---
 
 ---
@@ -57,7 +57,7 @@ Use fallback credit when you:
 * Cache long conversations or system prompts
 * Want the second model to continue an answer instead of starting over
 
-Use [server-side fallback](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/server-side-fallback) or [client-side fallback](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/client-side-fallback) when you don’t need custom logic. Both apply the credit for you.
+Use [server-side fallback](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/server-side-fallback) or [client-side fallback](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/client-side-fallback) when you don’t need custom logic. Both apply the credit for you. [Resume on another model](https://platform.claude.com/docs/en/build-with-claude/resumption-refusals#retry-on-another-model) when your requests use Resumable Messages. Its token gives the same credit.
 
 Fallback credit is available only on the Messages API. With Managed Agents, handle the refused turn as [Refusals and fallback](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback#managed-agents) describes.
 
@@ -150,8 +150,7 @@ Send the beta on both requests. On a refusal, send the same request to a [permit
   };
 
   var response = await client.Beta.Messages.Create(request);
-  if (response.StopReason == BetaStopReason.Refusal
-      && response.StopDetails is { } details)
+  if (response.StopDetails is { } stop && stop.TryPickRefusal(out var details))
   {
       var retry = request with { Model = Model.ClaudeOpus4_8 };
       if (details.FallbackCreditToken is string token)
@@ -209,7 +208,7 @@ Send the beta on both requests. On a refusal, send the same request to a [permit
       .build();
 
   BetaMessage response = client.beta().messages().create(request);
-  if (response.stopDetails().orElse(null)
+  if (response.stopDetails().flatMap(BetaStopDetails::refusal).orElse(null)
           instanceof BetaRefusalStopDetails details) {
       MessageCreateParams.Builder retry = request.toBuilder()
           .model(Model.CLAUDE_OPUS_4_8);
@@ -404,8 +403,7 @@ When `fallback_has_prefill_claim` is `true`, add the refused `content` as one as
   }
 
   var response = await client.Beta.Messages.Create(request);
-  if (response.StopReason == BetaStopReason.Refusal
-      && response.StopDetails is { } details)
+  if (response.StopDetails is { } stop && stop.TryPickRefusal(out var details))
   {
       var retry = request with { Model = Model.ClaudeOpus4_8 };
       if (details.FallbackCreditToken is string token)
@@ -506,7 +504,7 @@ When `fallback_has_prefill_claim` is `true`, add the refused `content` as one as
           .build();
 
       BetaMessage response = client.beta().messages().create(request);
-      if (response.stopDetails().orElse(null)
+      if (response.stopDetails().flatMap(BetaStopDetails::refusal).orElse(null)
               instanceof BetaRefusalStopDetails details) {
           MessageCreateParams.Builder retry = request.toBuilder()
               .model(Model.CLAUDE_OPUS_4_8);
@@ -667,6 +665,7 @@ A token that fails returns a 400 error by default. To get the answer at the norm
 * **Server tools:** After server tools have run, the token works only when you continue the response. A retry without it runs and bills those tools again.
 * **Cost:** The credit covers only what was read from the cache. [Fallback credit pricing](https://platform.claude.com/docs/en/build-with-claude/fallback-credit/pricing) has the details.
 * **Conflicts:** The retry can’t set `fallbacks`, and [batch processing](https://platform.claude.com/docs/en/build-with-claude/batch-processing) neither returns nor redeems tokens.
+* **Resumable Messages:** A request that turns on `resumption` can’t send `fallback_credit_token`, and its refusals return `null` in `fallback_credit_token` and `fallback_has_prefill_claim`.
 
 ## More on fallback credit
 

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/bedrock/sessions/create
-fetched_at: 2026-12-22T02:12:03.361829Z
-sha256: f1bad2d346add723099eb10234771b0118703b1501e632100bcc18ff013ec35b
+fetched_at: 2026-12-23T02:12:19.958008Z
+sha256: 63df066a8a09540c9b953129438433539f15795837a8fda3960e2bab34a7e522
 ---
 
 ---
@@ -141,6 +141,8 @@ Creates a session. In a session that has an `s3_mount` or `s3_object` resource, 
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
+
+  - `"resumption-2026-10-08"`
 
 ## Body parameters
 

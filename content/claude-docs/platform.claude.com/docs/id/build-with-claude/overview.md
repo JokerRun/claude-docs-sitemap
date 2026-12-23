@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/overview
-fetched_at: 2026-12-22T02:12:03.361829Z
-sha256: 6a6b79cc0d6c590f08cd58ff43856144037c993e0664688a2a06d15aa88fb5da
+fetched_at: 2026-12-23T02:12:19.958008Z
+sha256: 2005bec9bdd26c22ffcf96ad3b3ded104fcab4d8fab7d53a716f45a383663f62
 ---
 
 ---
@@ -68,16 +68,16 @@ Fitur-fitur Claude Platform yang berfungsi di seluruh API-nya. Halaman setiap fi
 | [Tingkat layanan](https://platform.claude.com/docs/id/api/service-tiers) | Memungkinkan permintaan menggunakan kapasitas Priority Tier organisasi Anda. |
 | [Anggaran sesi](https://platform.claude.com/docs/id/managed-agents/budgets) | Batas pengeluaran tetap dalam dolar AS untuk satu sesi, diukur berdasarkan harga daftar publik. |
 | [Penolakan streaming](https://platform.claude.com/docs/id/test-and-evaluate/strengthen-guardrails/handle-streaming-refusals) | Respons yang di-stream berakhir dengan `stop_reason` `"refusal"` saat classifier streaming menghentikannya karena kemungkinan pelanggaran kebijakan. |
-| [Output terstruktur](https://platform.claude.com/docs/id/build-with-claude/structured-outputs) | Makes Claude’s response follow a JSON schema that you give. |
+| [Output terstruktur](https://platform.claude.com/docs/id/build-with-claude/structured-outputs) | Membuat respons Claude mengikuti JSON schema yang Anda berikan. |
 | [Anggaran tugas](https://platform.claude.com/docs/id/build-with-claude/task-budgets) | Memberi tahu Claude berapa banyak token yang dimilikinya untuk satu loop agentik penuh, sehingga Claude dapat merencanakan pekerjaannya dan selesai sebelum anggaran habis. |
 | [Pemikiran](https://platform.claude.com/docs/id/build-with-claude/thinking) | Claude memproses masalah dalam blok pemikiran sebelum menulis jawabannya. |
 | ↳ [Pemikiran adaptif](https://platform.claude.com/docs/id/build-with-claude/thinking/adaptive) | Mode pemikiran tempat Claude memutuskan, untuk setiap permintaan, apakah akan berpikir dan seberapa banyak. |
 | ↳ [Pemikiran diperpanjang](https://platform.claude.com/docs/id/build-with-claude/extended-thinking) | Mode pemikiran manual tempat Anda mengatur anggaran token pemikiran tetap (`budget_tokens`) pada setiap permintaan. |
-| ↳ [Interleaved thinking](https://platform.claude.com/docs/id/build-with-claude/thinking/interleaved) | Claude thinks between tool calls, about each result, before it acts. |
+| ↳ [Pemikiran berselang](https://platform.claude.com/docs/id/build-with-claude/thinking/interleaved) | Claude berpikir di antara panggilan alat, tentang setiap hasil, sebelum bertindak. |
 | ↳ [Pemikiran yang dipertahankan](https://platform.claude.com/docs/id/build-with-claude/preserved-thinking) | Claude menggunakan blok pemikiran dari giliran sebelumnya hanya jika model saat ini dapat membacanya dan tidak ada yang berubah sebelumnya (prompt sistem, alat, pesan sebelumnya). |
-| ↳ [Progress updates](https://platform.claude.com/docs/id/build-with-claude/thinking/progress-updates) | Short notes that Claude writes between tool calls, returned as text while the reasoning stays hidden. |
-| ↳ [Thinking titles](https://platform.claude.com/docs/id/build-with-claude/thinking/titles) | Short status lines that say what Claude is working on, streamed while it thinks. |
-| ↳ [Turning off thinking](https://platform.claude.com/docs/id/build-with-claude/thinking/turn-off) | Answer with no up-front thinking, on the models that allow it. |
+| ↳ [Pembaruan progres](https://platform.claude.com/docs/id/build-with-claude/thinking/progress-updates) | Catatan singkat yang ditulis Claude di antara panggilan alat, dikembalikan sebagai teks sementara penalarannya tetap tersembunyi. |
+| ↳ [Judul pemikiran](https://platform.claude.com/docs/id/build-with-claude/thinking/titles) | Baris status singkat yang menyebutkan apa yang sedang dikerjakan Claude, di-stream selama Claude berpikir. |
+| ↳ [Menonaktifkan pemikiran](https://platform.claude.com/docs/id/build-with-claude/thinking/turn-off) | Menjawab tanpa pemikiran di awal, pada model yang mengizinkannya. |
 | [Compaction ambang batas](https://platform.claude.com/docs/id/build-with-claude/compaction-threshold) | Compaction otomatis: saat percakapan mencapai ambang batas token, API meringkas konteks lama di dalam permintaan. |
 | [Penghitungan token](https://platform.claude.com/docs/id/build-with-claude/token-counting) | Menghitung token dalam pesan sebelum Anda mengirimkannya ke Claude. |
 | [Tool runner](https://platform.claude.com/docs/id/agents-and-tools/tool-use/tool-runner) | Helper SDK yang menjalankan loop penggunaan alat untuk Anda: menjalankan alat Anda saat Claude memanggilnya dan mengirimkan hasilnya kembali. |
@@ -106,7 +106,7 @@ Fitur-fitur Claude Platform yang berfungsi di seluruh API-nya. Halaman setiap fi
 | [Alat memori](https://platform.claude.com/docs/id/agents-and-tools/tool-use/memory-tool) | Memungkinkan Claude menyimpan dan membaca informasi lintas percakapan dalam direktori file memori. |
 | ↳ [Helper alat memori](https://platform.claude.com/docs/id/agents-and-tools/tool-use/memory-tool#implement-the-memory-handler) | Helper SDK yang menangani antarmuka alat memori dan loop penggunaan alat, sehingga kode Anda hanya perlu menyediakan penyimpanan. |
 | [Streaming pesan](https://platform.claude.com/docs/id/build-with-claude/streaming) | Menerima respons Messages API secara bertahap, sebagai server-sent event, selama respons dihasilkan. |
-| ↳ [Streaming alat fine-grained](https://platform.claude.com/docs/id/agents-and-tools/tool-use/fine-grained-tool-streaming) | Streams a tool’s input to your client as Claude writes it, without the server first buffering and checking the JSON. On models later than Claude 5.5, a strict tool’s input can arrive in larger parts or all at once. |
+| ↳ [Streaming alat fine-grained](https://platform.claude.com/docs/id/agents-and-tools/tool-use/fine-grained-tool-streaming) | Melakukan streaming input alat ke klien Anda saat Claude menulisnya, tanpa server terlebih dahulu melakukan buffering dan memeriksa JSON. Pada model yang lebih baru dari Claude 5.5, input alat ketat dapat tiba dalam bagian yang lebih besar atau sekaligus. |
 | [Thread pesan](https://platform.claude.com/docs/id/build-with-claude/message-threads) | Berikan agen yang berjalan lama waktu hingga token pertama yang lebih cepat, terutama dalam percakapan panjang, dengan hanya mengirim pesan baru pada setiap permintaan. |
 | [Compaction sesuai permintaan](https://platform.claude.com/docs/id/build-with-claude/compaction-on-demand) | Mengganti pesan-pesan awal percakapan dengan ringkasan yang ditulis Claude saat aplikasi Anda memintanya. |
 | ↳ [Compaction latar belakang](https://platform.claude.com/docs/id/build-with-claude/compaction-background) | Menjalankan permintaan compaction on-demand sementara percakapan berlanjut dengan riwayat lengkapnya, lalu menggantinya dengan ringkasan saat ringkasan tiba. |
@@ -114,7 +114,8 @@ Fitur-fitur Claude Platform yang berfungsi di seluruh API-nya. Halaman setiap fi
 | ↳ [Compaction dengan ekor dipertahankan](https://platform.claude.com/docs/id/build-with-claude/compaction-keep-recent-turns) | Compaction on-demand yang meringkas giliran lama dan mempertahankan beberapa giliran terakhir kata demi kata setelah ringkasan. |
 | ↳ [Helper compaction tool runner](https://platform.claude.com/docs/id/build-with-claude/compaction-on-demand#compact-in-a-loop) | Metode pada tool runner SDK yang mengirimkan permintaan compaction untuk Anda setelah giliran saat ini dan panggilan alatnya selesai. |
 | [Kompatibilitas OpenAI SDK](https://platform.claude.com/docs/id/cli-sdks-libraries/libraries/openai-sdk) | Lapisan kompatibilitas yang memungkinkan Anda memanggil Claude API dengan OpenAI SDK, ditujukan untuk menguji dan membandingkan model. |
-| [Penggunaan alat ketat](https://platform.claude.com/docs/id/agents-and-tools/tool-use/strict-tool-use) | Makes Claude’s tool inputs follow the tool’s JSON Schema. |
+| [Resumable Messages](https://platform.claude.com/docs/id/build-with-claude/resumption) | Melanjutkan respons panjang dari titik terhentinya, dengan token pelanjutan. |
+| [Penggunaan alat ketat](https://platform.claude.com/docs/id/agents-and-tools/tool-use/strict-tool-use) | Membuat input alat Claude mengikuti JSON Schema alat tersebut. |
 | [Alat editor teks](https://platform.claude.com/docs/id/agents-and-tools/tool-use/text-editor-tool) | Memungkinkan Claude melihat, membuat, dan mengedit file teks dengan alat yang didefinisikan Anthropic. |
 | [Helper output terstruktur bertipe](https://platform.claude.com/docs/id/build-with-claude/structured-outputs#usage) | Helper SDK yang membangun JSON schema dari tipe dalam kode Anda dan mem-parse respons Claude ke tipe tersebut. |
 

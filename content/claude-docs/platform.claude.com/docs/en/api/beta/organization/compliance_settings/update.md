@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/compliance_settings/update
-fetched_at: 2026-12-22T02:12:03.361829Z
-sha256: 10689eeb2217e56eabf286213dc743ca5f4ec02a0524f3de70b72247af806faa
+fetched_at: 2026-12-23T02:12:19.958008Z
+sha256: 4d83167bc8e081146905c307f78d91c181fcc5099ce61d83e91050b504f40f9b
 ---
 
 ---
@@ -157,6 +157,8 @@ has a feature that requires it. The error message says which feature.
 
   - `"user-profiles-billing-2026-10-01"`
 
+  - `"resumption-2026-10-08"`
+
 ## Body parameters
 
 - `state: BetaComplianceSettingsStateParam`
@@ -245,4 +247,21 @@ curl https://api.anthropic.com/v1/organizations/compliance_settings \
     "type": "disabled"
   }
 }
+```
+
+## Example (Claude Platform on AWS)
+
+```bash
+curl https://aws-external-anthropic.$AWS_REGION.api.aws/v1/organizations/compliance_settings \
+    -H 'Content-Type: application/json' \
+    -H 'anthropic-version: 2026-10-21' \
+    --aws-sigv4 "aws:amz:$AWS_REGION:aws-external-anthropic" \
+    --user "$AWS_ACCESS_KEY_ID:$AWS_SECRET_ACCESS_KEY" \
+    -H "x-amz-security-token: $AWS_SESSION_TOKEN" \
+    -H "anthropic-workspace-id: $ANTHROPIC_AWS_WORKSPACE_ID" \
+    -d '{
+          "state": {
+            "type": "enabled"
+          }
+        }'
 ```

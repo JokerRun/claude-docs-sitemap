@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/get-started
-fetched_at: 2026-12-22T02:12:03.361829Z
-sha256: 53ceea63bbfc92d5d09dce59059b0980f292e8e17792e9d458d5558579333a7a
+fetched_at: 2026-12-23T02:12:19.958008Z
+sha256: 8d7a473c47be391007fa386179f104280322e430f310fa736c5035518d5beb75
 ---
 
 ---
@@ -502,7 +502,7 @@ By the end of this quickstart, you’ll have sent Claude a question and gotten i
             }
 
             dependencies {
-                implementation("com.anthropic:anthropic-java:3.26.0")
+                implementation("com.anthropic:anthropic-java:3.27.0")
             }
 
             application {
@@ -528,7 +528,7 @@ By the end of this quickstart, you’ll have sent Claude a question and gotten i
                 <dependency>
                   <groupId>com.anthropic</groupId>
                   <artifactId>anthropic-java</artifactId>
-                  <version>3.26.0</version>
+                  <version>3.27.0</version>
                 </dependency>
               </dependencies>
             </project>

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/organization/compliance_settings
-fetched_at: 2026-12-09T02:13:11.405175Z
-sha256: dbbbfcb6d7c70e0578ad8bc56c8e1a931b23d31213ef15996eb942eb70719f36
+fetched_at: 2026-12-23T02:12:19.958008Z
+sha256: 8c9aed398d22b43e77cb785c10e24bf0c4049b70a0fd540c7d82c4fb49393977
 ---
 
 ---
@@ -72,6 +72,17 @@ curl https://api.anthropic.com/v1/organizations/compliance_settings \
   },
   "type": "compliance_settings"
 }
+```
+
+### Example (Claude Platform on AWS)
+
+```bash
+curl https://aws-external-anthropic.$AWS_REGION.api.aws/v1/organizations/compliance_settings \
+    -H 'anthropic-version: 2026-10-21' \
+    --aws-sigv4 "aws:amz:$AWS_REGION:aws-external-anthropic" \
+    --user "$AWS_ACCESS_KEY_ID:$AWS_SECRET_ACCESS_KEY" \
+    -H "x-amz-security-token: $AWS_SESSION_TOKEN" \
+    -H "anthropic-workspace-id: $ANTHROPIC_AWS_WORKSPACE_ID"
 ```
 
 ## Update Compliance Settings
@@ -178,6 +189,23 @@ curl https://api.anthropic.com/v1/organizations/compliance_settings \
   },
   "type": "compliance_settings"
 }
+```
+
+### Example (Claude Platform on AWS)
+
+```bash
+curl https://aws-external-anthropic.$AWS_REGION.api.aws/v1/organizations/compliance_settings \
+    -H 'Content-Type: application/json' \
+    -H 'anthropic-version: 2026-10-21' \
+    --aws-sigv4 "aws:amz:$AWS_REGION:aws-external-anthropic" \
+    --user "$AWS_ACCESS_KEY_ID:$AWS_SECRET_ACCESS_KEY" \
+    -H "x-amz-security-token: $AWS_SESSION_TOKEN" \
+    -H "anthropic-workspace-id: $ANTHROPIC_AWS_WORKSPACE_ID" \
+    -d '{
+          "state": {
+            "type": "enabled"
+          }
+        }'
 ```
 
 ## Domain types

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/users/sign_out
-fetched_at: 2026-12-22T02:12:03.361829Z
-sha256: 6cad775a6ef9bd7fcba909d65a8c48d5e5e0c32fb81b4686a32d03ea13eceb84
+fetched_at: 2026-12-23T02:12:19.958008Z
+sha256: 3a16b101e2a3a26f17e25095425e01c49004b4e1232cb855662d70520a75dfc6
 ---
 
 ---
@@ -153,6 +153,8 @@ Every request must include the beta header `anthropic-beta: admin-user-sign-out-
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
+
+  - `"resumption-2026-10-08"`
 
 ## Returns
 

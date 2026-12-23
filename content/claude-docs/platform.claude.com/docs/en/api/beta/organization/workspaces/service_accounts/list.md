@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/workspaces/service_accounts/list
-fetched_at: 2026-12-22T02:12:03.361829Z
-sha256: 62deb6564872218206f4cec3b754bdbd430418b2ec1484f67878fa208563a209
+fetched_at: 2026-12-23T02:12:19.958008Z
+sha256: 4d6bf07c3e3f25266bc193c05dcee72ba0845783c612517a7078989a9c39a6f8
 ---
 
 ---
@@ -168,6 +168,8 @@ omitted from the results.
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
+
+  - `"resumption-2026-10-08"`
 
 ## Returns
 

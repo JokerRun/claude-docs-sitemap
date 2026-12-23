@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/compliance_settings/retrieve
-fetched_at: 2026-12-22T02:12:03.361829Z
-sha256: b0fcc5bdfab75b9589fcff094deff2a2d0c7b8caef390c80d7974ef720288c0e
+fetched_at: 2026-12-23T02:12:19.958008Z
+sha256: 7df0a76a6f5a17cb05b9238b6636acc5c986a14b598d5ab7b2d7104198b271f6
 ---
 
 ---
@@ -147,6 +147,8 @@ organization reads the state inherited from the parent's configuration.
 
   - `"user-profiles-billing-2026-10-01"`
 
+  - `"resumption-2026-10-08"`
+
 ## Returns
 
 - `BetaComplianceSettings object`
@@ -201,4 +203,15 @@ curl https://api.anthropic.com/v1/organizations/compliance_settings \
     "type": "disabled"
   }
 }
+```
+
+## Example (Claude Platform on AWS)
+
+```bash
+curl https://aws-external-anthropic.$AWS_REGION.api.aws/v1/organizations/compliance_settings \
+    -H 'anthropic-version: 2026-10-21' \
+    --aws-sigv4 "aws:amz:$AWS_REGION:aws-external-anthropic" \
+    --user "$AWS_ACCESS_KEY_ID:$AWS_SECRET_ACCESS_KEY" \
+    -H "x-amz-security-token: $AWS_SESSION_TOKEN" \
+    -H "anthropic-workspace-id: $ANTHROPIC_AWS_WORKSPACE_ID"
 ```

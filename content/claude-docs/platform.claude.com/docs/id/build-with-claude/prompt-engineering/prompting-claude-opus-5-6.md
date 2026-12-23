@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/prompt-engineering/prompting-claude-opus-5-6
-fetched_at: 2026-12-22T02:12:03.361829Z
-sha256: a6d696403903179019aac4bf755266dfc4bcc8bbb2ae9035229a564175fbab0a
+fetched_at: 2026-12-23T02:12:19.958008Z
+sha256: 895476f2d38257e34a9a59d7ef00f4139d034409453ad55d2ffcc86ab2ec8857
 ---
 
 ---
@@ -179,7 +179,7 @@ Claude Opus 5.6 dapat memperkirakan berapa lama pekerjaannya sendiri akan berlan
 
 Saat pengklasifikasi keamanan menghentikan Claude Opus 5.6, Anda mendapatkan respons normal dengan `stop_reason: "refusal"`. Jika penolakan memiliki kategori, `stop_details.category` (java, php: `stopDetails.category`; csharp, go: `StopDetails.Category`) menyebutkannya. Pengklasifikasi mencakup area seperti berikut:
 
-* **Biologi (kategori `bio`):** Jika pekerjaan ilmu hayati organisasi Anda ditolak, ajukan permohonan ke [Life Sciences Verification Program](https://www.anthropic.com/news/life-sciences-verification-program).
+* **Biologi (kategori `bio`):** Jika pekerjaan ilmu hayati organisasi Anda ditolak di Claude API, ajukan permohonan ke [Life Sciences Verification Program](https://www.anthropic.com/news/life-sciences-verification-program).
 * **Keamanan siber (kategori `cyber`):** Jika pekerjaan keamanan yang sah ditolak, ajukan permohonan ke [Cyber Verification Program](https://support.claude.com/en/articles/14604842).
 * **Kriptografi dan matematika (kategori `cryptanalysis`):** Riset yang bertujuan membobol kriptografi yang banyak digunakan dapat ditolak. Begitu pula [riset lain dalam kriptografi, matematika, dan ilmu komputer teoretis](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback/reference/categories#math-research-refusals) yang mungkin secara tidak langsung membantu membobol kriptografi tersebut. Ini mencakup sebagian riset yang tidak berbahaya dan tampak tidak berkaitan dengan kriptografi. Cyber Verification Program tidak mencabut penolakan ini.
 * **Pengembangan LLM (kategori `frontier_llm`):** Permintaan tentang aspek spesifik pengembangan LLM, seperti riset pretraining, dapat ditolak. Hal ini seharusnya tidak memengaruhi coding agentik atau riset AI dan machine learning tradisional.

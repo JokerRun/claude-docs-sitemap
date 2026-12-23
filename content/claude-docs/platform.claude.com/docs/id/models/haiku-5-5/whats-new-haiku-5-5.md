@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/models/haiku-5-5/whats-new-haiku-5-5
-fetched_at: 2026-11-21T02:12:50.066053Z
-sha256: f641f5ce32a1db2fc4a783557ae1d61747c5d6f9ee88b5555dd0ce81ebbbfcdd
+fetched_at: 2026-12-23T02:12:19.958008Z
+sha256: 89bf249b1bb869d1411f518b3084707fdabe4fae433a0e4931ce79e093f2a0b5
 ---
 
 ---
@@ -56,7 +56,7 @@ Pemikiran adaptif aktif secara default, sehingga respons dapat dimulai dengan sa
 
 ### Blok pemikiran sebelumnya tetap berada dalam konteks
 
-Claude Haiku 5.5 mempertahankan blok pemikiran dari semua giliran asisten sebelumnya dalam konteks, dan blok tersebut dihitung sebagai token input. Claude Haiku 4.5 hanya mempertahankan blok dari giliran terakhir. Oleh karena itu, percakapan multi-giliran membawa lebih banyak token input daripada yang dapat dijelaskan oleh perubahan tokenizer saja. Untuk menghapus blok yang lebih lama, gunakan [pembersihan blok pemikiran](https://platform.claude.com/docs/id/build-with-claude/context-editing#thinking-block-clearing). Lihat [Preservasi blok pemikiran berdasarkan model](https://platform.claude.com/docs/id/build-with-claude/thinking#thinking-block-preservation-by-model).
+Claude Haiku 5.5 mempertahankan blok pemikiran dari semua giliran asisten sebelumnya dalam konteks, dan blok tersebut dihitung sebagai token input. Claude Haiku 4.5 hanya mempertahankan blok dari giliran terakhir. Oleh karena itu, percakapan multi-giliran membawa lebih banyak token input daripada yang dapat dijelaskan oleh perubahan tokenizer saja. Untuk menghapus blok yang lebih lama, gunakan [pembersihan blok pemikiran](https://platform.claude.com/docs/id/build-with-claude/context-editing#thinking-block-clearing). Lihat [Blok yang dipertahankan berdasarkan model](https://platform.claude.com/docs/id/build-with-claude/thinking/reference/context-and-caching#blocks-kept-by-model).
 
 ### Teks yang sama dihitung sebagai lebih banyak token
 

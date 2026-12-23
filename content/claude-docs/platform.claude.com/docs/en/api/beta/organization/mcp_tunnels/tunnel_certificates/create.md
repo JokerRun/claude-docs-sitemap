@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/mcp_tunnels/tunnel_certificates/create
-fetched_at: 2026-12-22T02:12:03.361829Z
-sha256: c7574f02730e51a16e168ee4f514aa10a7f7d1fa9836ddfb75d2a7f7b69f1e37
+fetched_at: 2026-12-23T02:12:19.958008Z
+sha256: fe528c4bdbf05d9fcc5567402a45673bf0cb3d973d819465ce49208385beeb51
 ---
 
 ---
@@ -156,6 +156,8 @@ holds at most two non-archived certificates.
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
+
+  - `"resumption-2026-10-08"`
 
 ## Body parameters
 

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/claude-in-amazon-bedrock
-fetched_at: 2026-12-22T02:12:03.361829Z
-sha256: aed67b8502b0684416c131c2ff7e1751ac1a0372780bf31168e8f478a3c42f63
+fetched_at: 2026-12-23T02:12:19.958008Z
+sha256: 2fe33a34c82f60cd8cda844c93f7494d4d44c80702e98ef85006c24ebcb828ae
 ---
 
 ---
@@ -142,8 +142,8 @@ Kebijakan ini memblokir penggunaan token jangka panjang, bukan pembuatannya. Unt
     <Tabs>
       <Tab title="Gradle">
         ```kotlin
-        implementation("com.anthropic:anthropic-java:3.26.0")
-        implementation("com.anthropic:anthropic-java-bedrock:3.26.0")
+        implementation("com.anthropic:anthropic-java:3.27.0")
+        implementation("com.anthropic:anthropic-java-bedrock:3.27.0")
         ```
       </Tab>
 
@@ -152,12 +152,12 @@ Kebijakan ini memblokir penggunaan token jangka panjang, bukan pembuatannya. Unt
         <dependency>
             <groupId>com.anthropic</groupId>
             <artifactId>anthropic-java</artifactId>
-            <version>3.26.0</version>
+            <version>3.27.0</version>
         </dependency>
         <dependency>
             <groupId>com.anthropic</groupId>
             <artifactId>anthropic-java-bedrock</artifactId>
-            <version>3.26.0</version>
+            <version>3.27.0</version>
         </dependency>
         ```
       </Tab>
@@ -447,6 +447,7 @@ Untuk memeriksa fitur yang tidak tercantum di sini, temukan fitur tersebut di [I
 * [Penggunaan alat](https://platform.claude.com/docs/id/agents-and-tools/tool-use/overview), termasuk [alat Bash](https://platform.claude.com/docs/id/agents-and-tools/tool-use/bash-tool), [alat penggunaan browser](https://platform.claude.com/docs/id/agents-and-tools/tool-use/browser-use-tool), [alat penggunaan komputer](https://platform.claude.com/docs/id/agents-and-tools/tool-use/computer-use-tool), [alat memori](https://platform.claude.com/docs/id/agents-and-tools/tool-use/memory-tool), dan [alat editor teks](https://platform.claude.com/docs/id/agents-and-tools/tool-use/text-editor-tool)
 * [Sitasi](https://platform.claude.com/docs/id/build-with-claude/citations)
 * [Output terstruktur](https://platform.claude.com/docs/id/build-with-claude/structured-outputs)
+* [Resumable Messages](https://platform.claude.com/docs/id/build-with-claude/resumption), dalam beta
 
 ### Claude Managed Agents
 
@@ -462,7 +463,7 @@ Pada `bedrock-mantle`, fitur-fitur berikut tidak tersedia:
 * Alat sisi server (eksekusi kode, pencarian web, pengambilan web, advisor)
 * Infrastruktur agen ([Agent Skills](https://platform.claude.com/docs/id/agents-and-tools/agent-skills/overview), [konektor MCP](https://platform.claude.com/docs/id/agents-and-tools/mcp-connector), pemanggilan alat terprogram)
 * Endpoint API (Message Batches, Models, Admin, Compliance, Usage and Cost)
-* Fallback sisi server ([parameter `fallbacks`](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback#server-side-fallback); gunakan [pola fallback sisi klien](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback#client-side-fallback) sebagai gantinya)
+* Fallback sisi server ([parameter `fallbacks`](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback/server-side-fallback); gunakan pola [fallback sisi klien](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback/client-side-fallback) sebagai gantinya)
 
 Daftar ini tidak mencakup Claude Managed Agents, yang memiliki endpoint sendiri. Untuk fitur yang tidak tersedia di sana, lihat [perbedaan untuk Claude Managed Agents di Amazon Bedrock](https://platform.claude.com/docs/id/managed-agents/amazon-bedrock#what-differs-from-the-other-guides).
 

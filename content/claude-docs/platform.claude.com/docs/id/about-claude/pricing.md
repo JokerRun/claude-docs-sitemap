@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/about-claude/pricing
-fetched_at: 2026-12-22T02:12:03.361829Z
-sha256: 1afe5505a49f94a4c20e6b820b4cfb04bbbcf10cb98a87ae133cf85da9256aae
+fetched_at: 2026-12-23T02:12:19.958008Z
+sha256: ea3d1fbb13f30db2765745ef9bb40e02e81b808116cd28fabf95d3234e1386fe
 ---
 
 ---
@@ -472,7 +472,7 @@ Runtime diukur hingga milidetik dan hanya terakumulasi saat status sesi adalah `
 
 ### Contoh perhitungan
 
-Sesi coding selama 1 jam menggunakan Claude Opus 5.6 yang mengonsumsi 50.000 token input dan 15.000 token output:
+Dalam contoh ini, sesi coding selama 1 jam menggunakan Claude Opus 5.6 mengonsumsi 50.000 token input dan 15.000 token output:
 
 | Item baris | Perhitungan | Biaya |
 | ----- | ----- | ----- |

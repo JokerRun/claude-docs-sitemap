@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/connectors/rbac_roles/list
-fetched_at: 2026-12-22T02:12:03.361829Z
-sha256: 28f9dd1de51d85eb8f79c16a4dfa2f2f2a1c4d5e1f2557db53c9d1b2f094e31a
+fetched_at: 2026-12-23T02:12:19.958008Z
+sha256: 22fb33f8887ad079cb63e0bd47785ef371fceae242f884bfdcbbae54c5c872da
 ---
 
 ---
@@ -176,6 +176,8 @@ Every request must include the beta header `anthropic-beta: ce-connectors-2026-0
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
+
+  - `"resumption-2026-10-08"`
 
 ## Returns
 

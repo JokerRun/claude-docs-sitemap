@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/tunnels/retrieve
-fetched_at: 2026-12-22T02:12:03.361829Z
-sha256: 3c5691ae4c758fa3396b50f58c8abc829475cd3d4114713520687002938261c9
+fetched_at: 2026-12-23T02:12:19.958008Z
+sha256: 62045871266cedb9b450f564f6f6a2730287ed76c87dda84a8ec063b156a0e9b
 ---
 
 ---
@@ -149,6 +149,8 @@ Fetches a tunnel by ID.
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
+
+  - `"resumption-2026-10-08"`
 
 - `"anthropic-workspace-id": optional string`
 

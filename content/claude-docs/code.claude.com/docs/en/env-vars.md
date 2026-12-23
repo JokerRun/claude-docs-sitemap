@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/env-vars
-fetched_at: 2026-12-22T02:12:03.361829Z
-sha256: 5adb2a91722b594196fad9d8f4d6fe7b0feb9020b0cc697a7a4a43b94ad3f2b5
+fetched_at: 2026-12-23T02:12:19.958008Z
+sha256: 3778dc8526d646f5e3ba59b396eb6903956de056421bda73dc4878e738097753
 ---
 
 ---
@@ -661,6 +661,7 @@ With fetching off, you can't:
 * Run [`/access`](https://code.claude.com/docs/en/commands)
 * Run [`/project` or `/tags`](https://code.claude.com/docs/en/commands)
 * Run [`/notifications`](https://code.claude.com/docs/en/commands) or turn on previews with [`showNotificationPreviews`](https://code.claude.com/docs/en/settings-reference#shownotificationpreviews)
+* [Archive a session](https://code.claude.com/docs/en/sessions.md#archive-a-session) from the session picker
 * Automatically sync the [skills](https://code.claude.com/docs/en/skills.md#where-synced-skills-load) and [plugins](https://code.claude.com/docs/en/plugins/loading.md#synced-plugins) enabled for your claude.ai account into your terminal sessions. If you turned fetching off with only `DISABLE_TELEMETRY` or `DO_NOT_TRACK`, you can still sync on v2.1.341 or later. Check the other sync requirements for [skills](https://code.claude.com/docs/en/skills.md#where-synced-skills-load) and [plugins](https://code.claude.com/docs/en/plugins/loading.md#sign-in-requirements-for-terminal-sync)
 * [Save an auto-compact window for cloud sessions](https://code.claude.com/docs/en/model-config.md#save-a-window-for-cloud-sessions) from the terminal or VS Code
 * Turn on the [You should know mod](https://code.claude.com/docs/en/interactive-mode.md#you-should-know-suggestions)

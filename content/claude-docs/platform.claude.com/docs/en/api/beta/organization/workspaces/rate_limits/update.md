@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/workspaces/rate_limits/update
-fetched_at: 2026-11-21T02:12:50.066053Z
-sha256: 6936e7dd269484710614c7b8e7c9324f309dbedf0dd1db9e10566d9cecc5e8e2
+fetched_at: 2026-12-23T02:12:19.958008Z
+sha256: 9b28c4d4be890a9fe4c7c91f9ede3136f3c47ce1af5f56dc21b86d078b9e9b86
 ---
 
 ---
@@ -271,4 +271,24 @@ curl https://api.anthropic.com/v1/organizations/workspaces/$WORKSPACE_ID/rate_li
   "type": "workspace_rate_limit",
   "workspace_id": "workspace_id"
 }
+```
+
+## Example (Claude Platform on AWS)
+
+```bash
+curl https://aws-external-anthropic.$AWS_REGION.api.aws/v1/organizations/workspaces/$WORKSPACE_ID/rate_limits/$RATE_LIMIT_ID \
+    -H 'Content-Type: application/json' \
+    -H 'anthropic-version: 2026-10-21' \
+    --aws-sigv4 "aws:amz:$AWS_REGION:aws-external-anthropic" \
+    --user "$AWS_ACCESS_KEY_ID:$AWS_SECRET_ACCESS_KEY" \
+    -H "x-amz-security-token: $AWS_SESSION_TOKEN" \
+    -H "anthropic-workspace-id: $ANTHROPIC_AWS_WORKSPACE_ID" \
+    -d '{
+          "limits": [
+            {
+              "type": "fast_itpmca",
+              "value": 0
+            }
+          ]
+        }'
 ```

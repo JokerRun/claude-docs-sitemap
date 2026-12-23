@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/examples/retrying-a-refused-request-on-another-model
-fetched_at: 2026-12-22T02:12:03.361829Z
-sha256: a917754a11d7dc04db206cd6086f536a10d5ea9acba1a3875e9519e9ffad55f1
+fetched_at: 2026-12-23T02:12:19.958008Z
+sha256: 1b3c9db6cbbabdca915f26567e0781e3a1baabdea6cd1171961dc4652bb17e40
 ---
 
 ---
@@ -277,6 +277,7 @@ claude-sonnet-5-5 end_turn
 ## What you’ll notice
 
 * **The last refusal stands:** When every model declines, the loop ends with `refusal`, and your app shows its own message.
+* **Resumable Messages:** If the refused request turns them on, follow [Refusals and fallback with Resumable Messages](https://platform.claude.com/docs/en/build-with-claude/resumption-refusals) instead.
 * **Settings must fit the second model:** It validates the request as usual. [Settings to change in your own retry](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/reference/fallback-models#settings-to-change-in-your-own-retry) lists what to check.
 * **The cache starts cold:** The retry writes the prompt to the second model’s cache. On models that return a token, redeem [fallback credit](https://platform.claude.com/docs/en/build-with-claude/fallback-credit) to avoid that cost.
 

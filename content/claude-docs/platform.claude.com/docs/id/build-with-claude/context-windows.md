@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/context-windows
-fetched_at: 2026-12-19T02:10:55.234426Z
-sha256: 88276ed1b4a715da682458b7b82654185a56a62e0ad1986a35bb4ac5276b322f
+fetched_at: 2026-12-23T02:12:19.958008Z
+sha256: 67fb291b763ed05ad681b6d0f128fd5caa5746066a0a8ce0b2dea03e97ed6360
 ---
 
 ---
@@ -83,7 +83,7 @@ Sebelum Anda mengirim permintaan panjang, pertimbangkan harga dan ukurannya:
 
 Dengan [thinking](https://platform.claude.com/docs/id/build-with-claude/thinking) (pemikiran), semua token input dan output, termasuk token thinking, diperhitungkan terhadap batas jendela konteks, dengan beberapa nuansa dalam situasi multi-giliran.
 
-Token thinking adalah bagian dari parameter `max_tokens` Anda, ditagih sebagai token output, dan diperhitungkan terhadap batas laju. Dengan [adaptive thinking](https://platform.claude.com/docs/id/build-with-claude/thinking) (pemikiran adaptif), Claude menentukan alokasi pemikirannya secara dinamis, sehingga penggunaan token thinking bervariasi dari satu permintaan ke permintaan lainnya.
+Token thinking adalah bagian dari parameter `max_tokens` Anda, ditagih sebagai token output, dan diperhitungkan terhadap batas laju. Dengan [pemikiran adaptif](https://platform.claude.com/docs/id/build-with-claude/thinking), Claude menentukan alokasi pemikirannya secara dinamis, sehingga penggunaan token thinking bervariasi dari satu permintaan ke permintaan lainnya.
 
 Apakah blok thinking dari giliran asisten sebelumnya tetap berada di jendela konteks bergantung pada modelnya.
 
@@ -95,7 +95,7 @@ API mempertahankan blok thinking sebelumnya secara default pada model-model beri
 * Claude Fable 5.2, Claude Fable 5.1, dan Claude Fable 5
 * Claude Mythos 5.2, Claude Mythos 5.1, Claude Mythos 5, dan Claude Mythos Preview
 
-Pada model Opus dan Sonnet yang lebih lama serta semua model Haiku hingga Claude Haiku 4.5, API secara otomatis menghapus blok thinking sebelumnya dari riwayat percakapan saat Anda mengirimkannya kembali. Hal ini menghemat kapasitas token untuk konten percakapan. Untuk default per model, lihat [preservasi blok pemikiran berdasarkan model](https://platform.claude.com/docs/id/build-with-claude/thinking#thinking-block-preservation-by-model). Untuk mengganti default ke arah mana pun, gunakan [pembersihan blok thinking](https://platform.claude.com/docs/id/build-with-claude/context-editing#thinking-block-clearing).
+Pada model Opus dan Sonnet yang lebih lama serta semua model Haiku hingga Claude Haiku 4.5, API secara otomatis menghapus blok thinking sebelumnya dari riwayat percakapan saat Anda mengirimkannya kembali. Hal ini menghemat kapasitas token untuk konten percakapan. Untuk default per model, lihat [blok yang dipertahankan berdasarkan model](https://platform.claude.com/docs/id/build-with-claude/thinking/reference/context-and-caching#blocks-kept-by-model). Untuk mengganti default ke arah mana pun, gunakan [pembersihan blok pemikiran](https://platform.claude.com/docs/id/build-with-claude/context-editing#thinking-block-clearing).
 
 Diagram berikut menunjukkan bagaimana token dikelola saat thinking diaktifkan pada model yang menghapus blok thinking sebelumnya:
 
@@ -201,7 +201,7 @@ Diagram berikut mengilustrasikan bagaimana token dikelola saat Anda menggabungka
 
   <Step title="Penanganan hasil alat (giliran 2)">
     * **Komponen input:** Setiap blok pada giliran pertama dan `tool_result`. Kembalikan blok thinking bersama hasil alat yang bersesuaian.
-    * **Komponen output:** Setelah hasil alat dikirimkan kembali ke Claude, Claude merespons hanya dengan teks (tanpa thinking tambahan hingga pesan `user` berikutnya, kecuali [pemikiran berselang](https://platform.claude.com/docs/id/build-with-claude/thinking#interleaved-thinking) diaktifkan).
+    * **Komponen output:** Setelah hasil alat dikirimkan kembali ke Claude, Claude merespons hanya dengan teks (tanpa thinking tambahan hingga pesan `user` berikutnya, kecuali [pemikiran berselang](https://platform.claude.com/docs/id/build-with-claude/thinking/interleaved) diaktifkan).
     * **Perhitungan token:** Semua komponen input dan output diperhitungkan terhadap jendela konteks, dan semua komponen output ditagih sebagai token output.
   </Step>
 
@@ -218,10 +218,10 @@ Diagram berikut mengilustrasikan bagaimana token dikelola saat Anda menggabungka
   * API menggunakan signature kriptografis untuk memverifikasi keaslian blok thinking.
 
 <Note>
-  [Pemikiran berselang](https://platform.claude.com/docs/id/build-with-claude/thinking#interleaved-thinking) memungkinkan Claude berpikir di antara pemanggilan alat, termasuk setelah menerima hasil alat. Fitur ini otomatis ketika permintaan menggunakan pemikiran adaptif. Dengan pemikiran diperpanjang manual, dukungannya bergantung pada model: lihat [Pemikiran berselang-seling dalam mode manual](https://platform.claude.com/docs/id/build-with-claude/extended-thinking#interleaved-thinking).
+  [Pemikiran berselang](https://platform.claude.com/docs/id/build-with-claude/thinking/interleaved) memungkinkan Claude berpikir di antara pemanggilan alat, termasuk setelah menerima hasil alat. Fitur ini otomatis ketika permintaan menggunakan pemikiran adaptif. Dengan pemikiran diperpanjang manual, dukungannya bergantung pada model: lihat [Interleaving berdasarkan model](https://platform.claude.com/docs/id/build-with-claude/extended-thinking/reference#interleaving-by-model).
 </Note>
 
-Untuk informasi lebih lanjut tentang menggunakan alat dengan thinking, lihat [Thinking dengan penggunaan alat](https://platform.claude.com/docs/id/build-with-claude/thinking#thinking-with-tool-use).
+Untuk informasi lebih lanjut tentang menggunakan alat dengan thinking, lihat [Pemikiran dengan penggunaan alat](https://platform.claude.com/docs/id/build-with-claude/thinking/reference/tool-use).
 
 Untuk mengurangi konteks yang dikonsumsi oleh definisi alat itu sendiri, lihat [Mengelola konteks alat](https://platform.claude.com/docs/id/agents-and-tools/tool-use/manage-tool-context), atau tunda definisi alat dengan [alat pencarian alat](https://platform.claude.com/docs/id/agents-and-tools/tool-use/tool-search-tool).
 

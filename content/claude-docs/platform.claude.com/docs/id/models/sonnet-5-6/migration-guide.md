@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/models/sonnet-5-6/migration-guide
-fetched_at: 2026-12-22T02:12:03.361829Z
-sha256: 3f89595919dbdefe7eb1ee2d007dfcfac3cfdeb590a7e592c2415a0add3b7300
+fetched_at: 2026-12-23T02:12:19.958008Z
+sha256: 2c3fbe769536865ed4894ac9e483acd862a7b4bc3af2541bd87a73f5871fca9d
 ---
 
 ---
@@ -100,7 +100,7 @@ ID baru ini bersifat tetap, tanpa sufiks tanggal atau alias terpisah. Periksa ap
 * **Framework dan gateway:** Jika milik Anda menyesuaikan permintaan berdasarkan ID model, gunakan rilis yang mengenali ID baru. Jika tidak, ia mungkin mengirim pengaturan yang ditolak model.
 * **Endpoint Amazon Bedrock:** ID ini untuk `bedrock-runtime` (API `InvokeModel` dan `Converse`). Jika Anda memanggil `bedrock-mantle` dan [model yang didukungnya](https://platform.claude.com/docs/id/build-with-claude/claude-in-amazon-bedrock#supported-models) tidak mencakup Claude Sonnet 5.6, panggil `bedrock-runtime` sebagai gantinya. Sebelum Anda mengganti endpoint, periksa [dukungan untuk fitur yang Anda gunakan](https://platform.claude.com/docs/id/build-with-claude/claude-on-amazon-bedrock-legacy#feature-support), seperti penghitungan token.
 * **Region Amazon Bedrock:** Prefiks `global` memungkinkan AWS merutekan permintaan Anda ke seluruh dunia. Untuk menjaganya dalam satu wilayah geografis, Anda memerlukan prefiks wilayah geografis tersebut. Sebelum beralih, [periksa prefiks mana yang diterima Claude Sonnet 5.6](https://platform.claude.com/docs/id/build-with-claude/claude-on-amazon-bedrock-legacy#api-model-ids), karena model mungkin tidak menerima prefiks Anda.
-* **Microsoft Foundry:** Deploy model dengan **Custom settings**, dan pilih [opsi hosting](https://platform.claude.com/docs/id/build-with-claude/claude-in-microsoft-foundry#hosting-options)-nya, yang menentukan tempat prompt Anda diproses. Default-nya, Hosted on Azure, [tidak mendukung beberapa fitur](https://platform.claude.com/docs/id/build-with-claude/claude-in-microsoft-foundry#additional-features-not-supported-when-hosted-on-azure), dan tidak semua langganan Azure dapat menggunakannya.
+* **Microsoft Foundry:** Deploy model dengan **Custom settings**, dan pilih [opsi hosting](https://platform.claude.com/docs/id/build-with-claude/claude-in-microsoft-foundry#hosting-options)-nya, yang menentukan tempat prompt Anda diproses. Default-nya, **Hosted on Azure**, [tidak mendukung beberapa fitur](https://platform.claude.com/docs/id/build-with-claude/claude-in-microsoft-foundry#additional-features-not-supported-when-hosted-on-azure), dan tidak semua langganan Azure dapat menggunakannya.
 
 ## Persyaratan permintaan
 
@@ -1253,7 +1253,7 @@ Sesudahnya, pada Claude Sonnet 5.6:
 
 <CodeGroup>
   ```bash cURL
-  # aktifkan penggunaan alat ketat
+  # aktifkan penggunaan alat mode ketat
   curl https://api.anthropic.com/v1/messages \
     -H "Authorization: Bearer $(ant auth print-credentials --access-token)" \
     -H "anthropic-version: 2026-10-21" \
@@ -1478,7 +1478,7 @@ Ganti setiap prefill sesuai dengan tujuannya:
 
 ### Output terstruktur dapat berhenti tanpa memenuhi skema Anda
 
-Dengan [output terstruktur](https://platform.claude.com/docs/id/build-with-claude/structured-outputs) atau [penggunaan alat ketat](https://platform.claude.com/docs/id/agents-and-tools/tool-use/strict-tool-use), Claude Sonnet 5.6 dapat [gagal memenuhi skema Anda](https://platform.claude.com/docs/id/models/sonnet-5-6/whats-new-sonnet-5-6#schema-checks). Anda kemudian mendapatkan respons 200 dengan alasan berhenti `schema_enforcement_failed`, dan output-nya hilang atau belum selesai. Amazon Bedrock justru melaporkan kegagalan tersebut sebagai error 400 atau, pada stream, event `error`.
+Dengan [output terstruktur](https://platform.claude.com/docs/id/build-with-claude/structured-outputs) atau [penggunaan alat ketat](https://platform.claude.com/docs/id/agents-and-tools/tool-use/strict-tool-use), Claude Sonnet 5.6 dapat [gagal memenuhi skema Anda](https://platform.claude.com/docs/id/models/sonnet-5-6/whats-new-sonnet-5-6#schema-checks). Anda kemudian mendapatkan respons 200 dengan alasan berhenti `schema_enforcement_failed`, dan output-nya hilang atau belum selesai. Amazon Bedrock justru melaporkan kegagalan tersebut sebagai error 400, atau sebagai event `error` jika Anda melakukan streaming respons.
 
 Buang [output yang tidak valid](https://platform.claude.com/docs/id/build-with-claude/structured-outputs/output-that-never-matches), dan coba ulang dalam jumlah terbatas. Percobaan ulang jarang membantu ketika teks sumber Anda tidak memiliki nilai yang diwajibkan skema.
 
@@ -1516,7 +1516,7 @@ Parameter `output_format` yang sudah deprecated mengembalikan error 400 tanpa he
 
 ### Penggunaan komputer memerlukan toolset
 
-Claude Sonnet 5.6 mendukung [penggunaan komputer](https://platform.claude.com/docs/id/agents-and-tools/tool-use/computer-use-tool) melalui toolset `computer_toolset_20260801`, dan mengembalikan error 400 untuk setiap versi alat sebelumnya. <Where from-model="sonnet-5-5 haiku-5-5" label="Claude Sonnet 5.5 or Claude Haiku 5.5">Hal ini [memengaruhi kode di Amazon Bedrock](https://platform.claude.com/docs/id/models/sonnet-5-6/whats-new-sonnet-5-6#computer-use-toolset), tempat model Anda saat ini menerima `computer_20251124`.</Where>
+Claude Sonnet 5.6 mendukung [penggunaan komputer](https://platform.claude.com/docs/id/agents-and-tools/tool-use/computer-use-tool) melalui toolset `computer_toolset_20260801` dan mengembalikan error 400 untuk setiap versi alat sebelumnya. <Where from-model="sonnet-5-5 haiku-5-5" label="Claude Sonnet 5.5 or Claude Haiku 5.5">Hal ini [memengaruhi kode di Amazon Bedrock](https://platform.claude.com/docs/id/models/sonnet-5-6/whats-new-sonnet-5-6#computer-use-toolset), tempat model Anda saat ini menerima `computer_20251124`.</Where>
 
 Untuk beralih dari versi sebelumnya, ikuti langkah-langkah berikut:
 
@@ -1675,7 +1675,7 @@ Jika Anda menyebutkan model fallback Anda sendiri atau menukarkan [kredit fallba
 
 Beberapa jenis pekerjaan memerlukan perhatian ekstra:
 
-* **Ilmu hayati:** Model ini memiliki [perlindungan biologi yang lebih luas](https://platform.claude.com/docs/id/models/sonnet-5-6/whats-new-sonnet-5-6#biology-safeguards) dibandingkan Claude Sonnet 5.5. Jika pekerjaan organisasi Anda mendapatkan penolakan `"bio"`, ajukan permohonan ke [Life Sciences Verification Program](https://www.anthropic.com/news/life-sciences-verification-program).
+* **Ilmu hayati:** Model ini memiliki [perlindungan biologi yang lebih luas](https://platform.claude.com/docs/id/models/sonnet-5-6/whats-new-sonnet-5-6#biology-safeguards) dibandingkan Claude Sonnet 5.5. Jika pekerjaan organisasi Anda mendapatkan penolakan `"bio"` di Claude API, ajukan permohonan ke [Life Sciences Verification Program](https://www.anthropic.com/news/life-sciences-verification-program).
 * **Keamanan:** Jika pekerjaan keamanan yang sah mendapatkan penolakan `"cyber"`, ajukan permohonan ke [Cyber Verification Program](https://support.claude.com/en/articles/14604842-real-time-cyber-safeguards-on-claude-opus-and-sonnet). Program ini tidak mencabut penolakan kriptografi.
 * **Riset kriptografi dan matematika:** Claude Sonnet 5.6 dapat menolak [riset dalam kriptografi, matematika, dan ilmu komputer teoretis](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback/reference/categories#math-research-refusals) yang mungkin secara tidak langsung membantu membobol kriptografi yang diterapkan. Ini mencakup sebagian riset yang tidak berbahaya yang tampaknya tidak berkaitan dengan kriptografi. Penolakan ini memiliki kategori `"cryptanalysis"`, sehingga fallback default mencobanya ulang pada Claude Sonnet 5.5.
 

@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/setup
-fetched_at: 2026-12-17T02:12:45.298633Z
-sha256: b8793a96eb71b25b149e461301422e73b92b2fbc125d01ca299f07be486ba03a
+fetched_at: 2026-12-23T02:12:19.958008Z
+sha256: 27912328f396f40670d0c76b7f5a618986fd7777a4adef797c40c2166282e5c4
 ---
 
 ---
@@ -255,7 +255,7 @@ Configure this via `/config` → **Auto-update channel**, or add it to your [set
 }
 ```
 
-With this setting, a native installation updates to the stable version even when that version is older than yours. To avoid the downgrade, also [pin a minimum version](#pin-a-minimum-version).
+If you choose the stable channel, a native installation can move down to a version that's older than yours. To avoid the downgrade, also [pin a minimum version](#pin-a-minimum-version).
 
 A newly launched model can require a Claude Code version newer than the stable channel serves. To run the model now, move to the latest channel.
 

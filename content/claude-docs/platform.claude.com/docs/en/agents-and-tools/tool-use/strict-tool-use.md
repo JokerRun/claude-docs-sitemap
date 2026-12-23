@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/agents-and-tools/tool-use/strict-tool-use
-fetched_at: 2026-12-22T02:12:03.361829Z
-sha256: 29cf01f352823b39db4e6e006cb44c46d5ab33307173f7753228fb12917daee4
+fetched_at: 2026-12-23T02:12:19.958008Z
+sha256: 5d9d10442b7a613d1288281b679a1114b626283a1ad351dea6eaff7a434a0319
 ---
 
 ---
@@ -58,15 +58,11 @@ Strict tool use validates tool parameters, so your functions get correctly typed
 
 Building reliable agentic systems requires guaranteed schema conformance. Without strict mode, Claude might return incompatible types (`"2"` instead of `2`) or omit required fields, breaking your functions and causing runtime errors.
 
-On Claude 5.5 and earlier models, strict tool use guarantees type-safe parameters:
-
-* Correctly typed function arguments every time
-* No need to validate and retry tool calls
-* Production-ready agents that work consistently at scale
+Strict tool use guarantees type-safe parameters when the stop reason is `tool_use`.
 
 For example, suppose a booking system needs `passengers: int`. Without strict mode, Claude might provide `passengers: "two"` or `passengers: "2"`. With `strict: true`, the response contains `passengers: 2`.
 
-For models later than Claude 5.5, see [When a call doesn’t match](https://platform.claude.com/docs/en/agents-and-tools/tool-use/strict-tool-use#when-a-call-does-not-match).
+See also [When a call doesn’t match](https://platform.claude.com/docs/en/agents-and-tools/tool-use/strict-tool-use#when-a-call-does-not-match) and [Structured outputs considerations](https://platform.claude.com/docs/en/build-with-claude/structured-outputs#important-considerations).
 
 ## Quick start
 
@@ -471,10 +467,10 @@ The [computer use](https://platform.claude.com/docs/en/agents-and-tools/tool-use
 
 ### When a call doesn’t match
 
-On [models later than Claude 5.5](https://platform.claude.com/docs/en/build-with-claude/structured-outputs/later-models), Claude might not produce a strict tool call that matches its schema. In a request with a strict tool, a call to a client tool that isn’t in the request also counts as a call that doesn’t match. Plan for these outcomes:
+A strict tool call that doesn’t match its schema can be left out of the response. On a stream, it can end unfinished. In a request with a strict tool, a call to a client tool that isn’t in the request also counts as a mismatch. Plan for these outcomes:
 
 * **The response succeeds.** It can hold fewer tool calls than you expect, with no error.
-* **The output never matches.** The response can stop with `stop_reason: "schema_enforcement_failed"`. Discard it, and don’t run its calls. For the next steps and the requests that get an error instead, see [Handling output that never matches a schema](https://platform.claude.com/docs/en/build-with-claude/structured-outputs/output-that-never-matches).
+* **The response stops with `schema_enforcement_failed`.** Discard the response, and don’t run its calls. For the next steps and the requests that get an error instead, see [Handling output that doesn’t match a schema](https://platform.claude.com/docs/en/build-with-claude/structured-outputs/output-that-never-matches).
 
 A call that doesn’t match can change the rest of the request:
 

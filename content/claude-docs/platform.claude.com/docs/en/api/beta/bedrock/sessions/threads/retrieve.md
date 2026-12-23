@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/bedrock/sessions/threads/retrieve
-fetched_at: 2026-12-22T02:12:03.361829Z
-sha256: 0895f658fd1102d5ca80278ef500bdbd98e85cae895958b676ca69597e08dd6e
+fetched_at: 2026-12-23T02:12:19.958008Z
+sha256: e98137e2de6ee35724dcb124487c800c6a841f6f63e76561d9b4b7aaaea1c3ce
 ---
 
 ---
@@ -151,6 +151,8 @@ Get Session Thread
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
+
+  - `"resumption-2026-10-08"`
 
 ## Returns
 

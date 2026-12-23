@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/vision-coordinates
-fetched_at: 2026-12-18T02:11:50.851957Z
-sha256: 4e00ed6cc0f0d0fab6ff631352728085f2d1e1cb44898bc985c6ccf03e05b5c8
+fetched_at: 2026-12-23T02:12:19.958008Z
+sha256: cd789bd510d951685d9ec600840902d0bba5145e7403c32212c38f46b480a1bf
 ---
 
 ---
@@ -515,7 +515,7 @@ Permintaan yang gambar bertandanya (blok apa pun yang mengatur `"oversized_image
 messages.0.content.0: image dimensions 1920x1080 exceed the maximum image size of a model named on this request and would be downsized to 1456x819; scale the image to at most 1456x819 or set the image's oversized_image setting to "downsize"
 ```
 
-Skalakan ulang ke target yang dilaporkan dan kirim ulang: target adalah ukuran terbesar, pada rasio aspek gambar Anda, yang diterima oleh setiap model yang disebutkan dalam permintaan. Bagaimana gambar bertanda berinteraksi dengan [beta fallback sisi server](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback#server-side-fallback) dijelaskan bersama fitur tersebut; dalam setiap mode, gambar bertanda tidak pernah disajikan dalam keadaan diubah ukurannya.
+Skalakan ulang ke target yang dilaporkan dan kirim ulang: target adalah ukuran terbesar, pada rasio aspek gambar Anda, yang diterima oleh setiap model yang disebutkan dalam permintaan. Bagaimana gambar bertanda berinteraksi dengan [beta fallback sisi server](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback/server-side-fallback/requests#other-features) dijelaskan bersama fitur tersebut; dalam setiap mode, gambar bertanda tidak pernah disajikan dalam keadaan diubah ukurannya.
 
 Setiap gambar memiliki pengaturannya sendiri. `"oversized_image": "downsize"` (default ketika field dihilangkan) mempertahankan pengubahan ukuran otomatis seperti yang dijelaskan di halaman ini. Setiap blok gambar hanya diperiksa terhadap pengaturannya sendiri, sehingga satu permintaan dapat mencampur gambar yang dimensinya penting (screenshot yang akan Anda klik) dengan gambar yang aman diubah ukurannya (logo). Apa yang diubah dan tidak diubah oleh pengaturan ini:
 

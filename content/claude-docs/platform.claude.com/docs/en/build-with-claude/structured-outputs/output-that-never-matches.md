@@ -1,12 +1,12 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/build-with-claude/structured-outputs/output-that-never-matches
-fetched_at: 2026-12-22T02:12:03.361829Z
-sha256: 72756e490d02c4a023389802fa93ae688d08ce94654a2b64509362e36defa292
+fetched_at: 2026-12-23T02:12:19.958008Z
+sha256: dce0d6c6409a01039df4faa037d4a59b90f1cfa12293189f25067a0b23eba112
 ---
 
 ---
-title: Handling output that never matches a schema
+title: Handling output that doesn't match a schema
 url: https://platform.claude.com/docs/en/build-with-claude/structured-outputs/output-that-never-matches
 description: Detect the schema_enforcement_failed stop reason, recover from it, and test your handling.
 featureMetadata:
@@ -45,11 +45,13 @@ featureMetadata:
     Microsoft Foundry: stable
 ---
 
-With [structured outputs](https://platform.claude.com/docs/en/build-with-claude/structured-outputs) on [models later than Claude 5.5](https://platform.claude.com/docs/en/build-with-claude/structured-outputs/later-models), Claude’s output might never match your schema. Except in the cases under [Where the result differs](https://platform.claude.com/docs/en/build-with-claude/structured-outputs/output-that-never-matches#where-the-result-differs), this isn’t an error:
+With [structured outputs](https://platform.claude.com/docs/en/build-with-claude/structured-outputs), a response that doesn’t match your schema has a stop reason that says why, with some exceptions. This page covers `schema_enforcement_failed`, which is rare. Except in the cases under [Where the result differs](https://platform.claude.com/docs/en/build-with-claude/structured-outputs/output-that-never-matches#where-the-result-differs), it isn’t an error:
 
 * The response has a 200 status code and `stop_reason: "schema_enforcement_failed"`. `stop_details` is `null` (python: `None`; ruby: `nil`; java: `Optional.empty()`). On a stream, the `message_delta` event carries the stop reason.
 * `content` can be empty, and the JSON can be cut short or absent.
 * A strict tool call that doesn’t match is left out, with the calls after it. Earlier calls can stay. On a stream, its block can stay open. See [Streaming strict tool calls](https://platform.claude.com/docs/en/agents-and-tools/tool-use/strict-tool-use#streaming-strict-tool-calls).
+
+For the exceptions and other stop reasons, see [Structured outputs considerations](https://platform.claude.com/docs/en/build-with-claude/structured-outputs#important-considerations) and [Troubleshooting structured outputs](https://platform.claude.com/docs/en/build-with-claude/structured-outputs/troubleshooting).
 
 ## Recover from the stop reason
 
@@ -58,7 +60,7 @@ To recover, follow these steps:
 1. Discard the response. Don’t run its tool calls, and leave it out of your conversation history.
 2. Server tools might have run already, and they can run again. Send the request again from your own code. Your request is valid, so it can succeed. On a message thread, send it in a new create request.
 3. If it fails again, check that your prompt and your schema ask for the same keys and values.
-4. If they do, log the request or send it to a person instead of dropping it. Sending it again rarely helps if the input lacks a value that your schema requires or is a case that your schema can’t express.
+4. If they do, log the request or send it to a person instead of dropping it. Sending it again might not help if the input lacks a value that your schema requires or is a case that your schema can’t express.
 
 The following example shows the check for step 1. It parses the JSON only if the stop reason is `end_turn`:
 
@@ -348,7 +350,7 @@ At `schema_enforcement_failed`, the SDK doesn’t retry the request. In Python a
 * `client.messages.parse()` raises `pydantic.ValidationError` (typescript: `AnthropicError`) if the JSON is cut short. So does a stream helper with an output format. The error doesn’t name the stop reason. Catch it, or call `client.messages.create()` and check the stop reason before you parse.
 * If `content` has no `text` block, `parsed_output` is `null` (python: `None`). Check the stop reason before you read it.
 * A stream helper’s final message can end with a `tool_use` block whose `input` is incomplete.
-* A tool runner doesn’t run the calls that stay. With an output format, it can raise the same error as `parse()`. For the exceptions, see [When output never matches its schema](https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-runner#when-output-never-matches-its-schema) in Tool runner (SDK).
+* A tool runner doesn’t run the calls that stay. With an output format, it can raise the same error as `parse()`. For the exceptions, see [When output doesn’t match its schema](https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-runner#when-output-never-matches-its-schema) in Tool runner (SDK).
 
 ## Test your handling
 

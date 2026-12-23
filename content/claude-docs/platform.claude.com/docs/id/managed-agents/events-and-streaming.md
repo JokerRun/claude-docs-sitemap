@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/managed-agents/events-and-streaming
-fetched_at: 2026-12-22T02:12:03.361829Z
-sha256: 9fc13bae8dcb0c495dffc6102f5d210dc187143b0cc5f0a68fcef66fa89a1c4b
+fetched_at: 2026-12-23T02:12:19.958008Z
+sha256: 69107f3a96e03707bcfd86fc14098ffe5ef8a4019f64d64b1dc7f5702fab8606
 ---
 
 ---
@@ -1533,8 +1533,8 @@ Sesi tetap ada di antara interaksi. Untuk melanjutkan sesi, kirim event `user.me
   ```
 
   ```python Python
-  # Resume a previously created session by sending it a new user.message event.
-  # In production, pass the stored ID of the session you want to resume.
+  # Lanjutkan sesi yang dibuat sebelumnya dengan mengirimkan event user.message baru.
+  # Di produksi, berikan ID tersimpan dari sesi yang ingin Anda lanjutkan.
   client.beta.sessions.events.send(
       session.id,
       events=[
@@ -1552,8 +1552,8 @@ Sesi tetap ada di antara interaksi. Untuk melanjutkan sesi, kirim event `user.me
   ```
 
   ```typescript TypeScript
-  // Resume a previously created session by sending it a new user event.
-  // In production, pass the stored ID of the session you want to resume.
+  // Lanjutkan sesi yang dibuat sebelumnya dengan mengirimkan event pengguna baru.
+  // Di produksi, berikan ID tersimpan dari sesi yang ingin Anda lanjutkan.
   await client.beta.sessions.events.send(session.id, {
     events: [
       {
@@ -1570,8 +1570,8 @@ Sesi tetap ada di antara interaksi. Untuk melanjutkan sesi, kirim event `user.me
   ```
 
   ```csharp C#
-  // Resume a previously created session by ID. In production, pass the
-  // session ID you stored when the session was created.
+  // Lanjutkan sesi yang dibuat sebelumnya berdasarkan ID. Di produksi, berikan
+  // ID sesi yang Anda simpan saat sesi dibuat.
   await client.Beta.Sessions.Events.Send(session.ID, new()
   {
       Events =
@@ -1591,8 +1591,8 @@ Sesi tetap ada di antara interaksi. Untuk melanjutkan sesi, kirim event `user.me
   ```
 
   ```go Go
-  // Resume a previously created session by sending it a new user.message
-  // event. In production, pass the stored ID of the session to resume.
+  // Lanjutkan sesi yang dibuat sebelumnya dengan mengirimkan event user.message
+  // baru. Di produksi, berikan ID tersimpan dari sesi yang akan dilanjutkan.
   if _, err := client.Beta.Sessions.Events.Send(ctx, session.ID, anthropic.BetaSessionEventSendParams{
   	Events: []anthropic.BetaManagedAgentsEventParamsUnion{{
   		OfUserMessage: &anthropic.BetaManagedAgentsUserMessageEventParams{
@@ -1609,8 +1609,8 @@ Sesi tetap ada di antara interaksi. Untuk melanjutkan sesi, kirim event `user.me
   ```
 
   ```java Java
-  // Resume a previously created session by ID. In production, pass the
-  // session ID you stored when the session was created.
+  // Lanjutkan sesi yang dibuat sebelumnya berdasarkan ID. Di produksi, teruskan
+  // ID sesi yang Anda simpan saat sesi dibuat.
   client.beta().sessions().events().send(
       session.id(),
       EventSendParams.builder()
@@ -1621,8 +1621,8 @@ Sesi tetap ada di antara interaksi. Untuk melanjutkan sesi, kirim event `user.me
   ```
 
   ```php PHP
-  // Resume a previously created session by sending it a new user.message event.
-  // In production, pass the session ID you stored when the session was created.
+  // Lanjutkan sesi yang dibuat sebelumnya dengan mengirim event user.message baru.
+  // Di produksi, berikan ID sesi yang Anda simpan saat sesi dibuat.
   $client->beta->sessions->events->send(
       $session->id,
       events: [
@@ -1640,8 +1640,8 @@ Sesi tetap ada di antara interaksi. Untuk melanjutkan sesi, kirim event `user.me
   ```
 
   ```ruby Ruby
-  # To resume a session, send it the next event. In production,
-  # pass the session ID you stored when the session was created.
+  # Untuk melanjutkan sesi, kirimkan event berikutnya. Di produksi,
+  # berikan ID sesi yang Anda simpan saat sesi dibuat.
   client.beta.sessions.events.send_(
     session.id,
     events: [
@@ -1656,8 +1656,8 @@ Sesi tetap ada di antara interaksi. Untuk melanjutkan sesi, kirim event `user.me
   ```
 
   ```rust Rust
-  // Resume a previously created session by sending it a new user.message event.
-  // In production, pass the stored ID of the session you want to resume.
+  // Lanjutkan sesi yang telah dibuat sebelumnya dengan mengirimkan event user.message baru.
+  // Di produksi, berikan ID tersimpan dari sesi yang ingin Anda lanjutkan.
   let message = BetaManagedAgentsEventParams::user_message(
       "Now run the tests against the changes you made earlier.",
   );
@@ -1715,8 +1715,8 @@ Kirim event `user.interrupt` untuk menghentikan agen saat sedang berjalan, lalu 
   ```
 
   ```python Python
-  # Agent is currently analyzing a file...
-  # Interrupt with a new direction:
+  # Agen sedang menganalisis sebuah file...
+  # Interupsi dengan arahan baru:
   client.beta.sessions.events.send(
       session.id,
       events=[
@@ -1735,8 +1735,8 @@ Kirim event `user.interrupt` untuk menghentikan agen saat sedang berjalan, lalu 
   ```
 
   ```typescript TypeScript
-  // Agent is currently analyzing a file...
-  // Interrupt with a new direction:
+  // Agen sedang menganalisis sebuah file...
+  // Interupsi dengan arahan baru:
   await client.beta.sessions.events.send(session.id, {
     events: [
       { type: "user.interrupt" },
@@ -1754,8 +1754,8 @@ Kirim event `user.interrupt` untuk menghentikan agen saat sedang berjalan, lalu 
   ```
 
   ```csharp C#
-  // Agent is currently analyzing a file...
-  // Interrupt with a new direction:
+  // Agen sedang menganalisis sebuah file...
+  // Interupsi dengan arahan baru:
   await client.Beta.Sessions.Events.Send(session.ID, new()
   {
       Events =
@@ -1776,8 +1776,8 @@ Kirim event `user.interrupt` untuk menghentikan agen saat sedang berjalan, lalu 
   ```
 
   ```go Go
-  // Agent is currently analyzing a file...
-  // Interrupt with a new direction:
+  // Agen sedang menganalisis sebuah file...
+  // Interupsi dengan arahan baru:
   if _, err := client.Beta.Sessions.Events.Send(ctx, session.ID, anthropic.BetaSessionEventSendParams{
   	Events: []anthropic.BetaManagedAgentsEventParamsUnion{
   		{
@@ -1799,8 +1799,8 @@ Kirim event `user.interrupt` untuk menghentikan agen saat sedang berjalan, lalu 
   ```
 
   ```java Java
-  // Agent is currently analyzing a file...
-  // Interrupt with a new direction:
+  // Agen sedang menganalisis sebuah file...
+  // Interupsi dengan arahan baru:
   client.beta().sessions().events().send(
       session.id(),
       EventSendParams.builder()
@@ -1812,8 +1812,8 @@ Kirim event `user.interrupt` untuk menghentikan agen saat sedang berjalan, lalu 
   ```
 
   ```php PHP
-  // Agent is currently analyzing a file...
-  // Interrupt with a new direction:
+  // Agen sedang menganalisis sebuah file...
+  // Interupsi dengan arahan baru:
   $client->beta->sessions->events->send(
       $session->id,
       events: [
@@ -1832,8 +1832,8 @@ Kirim event `user.interrupt` untuk menghentikan agen saat sedang berjalan, lalu 
   ```
 
   ```ruby Ruby
-  # Agent is currently analyzing a file...
-  # Interrupt with a new direction:
+  # Agen sedang menganalisis sebuah file...
+  # Interupsi dengan arahan baru:
   client.beta.sessions.events.send_(
     session.id,
     events: [
@@ -1849,8 +1849,8 @@ Kirim event `user.interrupt` untuk menghentikan agen saat sedang berjalan, lalu 
   ```
 
   ```rust Rust
-  // Agent is currently analyzing a file...
-  // Interrupt with a new direction:
+  // Agen sedang menganalisis sebuah file...
+  // Interupsi dengan arahan baru:
   let message = BetaManagedAgentsEventParams::user_message(
       "Instead, focus on fixing the bug in line 42.",
   );

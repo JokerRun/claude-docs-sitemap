@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/webhooks/create
-fetched_at: 2026-12-22T02:12:03.361829Z
-sha256: 702f71595359d9df2ace4bf784b60489e3c5520b74fb4eba361770f8fbf679de
+fetched_at: 2026-12-23T02:12:19.958008Z
+sha256: e61b93b3fe2690842dd2a8905941d27e990ac75f69ec4556e156fa921741a3b8
 ---
 
 ---
@@ -149,6 +149,8 @@ Every request must include the beta header `anthropic-beta: webhooks-2026-10-07`
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
+
+  - `"resumption-2026-10-08"`
 
 ## Body parameters
 

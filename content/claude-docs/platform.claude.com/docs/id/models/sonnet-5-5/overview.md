@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/models/sonnet-5-5/overview
-fetched_at: 2026-12-22T02:12:03.361829Z
-sha256: ebe5f63f52fcfe5ccef5a7045b1b5eb8346c93af5159ebfa1edc09321127105e
+fetched_at: 2026-12-23T02:12:19.958008Z
+sha256: 11d72c39773456e96ae54b6b989005e2a487ec4ecd6de73b517ee068f4a3c6e4
 ---
 
 ---
@@ -21,11 +21,7 @@ Context window: 1M tokens · Max output: 128K tokens · Input pricing: $2 / MTok
 
 [Announcement](https://www.anthropic.com/claude-sonnet-5-5)
 
-## Ikhtisar
-
-Claude Sonnet 5.5 dibuat untuk beban kerja coding, agen, dan enterprise dengan cakupan yang jelas. Contohnya meliputi perbaikan bug, pembuatan kode yang terarah, analisis data, pembuatan konten, pemahaman visual, dan penggunaan alat agentik.
-
-## Perbandingannya
+## Perbandingannya dengan jajaran model saat ini
 
 | Model | Context | Max output | Price / MTok | Thinking | Default effort | Knowledge cutoff |
 | :---- | :---- | :---- | :---- | :---- | :---- | :---- |
@@ -93,7 +89,7 @@ Claude Sonnet 5.5 dibuat untuk beban kerja coding, agen, dan enterprise dengan c
 
 ## Hal yang perlu diketahui
 
-* “[Adaptive thinking](https://platform.claude.com/docs/id/build-with-claude/thinking)” (pemikiran adaptif) aktif secara default. Untuk [menonaktifkan pemikiran di awal](https://platform.claude.com/docs/id/build-with-claude/thinking#turning-thinking-off), kirim pengaturan terendah, `thinking: {type: "between_tools"}`, pada tingkat effort `high` atau lebih rendah. Tipe `"disabled"` akan menghasilkan error 400.
+* “[Adaptive thinking](https://platform.claude.com/docs/id/build-with-claude/thinking/adaptive)” (pemikiran adaptif) aktif secara default. Untuk [menonaktifkan pemikiran di awal](https://platform.claude.com/docs/id/build-with-claude/thinking/turn-off), kirim pengaturan terendah, `thinking: {type: "between_tools"}`, pada tingkat effort `high` atau lebih rendah. Tipe `"disabled"` akan menghasilkan error 400.
 * Mengatur `temperature`, `top_p`, atau `top_k` akan menghasilkan error 400.
 * Panjang prompt minimum yang dapat di-cache adalah 512 token. Lihat [Caching prompt](https://platform.claude.com/docs/id/build-with-claude/prompt-caching#cache-limitations).
 * Pada [Message Batches API](https://platform.claude.com/docs/id/build-with-claude/batch-processing#extended-output-beta), Claude Sonnet 5.5 mendukung hingga 300k token output dengan header beta `output-300k-2026-03-24`.
@@ -118,8 +114,8 @@ Claude Sonnet 5.5 dibuat untuk beban kerja coding, agen, dan enterprise dengan c
     Kontrol untuk kedalaman pemikiran, latensi, dan biaya. Pilih level untuk setiap beban kerja.
   </Card>
 
-  <Card title="Pemikiran adaptif" icon="brain" href="https://platform.claude.com/docs/id/build-with-claude/thinking">
-    Cara kerja pemikiran adaptif, pengaturan pemikiran mana yang diterima setiap model, dan bagaimana blok pemikiran dipertahankan.
+  <Card title="Pemikiran adaptif" icon="brain" href="https://platform.claude.com/docs/id/build-with-claude/thinking/adaptive">
+    Cara kerja pemikiran adaptif, dan cara mengarahkannya dengan effort dan prompt.
   </Card>
 </CardGroup>
 

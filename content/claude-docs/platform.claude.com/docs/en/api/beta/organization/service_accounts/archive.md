@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/service_accounts/archive
-fetched_at: 2026-12-22T02:12:03.361829Z
-sha256: fbe569656315907395e6e8da3f6d1751ac23ac2053bee55a14598195251d1c43
+fetched_at: 2026-12-23T02:12:19.958008Z
+sha256: d51443e6d477567b3df67ceab821d74408ad88a241689ebe39d9d5688fac808c
 ---
 
 ---
@@ -154,6 +154,8 @@ those rules first or change their target to another service account.
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
+
+  - `"resumption-2026-10-08"`
 
 ## Returns
 

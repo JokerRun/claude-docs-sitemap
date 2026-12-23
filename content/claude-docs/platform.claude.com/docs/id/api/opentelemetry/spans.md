@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/api/opentelemetry/spans
-fetched_at: 2026-12-22T02:12:03.361829Z
-sha256: a8fb67e5b839d8a7e148a3f664e12cd5a0ef00a4e507f6852698b87294ad1f10
+fetched_at: 2026-12-23T02:12:19.958008Z
+sha256: d38122c959689f5da6af97b6c17d91316060773f7e254f3b423fd9b72606b59e
 ---
 
 ---
@@ -148,7 +148,7 @@ Span yang memiliki atribut berikut menyatakannya di bagiannya masing-masing. Nil
 
 Untuk permintaan Messages API, jumlah token dapat berbeda antara span API dan span SDK:
 
-* **Span API:** Jumlah token dapat mencakup token yang tidak ditagihkan. Misalnya, [penolakan sebelum output apa pun](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback#how-refusals-are-billed) tidak ditagihkan dalam beberapa kategori, tetapi span-nya tetap memiliki token-tokennya. Jumlah tersebut tetap dipertahankan bahkan ketika aplikasi membatalkan permintaan.
+* **Span API:** Jumlah token dapat mencakup token yang tidak ditagihkan. Misalnya, [penolakan sebelum output apa pun](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback/pricing) tidak ditagihkan dalam beberapa kategori, tetapi span-nya tetap memiliki token-tokennya. Jumlah tersebut tetap dipertahankan bahkan ketika aplikasi membatalkan permintaan.
 * **Span SDK:** Jumlah token adalah yang dilaporkan oleh respons. Untuk permintaan yang gagal atau dibatalkan, jumlahnya bisa lebih rendah daripada pada span API, atau tidak ada.
 
 ## Span

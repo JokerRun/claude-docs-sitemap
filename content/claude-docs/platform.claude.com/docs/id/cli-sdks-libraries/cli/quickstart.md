@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/cli-sdks-libraries/cli/quickstart
-fetched_at: 2026-12-22T02:12:03.361829Z
-sha256: dcd354808a2337c742643e0ff17fb14cb8778d107bca698b07cfb1e1696e0596
+fetched_at: 2026-12-23T02:12:19.958008Z
+sha256: cc5a348423fec9766eeaa407d3677652d6c581bada4f6b612b12ae954dcdba93
 ---
 
 ---
@@ -67,7 +67,7 @@ ant --version
 Untuk memperbarui instalasi curl, jalankan kembali perintah instalasi. Untuk menginstal versi tertentu dari [halaman rilis GitHub](https://github.com/anthropics/anthropic-cli/releases), tambahkan versi tersebut ke perintah:
 
 ```bash
-curl -fsSL https://platform.claude.com/install/ant.sh | sh -s 2.23.0
+curl -fsSL https://platform.claude.com/install/ant.sh | sh -s 2.24.0
 ```
 
 ## Autentikasi

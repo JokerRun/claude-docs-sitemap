@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/compliance-sessions
-fetched_at: 2026-12-22T02:12:03.361829Z
-sha256: 4e03fb6cae378d97332c39454b09bd6d345cdce92cb0121f1ce4648c7f978431
+fetched_at: 2026-12-23T02:12:19.958008Z
+sha256: aa0c8e7e048d679e02af108752bf0533502ad2cc6d9bea2ab280cf9dda4f00b2
 ---
 
 ---
@@ -661,7 +661,14 @@ Ketika pengguna menghapus proyek dalam [pengalaman Projects baru](https://platfo
 
 Menghapus proyek semacam itu melalui Compliance API juga menghapus sesi jarak jauhnya. Lihat [Menghapus proyek atau file dalam pengalaman Projects baru](https://platform.claude.com/docs/id/manage-claude/compliance-content-data#delete-a-project-or-file-in-the-new-projects-experience).
 
-Transkrip sesi Claude Tag juga tidak memiliki periode retensi default. Transkrip tersebut dihapus ketika [channel dihapus dari Claude Tag](https://platform.claude.com/docs/id/manage-claude/claude-tag-api#remove-a-channel), ketika channel dihapus di Slack, ketika workspace Slack atau Enterprise Grid diputuskan koneksinya, dan ketika aplikasi Slack di-uninstall dari workspace. Menghapus instalasi tingkat organisasi dari Enterprise Grid tidak menghapusnya. Ekspor transkrip Claude Tag apa pun yang harus Anda simpan sebelum Anda menghapus channel atau memutuskan koneksi workspace.
+Transkrip sesi Claude Tag juga tidak memiliki periode retensi default. Transkrip tersebut dihapus dalam kasus-kasus berikut:
+
+* Channel dihapus dari Claude Tag, kecuali [apa yang tersisa setelah penghapusan channel](https://platform.claude.com/docs/id/manage-claude/claude-tag-api/remove-a-channel#after-removal).
+* Channel dihapus di Slack.
+* Workspace Slack atau Enterprise Grid diputuskan koneksinya.
+* Aplikasi Slack di-uninstall dari workspace.
+
+Menghapus instalasi tingkat organisasi dari Enterprise Grid tidak menghapusnya. Ekspor transkrip Claude Tag apa pun yang harus Anda simpan sebelum Anda menghapus channel atau memutuskan koneksi workspace.
 
 Endpoint sesi jarak jauh tidak lagi mengembalikan sesi setelah sesi tersebut dihapus, dan transkripnya tidak dapat dipulihkan melalui Compliance API. Untuk mempelajari bagaimana retensi sesi berdampingan dengan pengaturan retensi Anthropic lainnya, lihat [API dan retensi data](https://platform.claude.com/docs/id/manage-claude/api-and-data-retention).
 

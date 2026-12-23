@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/working-with-messages
-fetched_at: 2026-12-22T02:12:03.361829Z
-sha256: cde1197013eb4287f43d310a24fd809b3396f5cbaad5e96f32e9a6d416e09a7b
+fetched_at: 2026-12-23T02:12:19.958008Z
+sha256: 75334d971c012381ed933feae1ae151084c69b1a61b1dfd82aacca6f8b40c1c0
 ---
 
 ---
@@ -57,10 +57,6 @@ Anthropic menawarkan dua cara untuk membangun dengan Claude, masing-masing cocok
 Untuk spesifikasi API lengkap, lihat [referensi Messages API](https://platform.claude.com/docs/id/api/messages/create). Jika Anda menginginkan harness agen terkelola, lihat [ikhtisar Claude Managed Agents](https://platform.claude.com/docs/id/managed-agents/overview).
 
 ## Permintaan dan respons dasar
-
-<Note>
-  Parameter sampling `temperature`, `top_p`, dan `top_k` tidak didukung pada model Claude 4.7 dan yang lebih baru serta Claude Mythos Preview, atau pada model apa pun mulai dari [versi API `2026-10-21`](https://platform.claude.com/docs/id/api/migration-2026-10-21#sampling-parameters). Menetapkannya ke nilai non-default akan menghasilkan error 400, dan mulai dari `2026-10-21` nilai apa pun juga demikian. Hilangkan parameter tersebut dari payload permintaan dan gunakan prompting untuk mengarahkan perilaku model. Lihat [perubahan yang merusak kompatibilitas dalam panduan migrasi](https://platform.claude.com/docs/id/models/opus-5-5/migration-guide#opus-46-breaking-changes).
-</Note>
 
 <CodeGroup>
   ```bash cURL
@@ -204,7 +200,9 @@ Untuk spesifikasi API lengkap, lihat [referensi Messages API](https://platform.c
 }
 ```
 
-Respons penolakan (`stop_reason: "refusal"`) juga menyertakan objek `stop_details` yang mengidentifikasi kategori kebijakan yang memicu penolakan, pada setiap model. Lihat [Seperti apa penolakan itu](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback#refusal-response) untuk referensi field dan contoh kode penanganan.
+Respons penolakan (`stop_reason: "refusal"`) juga menyertakan objek `stop_details` yang mengidentifikasi kategori kebijakan yang memicu penolakan, pada setiap model. Lihat [Respons penolakan](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback/reference/responses) untuk referensi field dan [Penolakan dan fallback](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback#what-to-do) untuk contoh kode penanganan.
+
+Hilangkan `temperature`, `top_p`, dan `top_k`, dan gunakan prompting untuk mengarahkan Claude sebagai gantinya. Mulai dari [versi API `2026-10-21`](https://platform.claude.com/docs/id/api/migration-2026-10-21#sampling-parameters), mengirimkan salah satu dari parameter tersebut akan mengembalikan error 400 pada setiap model. Pada versi sebelumnya, model Claude 4.7 dan yang lebih baru serta Claude Mythos Preview [dapat mengembalikan error 400](https://platform.claude.com/docs/id/build-with-claude/thinking/reference/configuration#sampling-parameters).
 
 ## Beberapa giliran percakapan
 
@@ -854,7 +852,7 @@ API mengembalikan respons seperti berikut. Dengan SDK, contoh ini hanya mencetak
 }
 ```
 
-Field `thinking` kosong karena permintaan tidak [meminta ringkasan thinking](https://platform.claude.com/docs/id/build-with-claude/thinking#controlling-thinking-display). Thinking tetap ditagih sebagai output, sehingga respons ini menghitung 31 token output untuk jawaban satu huruf. Untuk menggunakan lebih sedikit token, tetapkan [tingkat effort](https://platform.claude.com/docs/id/build-with-claude/effort) yang lebih rendah.
+Field `thinking` kosong karena permintaan tidak [meminta ringkasan thinking](https://platform.claude.com/docs/id/build-with-claude/thinking/reference/configuration#display-values). Thinking tetap ditagih sebagai output, sehingga respons ini menghitung 31 token output untuk jawaban satu huruf. Untuk menggunakan lebih sedikit token, tetapkan [tingkat effort](https://platform.claude.com/docs/id/build-with-claude/effort) yang lebih rendah.
 
 Pada pertanyaan sesederhana ini, Claude mungkin melewati thinking dan hanya mengembalikan blok `text`. Temukan blok tersebut berdasarkan `type`-nya, bukan berdasarkan posisinya. Kemudian, pangkas whitespace pada teks tersebut dan periksa bahwa teksnya adalah `A`, `B`, atau `C`.
 
@@ -864,7 +862,7 @@ Jika pemeriksaan gagal, tindakan yang harus dilakukan bergantung pada `stop_reas
 * **`refusal`:** Claude menolak untuk merespons. Untuk mencoba lagi pada model lain, lihat [Penolakan dan fallback](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback).
 * **Nilai lainnya:** Kirim permintaan lagi atau laporkan kegagalan tersebut.
 
-Model dalam contoh ini mengaktifkan thinking secara default. Untuk menggunakan thinking pada model Claude 4.6 atau yang lebih baru yang [menonaktifkannya secara default](https://platform.claude.com/docs/id/build-with-claude/thinking#configuring-thinking), kirim `thinking: {"type": "adaptive"}`.
+Model dalam contoh ini mengaktifkan thinking secara default. Untuk menggunakan thinking pada model Claude 4.6 atau yang lebih baru yang [menonaktifkannya secara default](https://platform.claude.com/docs/id/build-with-claude/thinking/reference/configuration#thinking-types-by-model), kirim `thinking: {"type": "adaptive"}`.
 
 ## Vision
 

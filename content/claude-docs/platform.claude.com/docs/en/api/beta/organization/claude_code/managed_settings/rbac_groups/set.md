@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/claude_code/managed_settings/rbac_groups/set
-fetched_at: 2026-12-22T02:12:03.361829Z
-sha256: 1b72bb0dc6d1c5ae8ff2c15efd9eafad58fcf714fd1bc62c8a74d8ed55d50b83
+fetched_at: 2026-12-23T02:12:19.958008Z
+sha256: 3b50007841f9845027024f882b1b376b5613921ec9da6444e3f8d1b8113bf569
 ---
 
 ---
@@ -157,6 +157,8 @@ A write that returns `503` may have applied. Retrying it is safe.
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
+
+  - `"resumption-2026-10-08"`
 
 ## Body parameters
 

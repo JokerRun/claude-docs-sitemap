@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/prompt-engineering/prompting-claude-haiku-5-5
-fetched_at: 2026-12-22T02:12:03.361829Z
-sha256: 904151bdb8e03946b8ff470cacc3864787589c392688eac791d7e0fd94b70efe
+fetched_at: 2026-12-23T02:12:19.958008Z
+sha256: 15f170f61e3d6c2c32be7edb60f2236a5fcba3acf974c2853841fcbf5c2424a6
 ---
 
 ---
@@ -133,18 +133,18 @@ Claude Haiku 5.5 terkadang menulis teks yang menyerupai penalaran dalam balasan 
 
 ## Penolakan safeguard
 
-Claude Haiku 5.5 menjalankan “safety classifiers” (pengklasifikasi keamanan) yang dapat menolak permintaan. Permintaan yang ditolak mengembalikan respons dengan `stop_reason: "refusal"`, dan `stop_details.category` menyebutkan [kategori penolakan](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback#refusal-response):
+Claude Haiku 5.5 menjalankan “safety classifiers” (pengklasifikasi keamanan) yang dapat menolak permintaan. Permintaan yang ditolak mengembalikan respons dengan `stop_reason: "refusal"`, dan `stop_details.category` menyebutkan [kategori penolakan](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback/reference/categories):
 
 * `cyber`: permintaan dapat memungkinkan bahaya siber, seperti pengembangan malware atau exploit. Menemukan kerentanan dalam kode sumber diperbolehkan. Pekerjaan keamanan siber dwiguna berisiko tinggi tidak diperbolehkan. Pekerjaan keamanan siber yang tidak berbahaya juga dapat memicu kategori ini. Jika pengklasifikasi `cyber` memblokir pekerjaan keamanan yang sah di organisasi Anda, Anda dapat mendaftar ke [Cyber Verification Program](https://support.claude.com/en/articles/14604842).
 * `frontier_llm`: permintaan mungkin melibatkan pekerjaan yang dapat mempercepat pengembangan AI frontier.
-* `bio`: permintaan dapat memungkinkan bahaya biologis, seperti metode laboratorium yang berbahaya. Pertanyaan kesehatan sehari-hari dan pertanyaan edukatif tidak terpengaruh. Jika pengklasifikasi `bio` memblokir pekerjaan ilmu hayati di organisasi Anda, Anda dapat mendaftar ke [Life Sciences Verification Program](https://www.anthropic.com/news/life-sciences-verification-program).
+* `bio`: permintaan dapat memungkinkan bahaya biologis, seperti metode laboratorium yang berbahaya. Pertanyaan kesehatan sehari-hari dan pertanyaan edukatif tidak terpengaruh. Jika pengklasifikasi `bio` memblokir pekerjaan ilmu hayati di organisasi Anda pada Claude API, Anda dapat mendaftar ke [Life Sciences Verification Program](https://www.anthropic.com/news/life-sciences-verification-program).
 * `reasoning_extraction`: permintaan meminta model untuk mereproduksi penalaran internalnya di dalam teks respons.
 * `general_harms`: permintaan termasuk dalam area kebijakan penggunaan lainnya. Pekerjaan yang tidak berbahaya juga dapat memicu kategori ini.
 
 Kode yang ditulis untuk Claude Haiku 4.5 mungkin tidak menangani penolakan ini.
 
-Dengan atau tanpa streaming, penolakan dapat tiba sebelum output apa pun atau setelah output parsial. Untuk apa yang dikembalikan oleh setiap kasus dan apakah kasus tersebut ditagih, lihat [Seperti apa penolakan itu](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback#refusal-response) dan [Cara penolakan ditagih](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback#how-refusals-are-billed).
+Dengan atau tanpa streaming, penolakan dapat tiba sebelum output apa pun atau setelah output parsial. Untuk apa yang dikembalikan oleh setiap kasus dan apakah kasus tersebut ditagih, lihat [Respons penolakan](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback/reference/responses) dan [Harga penolakan dan fallback](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback/pricing).
 
-Claude Haiku 5.5 tidak memiliki [fallback sisi server](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback#server-side-fallback). Jika permintaan ditolak, tangani `stop_reason: "refusal"` di klien Anda. Mengirim permintaan yang sama ke Claude Haiku 5.5 lagi biasanya akan mengembalikan penolakan lain.
+Claude Haiku 5.5 tidak memiliki [fallback sisi server](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback/server-side-fallback). Jika permintaan ditolak, tangani `stop_reason: "refusal"` di klien Anda. Mengirim permintaan yang sama ke Claude Haiku 5.5 lagi biasanya akan mengembalikan penolakan lain.
 
-Prompt, skill, dan deskripsi alat yang meminta Claude Haiku 5.5 untuk menulis thinking atau penalarannya di dalam respons dapat ditolak dengan kategori `reasoning_extraction`. Ubah prompt alih-alih mencoba ulang permintaan: hapus instruksi tersebut, dan lihat [Simpan penalaran di blok thinking](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback#keep-reasoning-in-thinking-blocks) untuk mengetahui apa yang sebaiknya diminta sebagai gantinya. Claude Haiku 5.5 mengembalikan blok `thinking` yang kosong secara default, jadi untuk membaca ringkasan penalarannya, tetapkan `thinking: {"type": "adaptive", "display": "summarized"}`.
+Prompt, skill, dan deskripsi alat yang meminta Claude Haiku 5.5 untuk menulis thinking atau penalarannya di dalam respons dapat ditolak dengan kategori `reasoning_extraction`. Ubah prompt alih-alih mencoba ulang permintaan: hapus instruksi tersebut, dan lihat [Ekstraksi penalaran](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback/reference/categories#reasoning-extraction) untuk mengetahui apa yang sebaiknya diminta sebagai gantinya. Claude Haiku 5.5 mengembalikan blok `thinking` yang kosong secara default, jadi untuk membaca ringkasan penalarannya, tetapkan `thinking: {"type": "adaptive", "display": "summarized"}`.

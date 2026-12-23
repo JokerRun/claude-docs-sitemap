@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/bedrock/agents/retrieve
-fetched_at: 2026-12-22T02:12:03.361829Z
-sha256: c7e68779c9ad0e5a2ca9fd606f988782db77427a949c12f556c378754c1e16fc
+fetched_at: 2026-12-23T02:12:19.958008Z
+sha256: 069abdec2736c4a9ab8d0345e0ca4cc6ca33ad019e6d338dc4bbae970631bd69
 ---
 
 ---
@@ -155,6 +155,8 @@ Get Agent
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
+
+  - `"resumption-2026-10-08"`
 
 ## Returns
 

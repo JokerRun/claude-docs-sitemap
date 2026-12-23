@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/federation/issuers/list
-fetched_at: 2026-12-22T02:12:03.361829Z
-sha256: 7aa070ca82a04a017957a2078961904cd38398e50f18979fc2c30b6e7e9f7d43
+fetched_at: 2026-12-23T02:12:19.958008Z
+sha256: 25658b54e1c9f438f86090e55e3f30b98b17c13c35bba5887bad641c9d6d2541
 ---
 
 ---
@@ -163,6 +163,8 @@ Archived issuers are excluded unless `include_archived=true`.
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
+
+  - `"resumption-2026-10-08"`
 
 ## Returns
 

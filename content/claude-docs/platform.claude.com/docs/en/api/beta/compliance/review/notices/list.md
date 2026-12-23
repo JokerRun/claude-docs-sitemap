@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/compliance/review/notices/list
-fetched_at: 2026-12-22T02:12:03.361829Z
-sha256: 7e04c18b47c74dbe0c24d158208e5a1b9c7ec7637480294ad1c323a6ad40dbaf
+fetched_at: 2026-12-23T02:12:19.958008Z
+sha256: 7697a2700642dea0a8018f26160e4fa0f6e9309b5a7e08b34a5558c66298a656
 ---
 
 ---
@@ -198,6 +198,8 @@ An Admin API key with the `read:compliance_review_cases` scope can call this end
 
   - `"user-profiles-billing-2026-10-01"`
 
+  - `"resumption-2026-10-08"`
+
 ## Returns
 
 - `data: array of BetaComplianceReviewNotice`
@@ -284,4 +286,23 @@ curl https://api.anthropic.com/v1/compliance/review/notices \
   ],
   "next_page": "next_page"
 }
+```
+
+## Example (Claude Platform on AWS)
+
+```bash
+curl https://aws-external-anthropic.$AWS_REGION.api.aws/v1/compliance/review/notices \
+    -H 'anthropic-version: 2026-10-21' \
+    --aws-sigv4 "aws:amz:$AWS_REGION:aws-external-anthropic" \
+    --user "$AWS_ACCESS_KEY_ID:$AWS_SECRET_ACCESS_KEY" \
+    -H "x-amz-security-token: $AWS_SESSION_TOKEN" \
+    -H "anthropic-workspace-id: $ANTHROPIC_AWS_WORKSPACE_ID"
+```
+
+## Example (Google Cloud, Anthropic managed)
+
+```bash
+curl https://claude.googleapis.com/v1/projects/$ANTHROPIC_GOOGLE_CLOUD_PROJECT/locations/global/claudeOrganization/invoke/v1/compliance/review/notices \
+    -H 'anthropic-version: 2026-10-21' \
+    -H "Authorization: Bearer $(gcloud auth application-default print-access-token)"
 ```

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/bedrock/agents/archive
-fetched_at: 2026-12-22T02:12:03.361829Z
-sha256: deb73375aba137bd00207a6bb5ddfbdf087c9bb1230eb2e46d39c75fe58fa1d6
+fetched_at: 2026-12-23T02:12:19.958008Z
+sha256: 2c1247b63c458dbba522691da8647cd34f88d1b91f2c4353b0061a6a48df651d
 ---
 
 ---
@@ -147,6 +147,8 @@ Archive Agent
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
+
+  - `"resumption-2026-10-08"`
 
 ## Returns
 

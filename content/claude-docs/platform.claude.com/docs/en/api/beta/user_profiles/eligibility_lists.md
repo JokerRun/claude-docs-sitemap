@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/user_profiles/eligibility_lists
-fetched_at: 2026-12-22T02:12:03.361829Z
-sha256: 046cfcc483f168a9fbf7a2191520525b42284d30782a06c25c39f99c049a8625
+fetched_at: 2026-12-23T02:12:19.958008Z
+sha256: 9cc975b8d4d569805bcb8d6e849c4d6fd6b7c4e69b3f84c53e01245c93a19fef
 ---
 
 ---
@@ -250,6 +250,29 @@ curl -G https://api.anthropic.com/v1/user_profiles/eligibility_lists \
 }
 ```
 
+### Example (Claude Platform on AWS)
+
+```bash
+curl -G https://aws-external-anthropic.$AWS_REGION.api.aws/v1/user_profiles/eligibility_lists \
+    -H 'anthropic-version: 2026-10-21' \
+    -H 'anthropic-beta: platform-efs-attestation-2026-11-05' \
+    --aws-sigv4 "aws:amz:$AWS_REGION:aws-external-anthropic" \
+    --user "$AWS_ACCESS_KEY_ID:$AWS_SECRET_ACCESS_KEY" \
+    -H "x-amz-security-token: $AWS_SESSION_TOKEN" \
+    -H "anthropic-workspace-id: $ANTHROPIC_AWS_WORKSPACE_ID" \
+    -d 'policy=policy'
+```
+
+### Example (Google Cloud, Anthropic managed)
+
+```bash
+curl -G https://claude.googleapis.com/v1/projects/$ANTHROPIC_GOOGLE_CLOUD_PROJECT/locations/global/claudeOrganization/invoke/v1/user_profiles/eligibility_lists \
+    -H 'anthropic-version: 2026-10-21' \
+    -H 'anthropic-beta: platform-efs-attestation-2026-11-05' \
+    -H "Authorization: Bearer $(gcloud auth application-default print-access-token)" \
+    -d 'policy=policy'
+```
+
 ## Get Eligibility List
 
 **GET** `/v1/user_profiles/eligibility_lists/{eligibility_list_id}`
@@ -470,6 +493,27 @@ curl https://api.anthropic.com/v1/user_profiles/eligibility_lists/$ELIGIBILITY_L
 }
 ```
 
+### Example (Claude Platform on AWS)
+
+```bash
+curl https://aws-external-anthropic.$AWS_REGION.api.aws/v1/user_profiles/eligibility_lists/$ELIGIBILITY_LIST_ID \
+    -H 'anthropic-version: 2026-10-21' \
+    -H 'anthropic-beta: platform-efs-attestation-2026-11-05' \
+    --aws-sigv4 "aws:amz:$AWS_REGION:aws-external-anthropic" \
+    --user "$AWS_ACCESS_KEY_ID:$AWS_SECRET_ACCESS_KEY" \
+    -H "x-amz-security-token: $AWS_SESSION_TOKEN" \
+    -H "anthropic-workspace-id: $ANTHROPIC_AWS_WORKSPACE_ID"
+```
+
+### Example (Google Cloud, Anthropic managed)
+
+```bash
+curl https://claude.googleapis.com/v1/projects/$ANTHROPIC_GOOGLE_CLOUD_PROJECT/locations/global/claudeOrganization/invoke/v1/user_profiles/eligibility_lists/$ELIGIBILITY_LIST_ID \
+    -H 'anthropic-version: 2026-10-21' \
+    -H 'anthropic-beta: platform-efs-attestation-2026-11-05' \
+    -H "Authorization: Bearer $(gcloud auth application-default print-access-token)"
+```
+
 ## Download Eligibility List
 
 **GET** `/v1/user_profiles/eligibility_lists/{eligibility_list_id}/content`
@@ -639,6 +683,27 @@ curl https://api.anthropic.com/v1/user_profiles/eligibility_lists/$ELIGIBILITY_L
     -H 'anthropic-version: 2026-10-21' \
     -H 'anthropic-beta: platform-efs-attestation-2026-11-05' \
     -H "Authorization: Bearer $ANTHROPIC_API_KEY"
+```
+
+### Example (Claude Platform on AWS)
+
+```bash
+curl https://aws-external-anthropic.$AWS_REGION.api.aws/v1/user_profiles/eligibility_lists/$ELIGIBILITY_LIST_ID/content \
+    -H 'anthropic-version: 2026-10-21' \
+    -H 'anthropic-beta: platform-efs-attestation-2026-11-05' \
+    --aws-sigv4 "aws:amz:$AWS_REGION:aws-external-anthropic" \
+    --user "$AWS_ACCESS_KEY_ID:$AWS_SECRET_ACCESS_KEY" \
+    -H "x-amz-security-token: $AWS_SESSION_TOKEN" \
+    -H "anthropic-workspace-id: $ANTHROPIC_AWS_WORKSPACE_ID"
+```
+
+### Example (Google Cloud, Anthropic managed)
+
+```bash
+curl https://claude.googleapis.com/v1/projects/$ANTHROPIC_GOOGLE_CLOUD_PROJECT/locations/global/claudeOrganization/invoke/v1/user_profiles/eligibility_lists/$ELIGIBILITY_LIST_ID/content \
+    -H 'anthropic-version: 2026-10-21' \
+    -H 'anthropic-beta: platform-efs-attestation-2026-11-05' \
+    -H "Authorization: Bearer $(gcloud auth application-default print-access-token)"
 ```
 
 ## Domain types

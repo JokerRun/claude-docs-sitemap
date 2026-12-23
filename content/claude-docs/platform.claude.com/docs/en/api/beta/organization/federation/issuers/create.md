@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/federation/issuers/create
-fetched_at: 2026-12-22T02:12:03.361829Z
-sha256: 19eb1e3e01d27d464e73417d6695338774f44a3ad758e66a57144e533c088828
+fetched_at: 2026-12-23T02:12:19.958008Z
+sha256: 18fb463e7500b4aa4e0af2e37e60888a17d5464c0197bf91927fdafd7a338eca
 ---
 
 ---
@@ -153,6 +153,8 @@ matched as the JWT's `iss` claim and is not fetched.
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
+
+  - `"resumption-2026-10-08"`
 
 ## Body parameters
 

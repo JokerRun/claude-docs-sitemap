@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/bedrock/memory_stores/create
-fetched_at: 2026-12-22T02:12:03.361829Z
-sha256: a874aecc8cd4cbecf5f608fca9fa37ca364920ed9a1ea78af1db1e402147a518
+fetched_at: 2026-12-23T02:12:19.958008Z
+sha256: 2f2a6c6e64510e2a6f1aa287db69894cf0c66411d1b4c95772e6913c7be0aa1d
 ---
 
 ---
@@ -141,6 +141,8 @@ Create a Memory Store
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
+
+  - `"resumption-2026-10-08"`
 
 ## Body parameters
 

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/bedrock/sessions/events/stream
-fetched_at: 2026-12-22T02:12:03.361829Z
-sha256: 857d75410e0999c6ace7e4e0a0df9faa251988985ab408556c3c455d2f3ec654
+fetched_at: 2026-12-23T02:12:19.958008Z
+sha256: fa497aca912e956bb0c699bd78a02de16a770abf42b62c106fd6989c2d68082a
 ---
 
 ---
@@ -157,6 +157,8 @@ Streams the session's events. The result of a built-in tool call can be a `user.
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
+
+  - `"resumption-2026-10-08"`
 
 ## Returns
 

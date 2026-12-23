@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/manage-claude/claude-tag-api
-fetched_at: 2026-12-22T02:12:03.361829Z
-sha256: 0751066ce0cec3becb6e6d5182d9819a464043a489c8f9924136ce5b4d0d0415
+fetched_at: 2026-12-23T02:12:19.958008Z
+sha256: cf6021cab5734eb8d965016a4cfc373d5ad1df393376c2233723dc177231d835
 ---
 
 ---
@@ -34,7 +34,7 @@ Some [tasks stay in claude.ai](https://platform.claude.com/docs/en/manage-claude
 
 Claude Tag settings exist at three levels: your organization’s Slack defaults in claude.ai, each workspace, and each channel. Each setting has its own [inheritance rule](https://platform.claude.com/docs/en/manage-claude/claude-tag-api/setting-values#inheritance). For example, a channel can turn Claude on while its workspace keeps Claude off. A channel’s instructions add to its workspace’s.
 
-A [Claude Tag Bundle](https://platform.claude.com/docs/en/manage-claude/claude-tag-api/bundles) is a named set of access to your tools. The Claude Tag API attaches it to a channel or workspace. The API also changes the Bundle’s instructions, [GitHub repositories](https://platform.claude.com/docs/en/manage-claude/claude-tag-bundle-repositories), and [loaded plugins](https://platform.claude.com/docs/en/manage-claude/claude-tag-bundle-plugins).
+A [Claude Tag Bundle](https://platform.claude.com/docs/en/manage-claude/claude-tag-api/bundles) is a named set of access to your tools. The Claude Tag API attaches it to a channel or workspace. The API also changes the Bundle’s instructions, [GitHub repositories](https://platform.claude.com/docs/en/manage-claude/claude-tag-bundle-repositories), [loaded plugins](https://platform.claude.com/docs/en/manage-claude/claude-tag-bundle-plugins), [service credentials](https://platform.claude.com/docs/en/manage-claude/claude-tag-api/credentials), and [allowed or blocked domains](https://platform.claude.com/docs/en/manage-claude/claude-tag-api/domains).
 
 ```mermaid
 flowchart LR
@@ -464,6 +464,14 @@ The Claude Tag API is available only to Claude Enterprise organizations. An orga
 
   <Card title="Claude Tag Bundle rules and limits" icon="stack" href="https://platform.claude.com/docs/en/manage-claude/claude-tag-api/bundle-rules-and-limits">
     Look up why the API accepts or refuses a Bundle change
+  </Card>
+
+  <Card title="Claude Tag credential fields and rules" icon="key" href="https://platform.claude.com/docs/en/manage-claude/claude-tag-api/credential-rules">
+    Look up credential endpoints, types, and limits
+  </Card>
+
+  <Card title="Claude Tag domain fields and rules" icon="link" href="https://platform.claude.com/docs/en/manage-claude/claude-tag-api/domain-rules">
+    Look up domain endpoints, match fields, and limits
   </Card>
 
   <Card title="Claude Tag Activity Feed events" icon="clock" href="https://platform.claude.com/docs/en/manage-claude/claude-tag-api/activity-feed-events">

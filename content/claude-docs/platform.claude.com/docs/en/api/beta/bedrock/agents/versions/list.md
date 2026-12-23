@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/bedrock/agents/versions/list
-fetched_at: 2026-12-22T02:12:03.361829Z
-sha256: 3ea8a53ba3836e5c8f50b3f0f341a532c19e7084ba706ff15a64824da29c0a0f
+fetched_at: 2026-12-23T02:12:19.958008Z
+sha256: b72148a76af9326c211e2c579fb49e8f7964ba5733b0dd64dd24c0ccedf45932
 ---
 
 ---
@@ -159,6 +159,8 @@ List Agent Versions
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
+
+  - `"resumption-2026-10-08"`
 
 ## Returns
 

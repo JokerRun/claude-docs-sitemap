@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/user-profiles/attribute-requests
-fetched_at: 2026-12-22T02:12:03.361829Z
-sha256: a7271d5eb4736cecfa491a35880304b105e6d519e14a1ad15811b5d1c8238376
+fetched_at: 2026-12-23T02:12:19.958008Z
+sha256: 2b7a41f26bb02e74f6dc1f1c56f1ad38027ecc36e4f2030eea1f9a6eba260073
 ---
 
 ---
@@ -416,6 +416,7 @@ Berikut cara API menangani ID:
 
 * **Tanpa ID:** Permintaan tidak diatribusikan ke pelanggan akhir mana pun.
 * **ID yang formatnya tidak valid atau tidak dikenali:** Claude API menolak permintaan dengan `400`. Lihat [Jika permintaan mengembalikan `400`](https://platform.claude.com/docs/id/manage-claude/user-profiles/attribute-requests#if-a-request-returns-a-400).
+* **Peralihan ke atau dari ID `passthrough` di tengah percakapan:** Percakapan dapat kehilangan blok thinking sebelumnya. Lihat [Jika ID berubah selama percakapan](https://platform.claude.com/docs/id/manage-claude/user-profiles/attribute-requests#if-the-id-changes-during-a-conversation).
 
 Untuk menagihkan permintaan suatu profil pengguna ke organisasi Claude milik pelanggan tersebut, lihat [Linked billing](https://platform.claude.com/docs/id/manage-claude/oauth-apps/linked-billing).
 
@@ -453,6 +454,16 @@ Setelah workspace memiliki profil pengguna yang dilampirkan, setiap permintaan i
 Untuk [menghapus profil pengguna](https://platform.claude.com/docs/id/manage-claude/user-profiles/manage-profiles#delete-a-profile), Anda harus mengarsipkan workspace terlebih dahulu, dan pengarsipan tidak dapat dibatalkan. Lihat [Jika profil pengguna dilampirkan ke sebuah workspace](https://platform.claude.com/docs/id/manage-claude/user-profiles/manage-profiles#if-the-user-profile-is-attached-to-a-workspace).
 
 Anda melampirkan profil pengguna dengan menetapkan `user_profile_id` di [Buat Workspace](https://platform.claude.com/docs/id/api/organization/workspaces/create) atau [Perbarui Workspace](https://platform.claude.com/docs/id/api/organization/workspaces/update).
+
+### Jika ID berubah selama percakapan
+
+Kirim ID profil pengguna `passthrough` yang sama pada setiap permintaan dalam satu percakapan. Peralihan antara ID tersebut dan ID lain mana pun, atau tanpa ID, memiliki efek berikut:
+
+* **Blok thinking:** API dapat membuang blok sebelumnya, seperti halnya [blok dari akun lain](https://platform.claude.com/docs/id/build-with-claude/preserved-thinking#account-bound-thinking). Claude kemudian menjawab tanpa penalaran tersebut.
+* **Penghitungan token:** Hitungan dapat tidak menyertakan blok-blok tersebut, jadi kirim ID juga saat Anda menghitung token.
+* **Thread pesan:** Jika Anda menggunakan [thread pesan](https://platform.claude.com/docs/id/build-with-claude/message-threads), permintaan untuk melanjutkannya mengembalikan error `404`. Helper thread SDK kemudian [memutar ulang percakapan di thread baru](https://platform.claude.com/docs/id/build-with-claude/message-threads#recover).
+
+Saat Anda pertama kali mulai mengirim ID `passthrough` milik pelanggan akhir, perkirakan efek-efek ini pada percakapan mereka yang sudah berlangsung. Tetap kirim ID tersebut.
 
 ### Jika permintaan mengembalikan `400`
 

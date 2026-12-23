@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/claude_tag/bundles/targets/retrieve
-fetched_at: 2026-12-22T02:12:03.361829Z
-sha256: 578e0cd9551e551c56228d258a02dc4a3772d9668c8b03b88f5b2843061c2c80
+fetched_at: 2026-12-23T02:12:19.958008Z
+sha256: 9791bdabd9b8fed8cd4a4089f7c878011042585b53ae08bd362ec85ad48bdd4e
 ---
 
 ---
@@ -151,6 +151,8 @@ Get one Bundle Target. Returns 404 when `target_id` is the identifier of another
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
+
+  - `"resumption-2026-10-08"`
 
 ## Returns
 

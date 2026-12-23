@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/plugin_marketplaces/list
-fetched_at: 2026-12-22T02:12:03.361829Z
-sha256: 3b6b275b121ac3af8231db3d7f1b77fedeba5a078743f6b7ad68d81294a7f6e4
+fetched_at: 2026-12-23T02:12:19.958008Z
+sha256: 2de78569567c0c5d25861543d368a6c155bd79c1ce1dc5d804a4bf12feb81d81
 ---
 
 ---
@@ -195,6 +195,8 @@ The `anthropic-beta: ce-plugins-2026-09-01` header is accepted but not required.
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
+
+  - `"resumption-2026-10-08"`
 
 ## Returns
 

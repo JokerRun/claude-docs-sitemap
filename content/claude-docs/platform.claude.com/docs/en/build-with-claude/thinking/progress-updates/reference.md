@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/build-with-claude/thinking/progress-updates/reference
-fetched_at: 2026-12-22T02:12:03.361829Z
-sha256: 269b91a99eb7ba3193514069cf0c5fa928afaeb7b42acd497848286cb813fa27
+fetched_at: 2026-12-23T02:12:19.958008Z
+sha256: 879e7d79157a722d8b55b8ac67c424dcd8b191408d66a81f39e4d4cea7d85336
 ---
 
 ---
@@ -115,7 +115,7 @@ data: {"type":"content_block_start","index":2,"content_block":{"type":"tool_use"
 
 ## Responses that stop early
 
-A response can stop on `max_tokens`, `model_context_window_exceeded`, or `stop_sequence` shortly after a tool call or result. Its last block can then be an update that stands in for the unfinished work.
+A response can stop on `max_tokens`, `model_context_window_exceeded`, or `stop_sequence` shortly after a tool call or result. Its last block can then be an update that stands in for the unfinished work. With [Resumable Messages](https://platform.claude.com/docs/en/build-with-claude/resumption-special-cases#other-features) turned on, it has no such block.
 
 * With `"updates"` or `"summarized"`, its text is exactly `This part of the response was interrupted before it finished.` With `"titles"`, it’s the same text followed by a newline. With `"omitted"`, it’s empty.
 * To continue, send the assistant message back unchanged, and add a `user` message with a `tool_result` for each `tool_use` block in it.

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/agents-and-tools/tool-use/tool-use-with-prompt-caching
-fetched_at: 2026-12-22T02:12:03.361829Z
-sha256: ab087bca622df79c2fe76f878a27b9e0562434773bf169bcad57a95ab99fe74d
+fetched_at: 2026-12-23T02:12:19.958008Z
+sha256: 2ae49e4648bf70efb56db494b8879205fcb617b5e908e4f5e9a61c25404d8818
 ---
 
 ---
@@ -72,8 +72,8 @@ Cache mengikuti hierarki prefiks (`tools` → `system` → `messages`), sehingga
 | Mengubah `tool_choice` | Cache messages |
 | Mengubah `disable_parallel_tool_use` | Cache messages |
 | Mengubah ada/tidaknya gambar | Cache messages |
-| Mengubah parameter thinking | Cache messages selalu; cache alat dan system juga pada model yang merender konfigurasi thinking sebelum keduanya (lihat [Pemikiran dan caching prompt](https://platform.claude.com/docs/id/build-with-claude/thinking#thinking-and-prompt-caching)) |
-| Mengubah `output_config.effort` | Dapat membatalkan cache messages, dan pada beberapa model juga cache alat dan system (lihat [Pemikiran dan caching prompt](https://platform.claude.com/docs/id/build-with-claude/thinking#thinking-and-prompt-caching)); mengirimkan nilai default secara eksplisit setara dengan menghilangkannya |
+| Mengubah parameter thinking | Cache messages selalu; cache alat dan system juga pada model yang merender konfigurasi thinking sebelum keduanya (lihat [Konteks dan caching pemikiran](https://platform.claude.com/docs/id/build-with-claude/thinking/reference/context-and-caching#prompt-caching)) |
+| Mengubah `output_config.effort` | Dapat membatalkan cache messages, dan pada beberapa model juga cache alat dan system (lihat [Konteks dan caching pemikiran](https://platform.claude.com/docs/id/build-with-claude/thinking/reference/context-and-caching#prompt-caching)); mengirimkan nilai default secara eksplisit setara dengan menghilangkannya |
 
 <Note>
   Jika Anda perlu memvariasikan `tool_choice` di tengah percakapan, pertimbangkan untuk menempatkan breakpoint cache sebelum titik variasi tersebut.

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/streaming
-fetched_at: 2026-12-22T02:12:03.361829Z
-sha256: dcf623e4262669d4d1d39d66b5229112dd24ca74d6664503c8da86c934568571
+fetched_at: 2026-12-23T02:12:19.958008Z
+sha256: 58dda8284c1d74837be903b686fc416a313f45e68bee1e4af49dfb5dd433e162
 ---
 
 ---
@@ -359,14 +359,16 @@ Setiap server-sent event menyertakan jenis event bernama dan data JSON terkait. 
 
 Setiap stream menggunakan alur event berikut:
 
-1. `message_start`: berisi objek `Message` dengan `content` kosong. Di bawah header beta [`thinking-binding-controls-2026-08-01`](https://platform.claude.com/docs/id/build-with-claude/preserved-thinking/prefix-checks#preserved-thinking-controls), objek `Message` ini juga membawa array `input_transformations`. Setelah [fallback sisi server](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback#server-side-fallback) di tengah stream, event `message_delta` terakhir membawa array tersebut lagi dengan entri dari model yang melayani.
-2. Serangkaian blok konten, yang masing-masing memiliki event `content_block_start`, sejumlah event `content_block_delta` (berapa pun jumlahnya), dan event `content_block_stop`. Setiap blok konten memiliki `index` yang sesuai dengan indeksnya dalam array `content` Message akhir. Beberapa blok tiba secara utuh, tanpa delta: blok `redacted_thinking` (kecuali Anda [meminta estimasi token](https://platform.claude.com/docs/id/build-with-claude/thinking#showing-progress)), hasil alat server seperti `web_search_tool_result`, dan blok `fallback` di setiap batas model dari [fallback sisi server](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback#server-side-fallback).
+1. `message_start`: berisi objek `Message` dengan `content` kosong. Di bawah header beta [`thinking-binding-controls-2026-08-01`](https://platform.claude.com/docs/id/build-with-claude/preserved-thinking/prefix-checks#preserved-thinking-controls), objek `Message` ini juga membawa array `input_transformations`. Setelah [fallback sisi server](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback/server-side-fallback) di tengah stream, event `message_delta` terakhir membawa array tersebut lagi dengan entri dari model yang melayani.
+2. Serangkaian blok konten, yang masing-masing memiliki event `content_block_start`, sejumlah event `content_block_delta` (berapa pun jumlahnya), dan event `content_block_stop`. Setiap blok konten memiliki `index` yang sesuai dengan indeksnya dalam array `content` Message akhir. Beberapa blok tiba secara utuh, tanpa delta: blok `redacted_thinking` (kecuali Anda [meminta estimasi token](https://platform.claude.com/docs/id/build-with-claude/thinking/reference/blocks#showing-progress)), hasil alat server seperti `web_search_tool_result`, dan blok `fallback` di setiap batas model dari [fallback sisi server](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback/server-side-fallback).
 3. Satu atau lebih event `message_delta`, yang menunjukkan perubahan tingkat atas pada objek `Message` akhir.
 4. Event `message_stop` terakhir.
 
 <Warning>
   Jumlah token yang ditampilkan di field `usage` pada event `message_delta` bersifat *kumulatif*.
 </Warning>
+
+Jika permintaan mengaktifkan Resumable Messages, yang masih dalam tahap beta, event `content_block_stop` dapat memiliki `incomplete: true`. Blok tersebut bukan bagian dari `content` akhir, jadi jangan mengurai input alatnya atau menunggu signature thinking-nya. Lihat [Event stream](https://platform.claude.com/docs/id/build-with-claude/resumption-responses#stream-events) di Respons dan stream Resumable Messages.
 
 ### Event ping
 
@@ -419,7 +421,7 @@ Pada [model yang lebih baru dari Claude 5.5](https://platform.claude.com/docs/id
 
 ### Delta thinking
 
-Saat Anda [melakukan streaming respons dengan thinking](https://platform.claude.com/docs/id/build-with-claude/thinking#streaming-thinking), event `thinking_delta` membawa teks dari field `thinking` setiap blok thinking:
+Saat Anda [melakukan streaming respons dengan thinking](https://platform.claude.com/docs/id/build-with-claude/thinking/reference/blocks#streaming), event `thinking_delta` membawa teks dari field `thinking` setiap blok thinking:
 
 ```sse Thinking delta
 event: content_block_delta
@@ -433,12 +435,12 @@ event: content_block_delta
 data: {"type": "content_block_delta", "index": 0, "delta": {"type": "signature_delta", "signature": "EqQBCgIYAhIM1gbcDa9GJwZA2b3hGgxBdjrkzLoky3dl1pkiMOYds..."}}
 ```
 
-[Pengaturan tampilan thinking](https://platform.claude.com/docs/id/build-with-claude/thinking#controlling-thinking-display) menentukan teks apa yang dibawa oleh delta thinking:
+[Pengaturan tampilan thinking](https://platform.claude.com/docs/id/build-with-claude/thinking/reference/configuration#display-values) menentukan teks apa yang dibawa oleh delta thinking:
 
 * `"omitted"`: Tanpa teks. Ini adalah default pada model Claude 4.7 dan setelahnya serta Claude Mythos Preview.
-* `"summarized"`: Ringkasan penalaran Claude. Tergantung modelnya, ringkasan ini di-stream saat Claude berpikir atau [tiba setelah penalaran berakhir](https://platform.claude.com/docs/id/build-with-claude/thinking#summaries-that-dont-stream).
-* `"updates"` (beta): Hanya [pembaruan progres](https://platform.claude.com/docs/id/build-with-claude/thinking#progress-updates) yang ditulis oleh beberapa model di antara pemanggilan alat.
-* `"titles"` (beta): [Judul pemikiran](https://platform.claude.com/docs/id/build-with-claude/thinking#thinking-titles) singkat yang menyatakan apa yang sedang dikerjakan Claude, paling banyak satu di setiap delta.
+* `"summarized"`: Ringkasan penalaran Claude. Tergantung modelnya, ringkasan ini di-stream saat Claude berpikir atau [tiba setelah penalaran berakhir](https://platform.claude.com/docs/id/build-with-claude/thinking/reference/blocks#summaries-that-dont-stream).
+* `"updates"` (beta): Hanya [pembaruan progres](https://platform.claude.com/docs/id/build-with-claude/thinking/progress-updates) yang ditulis oleh beberapa model di antara pemanggilan alat.
+* `"titles"` (beta): [Judul pemikiran](https://platform.claude.com/docs/id/build-with-claude/thinking/titles) singkat yang menyatakan apa yang sedang dikerjakan Claude, paling banyak satu di setiap delta.
 
 Dengan `"omitted"` atau `"updates"`, blok thinking yang berisi penalaran tetap men-stream setidaknya satu `thinking_delta` dengan string `thinking` kosong, lalu signature-nya. Blok yang memiliki teks juga dapat dimulai dengan delta kosong.
 
@@ -1073,7 +1075,7 @@ data: {"type":"message_stop"}
 
 ### Permintaan streaming dengan thinking
 
-Permintaan ini men-stream respons dengan [pemikiran adaptif](https://platform.claude.com/docs/id/build-with-claude/thinking#configuring-thinking). Permintaan ini mengatur `display: "summarized"` untuk mendapatkan ringkasan penalaran Claude, yang [dihilangkan secara default oleh banyak model](https://platform.claude.com/docs/id/build-with-claude/thinking#controlling-thinking-display).
+Permintaan ini men-stream respons dengan [pemikiran adaptif](https://platform.claude.com/docs/id/build-with-claude/thinking/adaptive). Permintaan ini mengatur `display: "summarized"` untuk mendapatkan ringkasan penalaran Claude, yang [dihilangkan secara default oleh banyak model](https://platform.claude.com/docs/id/build-with-claude/thinking/reference/configuration#display-defaults-by-model).
 
 <CodeGroup>
   ```bash cURL
@@ -1342,7 +1344,7 @@ event: message_stop
 data: {"type": "message_stop"}
 ```
 
-Pada Claude Opus 5.6 dan Claude Sonnet 5.6, ringkasan [tiba setelah penalaran berakhir](https://platform.claude.com/docs/id/build-with-claude/thinking#summaries-that-dont-stream), jadi perkirakan adanya jeda sebelum ringkasan tersebut. Setiap event `thinking_delta` selama jeda tersebut bersifat kosong.
+Pada Claude Opus 5.6 dan Claude Sonnet 5.6, ringkasan [tiba setelah penalaran berakhir](https://platform.claude.com/docs/id/build-with-claude/thinking/reference/blocks#summaries-that-dont-stream), jadi perkirakan adanya jeda sebelum ringkasan tersebut. Setiap event `thinking_delta` selama jeda tersebut bersifat kosong.
 
 ### Permintaan streaming dengan penggunaan alat pencarian web
 
@@ -1667,6 +1669,13 @@ Untuk model Claude 4.6 dan setelahnya, strategi tangkap-dan-lanjutkan yang sama 
 2. **Tangani jenis konten:** Perhatikan bahwa pesan dapat berisi beberapa blok konten (`text`, `tool_use`, `thinking`). Blok penggunaan alat dan pemikiran tidak dapat dipulihkan sebagian. Anda dapat melanjutkan streaming dari blok teks terbaru.
 
 Jika stream dengan [output terstruktur](https://platform.claude.com/docs/id/build-with-claude/structured-outputs/later-models#streaming-structured-outputs) atau alat ketat terputus pada model yang lebih baru dari Claude 5.5, jangan melanjutkan dari output parsial. Buang output tersebut dan kirim ulang permintaannya.
+
+### Jika permintaan mengaktifkan Resumable Messages
+
+Resumable Messages masih dalam tahap beta. Jika permintaan mengaktifkannya, dua kasus memiliki langkah-langkahnya sendiri:
+
+* **Stream mencapai `max_tokens` atau server timeout:** Stream berakhir dengan alasan berhenti. Jika event `message_delta` memiliki “resumption token” (token pelanjutan), [lanjutkan stream](https://platform.claude.com/docs/id/build-with-claude/resumption-responses#stream-events). Untuk mengetahui kapan server timeout justru berakhir dengan `timeout_error`, lihat [Server timeout](https://platform.claude.com/docs/id/build-with-claude/resumption-requests#server-timeout).
+* **Stream gagal pada permintaan yang mengirim token pelanjutan:** Kirim ulang permintaan tersebut dengan token yang sama. Lihat [Permintaan pelanjutan gagal atau tidak pernah kembali](https://platform.claude.com/docs/id/build-with-claude/resumption-troubleshooting#a-resuming-request-fails-or-never-returns).
 
 ## Langkah selanjutnya
 

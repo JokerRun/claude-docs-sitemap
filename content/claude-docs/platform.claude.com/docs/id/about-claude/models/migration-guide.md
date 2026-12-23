@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/about-claude/models/migration-guide
-fetched_at: 2026-12-22T02:12:03.361829Z
-sha256: 64f1609f3a75e667def8cf74f9304c537551c6f159b6e697a5ad8f2c03b98132
+fetched_at: 2026-12-23T02:12:19.958008Z
+sha256: ef7211642c8e7f1cbd843102a8c616bc5223bf21767a1cb7422795bfc001a7b5
 ---
 
 ---
@@ -19,6 +19,6 @@ description: Panduan untuk bermigrasi ke model Claude terbaru dari versi Claude 
 ## Dapatkan bantuan
 
 * Periksa [ikhtisar API](https://platform.claude.com/docs/id/api/overview) untuk spesifikasi terperinci.
-* Tinjau [kemampuan model](https://platform.claude.com/docs/id/models/overview) untuk perbandingan performa.
+* Tinjau [ikhtisar model](https://platform.claude.com/docs/id/models/overview) untuk perbandingan performa.
 * Tinjau [catatan rilis Claude Platform](https://platform.claude.com/docs/id/release-notes/overview) untuk pembaruan API.
 * Hubungi dukungan jika Anda mengalami masalah apa pun selama migrasi.

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/cli-sdks-libraries/libraries/openai-sdk
-fetched_at: 2026-12-22T02:12:03.361829Z
-sha256: f521bd4c4a329d558e7d36787547408576e27c02fac1e7648f0ad01667e3d82e
+fetched_at: 2026-12-23T02:12:19.958008Z
+sha256: e96c7bf696104e77a1e3f129d4f092ea507f0561b02eb9c640a0c3974f7944ca
 ---
 
 ---
@@ -318,9 +318,9 @@ OpenAI SDK tidak memiliki parameter `thinking`, sehingga contoh Claude Sonnet 4.
 
 Pemikiran bekerja secara berbeda di lapisan kompatibilitas dibandingkan di Claude API native:
 
-* Respons tidak menyertakan pemikiran Claude. Claude API native dapat mengembalikan [pemikiran yang diringkas](https://platform.claude.com/docs/id/build-with-claude/thinking#summarized-thinking).
+* Respons tidak menyertakan pemikiran Claude. Claude API native dapat mengembalikan [pemikiran yang diringkas](https://platform.claude.com/docs/id/build-with-claude/thinking/reference/blocks#summaries).
 * Menetapkan `thinking` ke `{"type": "adaptive"}` mengembalikan error 400.
-* Pada [model yang menolak `enabled`](https://platform.claude.com/docs/id/build-with-claude/thinking-troubleshooting#rejected-configurations) di Claude API native, lapisan kompatibilitas mengonversi `enabled` menjadi pemikiran adaptif. Pada model-model tersebut, `budget_tokens` wajib diisi tetapi tidak berpengaruh.
+* Pada [model yang menolak `enabled`](https://platform.claude.com/docs/id/build-with-claude/thinking/reference/configuration#thinking-types-by-model) di Claude API native, lapisan kompatibilitas mengonversi `enabled` menjadi pemikiran adaptif. Pada model-model tersebut, `budget_tokens` wajib diisi tetapi tidak berpengaruh.
 
 ## Batas laju
 

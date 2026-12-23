@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/server-side-fallback/responses
-fetched_at: 2026-12-22T02:12:03.361829Z
-sha256: 72d8b52a9712f5c6876a3ba08e78b3d2bebb5509af5a8f61de25135a28cabecf
+fetched_at: 2026-12-23T02:12:19.958008Z
+sha256: 0cbae825280018b7e8aeab56fca23213e5fb131d63aed8a560bdb81d8e35800f
 ---
 
 ---
@@ -27,6 +27,8 @@ featureMetadata:
     Claude API: beta
     Claude Models on Google Cloud (Anthropic managed): beta
 ---
+
+If the request enables Resumable Messages, different rules decide which blocks stay in `content`. See [Server-side fallback rules](https://platform.claude.com/docs/en/build-with-claude/resumption-refusals#server-side-fallback) in Refusals and fallback with Resumable Messages.
 
 ## Which model answered
 

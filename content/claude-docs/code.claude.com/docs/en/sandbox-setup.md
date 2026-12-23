@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/sandbox-setup
-fetched_at: 2026-12-17T02:12:45.298633Z
-sha256: 3c6152879b4ca023a0904742533d9ac29643a23cfa2c74728bf03ce3b7547954
+fetched_at: 2026-12-23T02:12:19.958008Z
+sha256: 233d7f0ea881928ec01e592a566404b3e59ec8a1babd3fbc071063ba89b3a432
 ---
 
 ---
@@ -147,6 +147,13 @@ If the file `~/sandbox-probe` appears, delete it. Then type `/sandbox` to check 
 
 To turn sandboxing off for the project you're in, run `/sandbox` and select the **No sandbox** option on the **Mode** tab.
 
+The **No sandbox** option can be missing when both of these are true:
+
+* Your administrator turned on the [`allowManagedDomainsOnly`](https://code.claude.com/docs/en/sandbox-admin-config#repository-settings-under-an-admin-required-sandbox) setting
+* You turned sandboxing on in your user settings file, `~/.claude/settings.json`
+
+To bring the option back, remove the `sandbox.enabled` key from your user settings file. Sandboxing then also turns off in other projects that rely on that file.
+
 ## Change what sandboxed commands can reach
 
 A sandboxed command can fail when the program it runs needs a folder or host outside the ones the sandbox allows by [default](https://code.claude.com/docs/en/sandbox-reference.md#filesystem-isolation). A host is a website or server.
@@ -219,7 +226,7 @@ To block Claude's Read tool too, add a [`Read` deny rule](https://code.claude.co
 
 ## Control what runs outside the sandbox
 
-Some commands run outside the sandbox, with no sandbox limits, such as commands you exclude.
+Some commands can run outside the sandbox, with no sandbox limits, such as commands you exclude.
 
 ### Run a program outside the sandbox
 

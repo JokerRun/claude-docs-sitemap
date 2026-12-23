@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/external_storage/delete
-fetched_at: 2026-12-22T02:12:03.361829Z
-sha256: a2b0150bfa97700c1c4c1244ef3db15912fc96d8d9a1eb6eab139ccfb420f80d
+fetched_at: 2026-12-23T02:12:19.958008Z
+sha256: e2d30b7ecfa9d70b399ef518f80bef736ee4b3aff5c1c8592eb8db7d6581f3ea
 ---
 
 ---
@@ -152,6 +152,8 @@ get the storage: if `status.removal_started` is true, delete it again later to f
 
   - `"user-profiles-billing-2026-10-01"`
 
+  - `"resumption-2026-10-08"`
+
 ## Returns
 
 - `BetaDeletedExternalStorage object`
@@ -210,4 +212,17 @@ curl https://api.anthropic.com/v1/organizations/external_storage/$EXTERNAL_STORA
   "external_storage_id": "estrg_01SDCCSbTxrXDpWc1phhtcfK",
   "type": "external_storage_deleted"
 }
+```
+
+## Example (Claude Platform on AWS)
+
+```bash
+curl https://aws-external-anthropic.$AWS_REGION.api.aws/v1/organizations/external_storage/$EXTERNAL_STORAGE_ID \
+    -X DELETE \
+    -H 'anthropic-version: 2026-10-21' \
+    -H 'anthropic-beta: efs-2026-10-01' \
+    --aws-sigv4 "aws:amz:$AWS_REGION:aws-external-anthropic" \
+    --user "$AWS_ACCESS_KEY_ID:$AWS_SECRET_ACCESS_KEY" \
+    -H "x-amz-security-token: $AWS_SESSION_TOKEN" \
+    -H "anthropic-workspace-id: $ANTHROPIC_AWS_WORKSPACE_ID"
 ```

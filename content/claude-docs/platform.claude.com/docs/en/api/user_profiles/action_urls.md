@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/user_profiles/action_urls
-fetched_at: 2026-11-25T02:14:09.890537Z
-sha256: 5ea03042baf6b2d5f8098db29940408daa81f33c95d688909bd523c57e5d2f1c
+fetched_at: 2026-12-23T02:12:19.958008Z
+sha256: 90e7f745cc12371e07f40182d32d074be80da91718712b35a009618deeb3a05a
 ---
 
 ---
@@ -94,6 +94,20 @@ curl https://api.anthropic.com/v1/user_profiles/$USER_PROFILE_ID/action_urls \
   "type": "user_profile_action_url",
   "url": "https://platform.claude.com/user-profiles/enrollment/M3J0bGJxZ2ppMnptbnB1"
 }
+```
+
+### Example (Google Cloud, Anthropic managed)
+
+```bash
+curl https://claude.googleapis.com/v1/projects/$ANTHROPIC_GOOGLE_CLOUD_PROJECT/locations/global/claudeOrganization/invoke/v1/user_profiles/$USER_PROFILE_ID/action_urls \
+    -H 'Content-Type: application/json' \
+    -H 'anthropic-version: 2026-10-21' \
+    -H "Authorization: Bearer $(gcloud auth application-default print-access-token)" \
+    -d '{
+          "action": {
+            "type": "enroll_end_user"
+          }
+        }'
 ```
 
 ## Domain types

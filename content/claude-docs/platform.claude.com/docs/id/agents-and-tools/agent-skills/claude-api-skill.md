@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/agents-and-tools/agent-skills/claude-api-skill
-fetched_at: 2026-12-22T02:12:03.361829Z
-sha256: e40523386fd4ce63d2ff206ef2238b865af43f0530bb55f12edcedef039da00a
+fetched_at: 2026-12-23T02:12:19.958008Z
+sha256: 9dcbe448899460238823b36c0716daca7bd3bf27015cc72be7eb746a8b58b51c
 ---
 
 ---
@@ -168,7 +168,7 @@ Migrasi mencakup:
 
 * **Penanganan penolakan**, menambahkan pemeriksaan `stop_reason: "refusal"` sebelum membaca konten respons, serta memperbarui kode fallback yang ditulis berdasarkan bentuk pratinjau sebelumnya
 
-* **Penyiapan fallback**, menambahkan kode yang mencoba ulang permintaan yang ditolak dengan [fallback sisi server](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback#server-side-fallback) (biasanya `fallbacks: "default"`), [middleware SDK](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback#client-side-fallback), atau [kredit fallback](https://platform.claude.com/docs/id/build-with-claude/fallback-credit), untuk model target berikut:
+* **Penyiapan fallback**, menambahkan kode yang mencoba ulang permintaan yang ditolak dengan [fallback sisi server](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback/server-side-fallback) (biasanya `fallbacks: "default"`), [middleware SDK](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback/client-side-fallback), atau [kredit fallback](https://platform.claude.com/docs/id/build-with-claude/fallback-credit), untuk model target berikut:
 
   * Claude Fable 5.2, Claude Fable 5.1, dan Claude Fable 5
   * Claude Opus 5.6, Claude Opus 5.5, dan Claude Opus 5

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/tunnels/archive
-fetched_at: 2026-12-22T02:12:03.361829Z
-sha256: b8600aa7d9196169ba17ca6739e35892e984342fc81a7a40a1a749985eb0ede7
+fetched_at: 2026-12-23T02:12:19.958008Z
+sha256: fb4aec52d06cf4e24a5189569eeaa3496f1faddf80a136a02a4f9c36356e949c
 ---
 
 ---
@@ -149,6 +149,8 @@ Archives a tunnel. Archival is irreversible: every non-archived certificate on t
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
+
+  - `"resumption-2026-10-08"`
 
 - `"anthropic-workspace-id": optional string`
 

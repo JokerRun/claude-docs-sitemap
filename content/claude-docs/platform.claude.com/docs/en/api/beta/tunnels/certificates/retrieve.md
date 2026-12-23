@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/tunnels/certificates/retrieve
-fetched_at: 2026-12-22T02:12:03.361829Z
-sha256: 080bc174337d15cc852cf0ff94512b2cbd56af3c635de81af1d44b5698240bbb
+fetched_at: 2026-12-23T02:12:19.958008Z
+sha256: d0ad5e956231dbcab8ab4c28baec4a8b7cf99a62d623f41032aeda31a9325337
 ---
 
 ---
@@ -153,6 +153,8 @@ Fetches a tunnel certificate by ID.
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
+
+  - `"resumption-2026-10-08"`
 
 - `"anthropic-workspace-id": optional string`
 

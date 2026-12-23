@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/federation/rules/workspaces/remove
-fetched_at: 2026-12-22T02:12:03.361829Z
-sha256: e285707aaa7c40a6196318fd9964d22b4260eaafa457933b5bd5e878cc59e3fa
+fetched_at: 2026-12-23T02:12:19.958008Z
+sha256: f854f5a3e0e1e4910f954220cdb6a86303279380c926011ba2eb49ccc2316af4
 ---
 
 ---
@@ -158,6 +158,8 @@ Console session.
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
+
+  - `"resumption-2026-10-08"`
 
 ## Returns
 

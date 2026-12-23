@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/organization/telemetry_destinations/test
-fetched_at: 2026-12-17T02:12:45.298633Z
-sha256: 8b798b6551b21adaf1de02648204b850528bdd6ea176949022c9bde52739114c
+fetched_at: 2026-12-23T02:12:19.958008Z
+sha256: 11297c34d2ce5ac494a8929dc21ef92be03045f0db70d569fb6b51e965b000f5
 ---
 
 ---
@@ -77,4 +77,26 @@ curl https://api.anthropic.com/v1/organizations/telemetry_destinations/$DESTINAT
   },
   "type": "telemetry_destination_test"
 }
+```
+
+## Example (Claude Platform on AWS)
+
+```bash
+curl https://aws-external-anthropic.$AWS_REGION.api.aws/v1/organizations/telemetry_destinations/$DESTINATION_ID/test \
+    -X POST \
+    -H 'anthropic-version: 2026-10-21' \
+    --aws-sigv4 "aws:amz:$AWS_REGION:aws-external-anthropic" \
+    --user "$AWS_ACCESS_KEY_ID:$AWS_SECRET_ACCESS_KEY" \
+    -H "x-amz-security-token: $AWS_SESSION_TOKEN" \
+    -H "anthropic-workspace-id: $ANTHROPIC_AWS_WORKSPACE_ID"
+```
+
+## Example (Google Cloud, Anthropic managed)
+
+```bash
+curl https://claude.googleapis.com/v1/projects/$ANTHROPIC_GOOGLE_CLOUD_PROJECT/locations/global/claudeOrganization/invoke/v1/organizations/telemetry_destinations/$DESTINATION_ID/test \
+    -X POST \
+    -H 'Content-Length: 0' \
+    -H 'anthropic-version: 2026-10-21' \
+    -H "Authorization: Bearer $(gcloud auth application-default print-access-token)"
 ```

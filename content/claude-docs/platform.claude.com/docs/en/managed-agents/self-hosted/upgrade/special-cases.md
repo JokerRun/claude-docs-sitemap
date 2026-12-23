@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/managed-agents/self-hosted/upgrade/special-cases
-fetched_at: 2026-12-22T02:12:03.361829Z
-sha256: 37ee228b2d58bfb30ac4c963f15946ceb3fc7eb4356a788eb8acb31af8f7c55d
+fetched_at: 2026-12-23T02:12:19.958008Z
+sha256: af24679a6d222b84f2fede1bf9ac31efa459b607224f2aa1d777ce96d4fd255b
 ---
 
 ---
@@ -285,10 +285,10 @@ That value is publicly known, and the new release doesn’t start with it. Repla
 
     Then, replace the key:
 
-    1. Stop your clients and any workers of your own, as in steps 1 and 2 of [Stop running work](https://platform.claude.com/docs/en/managed-agents/self-hosted/upgrade#run-the-upgrade). Wait 1 minute longer than `CMA_SANDBOX_MAX_IDLE` in the old `.env` so that sandboxes save their memory store files. By default, the wait is 2 minutes.
+    1. Stop your clients and any workers of your own, as in steps 1 and 2 of [Stop running work](https://platform.claude.com/docs/en/managed-agents/self-hosted/upgrade#run-the-upgrade). Wait 1 minute longer than `CMA_SANDBOX_MAX_IDLE` in the running release’s `.env` so that sandboxes save their memory store files. By default, the wait is 2 minutes.
     2. Generate a key with `openssl rand -hex 32`.
     3. Set it as `CMA_SERVER__API_KEY` in both the old and the new `.env`.
-    4. In the terminal where you run Compose commands, go to the old Compose directory and run `docker compose logs --no-color > incident.log`. The restart erases the logs, which you need to check for misuse.
+    4. In the terminal where you run Compose commands, go to the running release’s Compose directory. After an upgrade, that’s the new directory. Run `docker compose logs --no-color > incident.log`. The restart erases the logs, which you need to check for misuse.
     5. Run `docker compose up -d` to restart the server.
     6. Give the key to your clients. Then, start them and your own workers again.
   </Tab>

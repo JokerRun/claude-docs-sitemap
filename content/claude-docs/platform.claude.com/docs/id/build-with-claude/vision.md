@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/vision
-fetched_at: 2026-12-22T02:12:03.361829Z
-sha256: 401978df6186b0146e4978478920de36999fbabf46f5b53c6122a9450a6bfe11
+fetched_at: 2026-12-23T02:12:19.958008Z
+sha256: 5b14d96b9f547048973f7dad15dde21d537118cef4459ec0ebbaf674210c3979
 ---
 
 ---
@@ -1429,7 +1429,7 @@ Tabel berikut menunjukkan resolusi setelah diperkecil dan biaya token visual unt
 
 Ketika sebuah gambar diperkecil, Claude menskalakannya ke ukuran terbesar yang sesuai dengan batas tingkat tersebut sambil mempertahankan rasio aspeknya. Ini membatasi biaya token. Untuk aturan persis dan implementasi referensi, lihat [Cara Claude mengubah ukuran dan menambahkan padding pada gambar](https://platform.claude.com/docs/id/build-with-claude/vision-coordinates#how-claude-resizes-and-pads-images).
 
-Untuk memperkirakan biaya, kalikan jumlah token dengan [harga per token model](https://claude.com/pricing) yang Anda gunakan. Misalnya, dengan harga Claude Haiku 4.5 sebesar $1 USD per juta token input (tingkat standar), gambar 1000×1000 memerlukan biaya sekitar $1,30 USD per seribu gambar. Dengan harga Claude Opus 5.5 sebesar $4 USD per juta (tingkat resolusi tinggi), gambar yang sama memerlukan biaya sekitar $5,18 USD per seribu dan gambar 4K sekitar $19,14 USD per seribu.
+Untuk memperkirakan biaya, kalikan jumlah token dengan [harga per token model](https://claude.com/pricing) yang Anda gunakan. Misalnya, Claude Haiku 4.5 (tingkat standar) dikenakan biaya $1 USD per juta token input, sehingga 1.000 gambar berukuran 1000x1000 px memerlukan biaya sekitar $1,30 USD. Claude Opus 5.6 (tingkat resolusi tinggi) dikenakan biaya $4 USD per juta token input, sehingga gambar yang sama memerlukan biaya sekitar $5,18 USD. Pada ukuran 3840x2160 px, 1.000 gambar memerlukan biaya sekitar $19,14 USD pada model tersebut.
 
 Gambar resolusi tinggi dapat menggunakan hingga kira-kira tiga kali lebih banyak token visual dibandingkan gambar yang sama pada model tingkat standar. Jika Anda tidak memerlukan fidelitas tambahan yang diberikan resolusi tinggi untuk penggunaan komputer, pemahaman tangkapan layar, dan dokumen padat, lakukan downsampling pada gambar sebelum mengirim untuk mengendalikan biaya token. Untuk meminimalkan latensi dan menyederhanakan [alur kerja berbasis koordinat](https://platform.claude.com/docs/id/build-with-claude/vision-coordinates), utamakan mengubah ukuran gambar sebelum mengunggahnya.
 

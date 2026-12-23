@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/tunnels/certificates/list
-fetched_at: 2026-12-22T02:12:03.361829Z
-sha256: d7be6e77b3047c64e60aed36f2aea6e2363789dc9d5ce67176bde092429f0302
+fetched_at: 2026-12-23T02:12:19.958008Z
+sha256: 3a4bbdfe5eec7d3b5aa421ea01bb82b361fb970072180214b566ab9d152fba1d
 ---
 
 ---
@@ -165,6 +165,8 @@ Lists the certificates registered on a tunnel. Archived certificates are exclude
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
+
+  - `"resumption-2026-10-08"`
 
 - `"anthropic-workspace-id": optional string`
 

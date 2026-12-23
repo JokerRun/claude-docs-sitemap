@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/api/ip-addresses
-fetched_at: 2026-12-16T02:11:42.247658Z
-sha256: 043f88c2b00a8e2390faac3197f5d17181561128bf77183aff6490bfb59f6cc8
+fetched_at: 2026-12-23T02:12:19.958008Z
+sha256: 77a6fe7ffbaaf3b4a75bccbde5ed72760950a495eadded93e3c267bc081d7d03
 ---
 
 ---
@@ -24,6 +24,8 @@ Halaman ini juga mencantumkan [alamat keluar yang sudah tidak digunakan](https:/
 
 Anthropic mengirim permintaan ke sistem Anda dari alamat IP tetap ini (misalnya, panggilan alat ke server MCP Anda). Bagi jaringan Anda, permintaan ini merupakan lalu lintas masuk. Izinkan alamat-alamat ini hanya jika firewall atau allowlist IP Anda membatasi koneksi dari layanan Anthropic, seperti konektor MCP. Jika tidak, Anda tidak perlu mengubah apa pun.
 
+Untuk mengizinkan koneksi dari jaringan Anda ke Claude API, Claude Console, atau claude.ai, lihat [Alamat IP masuk](https://platform.claude.com/docs/id/api/ip-addresses#inbound-ip-addresses) sebagai gantinya.
+
 Semua pelanggan Anthropic menggunakan alamat keluar yang sama ini. Permintaan dari alamat-alamat ini menunjukkan bahwa permintaan tersebut datang melalui Anthropic, bukan pelanggan mana yang mengirimnya, jadi jangan gunakan alamat-alamat ini sebagai satu-satunya kontrol akses Anda.
 
 Di Claude Platform on AWS, [pengiriman trace OpenTelemetry](https://platform.claude.com/docs/id/manage-claude/opentelemetry/api#delivery-and-health) berasal dari alamat lain, yang dapat berubah.
@@ -34,6 +36,8 @@ Di Claude Platform on AWS, [pengiriman trace OpenTelemetry](https://platform.cla
 160.79.104.0/21
 153.61.208.0/20
 ```
+
+Jangan mengidentifikasi permintaan ini berdasarkan TLS fingerprint-nya, seperti JA3 atau JA4. Pembaruan perangkat lunak di pihak Anthropic dapat mengubah fingerprint tersebut kapan saja.
 
 ### Lalu lintas mana yang menggunakan rentang mana
 

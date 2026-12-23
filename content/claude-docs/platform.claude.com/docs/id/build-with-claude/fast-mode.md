@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/fast-mode
-fetched_at: 2026-12-22T02:12:03.361829Z
-sha256: 5a8eb29ea146c4091ebeac5f5d8bb14336ca8ac7569213ab5ae5b356bf3e9f33
+fetched_at: 2026-12-23T02:12:19.958008Z
+sha256: 7e8b5a618c75b454c5fe9369ea2d45424008d1ec47c864a5b9f9ee3078e21cfc
 ---
 
 ---
@@ -46,7 +46,7 @@ Mode cepat menjalankan model yang sama dengan konfigurasi inferensi yang lebih c
 
 * Token output per detik hingga 2,5x lebih tinggi dibandingkan dengan kecepatan standar
 * Manfaat kecepatan berlaku untuk “output tokens per second” (token output per detik), atau OTPS, bukan “time to first token” (waktu hingga token pertama), atau TTFT
-* Kompatibel dengan [streaming](https://platform.claude.com/docs/id/build-with-claude/streaming), di mana peningkatan OTPS paling terlihat
+* Kompatibel dengan [Streaming pesan](https://platform.claude.com/docs/id/build-with-claude/streaming), di mana peningkatan OTPS paling terlihat
 
 ## Penggunaan dasar
 
@@ -440,7 +440,7 @@ Jika Anda lebih suka beralih ke kecepatan standar daripada menunggu kapasitas mo
   Beralih dari kecepatan cepat ke standar mengakibatkan cache miss pada [caching prompt](https://platform.claude.com/docs/id/build-with-claude/prompt-caching). Permintaan dengan kecepatan berbeda tidak berbagi prefiks yang di-cache.
 </Note>
 
-Jika Claude menolak permintaan mode cepat, [Fallback untuk permintaan mode cepat](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback#falling-back-from-fast-mode) menunjukkan cara melakukan fallback dengan kecepatan standar.
+Jika Claude menolak permintaan mode cepat, [Fallback dengan mode cepat](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback/reference/fast-mode) menunjukkan cara melakukan fallback dengan kecepatan standar.
 
 Karena mengatur `max_retries` (typescript, php: `maxRetries`; java: `.maxRetries()`; csharp: `MaxRetries`; go: `option.WithMaxRetries()`; rust: `.max_retries()`) ke `0` juga menonaktifkan percobaan ulang untuk error sementara lainnya (overloaded, error server internal), contoh berikut mengirim ulang permintaan setelah error tersebut.
 

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/prompt-engineering/claude-prompting-best-practices
-fetched_at: 2026-12-22T02:12:03.361829Z
-sha256: 8fdf737984ed053fe5a7fc1bceaf2227876d0538af57da1464d2808ee9cd6c32
+fetched_at: 2026-12-23T02:12:19.958008Z
+sha256: 2df43e62798a44628e045e989b06cfac1ec387726f29dd70caae0475d4929047
 ---
 
 ---
@@ -596,7 +596,7 @@ answer quality - typically for problems that require multistep reasoning. When i
 doubt, respond directly.
 ```
 
-Bergantung pada modelnya, effort dapat menjadi kontrol yang lebih baik. Pada Claude Fable 5.2, [turunkan tingkat effort](https://platform.claude.com/docs/id/build-with-claude/prompt-engineering/prompting-claude-fable-5-2#calibrate-effort) alih-alih menambahkan prompt ini. Dalam pengujian Anthropic, instruksi untuk menjawab secara langsung tanpa menimbang-nimbang tidak menghentikan model tersebut dari berpikir pada effort `medium` ke atas. Pada Claude Sonnet 5.6, coba effort `low` terlebih dahulu. Untuk mengurangi thinking lebih jauh, tambahkan [prompt yang telah diuji pada model tersebut](https://platform.claude.com/docs/id/build-with-claude/prompt-engineering/prompting-claude-sonnet-5-6#migrate-from-thinking-off).
+Bergantung pada modelnya, effort dapat menjadi kontrol yang lebih baik. Pada Claude Fable 5.2, [turunkan tingkat effort](https://platform.claude.com/docs/id/build-with-claude/prompt-engineering/prompting-claude-fable-5-2#calibrate-effort) alih-alih menambahkan prompt ini. Dalam pengujian Anthropic, instruksi untuk menjawab secara langsung tanpa menimbang-nimbang tidak menghentikan model tersebut dari berpikir pada effort `medium` ke atas. Pada Claude Sonnet 5.6, coba effort `low` terlebih dahulu. Untuk mengurangi thinking lebih jauh, tambahkan [prompt yang telah diuji pada model tersebut](https://platform.claude.com/docs/id/build-with-claude/prompt-engineering/prompting-claude-sonnet-5-6#reduce-thinking).
 
 #### Prompt untuk penalaran yang lebih baik
 

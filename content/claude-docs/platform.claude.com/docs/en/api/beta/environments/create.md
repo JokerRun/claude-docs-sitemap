@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/environments/create
-fetched_at: 2026-12-22T02:12:03.361829Z
-sha256: 75e9934e3d3bad91a6f5ea33723b7801ba575791107a426cea9b0c444eae3aad
+fetched_at: 2026-12-23T02:12:19.958008Z
+sha256: f846e1bee5c6124c9e9dbdd79adcb432c612ab17735622ea5e9ba9cb6489458a
 ---
 
 ---
@@ -141,6 +141,8 @@ Create a new environment with the specified configuration.
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
+
+  - `"resumption-2026-10-08"`
 
 - `"anthropic-workspace-id": optional string`
 
@@ -485,4 +487,67 @@ curl https://api.anthropic.com/v1/environments \
   "updated_at": "2026-03-15T10:00:00Z",
   "scope": "organization"
 }
+```
+
+## Example (Claude Platform on AWS)
+
+```bash
+curl https://aws-external-anthropic.$AWS_REGION.api.aws/v1/environments \
+    -H 'Content-Type: application/json' \
+    -H 'anthropic-version: 2026-10-21' \
+    -H 'anthropic-beta: managed-agents-2026-04-01' \
+    --aws-sigv4 "aws:amz:$AWS_REGION:aws-external-anthropic" \
+    --user "$AWS_ACCESS_KEY_ID:$AWS_SECRET_ACCESS_KEY" \
+    -H "x-amz-security-token: $AWS_SESSION_TOKEN" \
+    -H "anthropic-workspace-id: $ANTHROPIC_AWS_WORKSPACE_ID" \
+    -d '{
+          "name": "python-data-analysis",
+          "config": {
+            "type": "cloud",
+            "networking": {
+              "type": "limited",
+              "allow_package_managers": true,
+              "allowed_hosts": [
+                "api.example.com"
+              ]
+            },
+            "packages": {
+              "pip": [
+                "pandas",
+                "numpy"
+              ]
+            }
+          },
+          "description": "Python environment with data-analysis packages."
+        }'
+```
+
+## Example (Google Cloud, Anthropic managed)
+
+```bash
+curl https://claude.googleapis.com/v1/projects/$ANTHROPIC_GOOGLE_CLOUD_PROJECT/locations/global/workspaces/$ANTHROPIC_GOOGLE_CLOUD_WORKSPACE_ID/invoke/v1/environments \
+    -H 'Content-Type: application/json' \
+    -H 'anthropic-version: 2026-10-21' \
+    -H 'anthropic-beta: managed-agents-2026-04-01' \
+    -H "Authorization: Bearer $(gcloud auth application-default print-access-token)" \
+    -d '{
+          "name": "python-data-analysis",
+          "config": {
+            "type": "cloud",
+            "networking": {
+              "type": "limited",
+              "allow_package_managers": true,
+              "allowed_hosts": [
+                "api.example.com"
+              ]
+            },
+            "packages": {
+              "pip": [
+                "pandas",
+                "numpy"
+              ]
+            }
+          },
+          "description": "Python environment with data-analysis packages."
+        }'
 ```

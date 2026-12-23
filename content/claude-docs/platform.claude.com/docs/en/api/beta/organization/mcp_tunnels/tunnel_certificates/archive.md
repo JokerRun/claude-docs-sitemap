@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/mcp_tunnels/tunnel_certificates/archive
-fetched_at: 2026-12-22T02:12:03.361829Z
-sha256: 56b9342932e0f1b0b7735cc199810458155a136099d8edbe3fcce62542ef7a44
+fetched_at: 2026-12-23T02:12:19.958008Z
+sha256: c815d4c60d39c60aef9de8060ecfd18b8a4fb0e0eeaf17f498d647549e18f6f1
 ---
 
 ---
@@ -159,6 +159,8 @@ certificate is added.
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
+
+  - `"resumption-2026-10-08"`
 
 ## Returns
 

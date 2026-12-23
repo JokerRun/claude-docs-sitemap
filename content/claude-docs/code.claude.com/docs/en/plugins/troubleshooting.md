@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/plugins/troubleshooting
-fetched_at: 2026-12-22T02:12:03.361829Z
-sha256: 02a47cc8b4778c4351ad2c584a7fd8ba6a4d17304e1d4cf6afe4e40295c8edb0
+fetched_at: 2026-12-23T02:12:19.958008Z
+sha256: 2e4b7afe29e106c4ffa7ada78b5cea57fcf1d8c19ea59986e96c71d6b33254b9
 ---
 
 ---
@@ -39,11 +39,11 @@ Search for the exact message you saw. Each message is listed under the stage tha
 
 ## Find where `/plugin` runs
 
-`/plugin` is a command you type inside a running Claude Code terminal session, and it opens an interactive panel. The entries in this section cover the places where you can type it but it can't run, and the command spellings that don't exist.
+`/plugin` is a command you type inside a running Claude Code session, and it opens an interactive panel.
 
 ### `/plugin isn't available in this environment`
 
-You typed `/plugin` somewhere other than a Claude Code terminal session, and Claude replied with this line. For example, you see this reply in [non-interactive mode](https://code.claude.com/docs/en/headless.md) with `claude -p` and in the Agent SDK.
+You typed `/plugin` where it can't run, such as in [non-interactive mode](https://code.claude.com/docs/en/headless.md) with `claude -p` or in the Agent SDK.
 
 Install the plugin from the surface you're on instead:
 

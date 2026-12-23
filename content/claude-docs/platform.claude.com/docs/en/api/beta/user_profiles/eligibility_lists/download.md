@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/user_profiles/eligibility_lists/download
-fetched_at: 2026-12-22T02:12:03.361829Z
-sha256: bf4f2b35c9c8a3473723ddaf49bde5557bcc29e7496a7c0dd0bcf2b319c94ba9
+fetched_at: 2026-12-23T02:12:19.958008Z
+sha256: 8a7474d2cc8d21df9b12237d28fa1a74a76bbd243de0c1cd711031d8be8dc87f
 ---
 
 ---
@@ -148,6 +148,8 @@ Download the file of one version of an eligibility list. Compare the copy's leng
 
   - `"user-profiles-billing-2026-10-01"`
 
+  - `"resumption-2026-10-08"`
+
 - `"anthropic-workspace-id": optional string`
 
   Optional header to select the Workspace for this request. The value is a Workspace ID (for example, `wrkspc_011CZkZaBF1tNoB5wlCeusgy`).
@@ -179,4 +181,25 @@ curl https://api.anthropic.com/v1/user_profiles/eligibility_lists/$ELIGIBILITY_L
     -H 'anthropic-version: 2026-10-21' \
     -H 'anthropic-beta: platform-efs-attestation-2026-11-05' \
     -H "Authorization: Bearer $ANTHROPIC_API_KEY"
+```
+
+## Example (Claude Platform on AWS)
+
+```bash
+curl https://aws-external-anthropic.$AWS_REGION.api.aws/v1/user_profiles/eligibility_lists/$ELIGIBILITY_LIST_ID/content \
+    -H 'anthropic-version: 2026-10-21' \
+    -H 'anthropic-beta: platform-efs-attestation-2026-11-05' \
+    --aws-sigv4 "aws:amz:$AWS_REGION:aws-external-anthropic" \
+    --user "$AWS_ACCESS_KEY_ID:$AWS_SECRET_ACCESS_KEY" \
+    -H "x-amz-security-token: $AWS_SESSION_TOKEN" \
+    -H "anthropic-workspace-id: $ANTHROPIC_AWS_WORKSPACE_ID"
+```
+
+## Example (Google Cloud, Anthropic managed)
+
+```bash
+curl https://claude.googleapis.com/v1/projects/$ANTHROPIC_GOOGLE_CLOUD_PROJECT/locations/global/claudeOrganization/invoke/v1/user_profiles/eligibility_lists/$ELIGIBILITY_LIST_ID/content \
+    -H 'anthropic-version: 2026-10-21' \
+    -H 'anthropic-beta: platform-efs-attestation-2026-11-05' \
+    -H "Authorization: Bearer $(gcloud auth application-default print-access-token)"
 ```

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/mcp_tunnels/archive
-fetched_at: 2026-12-22T02:12:03.361829Z
-sha256: 401624baa8da40b6c3b9b37eb8a28d6e670ece8125152756ef9712bccd619eff
+fetched_at: 2026-12-23T02:12:19.958008Z
+sha256: cef4bb8c09b9226514cd8590cde213ecbce5ddcd6584d37d7cfad78630c5cc04
 ---
 
 ---
@@ -156,6 +156,8 @@ tunnel returns the existing record unchanged.
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
+
+  - `"resumption-2026-10-08"`
 
 ## Returns
 

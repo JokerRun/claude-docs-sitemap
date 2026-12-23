@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/build-with-claude/claude-on-amazon-bedrock-legacy
-fetched_at: 2026-12-22T02:12:03.361829Z
-sha256: f4477ca1cfcd805de0e01471880ec6d47e97568f9de30f691478e00b3285fcc0
+fetched_at: 2026-12-23T02:12:19.958008Z
+sha256: e6b3c00f6ef965a9f5ae2423b810eda08189605a4d13c8f72ada0490e10e6f70
 ---
 
 ---
@@ -1194,6 +1194,7 @@ To check a feature that isn’t listed here, find it in [Features overview](http
 * [Citations](https://platform.claude.com/docs/en/build-with-claude/citations)
 * [Compaction on demand on Bedrock](https://platform.claude.com/docs/en/build-with-claude/claude-on-amazon-bedrock-legacy#compaction-on-demand-on-bedrock), in beta on [supported models](https://platform.claude.com/docs/en/build-with-claude/compaction-on-demand#feature-availability) through the InvokeModel API
 * [Structured outputs](https://platform.claude.com/docs/en/build-with-claude/structured-outputs)
+* [Resumable Messages](https://platform.claude.com/docs/en/build-with-claude/resumption), in beta, through the InvokeModel API
 * [User profiles](https://platform.claude.com/docs/en/manage-claude/user-profiles), on [models that accept a user profile ID](https://platform.claude.com/docs/en/manage-claude/user-profiles/platforms#amazon-bedrock-models) (send the ID in the [request body](https://platform.claude.com/docs/en/manage-claude/user-profiles/platforms#send-the-id-on-amazon-bedrock), not in a header)
 
 ### Features not supported

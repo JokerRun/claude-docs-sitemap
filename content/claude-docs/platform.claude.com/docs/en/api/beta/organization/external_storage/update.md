@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/external_storage/update
-fetched_at: 2026-12-22T02:12:03.361829Z
-sha256: b2e205b7dc36b4a2933b0b33ce7387c10a28ef37d08bd44f2516160fe43773b5
+fetched_at: 2026-12-23T02:12:19.958008Z
+sha256: b52bfa64aa3750da4f4029b4e3126106b84c0e1f4fb50eec351775c69dd34ef9
 ---
 
 ---
@@ -147,6 +147,8 @@ Rename External Storage or clear its name, in any status.
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
+
+  - `"resumption-2026-10-08"`
 
 ## Body parameters
 
@@ -353,4 +355,20 @@ curl https://api.anthropic.com/v1/organizations/external_storage/$EXTERNAL_STORA
   "updated_at": "2024-10-30T23:58:27.427722Z",
   "user_profile_id": "uprof_01SDCCSbTxrXDpWc1phhtcfK"
 }
+```
+
+## Example (Claude Platform on AWS)
+
+```bash
+curl https://aws-external-anthropic.$AWS_REGION.api.aws/v1/organizations/external_storage/$EXTERNAL_STORAGE_ID \
+    -H 'Content-Type: application/json' \
+    -H 'anthropic-version: 2026-10-21' \
+    -H 'anthropic-beta: efs-2026-10-01' \
+    --aws-sigv4 "aws:amz:$AWS_REGION:aws-external-anthropic" \
+    --user "$AWS_ACCESS_KEY_ID:$AWS_SECRET_ACCESS_KEY" \
+    -H "x-amz-security-token: $AWS_SESSION_TOKEN" \
+    -H "anthropic-workspace-id: $ANTHROPIC_AWS_WORKSPACE_ID" \
+    -d '{
+          "display_name": "x"
+        }'
 ```

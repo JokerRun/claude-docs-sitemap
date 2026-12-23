@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/managed-agents/self-hosted/agent-identity
-fetched_at: 2026-12-22T02:12:03.361829Z
-sha256: f2c32f38b032adc9e656ab707cb4dfb2d848fcc9f608cee14e041d0bcaf72409
+fetched_at: 2026-12-23T02:12:19.958008Z
+sha256: ff5e17e6e59e80321feae9279b0ef3cf770340cb693b1314f13a0f2f1b11d660
 ---
 
 ---
@@ -364,10 +364,11 @@ Untuk menginstal gateway egress, ikuti langkah-langkah berikut:
 
   <Step title="Buat certificate authority dan kunci gateway">
     ```bash
-    (umask 077 && openssl req -x509 -newkey ec -pkeyopt ec_paramgen_curve:P-256 -nodes -days 825 \
+    (umask 077 && openssl req -x509 -newkey ec -pkeyopt ec_paramgen_curve:P-384 -pkeyopt ec_param_enc:named_curve -nodes -days 825 \
       -subj "/CN=cma-server egress gateway" \
       -addext "basicConstraints=critical,CA:TRUE,pathlen:0" \
       -addext "keyUsage=critical,keyCertSign,cRLSign" \
+      -addext "subjectKeyIdentifier=hash" \
       -keyout egress-ca.key -out egress-ca.crt)
     kubectl -n cma create secret tls cma-egress-ca --cert=egress-ca.crt --key=egress-ca.key
     kubectl -n cma-server create configmap cma-egress-ca --from-file=ca.crt=egress-ca.crt
@@ -381,7 +382,11 @@ Untuk menginstal gateway egress, ikuti langkah-langkah berikut:
   </Step>
 
   <Step title="Hapus sandbox dari sesi-sesi sebelumnya">
-    Jika environment belum menjalankan sesi apa pun, lewati langkah ini. Sandbox dari sebelum perubahan tidak dapat memulai worker-nya setelahnya. Perintah-perintah ini juga menghapus workspace setiap sandbox:
+    <Warning>
+      Langkah ini menghapus secara permanen file `/workspace` dari setiap sesi di environment tersebut, termasuk sesi yang sudah selesai. Terlebih dahulu, [salin file yang Anda perlukan](https://platform.claude.com/docs/id/managed-agents/self-hosted/restore-a-backup#copy-files).
+    </Warning>
+
+    Jika environment belum menjalankan sesi apa pun, lewati langkah ini. Sandbox dari sebelum perubahan tidak dapat memulai worker-nya setelahnya, jadi hapus semuanya:
 
     ```bash
     kubectl -n cma scale deployment cma-dispatcher --replicas=0

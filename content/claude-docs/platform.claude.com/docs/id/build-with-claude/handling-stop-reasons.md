@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/handling-stop-reasons
-fetched_at: 2026-12-22T02:12:03.361829Z
-sha256: f0a0ac4b08c6da74cfedd904df239d22f207f54f1fde8e36e09cfdcc3d5946de
+fetched_at: 2026-12-23T02:12:19.958008Z
+sha256: 30ada5be4bc2dda92394dc30a668bf1b342abca9bdf36b95143ceb2f638e9d56
 ---
 
 ---
@@ -26,7 +26,10 @@ Untuk skema respons lengkap, lihat [referensi Messages API](https://platform.cla
 | [`pause_turn`](https://platform.claude.com/docs/id/build-with-claude/handling-stop-reasons#pause-turn) | Loop alat server mencapai batas iterasinya. | Kirim kembali konten asisten untuk melanjutkan. |
 | [`refusal`](https://platform.claude.com/docs/id/build-with-claude/handling-stop-reasons#refusal) | Claude menolak untuk merespons. | Baca `stop_details` dan [coba ulang pada model fallback](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback). |
 | [`model_context_window_exceeded`](https://platform.claude.com/docs/id/build-with-claude/handling-stop-reasons#model-context-window-exceeded) | Respons memenuhi jendela konteks model. | Perlakukan respons sebagai terpotong. |
+| [`server_timeout`](https://platform.claude.com/docs/id/build-with-claude/handling-stop-reasons#server-timeout) (beta) | API mengakhiri permintaan yang mengaktifkan Resumable Messages pada atau sebelum [server timeout](https://platform.claude.com/docs/id/build-with-claude/resumption-requests#server-timeout) permintaan tersebut. | Perlakukan respons sebagai terpotong. [Lanjutkan giliran](https://platform.claude.com/docs/id/build-with-claude/resumption#resume-a-turn) jika `stop_details.resumption` memiliki tipe `available`. |
 | [`schema_enforcement_failed`](https://platform.claude.com/docs/id/build-with-claude/handling-stop-reasons#schema-enforcement-failed) | Pada [model yang lebih baru dari Claude 5.5](https://platform.claude.com/docs/id/build-with-claude/structured-outputs/later-models), output tidak pernah cocok dengan skema Anda. | Buang respons tersebut, dan jangan jalankan panggilan alatnya. |
+
+Dengan Resumable Messages, yang masih dalam tahap beta, satu giliran dapat mencakup beberapa permintaan. Jika sebuah permintaan mengaktifkannya, ikuti [Resumable Messages](https://platform.claude.com/docs/id/build-with-claude/resumption) alih-alih langkah dan contoh di halaman ini untuk `max_tokens`, `tool_use`, `pause_turn`, `refusal`, dan `model_context_window_exceeded`.
 
 ## Field stop\_reason
 
@@ -1684,6 +1687,8 @@ Claude sedang memanggil alat yang perlu Anda jalankan.
   ```
 </CodeGroup>
 
+Jika permintaan mengaktifkan Resumable Messages, yang masih dalam tahap beta, panggilan alat dapat berada di respons-respons sebelumnya dalam giliran tersebut. Lihat [Alat klien](https://platform.claude.com/docs/id/build-with-claude/resumption-special-cases#client-tools) di Resumable Messages dengan fitur lain.
+
 #### Ketika alat server masih menunggu
 
 Claude dapat memanggil sebuah [alat server](https://platform.claude.com/docs/id/agents-and-tools/tool-use/server-tools) dan alat klien (alat yang dijalankan oleh kode Anda) dalam kelompok [panggilan alat paralel](https://platform.claude.com/docs/id/agents-and-tools/tool-use/parallel-tool-use) yang sama. API kemudian mengembalikan respons `tool_use` tanpa menjalankan alat server agar Anda dapat menjalankan alat klien terlebih dahulu.
@@ -2002,6 +2007,8 @@ Jika respons menyertakan `container`, kirimkan juga ID-nya kembali agar giliran 
 
 Aplikasi Anda harus menangani `pause_turn` dalam setiap loop agen yang menggunakan alat server. Untuk loop yang menangani jeda berulang dan mengirimkan kembali ID container, lihat [Implementasikan logika percobaan ulang untuk pause\_turn](https://platform.claude.com/docs/id/build-with-claude/handling-stop-reasons#implement-retry-logic-for-pause-turn).
 
+Jika permintaan mengaktifkan Resumable Messages, yang masih dalam beta, lanjutkan respons `pause_turn` dengan token pelanjutannya. Permintaan lanjutan yang mengaktifkan Resumable Messages dan tidak memiliki token dapat mengembalikan error 400. Untuk langkah-langkahnya, lihat [Alat server](https://platform.claude.com/docs/id/build-with-claude/resumption-special-cases#server-tools) di Resumable Messages dengan fitur lain.
+
 ### refusal
 
 Claude menolak untuk menghasilkan respons. Pengklasifikasi keamanan mengembalikan alasan berhenti ini sebagai respons HTTP 200 normal, bukan error.
@@ -2164,11 +2171,13 @@ Claude menolak untuk menghasilkan respons. Pengklasifikasi keamanan mengembalika
   ```
 </CodeGroup>
 
-Pada penolakan, objek [`stop_details`](https://platform.claude.com/docs/id/api/messages/create#message.stop_details) mengidentifikasi kategori kebijakan yang memicunya. Kategori-kategori tersebut dan bentuk lengkap respons penolakan dibahas dalam [Seperti apa penolakan itu](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback#refusal-response). `stop_details` bernilai `null` untuk semua alasan berhenti selain `refusal`.
+Pada penolakan, objek [`stop_details`](https://platform.claude.com/docs/id/api/messages/create#message.stop_details) mengidentifikasi kategori kebijakan yang memicunya. [Kategori penolakan](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback/reference/categories) mencantumkan kategori-kategori tersebut, dan [Penolakan dan fallback](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback#refusal-response) menunjukkan bentuk lengkap respons penolakan. `stop_details` bernilai `null` untuk semua alasan berhenti selain `refusal`.
 
-Anda biasanya dapat memperoleh respons dengan mencoba ulang permintaan yang ditolak pada model Claude lain. Untuk penolakan `reasoning_extraction`, ubah prompt untuk [menyimpan penalaran di blok thinking](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback#keep-reasoning-in-thinking-blocks) sebagai gantinya.
+Pengecualiannya adalah permintaan yang mengaktifkan Resumable Messages, yang masih dalam tahap beta. Dalam kasus tersebut, [setiap respons memiliki `stop_details`](https://platform.claude.com/docs/id/build-with-claude/resumption-responses#stop-reasons), dan `type`-nya mengulang `stop_reason`.
 
-Untuk menyiapkan percobaan ulang, [pilih pendekatan fallback](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback#picking-a-fallback-approach) yang didukung oleh platform dan model Anda. Jika Anda membangun sendiri percobaan ulang tersebut, [kredit fallback](https://platform.claude.com/docs/id/build-with-claude/fallback-credit) dapat menghindarkan Anda dari membayar biaya cache prompt dua kali. Lihat [di mana kredit fallback berlaku](https://platform.claude.com/docs/id/build-with-claude/fallback-credit#where-it-works).
+Anda biasanya dapat memperoleh respons dengan mencoba ulang permintaan yang ditolak pada model Claude lain. Untuk penolakan `reasoning_extraction`, ubah prompt untuk [menyimpan penalaran di blok thinking](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback/reference/categories#reasoning-extraction) sebagai gantinya.
+
+Untuk menyiapkan percobaan ulang, [pilih pendekatan fallback](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback#picking-a-fallback-approach) yang didukung oleh platform dan model Anda. Jika Anda membangun sendiri percobaan ulang tersebut, [kredit fallback](https://platform.claude.com/docs/id/build-with-claude/fallback-credit) dapat menghindarkan Anda dari membayar biaya cache prompt dua kali. Lihat [di mana kredit fallback berlaku](https://platform.claude.com/docs/id/build-with-claude/fallback-credit#feature-availability).
 
 ### model\_context\_window\_exceeded
 
@@ -2344,6 +2353,13 @@ Pada Claude 4.5 dan model yang lebih baru, API dapat mengembalikan nilai ini. Pa
   }
   ```
 </CodeGroup>
+
+### server\_timeout
+
+API mengakhiri permintaan pada atau sebelum [server timeout](https://platform.claude.com/docs/id/build-with-claude/resumption-requests#server-timeout) permintaan tersebut. Hanya permintaan yang mengaktifkan Resumable Messages, yang masih dalam tahap beta, yang mendapatkan nilai ini. Perlakukan respons sebagai terpotong, karena `content` hanya memuat blok yang sudah lengkap. `type` dari `stop_details.resumption` menentukan apa yang Anda lakukan selanjutnya:
+
+* **`available`:** [Lanjutkan giliran](https://platform.claude.com/docs/id/build-with-claude/resumption#resume-a-turn) dengan token dalam objek tersebut.
+* **Tipe lainnya:** Lihat [Respons tidak memiliki token](https://platform.claude.com/docs/id/build-with-claude/resumption-troubleshooting#the-response-has-no-token) di Pemecahan masalah Resumable Messages.
 
 ### schema\_enforcement\_failed
 
@@ -2653,7 +2669,7 @@ Ketika respons terpotong karena batas token atau jendela konteks, tambahkan pemb
 
 ### Implementasikan logika percobaan ulang untuk pause\_turn
 
-Ketika Anda menggunakan [server tool](https://platform.claude.com/docs/id/agents-and-tools/tool-use/server-tools), API mungkin mengembalikan `pause_turn` jika loop sampling sisi server mencapai batas iterasinya (default 10). Tangani hal ini dengan menambahkan respons yang dijeda ke pesan Anda tanpa diubah, lalu kirim permintaan tersebut lagi. Jika respons menyertakan `container`, [kirimkan juga ID-nya kembali](https://platform.claude.com/docs/id/agents-and-tools/tool-use/code-execution-tool#container-reuse). Tanpa ID tersebut, permintaan berikutnya akan memulai container baru, dan file dari bagian mana pun dalam giliran tersebut sebelum jeda akan hilang.
+Ketika Anda menggunakan [alat server](https://platform.claude.com/docs/id/agents-and-tools/tool-use/server-tools), API mungkin mengembalikan `pause_turn` jika loop sampling sisi server mencapai batas iterasinya (default 10). Tangani hal ini dengan menambahkan respons yang dijeda ke pesan Anda tanpa diubah, lalu kirim permintaan tersebut lagi. Jika respons menyertakan `container`, [kirimkan juga ID-nya kembali](https://platform.claude.com/docs/id/agents-and-tools/tool-use/code-execution-tool#container-reuse). Tanpa ID tersebut, permintaan berikutnya akan memulai container baru, dan file dari bagian sebelumnya dalam giliran tersebut akan hilang.
 
 <CodeGroup exclude="shell:cURL, shell:CLI">
   <CodeGroupItem language="cURL">
@@ -3056,6 +3072,8 @@ Ketika Anda menggunakan [server tool](https://platform.claude.com/docs/id/agents
 </CodeGroup>
 
 Fungsi ini mengembalikan respons terakhir, yang hanya memuat bagian akhir dari giliran tersebut. Untuk menampilkan seluruh giliran atau untuk melanjutkan percakapan, simpan juga respons-respons yang dijeda.
+
+Jika permintaan mengaktifkan Resumable Messages, yang masih dalam beta, lanjutkan respons `pause_turn` dengan token pelanjutannya. Permintaan lanjutan yang mengaktifkan Resumable Messages dan tidak memiliki token dapat mengembalikan error 400. Untuk langkah-langkahnya, lihat [Alat server](https://platform.claude.com/docs/id/build-with-claude/resumption-special-cases#server-tools) di Resumable Messages dengan fitur lain.
 
 ## Alasan berhenti vs. error
 
@@ -3736,6 +3754,8 @@ Baik loop berikut maupun tool runner tidak mendukung alat asinkron. Loop berakhi
 </CodeGroup>
 
 ### Memastikan respons lengkap
+
+Jika permintaan mengaktifkan Resumable Messages, yang masih dalam tahap beta, `content` tidak menyertakan blok yang belum lengkap, sehingga contoh-contoh ini dapat kehilangan teks. Ikuti [Melanjutkan giliran](https://platform.claude.com/docs/id/build-with-claude/resumption#resume-a-turn) di Resumable Messages sebagai gantinya.
 
 <CodeGroup exclude="shell">
   ```python Python

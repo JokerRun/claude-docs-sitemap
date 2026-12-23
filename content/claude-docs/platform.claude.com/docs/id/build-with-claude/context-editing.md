@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/context-editing
-fetched_at: 2026-12-22T02:12:03.361829Z
-sha256: 0bf700217d2541efe734862a0a336ff6024e511f0255705798d04155f5a297e4
+fetched_at: 2026-12-23T02:12:19.958008Z
+sha256: 2dd9a95446c18fc4a342690182a05cead3a332287edb22205b13e304c693c4a3
 ---
 
 ---
@@ -94,7 +94,7 @@ Ketika permintaan tidak menyertakan strategi `clear_thinking_20251015`, default 
 
 Gunakan strategi ini untuk menimpa default. Jika kode Anda berjalan di beberapa kelas model, sertakan strategi ini dan atur `keep` secara eksplisit daripada mengandalkan default per model.
 
-Satu giliran percakapan asisten dapat mencakup beberapa blok konten (misalnya, saat menggunakan alat) dan beberapa blok pemikiran (misalnya, dengan [pemikiran yang disisipkan](https://platform.claude.com/docs/id/build-with-claude/thinking#interleaved-thinking)).
+Satu giliran percakapan asisten dapat mencakup beberapa blok konten (misalnya, saat menggunakan alat) dan beberapa blok pemikiran (misalnya, dengan [pemikiran yang disisipkan](https://platform.claude.com/docs/id/build-with-claude/thinking/interleaved)).
 
 ### Pengeditan konteks terjadi di sisi server
 
@@ -2640,7 +2640,7 @@ Untuk menggunakan kedua fitur, aktifkan keduanya dalam permintaan yang sama:
 
 Alat memori [menginstruksikan Claude untuk menyimpan kemajuannya](https://platform.claude.com/docs/id/agents-and-tools/tool-use/memory-tool#prompting-guidance) selama bekerja. Saat konteks mendekati ambang batas pembersihan, API juga memperingatkan Claude untuk menyimpan informasi penting sebelum informasi tersebut dibersihkan.
 
-Pada Claude Opus 5.6 dan Claude Sonnet 5.6, API tidak mengirimkan peringatan ini, jadi uji apakah Claude menyimpan apa yang dibutuhkannya tepat waktu. Jika Claude kehilangan sesuatu yang dibutuhkannya dari hasil sebuah alat, cantumkan alat tersebut dalam [opsi konfigurasi](https://platform.claude.com/docs/id/build-with-claude/context-editing#configuration-options-for-tool-result-clearing) `exclude_tools` (java, php: `excludeTools`; csharp, go: `ExcludeTools`). Hasilnya kemudian tidak akan pernah dihapus, tetapi akan terus menggunakan ruang konteks.
+Pada Claude Opus 5.6 dan Claude Sonnet 5.6, API tidak mengirimkan peringatan ini, jadi uji apakah Claude menyimpan apa yang dibutuhkannya tepat waktu. Jika Claude kehilangan sesuatu yang dibutuhkannya dari hasil suatu alat, cantumkan alat tersebut dalam [opsi konfigurasi](https://platform.claude.com/docs/id/build-with-claude/context-editing#configuration-options-for-tool-result-clearing) `exclude_tools` (java, php: `excludeTools`; csharp, go: `ExcludeTools`). Hasilnya kemudian tidak pernah dibersihkan, tetapi tetap menggunakan ruang konteks.
 
 ## Kompaksi sisi klien (SDK)
 

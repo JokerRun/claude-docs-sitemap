@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/managed-agents/secure-deployment-risks
-fetched_at: 2026-12-22T02:12:03.361829Z
-sha256: 28f272fac61f7960fd4ad145111cc6514aed2116e7b0dbb06a4de283313720aa
+fetched_at: 2026-12-23T02:12:19.958008Z
+sha256: ee93ab5fdf898cd1f7f9ac28170abaf6010286df38c0452830970e7b7c5d8f18
 ---
 
 ---
@@ -71,7 +71,7 @@ Managed Agents secara desain menyimpan loop agen, riwayat sesi, dan rahasia vaul
 | ----- | ----- | ----- |
 | Loop agen | Server Anthropic | Set alat, kebijakan izin, dan anggaran yang Anda tetapkan |
 | `bash` dan alat file | Sandbox. Di environment cloud, setiap sesi mendapatkan container Linux terisolasinya sendiri | Jaringan environment, set alat, dan kebijakan izin |
-| `web_search` dan `web_fetch` | Server Anthropic | Daftar domain milik alat itu sendiri dan pengaturan pencarian web dan web fetch organisasi Anda di Claude Console. Di lingkungan cloud `limited`, host yang diizinkan oleh lingkungan juga membatasinya. `web_fetch` juga hanya membuka URL yang sudah muncul di dalam sesi |
+| `web_search` dan `web_fetch` | Server Anthropic | Daftar domain milik alat itu sendiri dan pengaturan pencarian web dan web fetch organisasi Anda di Claude Console. Di environment cloud `limited`, host yang diizinkan oleh environment juga membatasinya. `web_fetch` juga hanya membuka URL yang sudah muncul di dalam sesi |
 | Rahasia vault | Di luar sandbox. Kredensial MCP tidak pernah masuk ke dalamnya. Untuk kredensial variabel lingkungan, kode melihat placeholder | Untuk kredensial MCP, URL server MCP yang menjadi tujuannya. Untuk kredensial variabel lingkungan, host yang diizinkan oleh kredensial, lokasi injeksinya, dan host yang diizinkan oleh environment |
 | Riwayat sesi | Server Anthropic, hingga Anda menghapus sesi | Kunci API untuk workspace, peran Developer dan Admin di Claude Console, dan penghapusan sesi |
 | Alat kustom | Aplikasi Anda | Kode Anda dan kebijakan izin alat tersebut jika kode Anda bertindak berdasarkan hasil setiap panggilan |

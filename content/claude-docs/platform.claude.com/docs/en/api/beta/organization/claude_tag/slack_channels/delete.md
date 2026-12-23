@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/claude_tag/slack_channels/delete
-fetched_at: 2026-12-22T02:12:03.361829Z
-sha256: 6e64e7bb3bd0caba12ae0fba9585e59898f2033b8bda91042619d0f6c9635d87
+fetched_at: 2026-12-23T02:12:19.958008Z
+sha256: b3cb216e9beb77e6a10547e265c1f8da145e34e5ae0fd9284d07d921cb7decf7
 ---
 
 ---
@@ -147,6 +147,8 @@ Remove a Slack channel from Claude Tag. This deletes the channel's stored settin
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
+
+  - `"resumption-2026-10-08"`
 
 ## Returns
 

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/managed-agents/limited-sandbox-api-calls/troubleshooting
-fetched_at: 2026-12-19T02:10:55.234426Z
-sha256: 5bd73f23117dfb4df1be6ef11deabe8bdbff607a788df01acd69645cdff20a1f
+fetched_at: 2026-12-23T02:12:19.958008Z
+sha256: 72e92225f75e3a2a0c6eebfe4a7a5a341c3014a10ad7c3160344b621ba253069
 ---
 
 ---
@@ -33,7 +33,7 @@ Periksa organisasi mana yang memiliki kunci tersebut, seperti pada langkah 2 di 
 
 ## Permintaan Messages API tidak dapat menukarkan kredit fallback
 
-Pindahkan panggilan keluar dari sandbox. Setelah error 400 kredit fallback, Anda juga dapat mencoba ulang tanpa kredit tersebut. Untuk langkah-langkah percobaan ulang, lihat [Ketika percobaan ulang ditolak](https://platform.claude.com/docs/id/build-with-claude/fallback-credit#when-a-retry-is-rejected) di halaman Kredit fallback. Claude Code dan Claude Agent SDK mencoba ulang tanpa kredit tersebut untuk Anda.
+Pindahkan panggilan keluar dari sandbox. Setelah error 400 kredit fallback, Anda juga dapat mencoba ulang tanpa kredit tersebut. Untuk langkah-langkah percobaan ulang, lihat [Memulihkan dari percobaan ulang kredit fallback yang ditolak](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback/examples/recovering-from-a-rejected-fallback-credit-retry). Claude Code dan Claude Agent SDK mencoba ulang tanpa kredit tersebut untuk Anda.
 
 Dalam [mode best-effort](https://platform.claude.com/docs/id/api/beta/messages#beta_fallback_credit_token_param.mode), API tidak mengembalikan error 400 ini, dan percobaan ulang tanpa pesan asisten yang ditambahkan berjalan dengan harga normal.
 

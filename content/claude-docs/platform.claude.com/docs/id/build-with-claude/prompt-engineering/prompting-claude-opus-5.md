@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/prompt-engineering/prompting-claude-opus-5
-fetched_at: 2026-11-06T02:14:07.030986Z
-sha256: ab7cb40756466770a92deba657cb96905a106acc9e8444f9f976b4b7c0eed1d0
+fetched_at: 2026-12-23T02:12:19.958008Z
+sha256: d7b9da2168229d7a2f943877465678fdd28f64e2b14c061eddcee96b1a3e6363
 ---
 
 ---
@@ -29,7 +29,7 @@ Dibandingkan dengan Claude Opus 4.8, peningkatan yang paling relevan untuk promp
 
 ## Panjang respons dan verbositas
 
-Respons default Claude Opus 5 yang ditujukan kepada pengguna lebih panjang daripada model Opus sebelumnya. [Parameter effort](https://platform.claude.com/docs/id/build-with-claude/effort) mengontrol seberapa banyak model [berpikir](https://platform.claude.com/docs/id/build-with-claude/thinking-steering-and-cost), bukan seberapa banyak yang dikatakannya: menurunkan effort dapat mengurangi volume thinking tanpa secara andal memperpendek respons yang terlihat. Untuk mengontrol panjang respons, berikan prompt secara eksplisit.
+Respons default Claude Opus 5 yang ditujukan kepada pengguna lebih panjang daripada model Opus sebelumnya. [Parameter effort](https://platform.claude.com/docs/id/build-with-claude/effort) mengontrol seberapa banyak model [berpikir](https://platform.claude.com/docs/id/build-with-claude/thinking/adaptive), bukan seberapa banyak yang dikatakannya: menurunkan effort dapat mengurangi volume thinking tanpa secara andal memperpendek respons yang terlihat. Untuk mengontrol panjang respons, mintalah panjang tertentu secara eksplisit dalam prompt.
 
 Instruksi keringkasan yang singkat sudah efektif. Misalnya, untuk produk multi-giliran yang ditujukan kepada pengguna:
 
@@ -111,4 +111,4 @@ Instruksi yang menyebut tag thinking berdasarkan namanya kurang efektif dibandin
 
 ## Penalaran dalam respons
 
-Prompt, skill, dan deskripsi alat yang meminta Claude Opus 5 untuk menuliskan thinking atau penalarannya, secara verbatim atau dalam format tetap, mungkin ditolak dengan [kategori penolakan](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback#refusal-response) `reasoning_extraction`. Sebagai gantinya, mintalah penjelasan singkat tentang jawaban atau ringkasan tindakan yang diambil, dan, jika Anda memerlukan penalarannya, tetap aktifkan thinking dan baca blok [thinking yang diringkas](https://platform.claude.com/docs/id/build-with-claude/thinking#summarized-thinking) (`display: "summarized"`). Lihat [Simpan penalaran dalam blok thinking](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback#keep-reasoning-in-thinking-blocks).
+Prompt, skill, dan deskripsi alat yang meminta Claude Opus 5 untuk menuliskan thinking atau penalarannya, secara verbatim atau dalam format tetap, mungkin ditolak dengan [kategori penolakan](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback/reference/categories) `reasoning_extraction`. Sebagai gantinya, mintalah penjelasan singkat tentang jawaban atau ringkasan tindakan yang diambil, dan, jika Anda memerlukan penalarannya, tetap aktifkan thinking dan baca blok [thinking yang diringkas](https://platform.claude.com/docs/id/build-with-claude/thinking/reference/blocks#summaries) (`display: "summarized"`). Lihat [Ekstraksi penalaran](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback/reference/categories#reasoning-extraction).

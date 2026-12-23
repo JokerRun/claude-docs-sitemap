@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/server-side-fallback
-fetched_at: 2026-12-22T02:12:03.361829Z
-sha256: 18b4489385bbe40504edea4dee08411f4f30ee08b18b8820db4d6e714106bc3f
+fetched_at: 2026-12-23T02:12:19.958008Z
+sha256: 1b3a55cb1adc4336886c12af10c8a2288d184cb0ba7b9e568cef904eeef44a51
 ---
 
 ---
@@ -498,6 +498,7 @@ Send the assistant turn back with its `fallback` block in place. Keep the beta a
 * **Latency:** After a refusal before any output, the time to first byte includes the declined attempt.
 * **Changed settings:** A fallback model that lacks your effort level, thinking type, or fast mode uses its own default, with no error.
 * **Conflicts:** A request can’t combine `fallbacks` with [batch processing](https://platform.claude.com/docs/en/build-with-claude/batch-processing), a [fallback credit](https://platform.claude.com/docs/en/build-with-claude/fallback-credit) token, or the client-side fallback middleware.
+* **Resumable Messages:** With [Resumable Messages](https://platform.claude.com/docs/en/build-with-claude/resumption) turned on, the fallback model starts the interrupted text again. No fallback runs on a request that resumes after `max_tokens` or the server timeout.
 
 ## More on server-side fallback
 

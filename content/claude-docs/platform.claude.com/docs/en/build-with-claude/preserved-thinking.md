@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/build-with-claude/preserved-thinking
-fetched_at: 2026-12-22T02:12:03.361829Z
-sha256: 89df31a1c69217d20f3d5c70992f85a9453722b72ab1dee50fc1bc23158fd91c
+fetched_at: 2026-12-23T02:12:19.958008Z
+sha256: ef801f3a683c299abdc52dcb5b8f8f5ca4eb7d1e9a131dbea9e73ce89fb0d115
 ---
 
 ---
@@ -49,7 +49,7 @@ On these models, a thinking block is tied to the following:
 
 Change the model ID and keep sending the whole conversation. Don’t remove thinking, and don’t keep a separate history for each model.
 
-A thinking block that the new model or account can’t use never causes an error. The API drops it for that request and doesn’t bill it, and Claude answers without that reasoning. For example, Claude Opus 5.5 can’t read Claude Fable 5.1’s blocks:
+A thinking block that the new model can’t use never causes an error. The API drops it for that request and doesn’t bill it, and Claude answers without that reasoning. For example, Claude Opus 5.5 can’t read Claude Fable 5.1’s blocks:
 
 <Frame>
   ![One history sent to Claude Fable 5.1, Claude Opus 5.5, then Claude Fable 5.1: its blocks are dropped once, then read again](https://platform.claude.com/docs/images/preserved-thinking-switch-and-back.svg)
@@ -104,7 +104,7 @@ Any switch can pick a model that doesn’t accept system messages. See [When a m
 
 ## Accounts and cloud platforms
 
-A move to another account or cloud platform works like a model switch: keep sending the full history.
+A move to another account or cloud platform works like a model switch: keep sending the full history. In Claude Code and the Claude Agent SDK, a conversation from another organization [can get a 403 error](https://platform.claude.com/docs/en/build-with-claude/preserved-thinking#another-organization-403).
 
 Thinking blocks from the following models work only in the account that produced them or a linked one:
 
@@ -115,7 +115,7 @@ Thinking blocks from the following models work only in the account that produced
 * Claude Sonnet 5.5
 * Claude Haiku 5.5
 
-In any other account, the API drops those blocks with no error. [What counts as your account](https://platform.claude.com/docs/en/build-with-claude/preserved-thinking#accounts-by-platform) depends on the platform.
+In any other account, the API drops those blocks and doesn’t bill them. The drop doesn’t fail the request. [What counts as your account](https://platform.claude.com/docs/en/build-with-claude/preserved-thinking#accounts-by-platform) depends on the platform.
 
 The API can also drop [blocks from an account that isn’t in good standing](https://platform.claude.com/docs/en/build-with-claude/preserved-thinking#good-standing).
 
@@ -201,9 +201,21 @@ A turn from another provider’s model goes at the end, as `text` and `tool_use`
 | Amazon Bedrock | Your AWS account |
 | Claude Models on Google Cloud (Google managed) | Your Google Cloud project |
 
+### A 403 error for a conversation from another organization
+
+In Claude Code and the Claude Agent SDK, continuing a conversation from another organization can cause a 403 error on any model. To continue it, use a credential from the organization it came from.
+
+First, unset any key or token from another organization, because it can override your other credentials (see [Authentication precedence](https://code.claude.com/docs/en/authentication#authentication-precedence)). Then use one of these:
+
+* **On your own machine:** [Sign in](https://code.claude.com/docs/en/authentication#log-in-to-claude-code) to that organization.
+* **In a workload, such as a CI job or a server:** Use that organization’s [Workload Identity Federation](https://code.claude.com/docs/en/authentication#anthropic-profiles-and-federation-credentials) settings.
+* **With no sign-in or federation settings for that organization:** Use one of its [Developer API keys](https://platform.claude.com/docs/en/manage-claude/api-keys).
+
+If you can’t access the organization the conversation came from, start a new conversation.
+
 ### Blocks from an account that isn’t in good standing
 
-The API can drop a thinking block that another account produced if that account is no longer in good standing. The request still succeeds, and the model answers without that block’s reasoning.
+The API can drop a thinking block that another account produced if that account is no longer in good standing. The drop doesn’t fail the request, and the model answers without that block’s reasoning.
 
 This rule applies to requests to the following models:
 

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/manage-claude/claude-tag-api/bundles
-fetched_at: 2026-12-22T02:12:03.361829Z
-sha256: 1f18125cfe39184b220acbd4c91ad1b4cb9c2051cbdaab33cebd5eb21ebc1676
+fetched_at: 2026-12-23T02:12:19.958008Z
+sha256: d318f4df41de84d5fa8c0018b61f1f9b2ebeebefc30f380fd31be5debc894dc0
 ---
 
 ---
@@ -40,6 +40,8 @@ With the API, you attach or detach a Bundle. You can also change parts of it, in
 * [Instructions for Claude](https://platform.claude.com/docs/en/manage-claude/claude-tag-api/bundles#instructions)
 * [GitHub repositories](https://platform.claude.com/docs/en/manage-claude/claude-tag-bundle-repositories)
 * [Plugins that a Bundle loads](https://platform.claude.com/docs/en/manage-claude/claude-tag-bundle-plugins)
+* [Credentials for outside services](https://platform.claude.com/docs/en/manage-claude/claude-tag-api/credentials)
+* [Allowed and blocked domains](https://platform.claude.com/docs/en/manage-claude/claude-tag-api/domains)
 
 ## Before you begin
 

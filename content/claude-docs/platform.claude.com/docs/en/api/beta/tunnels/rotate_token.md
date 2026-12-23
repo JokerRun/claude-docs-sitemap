@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/tunnels/rotate_token
-fetched_at: 2026-12-22T02:12:03.361829Z
-sha256: 3c2da38a7ab7c61286d8999ac345884a879b37169ddc8f4f3f7974de7dca64a1
+fetched_at: 2026-12-23T02:12:19.958008Z
+sha256: 1f06819f7860811bd6b1e7f0d4de5eb1fed9b8c5c91a5b5ffa1d44a7cdaec673
 ---
 
 ---
@@ -149,6 +149,8 @@ Rotates a tunnel's connector token. Rotation invalidates the current token for n
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
+
+  - `"resumption-2026-10-08"`
 
 - `"anthropic-workspace-id": optional string`
 

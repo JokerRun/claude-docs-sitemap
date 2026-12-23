@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/claude-in-microsoft-foundry
-fetched_at: 2026-12-22T02:12:03.361829Z
-sha256: b8c65c341977f748bad70c8a7509046652dcaff27f1d7e181506a73a13c950cc
+fetched_at: 2026-12-23T02:12:19.958008Z
+sha256: 492b518fa9f58075757b4e3a4dcd0261c88e8351345f65620582a22bda124497
 ---
 
 ---
@@ -85,8 +85,8 @@ Sebelum memulai, pastikan Anda memiliki:
     <Tabs>
       <Tab title="Gradle">
         ```kotlin
-        implementation("com.anthropic:anthropic-java:3.26.0")
-        implementation("com.anthropic:anthropic-java-foundry:3.26.0")
+        implementation("com.anthropic:anthropic-java:3.27.0")
+        implementation("com.anthropic:anthropic-java-foundry:3.27.0")
         ```
       </Tab>
 
@@ -95,12 +95,12 @@ Sebelum memulai, pastikan Anda memiliki:
         <dependency>
             <groupId>com.anthropic</groupId>
             <artifactId>anthropic-java</artifactId>
-            <version>3.26.0</version>
+            <version>3.27.0</version>
         </dependency>
         <dependency>
             <groupId>com.anthropic</groupId>
             <artifactId>anthropic-java-foundry</artifactId>
-            <version>3.26.0</version>
+            <version>3.27.0</version>
         </dependency>
         ```
       </Tab>
@@ -152,7 +152,7 @@ Untuk membatasi akses jaringan, Anda dapat [menambahkan resource Anda ke jaringa
 
 Setelah membuat resource Anda, deploy model Claude agar tersedia untuk panggilan API.
 
-Sebelum Anda men-deploy Claude Opus 5.6 untuk contoh di halaman ini, periksa [persyaratan retensi datanya](https://platform.claude.com/docs/id/build-with-claude/claude-in-microsoft-foundry#models-that-require-data-retention). Model tersebut hanya [di-hosting di Anthropic](https://platform.claude.com/docs/id/build-with-claude/claude-in-microsoft-foundry#hosting-options). Jika Anda memerlukan hosting Azure atau deployment US Data Zone, pilih [model yang di-hosting di Azure](https://platform.claude.com/docs/id/build-with-claude/claude-in-microsoft-foundry#api-model-ids-and-deployments).
+Sebelum Anda men-deploy Claude Opus 5.6, periksa [persyaratan retensi datanya](https://platform.claude.com/docs/id/build-with-claude/claude-in-microsoft-foundry#models-that-require-data-retention). Model tersebut hanya [di-hosting di Anthropic](https://platform.claude.com/docs/id/build-with-claude/claude-in-microsoft-foundry#hosting-options). Jika Anda memerlukan hosting Azure atau deployment US Data Zone, pilih [model yang di-hosting di Azure](https://platform.claude.com/docs/id/build-with-claude/claude-in-microsoft-foundry#api-model-ids-and-deployments).
 
 Untuk men-deploy model di portal Foundry baru (toggle **New Foundry** aktif), ikuti langkah-langkah berikut:
 
@@ -703,7 +703,7 @@ Di Microsoft Foundry, semua [model yang tersedia](https://platform.claude.com/do
 * Compliance API
 * Models API
 * Message Batches API
-* Fallback sisi server ([parameter `fallbacks`](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback#server-side-fallback); gunakan [pola fallback sisi klien](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback#client-side-fallback) sebagai gantinya)
+* Fallback sisi server ([parameter `fallbacks`](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback/server-side-fallback); gunakan pola [fallback sisi klien](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback/client-side-fallback) sebagai gantinya)
 * [Masuk dengan Claude](https://platform.claude.com/docs/id/manage-claude/oauth-apps/sign-in-with-claude) (buat aplikasi Anda di organisasi pada Claude API pihak pertama sebagai gantinya)
 * Endpoint profil pengguna (`/v1/user_profiles`; [buat profil di Claude API](https://platform.claude.com/docs/id/manage-claude/user-profiles#before-you-begin) sebagai gantinya)
 
@@ -723,7 +723,7 @@ Deployment yang di-hosting di Azure juga mengganti [gambar dari alat MCP](https:
 
 ## Legacy zero data retention dan kesiapan HIPAA
 
-Anda dapat meminta dua pengaturan penanganan data di [opsi hosting](https://platform.claude.com/docs/id/build-with-claude/claude-in-microsoft-foundry#hosting-options) mana pun:
+Anda dapat meminta dua pengaturan penanganan data:
 
 * **[Legacy zero data retention (Legacy ZDR)](https://platform.claude.com/docs/id/manage-claude/microsoft-foundry-data-handling#legacy-zero-data-retention):** Tersedia bagi pelanggan yang memenuhi syarat, berdasarkan permintaan dan dengan persetujuan Anthropic.
 * **[Kesiapan HIPAA](https://platform.claude.com/docs/id/manage-claude/microsoft-foundry-data-handling#hipaa-readiness):** Gunakan pengaturan ini jika organisasi Anda menangani “protected health information” (informasi kesehatan yang dilindungi), atau PHI. Claude di Microsoft Foundry adalah layanan yang memenuhi syarat jika Anda memenuhi persyaratannya.

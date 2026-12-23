@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/workspaces/service_accounts/update
-fetched_at: 2026-12-22T02:12:03.361829Z
-sha256: d6a2e5dbc0b29d17a4d55e8a2075e11095d090ddb04129c61fa59beca78dd1de
+fetched_at: 2026-12-23T02:12:19.958008Z
+sha256: 40b21137fb26e6ab681a5289a08a4e8f2a03e8f4fbf4e330c74acea85683246a
 ---
 
 ---
@@ -160,6 +160,8 @@ rejected.
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
+
+  - `"resumption-2026-10-08"`
 
 ## Body parameters
 

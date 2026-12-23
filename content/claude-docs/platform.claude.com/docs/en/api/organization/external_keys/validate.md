@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/organization/external_keys/validate
-fetched_at: 2026-12-16T02:11:42.247658Z
-sha256: ce572f6729f5a1524a1d2c593ea23dba71a5b5f6de82007ee03f27d29bff9f9c
+fetched_at: 2026-12-23T02:12:19.958008Z
+sha256: ae592280c6344806925a30f74038bf9fbc222b798fa79d18a58dd3f0c0f0855b
 ---
 
 ---
@@ -83,4 +83,14 @@ curl https://api.anthropic.com/v1/organizations/external_keys/$EXTERNAL_KEY_ID/v
   "status": "failure",
   "type": "external_key_validation"
 }
+```
+
+## Example (Google Cloud, Anthropic managed)
+
+```bash
+curl https://claude.googleapis.com/v1/projects/$ANTHROPIC_GOOGLE_CLOUD_PROJECT/locations/global/claudeOrganization/invoke/v1/organizations/external_keys/$EXTERNAL_KEY_ID/validate \
+    -X POST \
+    -H 'Content-Length: 0' \
+    -H 'anthropic-version: 2026-10-21' \
+    -H "Authorization: Bearer $(gcloud auth application-default print-access-token)"
 ```

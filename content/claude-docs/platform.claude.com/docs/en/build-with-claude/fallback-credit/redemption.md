@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/build-with-claude/fallback-credit/redemption
-fetched_at: 2026-12-22T02:12:03.361829Z
-sha256: 3e95e755784a7bd9853a24f432944ced83fdd0f27a75cdb53a3581114db97098
+fetched_at: 2026-12-23T02:12:19.958008Z
+sha256: 25110db1885ad69349589791d999221e171a20dbf17de4be0b45f8f5aa7b9ca8
 ---
 
 ---
@@ -60,6 +60,7 @@ Amazon Bedrock and Claude Models on Google Cloud (Google managed) return a 400 e
 * The request read tokens from the cache or produced output that another model can continue.
 * The request isn’t part of a batch.
 * The refusal doesn’t come after a tool call that didn’t match your schema, as [Structured outputs and strict tool use](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/server-side-fallback/responses#structured-outputs-and-strict-tool-use) describes.
+* The request doesn’t turn on `resumption`. With it, [resume on another model](https://platform.claude.com/docs/en/build-with-claude/resumption-refusals#retry-on-another-model).
 
 In a stream, both fields arrive in the final `message_delta`. A token from partial output alone lets the retry continue and credits nothing. A retry that’s refused too can return a new token.
 

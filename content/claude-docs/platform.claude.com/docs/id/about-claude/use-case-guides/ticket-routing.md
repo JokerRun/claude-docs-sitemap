@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/about-claude/use-case-guides/ticket-routing
-fetched_at: 2026-12-18T02:11:50.851957Z
-sha256: aba574a3f091f417f1d554334043d862f3cae2c42b703ac85c53a9557b9d682c
+fetched_at: 2026-12-23T02:12:19.958008Z
+sha256: caa8548249bab502219baa53532b5dc5b467f192d0183cba38a7fa24b89600f0
 ---
 
 ---
@@ -749,7 +749,7 @@ Berikut adalah komponen utama dari prompt ini:
 
 Karena setiap bagian respons berada dalam tag XML-nya sendiri, Anda dapat menggunakan ekspresi reguler untuk mengekstrak ringkasan dan maksud secara terpisah. Kemudian, Anda dapat menindaklanjuti setiap bagian secara tersendiri, seperti hanya menggunakan maksud untuk memutuskan siapa yang menerima tiket.
 
-Prompt ini meminta ringkasan permintaan, bukan penalaran Claude. [Beberapa model Claude](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback#keep-reasoning-in-thinking-blocks) mungkin menolak prompt yang meminta mereka menuliskan penalarannya. Anda tetap dapat meminta penjelasan singkat tentang suatu klasifikasi. Untuk melihat ringkasan tentang bagaimana Claude sampai pada klasifikasi tersebut, atur `thinking: {"type": "adaptive", "display": "summarized"}` dan baca [blok `thinking`](https://platform.claude.com/docs/id/build-with-claude/thinking#summarized-thinking) pada respons. Claude dapat melewati pemikiran pada tiket yang sederhana, sehingga beberapa respons tidak memiliki blok `thinking`.
+Prompt ini meminta ringkasan permintaan, bukan penalaran Claude. [Beberapa model Claude](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback/reference/categories#reasoning-extraction) mungkin menolak prompt yang meminta mereka menuliskan penalarannya. Anda tetap dapat meminta penjelasan singkat tentang suatu klasifikasi. Untuk melihat ringkasan tentang bagaimana Claude sampai pada klasifikasi tersebut, atur `thinking: {"type": "adaptive", "display": "summarized"}` dan baca [blok `thinking`](https://platform.claude.com/docs/id/build-with-claude/thinking/reference/blocks#summaries) pada respons. Claude dapat melewati pemikiran pada tiket yang sederhana, sehingga beberapa respons tidak memiliki blok `thinking`.
 
 ### Terapkan prompt Anda
 
@@ -1642,7 +1642,7 @@ Berikut adalah rincian perubahannya:
 
 * Fungsi `classify_support_request()` (typescript, go, java, php: `classifySupportRequest()`; csharp: `ClassifySupportRequest()`) sekarang menerima `actual_intent` (typescript, csharp, go, java: `actualIntent`; php: `$actualIntent`) dari kasus uji dan membandingkannya dengan klasifikasi maksud Claude untuk menilai apakah keduanya cocok.
 * Fungsi ini mengekstrak statistik penggunaan untuk panggilan API guna menghitung biaya berdasarkan token input dan output yang digunakan.
-* Permintaan yang ditolak dihitung sebagai klasifikasi yang salah, sehingga satu penolakan tidak menghentikan evaluasi. Fungsi ini tetap mengembalikan penggunaannya, karena [beberapa penolakan dikenakan biaya](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback#how-refusals-are-billed).
+* Permintaan yang ditolak dihitung sebagai klasifikasi yang salah, sehingga satu penolakan tidak menghentikan evaluasi. Fungsi ini tetap mengembalikan penggunaannya, karena [beberapa penolakan dikenakan biaya](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback/pricing).
 
 ### Jalankan evaluasi Anda
 

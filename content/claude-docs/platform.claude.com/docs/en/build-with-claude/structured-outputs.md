@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/build-with-claude/structured-outputs
-fetched_at: 2026-12-22T02:12:03.361829Z
-sha256: b606ac4249e6cc748d0ef75efcbd3d372c11846c5618aa3d618fe4c6051b8930
+fetched_at: 2026-12-23T02:12:19.958008Z
+sha256: 7c5f62c6e6a6de68f4971bc16f3619e2a99bab911f4786dac7d6e8abe85ca26a
 ---
 
 ---
@@ -62,15 +62,9 @@ If invalid tool inputs break your application, use [strict tool use](https://pla
 
 To pull a name and an email address out of a sales email, you describe those two fields, and Claude’s answer is JSON with those fields. You describe the structure as a JSON schema or as a type in your language, and send it with the request. Claude returns JSON that follows your schema in the response’s text content block.
 
-On Claude 5.5 and earlier models, structured outputs guarantee schema-compliant responses:
+For the cases where a response doesn’t match your schema, see [Structured outputs considerations](https://platform.claude.com/docs/en/build-with-claude/structured-outputs#important-considerations) and [Troubleshooting structured outputs](https://platform.claude.com/docs/en/build-with-claude/structured-outputs/troubleshooting).
 
-* **Always valid:** No JSON parsing errors
-* **Type safe:** Guaranteed field types and required fields
-* **Reliable:** No retries needed for schema violations
-
-On models later than Claude 5.5, output might never match your schema, and streaming, schema rules, and billing differ. See [Structured outputs on later models](https://platform.claude.com/docs/en/build-with-claude/structured-outputs/later-models).
-
-For the cases where a response doesn’t match your schema, see [Troubleshooting structured outputs](https://platform.claude.com/docs/en/build-with-claude/structured-outputs/troubleshooting).
+For what differs on models later than Claude 5.5, see [Structured outputs on later models](https://platform.claude.com/docs/en/build-with-claude/structured-outputs/later-models).
 
 The response schema applies only to Claude’s direct output, not to tool calls, tool results, or [thinking](https://platform.claude.com/docs/en/build-with-claude/thinking). Claude can think freely and still produce structured output in the final response.
 
@@ -532,7 +526,9 @@ List every key of an object in your schema, because a map, dictionary, or record
 
 ## Considerations
 
-* **Invalid output:** Parse JSON output only when the stop reason is `end_turn`. A refusal or the `max_tokens` limit can end a response that doesn’t match your schema. On models later than Claude 5.5, the output might also [never match your schema](https://platform.claude.com/docs/en/build-with-claude/structured-outputs/output-that-never-matches). On Claude 5.5 and earlier models, an `enum` or `const` value can also come back with [different capitalization](https://platform.claude.com/docs/en/build-with-claude/structured-outputs/troubleshooting#enum-value-casing), with no error.
+* **Invalid output:** Check the [stop reason](https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons) before you parse. At a stop reason such as `refusal`, `max_tokens`, or [`schema_enforcement_failed`](https://platform.claude.com/docs/en/build-with-claude/structured-outputs/output-that-never-matches), the output might not match your schema.
+* **Silent mismatches:** Some values might not match even at `end_turn`, and the API returns no error. See [enum capitalization](https://platform.claude.com/docs/en/build-with-claude/structured-outputs/troubleshooting#enum-value-casing), [string lengths and root references](https://platform.claude.com/docs/en/build-with-claude/structured-outputs/schema-rules#unsupported-features), and [unenforced keywords](https://platform.claude.com/docs/en/build-with-claude/structured-outputs/later-models#schema-keywords). Check these values in your code. The same applies to strict tool inputs at `tool_use`.
+* **Server tools:** With [server tools](https://platform.claude.com/docs/en/agents-and-tools/tool-use/server-tools), the response can hold more than one `text` block. Check [which block holds the JSON](https://platform.claude.com/docs/en/build-with-claude/structured-outputs/later-models#responses).
 * **Schema support:** Structured outputs support standard JSON Schema, subject to the [JSON Schema limitations](https://platform.claude.com/docs/en/build-with-claude/structured-outputs/schema-rules#json-schema-limitations) and [complexity limits](https://platform.claude.com/docs/en/build-with-claude/structured-outputs/schema-rules#schema-complexity-limits).
 * **Latency:** The first request with a schema takes longer because of [grammar compilation](https://platform.claude.com/docs/en/build-with-claude/structured-outputs/schema-rules#grammar-compilation-and-caching). Models later than Claude 5.5 [compile schemas differently](https://platform.claude.com/docs/en/build-with-claude/structured-outputs/later-models#schema-compilation).
 * **Token costs:** Claude automatically receives an additional system prompt that explains the output format. It raises your input token count slightly, and costs tokens like any other system prompt. For token rates, see [Pricing](https://platform.claude.com/docs/en/about-claude/pricing).

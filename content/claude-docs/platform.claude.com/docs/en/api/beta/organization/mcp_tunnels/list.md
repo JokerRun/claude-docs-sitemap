@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/mcp_tunnels/list
-fetched_at: 2026-12-22T02:12:03.361829Z
-sha256: 803ca4c36ca974355d5ae739d535d7ec6955b4a1c90c7d1a7399e9f806edd1e1
+fetched_at: 2026-12-23T02:12:19.958008Z
+sha256: b820cc45f6f38ef75af06483dc78ef33cbe3c3cc68be1dc766fc57115ca994cb
 ---
 
 ---
@@ -174,6 +174,8 @@ archived tunnels are excluded unless `include_archived` is set.
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
+
+  - `"resumption-2026-10-08"`
 
 ## Returns
 

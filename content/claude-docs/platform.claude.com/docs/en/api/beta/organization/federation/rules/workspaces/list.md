@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/federation/rules/workspaces/list
-fetched_at: 2026-12-22T02:12:03.361829Z
-sha256: ebd9fd1cbab40965eebb94862d18484bf22983722c9cf8112e23af507b3a6499
+fetched_at: 2026-12-23T02:12:19.958008Z
+sha256: 10bba026bf1263b81f0eac1130343ad47800c78f03de8193879cd68d44d1a4d3
 ---
 
 ---
@@ -167,6 +167,8 @@ rules with `applies_to_all_workspaces` or a legacy single
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
+
+  - `"resumption-2026-10-08"`
 
 ## Returns
 

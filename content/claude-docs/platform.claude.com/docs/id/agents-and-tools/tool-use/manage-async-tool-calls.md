@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/agents-and-tools/tool-use/manage-async-tool-calls
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: 7312d4545e868cc2c5c9c7de0c6a3cab58c2c3447dfb9ee09d2adcbe142b6b50
+fetched_at: 2026-12-23T02:12:19.958008Z
+sha256: b7fc7f2da3acaa4ba083bb8d82e83214cf3490c1c5f8f703775f7b6f60d64d41
 ---
 
 ---
@@ -38,11 +38,11 @@ Jika hasil running sudah membawa output terakhir, akhiri panggilan dengan hasil 
 
 ## Tampilkan teks Claude kepada pengguna
 
-Teks Claude tidak selalu sampai kepada Anda sebagai blok `text`. Pada beberapa model, teks yang ditulis Claude sebelum panggilan alat (termasuk `wait`) dapat kembali sebagai blok `thinking`. Pada `thinking.display` default di model-model tersebut, blok tersebut kosong. Untuk model dan pengaturannya, lihat [Pembaruan progres di antara panggilan alat](https://platform.claude.com/docs/id/build-with-claude/thinking#progress-updates) di halaman Thinking. Di sana, pembaruan progres adalah catatan Claude sendiri, bukan hasil yang Anda kirim.
+Teks Claude tidak selalu sampai kepada Anda sebagai blok `text`. Pada beberapa model, teks yang ditulis Claude sebelum panggilan alat (termasuk `wait`) dapat kembali sebagai blok `thinking`. Pada `thinking.display` default di model-model tersebut, blok tersebut kosong. Untuk model dan pengaturannya, lihat [Pembaruan progres](https://platform.claude.com/docs/id/build-with-claude/thinking/progress-updates). Di sana, pembaruan progres adalah catatan Claude sendiri, bukan hasil yang Anda kirim.
 
 Claude dapat melaporkan satu panggilan lalu menggunakan `wait` untuk panggilan lain, sehingga laporan tersebut merupakan teks sebelum panggilan alat. Jika aplikasi Anda harus menampilkan laporan semacam itu, berikan Claude alat yang mengirim pesan kepada pengguna:
 
-* Dalam prompt sistem, instruksikan Claude untuk menggunakannya untuk laporan semacam itu dan bukan untuk membalas pesan pengguna.
+* Dalam prompt sistem, instruksikan Claude untuk menggunakannya untuk laporan semacam itu dan untuk membalas dengan teks biasa ketika tidak ada panggilan yang berjalan.
 * Seperti [alat wait](https://platform.claude.com/docs/id/agents-and-tools/tool-use/make-tool-calls-async#declare-the-wait-tool), deklarasikan alat ini di `tools` pada request pertama.
 
 Untuk contoh alat, lihat [Buat alat send-to-user](https://platform.claude.com/docs/id/build-with-claude/prompt-engineering/prompting-claude-fable-5#create-a-send-to-user-tool) di Prompting Claude Fable 5. Contoh alat di sana tidak khusus untuk model tersebut. Untuk Claude Opus 5.5 dan Claude Sonnet 5.5, lihat Pembaruan progres untuk pengguna di [Prompting Claude Opus 5.5](https://platform.claude.com/docs/id/build-with-claude/prompt-engineering/prompting-claude-opus-5-5#user-facing-progress-updates) atau [Prompting Claude Sonnet 5.5](https://platform.claude.com/docs/id/build-with-claude/prompt-engineering/prompting-claude-sonnet-5-5#user-facing-progress-updates).

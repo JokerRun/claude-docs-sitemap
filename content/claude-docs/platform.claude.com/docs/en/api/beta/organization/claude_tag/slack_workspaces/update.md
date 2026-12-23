@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/claude_tag/slack_workspaces/update
-fetched_at: 2026-12-22T02:12:03.361829Z
-sha256: a75c45fd7248bcbd4c8fae22a699b4c8e635a5bafcf34da7bddc8c7139fd1251
+fetched_at: 2026-12-23T02:12:19.958008Z
+sha256: 0d7a3f8cbcaf6d0775916372684dbe1c5f4c1eabb0802addf1f5b4d26919fbc3
 ---
 
 ---
@@ -147,6 +147,8 @@ Change the settings a Slack workspace stores. The update is partial: a setting l
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
+
+  - `"resumption-2026-10-08"`
 
 ## Body parameters
 

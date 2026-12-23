@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/api-and-data-retention
-fetched_at: 2026-12-22T02:12:03.361829Z
-sha256: 5678b9ce78892aa8d97feb9cab89b7632b1b1484817a8224366e5b8abd514a61
+fetched_at: 2026-12-23T02:12:19.958008Z
+sha256: eaa3f049a17f6283ebf8fdedd44a364af2d5b91298360decab7444ed2faa4804
 ---
 
 ---
@@ -86,7 +86,7 @@ Claude API mendukung integrasi yang siap HIPAA untuk organisasi yang menangani �
 * **Claude API:** Kesiapan HIPAA berlaku untuk Claude API (`api.anthropic.com`) bagi fitur yang memenuhi syarat yang tercantum dalam [tabel kelayakan fitur](https://platform.claude.com/docs/id/manage-claude/api-and-data-retention#feature-eligibility).
 * **Claude Platform on AWS:** Kesiapan HIPAA berlaku untuk [fitur yang memenuhi syarat](https://platform.claude.com/docs/id/manage-claude/api-and-data-retention#feature-eligibility) yang didukung oleh Claude Platform on AWS. Untuk persyaratan dan penyiapan, lihat [Kesiapan HIPAA di Claude Platform on AWS](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws#hipaa-readiness).
 * **Claude Models on Google Cloud (Anthropic managed):** Kesiapan HIPAA berlaku untuk [fitur yang memenuhi syarat](https://platform.claude.com/docs/id/manage-claude/api-and-data-retention#feature-eligibility) yang didukung oleh Claude Models on Google Cloud (Anthropic managed). Untuk persyaratan dan penyiapan, lihat [Kesiapan HIPAA di Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed#hipaa-readiness).
-* **Claude di Microsoft Foundry:** [Claude di Microsoft Foundry](https://platform.claude.com/docs/id/build-with-claude/claude-in-microsoft-foundry) adalah layanan yang memenuhi syarat di kedua [opsi hosting](https://platform.claude.com/docs/id/build-with-claude/claude-in-microsoft-foundry#hosting-options) ketika Anda memenuhi persyaratan kesiapan HIPAA untuk Microsoft Foundry. Untuk persyaratan tersebut, pihak yang perlu dihubungi, dan tempat menemukan fitur yang tercakup, lihat [Kesiapan HIPAA di Claude di Microsoft Foundry](https://platform.claude.com/docs/id/manage-claude/microsoft-foundry-data-handling#hipaa-readiness).
+* **Claude di Microsoft Foundry:** [Claude di Microsoft Foundry](https://platform.claude.com/docs/id/build-with-claude/claude-in-microsoft-foundry) adalah layanan yang memenuhi syarat ketika Anda memenuhi persyaratan kesiapan HIPAA untuk Microsoft Foundry. Untuk persyaratan tersebut, pihak yang perlu dihubungi, dan tempat menemukan fitur yang tercakup, lihat [Kesiapan HIPAA di Claude di Microsoft Foundry](https://platform.claude.com/docs/id/manage-claude/microsoft-foundry-data-handling#hipaa-readiness).
 
 ### Apa yang tidak dicakup kesiapan HIPAA
 
@@ -114,27 +114,15 @@ Informasi kesehatan yang dilindungi (PHI) mencakup setiap informasi kesehatan ya
 
 Saat menggunakan [output terstruktur](https://platform.claude.com/docs/id/build-with-claude/structured-outputs) atau alat dengan `strict: true`, API mengompilasi skema JSON menjadi grammar yang di-cache secara terpisah dari konten pesan. Skema yang di-cache ini tidak menerima perlindungan PHI yang sama dengan prompt dan respons. **Jangan sertakan PHI dalam definisi skema JSON.** Pembatasan ini berlaku untuk nama properti skema, nilai `enum`, nilai `const`, dan ekspresi reguler `pattern`. Informasi spesifik pasien sebaiknya hanya muncul dalam konten pesan, tempat informasi tersebut dilindungi oleh perlindungan HIPAA.
 
-### Penanganan error HIPAA
-
-BAA yang telah Anda tandatangani adalah sumber kebenaran resmi untuk fitur mana yang tercakup. API juga memberlakukan pembatasan ini secara otomatis. Ketika organisasi yang mengaktifkan HIPAA mengirim permintaan yang menyertakan fitur yang tidak memenuhi syarat, API mengembalikan error `400` untuk mencegah penggunaan fitur yang tidak tercakup oleh BAA Anda secara tidak sengaja:
-
-```json
-{
-  "type": "error",
-  "error": {
-    "type": "invalid_request_error",
-    "message": "The requested features are not available for HIPAA-regulated organizations without Zero Data Retention: code_execution."
-  }
-}
-```
-
-Pesan error mencantumkan fitur tidak memenuhi syarat yang terdeteksi dalam permintaan; hapus fitur tersebut dan coba lagi. Frasa “without Zero Data Retention” adalah kata-kata API itu sendiri dan tidak mengubah penyelesaiannya. Alat sisi klien yang kolom Detailnya dalam [tabel kelayakan fitur](https://platform.claude.com/docs/id/manage-claude/api-and-data-retention#feature-eligibility) menyatakan tidak diblokir akan diterima tetapi tetap berada di luar kesiapan HIPAA.
-
 ### Memulai dengan kesiapan HIPAA
 
 Ada dua cara untuk menyiapkan akses API yang siap HIPAA. Organisasi yang memenuhi syarat dapat mengaktifkannya langsung di Claude Console dengan BAA standar Anthropic; organisasi yang memerlukan BAA hasil negosiasi sebaiknya bekerja sama dengan tim akun mereka.
 
 Organisasi tidak dapat mengaktifkan kesiapan HIPAA melalui cara mana pun jika Anthropic memiliki [catatan bahwa organisasi tersebut tidak memproses PHI](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/setup-console#phi). Anthropic menambahkan catatan tersebut ketika perusahaan Anda memberikan konfirmasi itu untuk mendapatkan EFS bagi organisasi tersebut.
+
+<Warning>
+  Kesiapan HIPAA diberlakukan di tingkat organisasi. Jika Anda memerlukan akses API yang siap HIPAA sekaligus akses API untuk keperluan umum, gunakan organisasi terpisah untuk masing-masing.
+</Warning>
 
 #### Aktifkan di Console (BAA standar)
 
@@ -156,7 +144,7 @@ Untuk persyaratan tambahan di platform cloud, lihat [Kesiapan HIPAA di Claude Mo
   </Step>
 
   <Step title="Tunggu hingga kesiapan HIPAA berlaku">
-    Kontrol kesiapan HIPAA dapat memerlukan waktu hingga satu jam untuk berlaku setelah Anda menerima perjanjian. API secara otomatis memberlakukan pembatasan fitur, dengan mengembalikan error untuk permintaan yang menggunakan fitur yang tidak memenuhi syarat. Lihat [Penanganan error HIPAA](https://platform.claude.com/docs/id/manage-claude/api-and-data-retention#hipaa-error-handling) untuk error tersebut dan pengecualian alat sisi klien.
+    Kontrol kesiapan HIPAA dapat memerlukan waktu hingga satu jam untuk berlaku setelah Anda menerima perjanjian.
   </Step>
 </Steps>
 
@@ -174,11 +162,30 @@ Jika organisasi Anda memerlukan BAA hasil negosiasi atau kustom, hubungi [tim pe
 
 #### Bangun dengan fitur yang memenuhi syarat
 
-Jalur mana pun yang Anda gunakan, pastikan fitur mana yang didukung dalam [tabel kelayakan fitur](https://platform.claude.com/docs/id/manage-claude/api-and-data-retention#feature-eligibility) dan tinjau [panduan penanganan PHI](https://platform.claude.com/docs/id/manage-claude/api-and-data-retention#phi-handling-guidelines) untuk fitur yang membatasi di mana PHI dapat muncul. Untuk persyaratan konfigurasi dan kepatuhan yang mendetail, lihat [Panduan Implementasi HIPAA](https://trust.anthropic.com/resources).
+BAA yang telah Anda tandatangani adalah sumber kebenaran resmi untuk fitur mana yang tercakup. Jalur mana pun yang Anda gunakan, periksa BAA Anda dan sumber-sumber berikut sebelum Anda mengirim PHI melalui suatu fitur:
 
-<Warning>
-  Kesiapan HIPAA diberlakukan di tingkat organisasi. Jika Anda memerlukan akses API yang siap HIPAA sekaligus akses API untuk keperluan umum, gunakan organisasi terpisah untuk masing-masing.
-</Warning>
+* [Panduan Implementasi HIPAA](https://trust.anthropic.com/resources), yang menunjukkan fitur apa saja yang tercakup dan memberikan persyaratan konfigurasi dan kepatuhan yang mendetail
+* [Tabel kelayakan fitur](https://platform.claude.com/docs/id/manage-claude/api-and-data-retention#feature-eligibility), yang menunjukkan apakah masing-masing fitur di dalamnya memenuhi syarat untuk kesiapan HIPAA
+
+Selain itu, tinjau [panduan penanganan PHI](https://platform.claude.com/docs/id/manage-claude/api-and-data-retention#phi-handling-guidelines) untuk fitur yang membatasi di mana PHI dapat muncul.
+
+### Penanganan error HIPAA
+
+Untuk organisasi yang mengaktifkan HIPAA, error `400` dengan pesan seperti berikut berarti permintaan tersebut menyertakan fitur yang tidak memenuhi syarat dalam kesiapan HIPAA:
+
+```json wrap
+{
+  "type": "error",
+  "error": {
+    "type": "invalid_request_error",
+    "message": "The requested features are not available for HIPAA-configured organizations: code_execution."
+  }
+}
+```
+
+Pesan tersebut menyebutkan fitur yang ditolak oleh API. Hapus fitur tersebut dari permintaan dan coba lagi. Jika beban kerja yang tidak memerlukan kesiapan HIPAA membutuhkan fitur tersebut, gunakan organisasi terpisah untuk beban kerja tersebut.
+
+Permintaan yang berhasil bukanlah bukti cakupan, jadi jangan mengandalkan error ini untuk mendeteksi fitur yang tidak tercakup. Untuk memeriksa apa yang dicakup oleh BAA Anda sebelum Anda mengirim PHI, lihat [Bangun dengan fitur yang memenuhi syarat](https://platform.claude.com/docs/id/manage-claude/api-and-data-retention#build-with-eligible-features).
 
 ## Persyaratan retensi data khusus model
 
@@ -276,9 +283,9 @@ Setiap kolom kelayakan menggunakan tiga nilai:
 
 * **Ya (bersyarat):** Prompt Anda dan output Claude tidak disimpan, tetapi artefak teknis terbatas (disebutkan di kolom Detail) disimpan sebentar agar fitur dapat berfungsi. Lihat [Bagaimana Anthropic menangani retensi data](https://platform.claude.com/docs/id/manage-claude/api-and-data-retention#how-anthropic-approaches-data-retention) untuk komitmen yang mengatur fitur-fitur ini.
 
-* **Tidak:** Fitur tidak memenuhi syarat. Aturan berikut berlaku, kecuali kolom Detail menyatakan sebaliknya:
+* **Tidak:** Fitur tidak memenuhi syarat. Jika organisasi Anda mengaktifkan kesiapan HIPAA, jangan kirim PHI melalui fitur yang ditandai “Tidak” untuk HIPAA. Aturan berikut berlaku, kecuali kolom Detail menyatakan sebaliknya:
 
-  * Dalam kesiapan HIPAA, API memblokir permintaan yang menyertakan fitur tersebut dan mengembalikan error `400`.
+  * Dalam kesiapan HIPAA, jangan mengandalkan API untuk memblokir fitur tersebut. Jika permintaan mengembalikan error `400`, lihat [Penanganan error HIPAA](https://platform.claude.com/docs/id/manage-claude/api-and-data-retention#hipaa-error-handling).
   * Dalam Legacy ZDR dan EFS ZDR, jangan mengandalkan API untuk memblokir fitur tersebut. Setiap data yang ditangani fitur tersebut berada di luar pengaturan Anda dan mengikuti kebijakan retensi yang didokumentasikan untuk fitur itu.
 
 Tabel-tabel ini mencakup EFS ZDR hanya di `api.anthropic.com`. Di bawah EFS ZDR, “tidak disimpan” berarti tidak disimpan oleh Anthropic: [Sealed Safety Data](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/customer-owned-storage#what-is-stored) dikirim ke penyimpanan Anda sendiri. EFS ZDR berlaku setelah penyiapan Anda mulai berlaku. Lihat [Berapa lama perubahan berlaku](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/faq#how-long-changes-take).
@@ -312,7 +319,7 @@ Bagian ini mencantumkan fitur yang terkait dengan [Messages API](https://platfor
 | [Output terstruktur](https://platform.claude.com/docs/id/build-with-claude/structured-outputs) | `/v1/messages` | Ya (bersyarat) | Ya | Prompt Anda dan output Claude tidak disimpan. Hanya JSON schema yang di-cache, hingga 24 jam sejak terakhir digunakan. Ini juga mencakup penggunaan alat ketat (`strict: true` pada alat), yang menggunakan pipeline grammar yang sama. [Pelajari lebih lanjut](https://platform.claude.com/docs/id/build-with-claude/structured-outputs#data-retention) Dengan EFS ZDR, kunci yang dikelola pelanggan menonaktifkan output terstruktur pada model Claude Fable dan Claude Mythos. [Pelajari lebih lanjut](https://platform.claude.com/docs/id/manage-claude/cmek-coverage-claude-platform#turned-off-or-changed) PHI tidak boleh disertakan dalam definisi JSON schema; lihat panduan penanganan PHI. [Pelajari lebih lanjut](https://platform.claude.com/docs/id/manage-claude/api-and-data-retention#phi-handling-guidelines) |
 | [Pemikiran](https://platform.claude.com/docs/id/build-with-claude/thinking) | `/v1/messages` dengan `thinking` | Ya | Ya | Judul pemikiran tidak memiliki kelayakan HIPAA. Permintaan dari organisasi yang mengaktifkan HIPAA yang mengirim header beta `thinking-display-titles-2026-12-01` akan menghasilkan error 400. |
 | ↳ [Pemikiran adaptif](https://platform.claude.com/docs/id/build-with-claude/thinking/adaptive) | `/v1/messages` | Ya | Ya |  |
-| ↳ [Thinking titles](https://platform.claude.com/docs/id/build-with-claude/thinking/titles) | `/v1/messages` with `display: "titles"` | Ya | Tidak | A request from a HIPAA-enabled organization that sends the beta header returns a 400 error. |
+| ↳ [Judul pemikiran](https://platform.claude.com/docs/id/build-with-claude/thinking/titles) | `/v1/messages` dengan `display: "titles"` | Ya | Tidak | Permintaan dari organisasi yang mengaktifkan HIPAA yang mengirim header beta akan menghasilkan error 400. |
 | [Compaction ambang batas](https://platform.claude.com/docs/id/build-with-claude/compaction-threshold) | `/v1/messages` dengan `context_management` | Ya | Tidak | Hasil compaction sisi server dikembalikan dan dikirim bolak-balik secara stateless melalui respons API. |
 | [Penghitungan token](https://platform.claude.com/docs/id/build-with-claude/token-counting) | `/v1/messages/count_tokens` | Ya | Ya | Hitung token sebelum mengirim permintaan. |
 | [Alat pencarian alat](https://platform.claude.com/docs/id/agents-and-tools/tool-use/tool-search-tool) | `/v1/messages` dengan alat `tool_search` | Ya | Tidak | Alat sisi server yang dijalankan oleh Anthropic; definisi alat dalam permintaan dicari di memori per panggilan dan tidak ada yang disimpan setelah respons. |
@@ -381,11 +388,11 @@ Bahkan dengan pengaturan ZDR atau HIPAA yang berlaku, Anthropic dapat menyimpan 
   </Accordion>
 
   <Accordion title="Apa yang terjadi jika saya menggunakan fitur yang tidak memenuhi syarat di bawah HIPAA?">
-    API mengembalikan error `400` dengan tipe `invalid_request_error`, kecuali untuk alat sisi klien yang kolom Detailnya dalam [tabel kelayakan fitur](https://platform.claude.com/docs/id/manage-claude/api-and-data-retention#feature-eligibility) menyatakan tidak diblokir (alat tersebut diterima tetapi tetap berada di luar kesiapan HIPAA). Pesan error mengidentifikasi fitur mana yang tidak tersedia. Hapus fitur tersebut dari permintaan Anda dan coba lagi. Lihat [Penanganan error HIPAA](https://platform.claude.com/docs/id/manage-claude/api-and-data-retention#hipaa-error-handling).
+    Fitur tersebut tetap berada di luar kesiapan HIPAA, meskipun permintaan berhasil, jadi jangan kirim PHI melalui fitur tersebut. Jika permintaan mengembalikan error `400`, lihat [Penanganan error HIPAA](https://platform.claude.com/docs/id/manage-claude/api-and-data-retention#hipaa-error-handling).
   </Accordion>
 
   <Accordion title="Dapatkah saya menggunakan organisasi yang sama untuk beban kerja HIPAA dan non-HIPAA?">
-    Tidak. Kesiapan HIPAA diberlakukan di tingkat organisasi dan secara otomatis memblokir fitur yang tidak memenuhi syarat (alat sisi klien yang dicatat di kolom Detail tabel adalah pengecualiannya: alat tersebut tidak diblokir, tetapi tetap berada di luar kesiapan HIPAA). Gunakan organisasi terpisah untuk beban kerja yang tidak memerlukan kesiapan HIPAA.
+    Tidak. Kesiapan HIPAA diberlakukan di tingkat organisasi, sehingga beban kerja non-HIPAA Anda mungkin mendapatkan error `400` yang dijelaskan dalam [Penanganan error HIPAA](https://platform.claude.com/docs/id/manage-claude/api-and-data-retention#hipaa-error-handling). Gunakan organisasi terpisah untuk beban kerja yang tidak memerlukan kesiapan HIPAA.
   </Accordion>
 
   <Accordion title="Bagaimana cara meminta akses API yang siap HIPAA?">

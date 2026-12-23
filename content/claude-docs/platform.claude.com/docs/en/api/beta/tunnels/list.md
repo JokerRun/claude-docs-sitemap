@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/tunnels/list
-fetched_at: 2026-12-22T02:12:03.361829Z
-sha256: d41c78eb9c7f45f2e71d932425531982b57521dc0c46ea5000db1b9333664812
+fetched_at: 2026-12-23T02:12:19.958008Z
+sha256: 591af78cb6f0eefa90337209ec28e4ab919099460269c4739fd19a10b7a68f2d
 ---
 
 ---
@@ -159,6 +159,8 @@ Lists tunnels. Results are ordered by creation time, newest first; archived tunn
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
+
+  - `"resumption-2026-10-08"`
 
 - `"anthropic-workspace-id": optional string`
 

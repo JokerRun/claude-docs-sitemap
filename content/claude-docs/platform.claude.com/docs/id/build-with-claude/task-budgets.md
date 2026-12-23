@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/task-budgets
-fetched_at: 2026-12-22T02:12:03.361829Z
-sha256: 12cc5bd88ca1d603bd7cd7516f3725f9810377efb9e006fc1de4f75aca77bd33
+fetched_at: 2026-12-23T02:12:19.958008Z
+sha256: a7e6ec0b91c8d2fe3ca1f1d98c9b1361b72c5ac899d2ae9791283f5eb4a428bd
 ---
 
 ---
@@ -716,7 +716,7 @@ Nilai minimum `task_budget.total` (java, php: `taskBudget.total`; csharp, go: `T
 
 * **`max_tokens`:** Ortogonal terhadap anggaran tugas. `max_tokens` adalah batas keras per permintaan untuk token yang dihasilkan, sedangkan `task_budget` adalah batas anjuran di seluruh loop agentik (berpotensi mencakup banyak permintaan). Pada effort `xhigh` atau `max`, tetapkan `max_tokens` setidaknya 64k untuk memberi Claude ruang untuk berpikir dan bertindak pada setiap permintaan.
 * **[Effort](https://platform.claude.com/docs/id/build-with-claude/effort):** Effort mengontrol seberapa dalam Claude bernalar tentang setiap langkah. Anggaran tugas mengontrol seberapa banyak total pekerjaan yang dilakukan Claude di seluruh loop agentik. Keduanya saling melengkapi: effort menyetel kedalaman, dan anggaran tugas menyetel keluasan.
-* **[“Adaptive thinking” (pemikiran adaptif)](https://platform.claude.com/docs/id/build-with-claude/thinking):** Anggaran tugas menyertakan token pemikiran dalam penghitungan, sehingga pemikiran adaptif akan berkurang seiring anggaran menipis.
+* **[“Adaptive thinking” (pemikiran adaptif)](https://platform.claude.com/docs/id/build-with-claude/thinking/adaptive):** Anggaran tugas menyertakan token pemikiran dalam penghitungan, sehingga pemikiran adaptif akan berkurang seiring anggaran menipis.
 * **[“Prompt caching” (caching prompt)](https://platform.claude.com/docs/id/build-with-claude/prompt-caching):** Penanda hitung mundur anggaran disisipkan di sisi server pada setiap permintaan, sehingga tidak cocok di antara permintaan. Jika klien Anda mengurangi `task_budget.remaining` pada setiap permintaan lanjutan, nilai yang berubah akan membatalkan prefiks cache apa pun yang memuatnya. Untuk mempertahankan caching, tetapkan anggaran sekali pada permintaan awal dan biarkan model mengatur dirinya sendiri berdasarkan hitung mundur di sisi server, alih-alih mengubah anggaran di sisi klien.
 
 ## Dukungan fitur
@@ -732,7 +732,7 @@ Anggaran tugas tidak tersedia di [Claude Code](https://code.claude.com/docs/id/o
     Kontrol seberapa menyeluruh Claude bernalar tentang setiap langkah dalam loop agentik.
   </Card>
 
-  <Card title="Pemikiran adaptif" icon="brain" href="https://platform.claude.com/docs/id/build-with-claude/thinking">
+  <Card title="Pemikiran adaptif" icon="brain" href="https://platform.claude.com/docs/id/build-with-claude/thinking/adaptive">
     Biarkan Claude menentukan kapan dan seberapa banyak menggunakan pemikiran diperpanjang.
   </Card>
 

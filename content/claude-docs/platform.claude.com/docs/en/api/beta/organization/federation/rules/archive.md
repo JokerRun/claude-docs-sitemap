@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/federation/rules/archive
-fetched_at: 2026-12-22T02:12:03.361829Z
-sha256: f46105c43e2c92571548fd0f24fb762edde69c06ea1c603265b635ca9cf33e6d
+fetched_at: 2026-12-23T02:12:19.958008Z
+sha256: e7655f0c804e520c74f2f46fd8d460aab6b01a0dd80d3341e1d717eb73f530d6
 ---
 
 ---
@@ -157,6 +157,8 @@ other scopes require a Console session.
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
+
+  - `"resumption-2026-10-08"`
 
 ## Returns
 

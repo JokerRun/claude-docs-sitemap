@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/service_accounts/workspaces/remove
-fetched_at: 2026-12-22T02:12:03.361829Z
-sha256: c6e5adbda728092e212a31bd2c26104954e1eef71a136af795b85dd44ae178f5
+fetched_at: 2026-12-23T02:12:19.958008Z
+sha256: e2acf112f1c23d99bff1189a19ac672a01ba001dd90d6db6ac468314759ee907
 ---
 
 ---
@@ -161,6 +161,8 @@ to the implicit `workspace_user` membership. Archived workspaces return
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
+
+  - `"resumption-2026-10-08"`
 
 ## Returns
 

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/effort
-fetched_at: 2026-12-22T02:12:03.361829Z
-sha256: baf12b31d29b779c338f554bc659527939ba0a4b2d7c9f604b1c04e59010b619
+fetched_at: 2026-12-23T02:12:19.958008Z
+sha256: a3fe4681301766595e25868e203d47b4991ba538e756ce4f418b22f70c65e6c4
 ---
 
 ---
@@ -52,7 +52,7 @@ featureMetadata:
 Parameter effort memungkinkan Anda mengendalikan berapa banyak token yang dihabiskan Claude saat merespons permintaan. Anda dapat menyeimbangkan antara ketelitian respons dan efisiensi token dengan satu model.
 
 <Tip>
-  Untuk mempelajari bagaimana effort berinteraksi dengan pemikiran dan kontrol mana yang sebaiknya digunakan, lihat [Pemikiran dan effort](https://platform.claude.com/docs/id/build-with-claude/thinking#thinking-and-effort). Jika pemikiran adaptif tersedia, effort adalah cara yang direkomendasikan untuk mengendalikan kedalaman pemikiran.
+  Untuk mempelajari bagaimana effort berinteraksi dengan pemikiran dan kontrol mana yang sebaiknya digunakan, lihat [Thinking dan effort](https://platform.claude.com/docs/id/build-with-claude/thinking/reference/configuration#thinking-and-effort). Jika pemikiran adaptif tersedia, effort adalah cara yang direkomendasikan untuk mengendalikan kedalaman pemikiran.
 </Tip>
 
 ## Mengatur tingkat effort
@@ -326,12 +326,12 @@ Claude Opus 5.6 mendukung kelima tingkat effort. **Mulailah dengan `medium`, yan
 
 [Pemikiran adaptif](https://platform.claude.com/docs/id/build-with-claude/thinking) selalu aktif, sehingga effort adalah kontrol utama Anda untuk seberapa banyak model berpikir dan berapa biaya suatu permintaan. Untuk mengubah tingkat di tengah percakapan dan mempertahankan cache prompt, gunakan [effort per pesan](https://platform.claude.com/docs/id/build-with-claude/effort-per-message) pada [platform yang didukung](https://platform.claude.com/docs/id/build-with-claude/effort-per-message#feature-availability).
 
-Thinking dihitung terhadap `max_tokens` (java, php: `maxTokens`; csharp, go: `MaxTokens`) bahkan ketika kontennya tidak dikembalikan, jadi sisakan ruang untuknya. Untuk coding agentik, atur batasnya ke 128.000 token, yaitu maksimum model. Untuk pekerjaan lain pada effort `xhigh` atau `max`, mulailah dari 64.000. Dengan batas sebesar ini, [lakukan streaming pada respons](https://platform.claude.com/docs/id/build-with-claude/thinking#long-requests).
+Thinking dihitung terhadap `max_tokens` (java, php: `maxTokens`; csharp, go: `MaxTokens`) bahkan ketika kontennya tidak dikembalikan, jadi sisakan ruang untuknya. Untuk coding agentik, atur batasnya ke 128.000 token, yaitu maksimum model. Untuk pekerjaan lain pada effort `xhigh` atau `max`, mulailah dari 64.000. Dengan batas sebesar ini, [lakukan streaming pada respons](https://platform.claude.com/docs/id/build-with-claude/thinking/reference/configuration#long-requests).
 
 Jika Anda beralih dari model sebelumnya, periksa pengaturan berikut:
 
 * **Uji ulang tingkat effort Anda.** Suatu tingkat tidak menghasilkan jumlah thinking yang sama seperti pada Claude Opus 5.5. Default-nya juga satu tingkat lebih rendah dibandingkan pada Claude Opus 5 dan model Opus sebelumnya.
-* **Jika Anda menjalankan dengan thinking nonaktif, hilangkan field `thinking` (csharp, go: `Thinking`).** Mengirim `thinking: {"type": "disabled"}` [mengembalikan error 400](https://platform.claude.com/docs/id/build-with-claude/thinking-troubleshooting#error-thinking-type-disabled) di setiap tingkat effort.
+* **Jika Anda menjalankan dengan thinking nonaktif, hilangkan field `thinking` (csharp, go: `Thinking`).** Mengirim `thinking: {"type": "disabled"}` [mengembalikan error 400](https://platform.claude.com/docs/id/build-with-claude/thinking/turn-off/troubleshooting#model-always-thinks) di setiap tingkat effort.
 
 See also: [Menulis prompt untuk Claude Opus 5.6](https://platform.claude.com/docs/id/build-with-claude/prompt-engineering/prompting-claude-opus-5-6#calibrate-effort)
 
@@ -341,7 +341,7 @@ Claude Sonnet 5.6 mendukung kelima tingkat effort. **Mulailah dengan `medium`, y
 
 [Pemikiran adaptif](https://platform.claude.com/docs/id/build-with-claude/thinking) selalu aktif, sehingga effort adalah kontrol utama Anda untuk seberapa banyak model berpikir dan berapa biaya suatu permintaan. Untuk mengubah tingkat di tengah percakapan dan mempertahankan cache prompt, gunakan [effort per pesan](https://platform.claude.com/docs/id/build-with-claude/effort-per-message) pada [platform yang didukung](https://platform.claude.com/docs/id/build-with-claude/effort-per-message#feature-availability).
 
-Thinking dihitung terhadap `max_tokens` (java, php: `maxTokens`; csharp, go: `MaxTokens`), jadi sisakan ruang untuknya. Model dapat [mencapai batas tersebut sebelum menjawab](https://platform.claude.com/docs/id/build-with-claude/thinking-troubleshooting#stopped-at-max-tokens), terutama pada effort `max`. Jika itu terjadi, turunkan tingkat effort atau naikkan batasnya, hingga 128.000 token. Dengan batas yang besar, [lakukan streaming pada respons](https://platform.claude.com/docs/id/build-with-claude/thinking#long-requests).
+Thinking dihitung terhadap `max_tokens` (java, php: `maxTokens`; csharp, go: `MaxTokens`), jadi sisakan ruang untuknya. Model dapat [mencapai batas tersebut sebelum menjawab](https://platform.claude.com/docs/id/build-with-claude/thinking-troubleshooting#stopped-at-max-tokens), terutama pada effort `max`. Jika itu terjadi, turunkan tingkat effort atau naikkan batasnya, hingga 128.000 token. Dengan batas yang besar, [lakukan streaming pada respons](https://platform.claude.com/docs/id/build-with-claude/thinking/reference/configuration#long-requests).
 
 Jika Anda beralih dari model sebelumnya, periksa pengaturan berikut:
 
@@ -374,7 +374,7 @@ See also: [Menulis prompt untuk Claude Fable 5.1](https://platform.claude.com/do
 
 **[Claude Fable 5](https://platform.claude.com/docs/id/models/fable-5/overview) & [Claude Mythos 5](https://platform.claude.com/docs/id/models/mythos-5/overview)**
 
-Effort adalah kontrol utama untuk menyeimbangkan kecerdasan, latensi, dan biaya pada Claude Fable 5. **Mulailah dengan `high`, yang merupakan default, untuk sebagian besar tugas**, gunakan `xhigh` untuk beban kerja yang paling sensitif terhadap kapabilitas, dan turunkan ke `medium` atau `low` untuk pekerjaan rutin. Pengaturan effort yang lebih rendah pada Claude Fable 5 tetap berkinerja baik dan sering kali melampaui kinerja `xhigh` pada model sebelumnya. Pada `high` dan `xhigh`, atur `max_tokens` yang besar. Ini adalah batas keras pada total output (pemikiran ditambah teks respons). Lihat [Kontrol biaya](https://platform.claude.com/docs/id/build-with-claude/thinking-steering-and-cost#cost-control).
+Effort adalah kontrol utama untuk menyeimbangkan kecerdasan, latensi, dan biaya pada Claude Fable 5. **Mulailah dengan `high`, yang merupakan default, untuk sebagian besar tugas**, gunakan `xhigh` untuk beban kerja yang paling sensitif terhadap kapabilitas, dan turunkan ke `medium` atau `low` untuk pekerjaan rutin. Pengaturan effort yang lebih rendah pada Claude Fable 5 tetap berkinerja baik dan sering kali melampaui kinerja `xhigh` pada model sebelumnya. Pada `high` dan `xhigh`, atur `max_tokens` yang besar. Ini adalah batas keras pada total output (pemikiran ditambah teks respons). Lihat [Mengendalikan pengeluaran](https://platform.claude.com/docs/id/build-with-claude/thinking/pricing#controlling-spend).
 
 Kurangi effort jika suatu tugas selesai tetapi memakan waktu lebih lama dari yang diperlukan, atau jika Anda menginginkan gaya kerja yang lebih cepat dan lebih interaktif.
 
@@ -491,13 +491,13 @@ Tingkat effort yang lebih tinggi mungkin:
 
 Parameter `thinking` mengontrol apakah Claude berpikir dalam [blok thinking](https://platform.claude.com/docs/id/build-with-claude/thinking) sebelum menjawab; parameter `effort` mengontrol seberapa banyak upaya yang Claude curahkan untuk keseluruhan respons, yang dalam mode adaptif mencakup seberapa sering dan seberapa dalam Claude berpikir. Jangan berikan `adaptive` sebagai nilai `effort`: `adaptive` adalah mode berpikir, bukan tingkat upaya.
 
-Pada tingkat effort yang lebih tinggi, Claude lebih mudah berpikir dan dengan durasi yang lebih panjang. Dalam loop penggunaan alat, permintaan lanjutan yang hanya memproses hasil alat tetap dapat melewatkan pemikiran pada tingkat apa pun. Pada tingkat yang lebih rendah, Claude dapat melewatkan pemikiran sepenuhnya untuk masalah yang lebih sederhana. Lihat [Pemikiran dan effort](https://platform.claude.com/docs/id/build-with-claude/thinking#thinking-and-effort) untuk panduan lengkap tentang bagaimana kedua kontrol ini bekerja bersama.
+Pada tingkat effort yang lebih tinggi, Claude lebih mudah berpikir dan dengan durasi yang lebih panjang. Dalam loop penggunaan alat, permintaan lanjutan yang hanya memproses hasil alat tetap dapat melewatkan pemikiran pada tingkat apa pun. Pada tingkat yang lebih rendah, Claude dapat melewatkan pemikiran sepenuhnya untuk masalah yang lebih sederhana. Lihat [Thinking dan effort](https://platform.claude.com/docs/id/build-with-claude/thinking/reference/configuration#thinking-and-effort) untuk panduan lengkap tentang bagaimana kedua kontrol ini bekerja bersama.
 
 Pada Claude Opus 4.5, satu-satunya model khusus pemikiran diperpanjang yang mendukung effort, effort bekerja bersama [`budget_tokens`](https://platform.claude.com/docs/id/build-with-claude/extended-thinking): atur tingkat effort untuk tugas Anda, lalu atur anggaran token pemikiran berdasarkan seberapa dalam penalaran yang dibutuhkan tugas tersebut.
 
 Claude Opus 4.5 sudah dihentikan (deprecated) di [platform yang dioperasikan Anthropic](https://platform.claude.com/docs/id/about-claude/model-deprecations#overview). Untuk tanggal pensiun dan model pengganti yang direkomendasikan, lihat [Penghentian model](https://platform.claude.com/docs/id/about-claude/model-deprecations#2026-11-23-claude-opus-4-5-model). [Platform yang dioperasikan mitra](https://platform.claude.com/docs/id/about-claude/model-deprecations#overview) menetapkan jadwal pensiun mereka sendiri.
 
-Untuk ketersediaan pemikiran per model, lihat [tabel konfigurasi per model](https://platform.claude.com/docs/id/build-with-claude/thinking-troubleshooting#supported-models). Effort berfungsi dengan atau tanpa pemikiran. Lihat [Cara kerja effort](https://platform.claude.com/docs/id/build-with-claude/effort#how-effort-works).
+Untuk ketersediaan pemikiran per model, lihat [tabel konfigurasi per model](https://platform.claude.com/docs/id/build-with-claude/thinking/reference/configuration#thinking-types-by-model). Effort berfungsi dengan atau tanpa pemikiran. Lihat [Cara kerja effort](https://platform.claude.com/docs/id/build-with-claude/effort#how-effort-works).
 
 ## Mengubah effort di tengah percakapan
 
@@ -516,7 +516,7 @@ Anda dapat menjalankan giliran selanjutnya dari suatu percakapan pada tingkat ef
 1. **Atur effort secara eksplisit:** [Default berbeda menurut model](https://platform.claude.com/docs/id/build-with-claude/effort#models-that-default-to-medium), dan [titik awal yang tepat](https://platform.claude.com/docs/id/build-with-claude/effort#recommended-effort-levels) bergantung pada model dan beban kerja Anda.
 2. **Sesuaikan tingkat dengan tugas:** Gunakan `low` untuk tugas sederhana atau yang sensitif terhadap kecepatan, di mana effort rendah dapat secara signifikan mengurangi waktu respons dan biaya. Coding agentik dan penalaran kompleks mendapat manfaat dari tingkat yang lebih tinggi.
 3. **Uji kasus penggunaan Anda:** Dampak tingkat effort bervariasi menurut jenis tugas. Evaluasi performa pada kasus penggunaan spesifik Anda sebelum melakukan deployment.
-4. **Pertahankan effort tingkat atas tetap konstan dalam percakapan yang di-cache:** Mengubahnya di antara permintaan dapat [membuat seluruh atau sebagian cache prompt menjadi tidak valid](https://platform.claude.com/docs/id/build-with-claude/thinking#thinking-and-prompt-caching). Untuk memvariasikan tingkat dan mempertahankan cache, gunakan [effort per pesan](https://platform.claude.com/docs/id/build-with-claude/effort-per-message) pada [model yang mendukungnya](https://platform.claude.com/docs/id/build-with-claude/effort-per-message#feature-availability).
+4. **Pertahankan effort tingkat atas tetap konstan dalam percakapan yang di-cache:** Mengubahnya di antara permintaan dapat [membuat seluruh atau sebagian cache prompt menjadi tidak valid](https://platform.claude.com/docs/id/build-with-claude/thinking/reference/context-and-caching#prompt-caching). Untuk memvariasikan tingkat dan mempertahankan cache, gunakan [effort per pesan](https://platform.claude.com/docs/id/build-with-claude/effort-per-message) pada [model yang mendukungnya](https://platform.claude.com/docs/id/build-with-claude/effort-per-message#feature-availability).
 
 ## Langkah selanjutnya
 
@@ -525,7 +525,7 @@ Anda dapat menjalankan giliran selanjutnya dari suatu percakapan pada tingkat ef
     Berikan Claude anggaran token bersifat anjuran untuk seluruh loop agentik guna membantu model mengatur dirinya sendiri pada tugas agentik yang panjang.
   </Card>
 
-  <Card title="Mengarahkan thinking" icon="compass" href="https://platform.claude.com/docs/id/build-with-claude/thinking-steering-and-cost">
+  <Card title="Pemikiran adaptif" icon="compass" href="https://platform.claude.com/docs/id/build-with-claude/thinking/adaptive">
     Pahami pemikiran adaptif, di mana Claude menentukan kapan dan seberapa banyak berpikir, dan arahkan dengan effort dan prompting.
   </Card>
 

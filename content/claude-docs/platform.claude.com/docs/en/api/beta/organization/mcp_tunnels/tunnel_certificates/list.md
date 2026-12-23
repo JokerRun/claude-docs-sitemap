@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/mcp_tunnels/tunnel_certificates/list
-fetched_at: 2026-12-22T02:12:03.361829Z
-sha256: 7afbfa4c7558b8a8fad64464eac07e19df3e15a3a7c20531574229b5d4683e37
+fetched_at: 2026-12-23T02:12:19.958008Z
+sha256: d456ca426f733ed091a674c90ca5324b10546b1d162e3eba92b0084d71aabaca
 ---
 
 ---
@@ -173,6 +173,8 @@ Archived certificates are excluded unless `include_archived` is set.
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
+
+  - `"resumption-2026-10-08"`
 
 ## Returns
 

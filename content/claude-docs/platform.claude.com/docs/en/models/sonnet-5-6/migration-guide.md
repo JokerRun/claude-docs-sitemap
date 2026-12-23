@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/models/sonnet-5-6/migration-guide
-fetched_at: 2026-12-22T02:12:03.361829Z
-sha256: 657b57562ae4c4e89265398f79f2baffb69627fd2c95904559ab523b3e43020e
+fetched_at: 2026-12-23T02:12:19.958008Z
+sha256: 0e0d3d640febc947a6007046afab9ad0591eec41535f2e0f18a33a1ba53b6c95
 ---
 
 ---
@@ -1476,11 +1476,11 @@ Replace each prefill according to what it was for:
 
 </Where>
 
-### Structured outputs can stop without matching your schema
+### Structured outputs have a new stop reason
 
-With [structured outputs](https://platform.claude.com/docs/en/build-with-claude/structured-outputs) or [strict tool use](https://platform.claude.com/docs/en/agents-and-tools/tool-use/strict-tool-use), Claude Sonnet 5.6 can [fail to match your schema](https://platform.claude.com/docs/en/models/sonnet-5-6/whats-new-sonnet-5-6#schema-checks). You then get a 200 response with the `schema_enforcement_failed` stop reason, and the output is missing or unfinished. Amazon Bedrock instead reports the failure as a 400 error, or as an `error` event if you stream the response.
+With [structured outputs](https://platform.claude.com/docs/en/build-with-claude/structured-outputs) or [strict tool use](https://platform.claude.com/docs/en/agents-and-tools/tool-use/strict-tool-use), Claude Sonnet 5.6 can return a [new stop reason](https://platform.claude.com/docs/en/models/sonnet-5-6/whats-new-sonnet-5-6#schema-checks), `schema_enforcement_failed`, when the output doesn’t match your schema. It comes with a 200 status, and the output is missing or unfinished. Amazon Bedrock instead returns a 400 error or, on a stream, an `error` event.
 
-Discard the [invalid output](https://platform.claude.com/docs/en/build-with-claude/structured-outputs/output-that-never-matches), and retry a limited number of times. A retry rarely helps when your source text lacks a value that the schema requires.
+Discard the [invalid output](https://platform.claude.com/docs/en/build-with-claude/structured-outputs/output-that-never-matches), and retry a limited number of times. A retry might not help when your source text lacks a value that the schema requires.
 
 To make failures less likely, update your requests:
 

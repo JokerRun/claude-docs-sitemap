@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback
-fetched_at: 2026-12-22T02:12:03.361829Z
-sha256: 3c4dce039315935f6465dea166016cc78179ba030fbb0cd426d916af60686d3b
+fetched_at: 2026-12-23T02:12:19.958008Z
+sha256: 9a6bf491cf388195e39d36c51bd5d47a8412d7eeccd5aab2618357a7411a8796
 ---
 
 ---
@@ -319,6 +319,8 @@ Then, pick how to retry on another model. The same model usually declines the sa
 | [Your own retry](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/examples/retrying-a-refused-request-on-another-model) | You need custom logic | You write it, and you redeem [fallback credit](https://platform.claude.com/docs/en/build-with-claude/fallback-credit) to avoid paying for a second cache write |
 
 A refusal with the category `reasoning_extraction` needs a different prompt, not a different model. [Reasoning extraction](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/reference/categories#reasoning-extraction) lists what to ask for instead. When you stream, also handle [streaming refusals](https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/handle-streaming-refusals), which can come after text is on screen.
+
+With [Resumable Messages](https://platform.claude.com/docs/en/build-with-claude/resumption) turned on, a refusal leaves the interrupted block out of `content` and can return a token to [resume on another model](https://platform.claude.com/docs/en/build-with-claude/resumption-refusals#retry-on-another-model). That token replaces the fallback credit token.
 
 ## Managed Agents
 

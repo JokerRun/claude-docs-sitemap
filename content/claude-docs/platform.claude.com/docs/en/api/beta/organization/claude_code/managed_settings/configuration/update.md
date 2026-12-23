@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/claude_code/managed_settings/configuration/update
-fetched_at: 2026-12-22T02:12:03.361829Z
-sha256: 2c43823c6fc35f94347427802be1ee3871b927b466aec4ccabde45eeff68905a
+fetched_at: 2026-12-23T02:12:19.958008Z
+sha256: c3c91ae4440380d0c25ba0d6ee910e9cd967139dd47c9f67cd26d58a1c65d774
 ---
 
 ---
@@ -153,6 +153,8 @@ A write that returns `503` may have applied. Retrying it is safe.
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
+
+  - `"resumption-2026-10-08"`
 
 ## Body parameters
 

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/bedrock/agents/update
-fetched_at: 2026-12-22T02:12:03.361829Z
-sha256: 1e24f919f43f7664650e05ae9bd870f5b37c225da98155ef3c27de5c0f687244
+fetched_at: 2026-12-23T02:12:19.958008Z
+sha256: a1b1404c3d3054479af1e7f55f79e596ed4ebe598ddee28b079790add56450c8
 ---
 
 ---
@@ -147,6 +147,8 @@ Update Agent
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
+
+  - `"resumption-2026-10-08"`
 
 ## Body parameters
 

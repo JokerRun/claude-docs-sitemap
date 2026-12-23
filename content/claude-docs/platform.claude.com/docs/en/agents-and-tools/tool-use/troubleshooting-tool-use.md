@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/agents-and-tools/tool-use/troubleshooting-tool-use
-fetched_at: 2026-12-22T02:12:03.361829Z
-sha256: 374c6934d2b6dae18e247a935931667a267e4e0aa08382ebc73f21f863beae79
+fetched_at: 2026-12-23T02:12:19.958008Z
+sha256: d90e6f7040076755e5722dd3d6c5b30c14f8fd4d639ecfcd2b17be0622389487
 ---
 
 ---
@@ -67,7 +67,7 @@ For the full steps, see [When a server tool is still waiting](https://platform.c
 
 ## The response stops with `schema_enforcement_failed`
 
-Only [models later than Claude 5.5](https://platform.claude.com/docs/en/build-with-claude/structured-outputs/later-models) return this stop reason. It means that the output didn’t match your [strict tools](https://platform.claude.com/docs/en/agents-and-tools/tool-use/strict-tool-use#when-a-call-does-not-match) or your JSON output format. Discard the response, and don’t run its tool calls. For the next steps, see [Handling output that never matches a schema](https://platform.claude.com/docs/en/build-with-claude/structured-outputs/output-that-never-matches).
+This stop reason means that the output didn’t match your [strict tools](https://platform.claude.com/docs/en/agents-and-tools/tool-use/strict-tool-use#when-a-call-does-not-match) or your JSON output format. Discard the response, and don’t run its tool calls. For the next steps, see [Handling output that doesn’t match a schema](https://platform.claude.com/docs/en/build-with-claude/structured-outputs/output-that-never-matches).
 
 ## Error: thinking blocks cannot be modified
 

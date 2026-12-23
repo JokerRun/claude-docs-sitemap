@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/bedrock/sessions/retrieve
-fetched_at: 2026-12-22T02:12:03.361829Z
-sha256: b904263cd872565d533e0a19641fd756c6f7f126329d1a172ebf69c8ac9a68d2
+fetched_at: 2026-12-23T02:12:19.958008Z
+sha256: 8b2c61943d29b81307833f304ae891389b776b5970353d57554644fca81ed138
 ---
 
 ---
@@ -147,6 +147,8 @@ Get Session
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
+
+  - `"resumption-2026-10-08"`
 
 ## Returns
 

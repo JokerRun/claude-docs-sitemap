@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/external_storage/activate
-fetched_at: 2026-12-22T02:12:03.361829Z
-sha256: 57286d8a89717dd514c075b3e4bb0dafa460f6ede3ce94b9f74236ede40c1de9
+fetched_at: 2026-12-23T02:12:19.958008Z
+sha256: 19008a69e6978767f6dcd73b305c5a2d0c7bde0db50ec507137345b6d069c9b1
 ---
 
 ---
@@ -149,6 +149,8 @@ check.
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
+
+  - `"resumption-2026-10-08"`
 
 ## Returns
 
@@ -369,4 +371,17 @@ curl https://api.anthropic.com/v1/organizations/external_storage/$EXTERNAL_STORA
   "updated_at": "2024-10-30T23:58:27.427722Z",
   "user_profile_id": "uprof_01SDCCSbTxrXDpWc1phhtcfK"
 }
+```
+
+## Example (Claude Platform on AWS)
+
+```bash
+curl https://aws-external-anthropic.$AWS_REGION.api.aws/v1/organizations/external_storage/$EXTERNAL_STORAGE_ID/activate \
+    -X POST \
+    -H 'anthropic-version: 2026-10-21' \
+    -H 'anthropic-beta: efs-2026-10-01' \
+    --aws-sigv4 "aws:amz:$AWS_REGION:aws-external-anthropic" \
+    --user "$AWS_ACCESS_KEY_ID:$AWS_SECRET_ACCESS_KEY" \
+    -H "x-amz-security-token: $AWS_SESSION_TOKEN" \
+    -H "anthropic-workspace-id: $ANTHROPIC_AWS_WORKSPACE_ID"
 ```

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed
-fetched_at: 2026-12-22T02:12:03.361829Z
-sha256: 04d9e7b9ed996b2793ed906807e13bd9e7162852fd9ff4c6ac5148cbce3f9bed
+fetched_at: 2026-12-23T02:12:19.958008Z
+sha256: 680864571d4b88ac3439f9c3fea36e91c6b48c626d7cbd96a5c29700b4bbdced
 ---
 
 ---
@@ -236,8 +236,8 @@ Instal paket yang menyediakan klien tersebut:
     <Tabs>
       <Tab title="Gradle">
         ```kotlin
-        implementation("com.anthropic:anthropic-java:3.26.0")
-        implementation("com.anthropic:anthropic-java-google-cloud:3.26.0")
+        implementation("com.anthropic:anthropic-java:3.27.0")
+        implementation("com.anthropic:anthropic-java-google-cloud:3.27.0")
         ```
       </Tab>
 
@@ -246,12 +246,12 @@ Instal paket yang menyediakan klien tersebut:
         <dependency>
             <groupId>com.anthropic</groupId>
             <artifactId>anthropic-java</artifactId>
-            <version>3.26.0</version>
+            <version>3.27.0</version>
         </dependency>
         <dependency>
             <groupId>com.anthropic</groupId>
             <artifactId>anthropic-java-google-cloud</artifactId>
-            <version>3.26.0</version>
+            <version>3.27.0</version>
         </dependency>
         ```
       </Tab>
@@ -677,6 +677,7 @@ Untuk memeriksa model mana yang mendukung suatu fitur, lihat bagian **Ketersedia
   * [Caching otomatis](https://platform.claude.com/docs/id/build-with-claude/prompt-caching#automatic-caching)
   * [Diagnostik cache](https://platform.claude.com/docs/id/build-with-claude/cache-diagnostics)
   * [Breakpoint cache eksplisit](https://platform.claude.com/docs/id/build-with-claude/prompt-caching#explicit-cache-breakpoints)
+* [Resumable Messages](https://platform.claude.com/docs/id/build-with-claude/resumption) (Beta)
 * [Middleware SDK](https://platform.claude.com/docs/id/cli-sdks-libraries/middleware)
 * [Hasil pencarian](https://platform.claude.com/docs/id/build-with-claude/search-results)
 * [Penolakan streaming](https://platform.claude.com/docs/id/test-and-evaluate/strengthen-guardrails/handle-streaming-refusals)
@@ -688,11 +689,11 @@ Untuk memeriksa model mana yang mendukung suatu fitur, lihat bagian **Ketersedia
 * [Pemikiran](https://platform.claude.com/docs/id/build-with-claude/thinking)
   * [Pemikiran adaptif](https://platform.claude.com/docs/id/build-with-claude/thinking/adaptive)
   * [Pemikiran diperpanjang](https://platform.claude.com/docs/id/build-with-claude/extended-thinking)
-  * [Interleaved thinking](https://platform.claude.com/docs/id/build-with-claude/thinking/interleaved)
+  * [Pemikiran berselang](https://platform.claude.com/docs/id/build-with-claude/thinking/interleaved)
   * [Pemikiran yang dipertahankan](https://platform.claude.com/docs/id/build-with-claude/preserved-thinking)
-  * [Progress updates](https://platform.claude.com/docs/id/build-with-claude/thinking/progress-updates) (Beta)
-  * [Thinking titles](https://platform.claude.com/docs/id/build-with-claude/thinking/titles) (Beta)
-  * [Turning off thinking](https://platform.claude.com/docs/id/build-with-claude/thinking/turn-off)
+  * [Pembaruan progres](https://platform.claude.com/docs/id/build-with-claude/thinking/progress-updates) (Beta)
+  * [Judul pemikiran](https://platform.claude.com/docs/id/build-with-claude/thinking/titles) (Beta)
+  * [Menonaktifkan pemikiran](https://platform.claude.com/docs/id/build-with-claude/thinking/turn-off)
 * [Compaction ambang batas](https://platform.claude.com/docs/id/build-with-claude/compaction-threshold) (Beta)
 * [Penghitungan token](https://platform.claude.com/docs/id/build-with-claude/token-counting)
 * [Tool runner](https://platform.claude.com/docs/id/agents-and-tools/tool-use/tool-runner) (Beta)

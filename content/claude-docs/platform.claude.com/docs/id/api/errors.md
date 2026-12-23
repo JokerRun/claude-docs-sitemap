@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/api/errors
-fetched_at: 2026-12-22T02:12:03.361829Z
-sha256: 7e2078b7835a336e53c28ff6bed38f22cdeec3542e6125e633e6c6ce3832a088
+fetched_at: 2026-12-23T02:12:19.958008Z
+sha256: 4161bb1eac347df792fca99021072d8229663339150e9300ec6947dfde669c97
 ---
 
 ---
@@ -30,6 +30,8 @@ API mengikuti format kode error HTTP yang dapat diprediksi:
 * 402 - `billing_error`: Terdapat masalah pada informasi penagihan atau pembayaran Anda. Periksa detail pembayaran Anda di [Claude Console](https://platform.claude.com), atau di AWS Marketplace jika Anda menggunakan Claude Platform on AWS.
 
 * 403 - `permission_error`: Kunci API Anda tidak memiliki izin untuk menggunakan sumber daya yang ditentukan. Periksa akses organisasi dan pengaturan workspace Anda di [Claude Console](https://platform.claude.com).
+
+  Di Claude Code dan Claude Agent SDK, melanjutkan percakapan dari organisasi lain dapat menyebabkan error 403. Untuk perbaikannya, lihat [Error 403 untuk percakapan dari organisasi lain](https://platform.claude.com/docs/id/build-with-claude/preserved-thinking#another-organization-403).
 
   Di Claude Models on Google Cloud (Anthropic managed), Google Cloud memeriksa setiap permintaan sebelum meneruskannya ke Anthropic. Untuk memperbaiki error 403, lakukan hal berikut:
 
@@ -733,6 +735,8 @@ Jika Anda tidak perlu memproses event secara bertahap, SDK dapat mengonsumsi str
 
 Lihat [Mendapatkan pesan akhir tanpa menangani event](https://platform.claude.com/docs/id/build-with-claude/streaming#get-the-final-message-without-handling-events) untuk detail lebih lanjut.
 
+Jika sebuah permintaan dapat mencapai batas waktu server, Anda dapat mengaktifkan Resumable Messages, yang masih dalam tahap beta. Permintaan yang mencapai batas tersebut kemudian berakhir dengan respons 200 dengan `stop_reason: "server_timeout"` alih-alih `timeout_error`. Untuk mengaktifkannya, lihat [Resumable Messages](https://platform.claude.com/docs/id/build-with-claude/resumption). Untuk batas dan pengecualiannya, lihat [Server timeout](https://platform.claude.com/docs/id/build-with-claude/resumption-requests#server-timeout).
+
 ## Error validasi umum
 
 ### Prefill tidak didukung
@@ -861,7 +865,7 @@ Kirim versi yang diterima oleh model Anda:
 * **Toolset penggunaan komputer:** Pada [model yang mendukungnya](https://platform.claude.com/docs/id/agents-and-tools/tool-use/computer-use-tool#feature-availability), ganti `computer_20251124` atau `computer_20250124` dengan `computer_toolset_20260801`. Kemudian, lakukan perubahan lainnya di [Migrasi dari `computer_20251124`](https://platform.claude.com/docs/id/agents-and-tools/tool-use/computer-use-tool#migrate-from-computer-20251124).
 * **Versi sebelumnya:** Gunakan [versi alat sebelumnya](https://platform.claude.com/docs/id/agents-and-tools/tool-use/computer-use-tool#earlier-tool-versions) yang tercantum untuk model dan platform Anda, jika ada.
 
-Claude API mengembalikan pesan yang sama untuk jenis alat yang didefinisikan Anthropic apa pun yang tidak didukung oleh model. Pesan tersebut mencantumkan jenis yang diterima setelah `Did you mean one of`.
+Claude API mengembalikan pesan yang sama untuk setiap jenis alat yang didefinisikan Anthropic tetapi tidak didukung oleh model. Pesan tersebut mencantumkan jenis yang diterima setelah `Did you mean one of`.
 
 ### Blok thinking yang terikat ke percakapan yang berbeda
 

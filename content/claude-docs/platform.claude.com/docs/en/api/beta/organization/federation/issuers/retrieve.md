@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/federation/issuers/retrieve
-fetched_at: 2026-12-22T02:12:03.361829Z
-sha256: 84f40922abe5995cdb5b5274e83859810f0cd9b4e524254739c8d6e3addbef5d
+fetched_at: 2026-12-23T02:12:19.958008Z
+sha256: 7e3854c041e06c5522adaaca55436904df0ea7faf83d7a730d4a023c0db5d7c1
 ---
 
 ---
@@ -149,6 +149,8 @@ Retrieve a federation issuer by its ID (`fdis_...`).
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
+
+  - `"resumption-2026-10-08"`
 
 ## Returns
 

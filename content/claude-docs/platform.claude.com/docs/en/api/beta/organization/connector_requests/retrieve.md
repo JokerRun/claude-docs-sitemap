@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/connector_requests/retrieve
-fetched_at: 2026-12-22T02:12:03.361829Z
-sha256: d06b7786f262dcc18d36f62e569459fa6ed12a9cc5d8eb422cb6c02f494b5e17
+fetched_at: 2026-12-23T02:12:19.958008Z
+sha256: 10a9f4e5b20c9a77aaf2a04da46f8f9666dcb26f828bd19a55bfcd0b94f50432
 ---
 
 ---
@@ -153,6 +153,8 @@ Every request must include the beta header `anthropic-beta: ce-connectors-2026-0
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
+
+  - `"resumption-2026-10-08"`
 
 ## Returns
 

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/managed-agents/self-hosted/upgrade
-fetched_at: 2026-12-22T02:12:03.361829Z
-sha256: e53f742e6e5c5d9f666969fc701e9e990c2d07dead6551adf66e2babeb8028b1
+fetched_at: 2026-12-23T02:12:19.958008Z
+sha256: 383962df9d50f52d03d82d80669170bceb660984dacd169a394503e00bdfcc49
 ---
 
 ---
@@ -30,7 +30,7 @@ Rilis patch, yaitu rilis yang hanya mengubah angka ketiga, tidak memiliki migras
 Anda memerlukan hal-hal berikut di mesin tempat Anda menjalankan peningkatan:
 
 * **Arsip rilis baru:** Setiap rilis tersedia sebagai file `.tar.gz`.
-* **`age`:** Perintah pencadangan menggunakan [alat enkripsi `age`](https://age-encryption.org).
+* **`age`:** Perintah pencadangan menggunakan [alat enkripsi `age`](https://age-encryption.org). Gunakan versi 1.4.0 atau yang lebih baru.
 * **`pg_dump`, jika Anda melakukan deployment di Kubernetes:** Gunakan versi mayor yang sama dengan server database Anda (16 atau lebih baru), atau pemulihan dapat gagal. Periksa bahwa alat ini dapat terhubung ke database Anda. Instalasi default menyimpan kata sandi di Secret `cma-server-db`.
 
 ## Menyiapkan rilis baru

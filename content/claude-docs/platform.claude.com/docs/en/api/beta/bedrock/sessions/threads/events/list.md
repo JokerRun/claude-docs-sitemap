@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/bedrock/sessions/threads/events/list
-fetched_at: 2026-12-22T02:12:03.361829Z
-sha256: e8cacff76b0c407ea70db4ad59ccfe129eb1a38156fd2f6b3b6be810298bc895
+fetched_at: 2026-12-23T02:12:19.958008Z
+sha256: d6dc800074c7ca0313a332caff7eebef4acbda11a838e2553b10c827f6a35585
 ---
 
 ---
@@ -163,6 +163,8 @@ Lists the thread's events. The result of a built-in tool call can be a `user.too
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
+
+  - `"resumption-2026-10-08"`
 
 ## Returns
 

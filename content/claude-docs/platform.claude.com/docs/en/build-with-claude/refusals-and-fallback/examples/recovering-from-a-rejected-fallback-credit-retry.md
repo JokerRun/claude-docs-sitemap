@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/examples/recovering-from-a-rejected-fallback-credit-retry
-fetched_at: 2026-12-22T02:12:03.361829Z
-sha256: a8b2209aabe522aa1eca419f9b6dbe75771a14d6f1905424d3c56c7fa49677b6
+fetched_at: 2026-12-23T02:12:19.958008Z
+sha256: 9db7bc2618c2d3fadad975946080940a936ad0b4fbddef954a1b8665e8b284a3
 ---
 
 ---
@@ -192,8 +192,8 @@ Continue the partial response, then resend the original request with the token, 
   }
 
   var response = await client.Beta.Messages.Create(request);
-  if (response.StopReason == BetaStopReason.Refusal
-      && response.StopDetails is { } details)
+  if (response.StopDetails is { } stop
+      && stop.TryPickRefusal(out var details))
   {
       var plain = request with { Model = Model.ClaudeOpus4_8 };
       List<MessageCreateParams> attempts = [];
@@ -349,8 +349,9 @@ Continue the partial response, then resend the original request with the token, 
           .build();
 
       BetaMessage response = client.beta().messages().create(request);
-      if (response.stopDetails().orElse(null)
-              instanceof BetaRefusalStopDetails details) {
+      var refusal =
+          response.stopDetails().flatMap(BetaStopDetails::refusal);
+      if (refusal.orElse(null) instanceof BetaRefusalStopDetails details) {
           MessageCreateParams plain = request.toBuilder()
               .model(Model.CLAUDE_OPUS_4_8)
               .build();

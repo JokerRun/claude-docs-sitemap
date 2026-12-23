@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/preserved-thinking
-fetched_at: 2026-12-22T02:12:03.361829Z
-sha256: e1deb10dc6648f61b6c8b4eb2cb3223b44c90b1c519c0677e53352b82fcdd7d8
+fetched_at: 2026-12-23T02:12:19.958008Z
+sha256: 39bca55e52da5a6c0fc41866ba2ae0b817ddfa78ae18f723f78057e06333b6aa
 ---
 
 ---
@@ -49,7 +49,7 @@ Pada model-model ini, sebuah blok pemikiran terikat pada hal-hal berikut:
 
 Ubah ID model dan tetap kirim seluruh percakapan. Jangan hapus pemikiran, dan jangan simpan riwayat terpisah untuk setiap model.
 
-Blok pemikiran yang tidak dapat digunakan oleh model atau akun baru tidak pernah menyebabkan error. API tidak menyertakannya dalam permintaan tersebut dan tidak menagihnya, dan Claude menjawab tanpa penalaran tersebut. Misalnya, Claude Opus 5.5 tidak dapat membaca blok Claude Fable 5.1:
+Blok pemikiran yang tidak dapat digunakan oleh model baru tidak pernah menyebabkan error. API tidak menyertakannya dalam permintaan tersebut dan tidak menagihnya, dan Claude menjawab tanpa penalaran tersebut. Misalnya, Claude Opus 5.5 tidak dapat membaca blok Claude Fable 5.1:
 
 <Frame>
   ![Satu riwayat dikirim ke Claude Fable 5.1, Claude Opus 5.5, lalu Claude Fable 5.1: bloknya tidak disertakan sekali, lalu dibaca lagi](https://platform.claude.com/docs/id/images/preserved-thinking-switch-and-back.svg)
@@ -98,13 +98,13 @@ Saat Anda merencanakan peralihan, lakukan hal berikut:
 
 ## Peralihan yang tidak dilakukan oleh kode Anda
 
-Router, [fallback setelah penolakan](https://platform.claude.com/docs/id/build-with-claude/preserved-thinking#after-a-refusal), atau fallback sisi server dapat mengalihkan model untuk Anda, dan [model dari penyedia lain dapat mengambil satu giliran](https://platform.claude.com/docs/id/build-with-claude/preserved-thinking#other-provider-turns). Tetap kirim seluruh percakapan. Giliran yang memuat blok `fallback` memiliki aturannya sendiri. Untuk blok mana yang tidak perlu disertakan, lihat [Melanjutkan percakapan](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback#continuing-the-conversation).
+Router, [fallback setelah penolakan](https://platform.claude.com/docs/id/build-with-claude/preserved-thinking#after-a-refusal), atau fallback sisi server dapat mengalihkan model untuk Anda, dan [model dari penyedia lain dapat mengambil satu giliran](https://platform.claude.com/docs/id/build-with-claude/preserved-thinking#other-provider-turns). Tetap kirim seluruh percakapan. Giliran yang memuat blok `fallback` memiliki aturannya sendiri. Untuk blok mana yang tidak perlu disertakan, lihat [Kirim kembali giliran tersebut](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback/server-side-fallback/responses#send-the-turn-back).
 
 Peralihan apa pun dapat memilih model yang tidak menerima pesan sistem. Lihat [Ketika model tidak menerima pesan sistem](https://platform.claude.com/docs/id/build-with-claude/preserved-thinking#unchosen-switches-details).
 
 ## Akun dan platform cloud
 
-Perpindahan ke akun atau platform cloud lain bekerja seperti peralihan model: tetap kirim riwayat lengkap.
+Perpindahan ke akun atau platform cloud lain bekerja seperti peralihan model: tetap kirim riwayat lengkap. Di Claude Code dan Claude Agent SDK, percakapan dari organisasi lain [dapat menerima error 403](https://platform.claude.com/docs/id/build-with-claude/preserved-thinking#another-organization-403).
 
 Blok pemikiran dari model berikut hanya berfungsi di akun yang menghasilkannya atau di akun yang tertaut dengannya:
 
@@ -115,7 +115,7 @@ Blok pemikiran dari model berikut hanya berfungsi di akun yang menghasilkannya a
 * Claude Sonnet 5.5
 * Claude Haiku 5.5
 
-Di akun lain mana pun, API tidak menyertakan blok tersebut, tanpa error. [Apa yang dihitung sebagai akun Anda](https://platform.claude.com/docs/id/build-with-claude/preserved-thinking#accounts-by-platform) bergantung pada platform.
+Di akun lain mana pun, API tidak menyertakan blok tersebut dan tidak menagihnya. Tidak disertakannya blok tersebut tidak membuat permintaan gagal. [Apa yang dihitung sebagai akun Anda](https://platform.claude.com/docs/id/build-with-claude/preserved-thinking#accounts-by-platform) bergantung pada platform.
 
 API juga dapat tidak menyertakan [blok dari akun yang tidak dalam status baik](https://platform.claude.com/docs/id/build-with-claude/preserved-thinking#good-standing).
 
@@ -174,7 +174,7 @@ Peralihan dari Claude Mythos Preview mempertahankan penalaran hanya jika Anda be
 
 [Model dengan pemikiran yang dipertahankan](https://platform.claude.com/docs/id/build-with-claude/preserved-thinking/prefix-checks#outcomes) menolak `thinking: {"type": "enabled"}` dengan error 400. Ketika Anda memindahkan percakapan ke salah satu model tersebut dari model yang permintaannya menetapkan `"enabled"`, kirim `"adaptive"` sebagai gantinya. Tidak menyertakan `thinking` juga memberikan pemikiran adaptif pada model-model ini.
 
-Jika permintaan Anda menetapkan `"disabled"` atau `"between_tools"`, periksa [jenis pemikiran mana yang diterima oleh model baru](https://platform.claude.com/docs/id/build-with-claude/thinking#configuring-thinking).
+Jika permintaan Anda menetapkan `"disabled"` atau `"between_tools"`, periksa [jenis pemikiran mana yang diterima oleh model baru](https://platform.claude.com/docs/id/build-with-claude/thinking/reference/configuration#thinking-types-by-model).
 
 ### Ketika model tidak menerima pesan sistem
 
@@ -187,7 +187,7 @@ Di Claude API, perubahan sementara ini aman pada model tanpa pemikiran yang dipe
 
 ### Setelah penolakan
 
-Tidak satu pun dari [model fallback yang diizinkan](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback#naming-your-own-fallback-models) dapat membaca pemikiran model yang menolak, sehingga model fallback menjawab tanpa pemikiran tersebut. Kembali ke model yang Anda minta, Claude membaca pemikiran dari kedua model.
+Tidak satu pun dari [model fallback yang diizinkan](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback/reference/fallback-models#permitted-fallback-models) dapat membaca pemikiran model yang menolak, sehingga model fallback menjawab tanpa pemikiran tersebut. Kembali ke model yang Anda minta, Claude membaca pemikiran dari kedua model.
 
 ### Giliran dari model penyedia lain
 
@@ -201,9 +201,21 @@ Giliran dari model penyedia lain ditempatkan di akhir, sebagai konten `text` dan
 | Amazon Bedrock | Akun AWS Anda |
 | Claude Models on Google Cloud (Google managed) | Proyek Google Cloud Anda |
 
+### Error 403 untuk percakapan dari organisasi lain
+
+Di Claude Code dan Claude Agent SDK, melanjutkan percakapan dari organisasi lain dapat menyebabkan error 403 pada model apa pun. Untuk melanjutkannya, gunakan kredensial dari organisasi asal percakapan tersebut.
+
+Pertama, hapus pengaturan kunci atau token apa pun dari organisasi lain, karena kunci atau token tersebut dapat menimpa kredensial Anda yang lain (lihat [Urutan prioritas autentikasi](https://code.claude.com/docs/id/authentication#authentication-precedence)). Lalu gunakan salah satu dari berikut ini:
+
+* **Di mesin Anda sendiri:** [Masuk](https://code.claude.com/docs/id/authentication#log-in-to-claude-code) ke organisasi tersebut.
+* **Dalam workload, seperti job CI atau server:** Gunakan pengaturan [Workload Identity Federation](https://code.claude.com/docs/id/authentication#anthropic-profiles-and-federation-credentials) milik organisasi tersebut.
+* **Tanpa pengaturan masuk atau federasi untuk organisasi tersebut:** Gunakan salah satu [kunci API pengembang](https://platform.claude.com/docs/id/manage-claude/api-keys) milik organisasi tersebut.
+
+Jika Anda tidak dapat mengakses organisasi asal percakapan tersebut, mulailah percakapan baru.
+
 ### Blok dari akun yang tidak dalam status baik
 
-API dapat tidak menyertakan blok pemikiran yang dihasilkan oleh akun lain jika akun tersebut tidak lagi dalam status baik. Permintaan tetap berhasil, dan model menjawab tanpa penalaran dari blok tersebut.
+API dapat tidak menyertakan blok pemikiran yang dihasilkan oleh akun lain jika akun tersebut tidak lagi dalam status baik. Tidak disertakannya blok tersebut tidak membuat permintaan gagal, dan model menjawab tanpa penalaran dari blok tersebut.
 
 Aturan ini berlaku untuk permintaan ke model berikut:
 

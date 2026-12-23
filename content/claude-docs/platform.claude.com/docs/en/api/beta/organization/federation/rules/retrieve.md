@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/federation/rules/retrieve
-fetched_at: 2026-12-22T02:12:03.361829Z
-sha256: 7f0bf734337ccc480d2112e0a71653de39dcc1f99888d689ef1357fced2b3ebc
+fetched_at: 2026-12-23T02:12:19.958008Z
+sha256: 41e44b0a063ac7a31cb77c738a9046a66b4ebc1364161c6ba5174d173dafd98f
 ---
 
 ---
@@ -149,6 +149,8 @@ Retrieve a federation rule by its ID (`fdrl_...`).
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
+
+  - `"resumption-2026-10-08"`
 
 ## Returns
 

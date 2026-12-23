@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/home
-fetched_at: 2026-12-22T02:12:03.361829Z
-sha256: c28be7dfef83e9262243a781e23c6d32011f42e2f4a2903432e7490320a56f40
+fetched_at: 2026-12-23T02:12:19.958008Z
+sha256: 0225cd8efccc6b258918c14ca4ff451da599a5b29efbb4294a973cabb2af516d
 ---
 
 ---
@@ -34,7 +34,7 @@ description: Bangun dengan model Claude melalui Messages API atau Claude Managed
 
   ## Jelajahi model Claude
 
-  Jika Anda tidak yakin model mana yang akan digunakan, mulailah dengan [Claude Opus 5.6](https://platform.claude.com/docs/id/models/opus-5-6/overview) untuk sebagian besar beban kerja. Gunakan [Claude Fable 5.2](https://platform.claude.com/docs/id/models/fable-5-2/overview) untuk penalaran yang menuntut dan pekerjaan agentik jangka panjang, atau ketika hasil evaluasi (evals) Anda pada Claude Opus 5.6 dengan tingkat effort yang lebih tinggi masih belum memadai. Semua model saat ini mendukung input teks dan gambar, output teks, kemampuan multibahasa, “vision” (penglihatan), dan “tool use” (penggunaan alat). Jika organisasi Anda menggunakan zero data retention, periksa [persyaratan retensi data](https://platform.claude.com/docs/id/manage-claude/api-and-data-retention#model-specific-data-retention-requirements) sebelum Anda memilih Claude Opus 5.6 atau Claude Fable 5.2.
+  Jika Anda tidak yakin model mana yang akan digunakan, mulailah dengan [Claude Opus 5.6](https://platform.claude.com/docs/id/models/opus-5-6/overview) untuk sebagian besar beban kerja. Gunakan [Claude Fable 5.2](https://platform.claude.com/docs/id/models/fable-5-2/overview) untuk penalaran yang menuntut dan pekerjaan agentik jangka panjang, atau ketika hasil evaluasi (evals) Anda pada Claude Opus 5.6 dengan tingkat effort yang lebih tinggi masih belum memadai. Semua model saat ini mendukung input teks dan gambar, output teks, kemampuan multibahasa, dan “tool use” (penggunaan alat). Jika organisasi Anda menggunakan zero data retention, periksa [persyaratan retensi data](https://platform.claude.com/docs/id/manage-claude/api-and-data-retention#model-specific-data-retention-requirements) sebelum Anda memilih Claude Opus 5.6 atau Claude Fable 5.2.
 
   * [Claude Fable 5.2](https://platform.claude.com/docs/id/models/fable-5-2/overview) (`claude-fable-5-2`) — Most capable — *For demanding reasoning and long-horizon agentic work* — $8 / input MTok, $40 / output MTok
   * [Claude Opus 5.6](https://platform.claude.com/docs/id/models/opus-5-6/overview) (`claude-opus-5-6`) — Complex projects — *For long-running agentic coding and knowledge work* — $4 / input MTok, $20 / output MTok
@@ -168,7 +168,7 @@ description: Bangun dengan model Claude melalui Messages API atau Claude Managed
   * [Maven Central](https://central.sonatype.com/artifact/com.anthropic/anthropic-java)
 
   ```kotlin
-  implementation("com.anthropic:anthropic-java:3.26.0")
+  implementation("com.anthropic:anthropic-java:3.27.0")
   ```
 
   ```java Java
@@ -349,11 +349,11 @@ description: Bangun dengan model Claude melalui Messages API atau Claude Managed
 
   ## Yang baru
 
+  * December 22, 2026: [New null values in Claude Enterprise cost and usage reports](https://platform.claude.com/docs/id/release-notes/overview#analytics-api-rows-without-model-or-product) — Claude Enterprise cost and usage reports can now have null in model, product, and context\_window.
+  * December 22, 2026: [Kredensial dan domain Claude Tag Bundle](https://platform.claude.com/docs/id/release-notes/overview#claude-tag-bundle-credentials-and-domains) — Claude Tag API kini dapat mengelola kredensial layanan serta domain yang diizinkan atau diblokir untuk sebuah Claude Tag Bundle.
+  * December 22, 2026: [Resumable Messages](https://platform.claude.com/docs/id/release-notes/overview#resumption) — Kami telah meluncurkan Resumable Messages dalam versi beta dengan header beta resumption-2026-10-08.
   * December 21, 2026: [Claude Opus 5.6](https://platform.claude.com/docs/id/release-notes/overview#claude-opus-5-6) — Kami telah meluncurkan Claude Opus 5.6 (claude-opus-5-6), yang dibangun untuk coding agentik dan pekerjaan pengetahuan yang berjalan lama.
   * December 21, 2026: [Claude Sonnet 5.6](https://platform.claude.com/docs/id/release-notes/overview#claude-sonnet-5-6) — Kami telah meluncurkan Claude Sonnet 5.6 (claude-sonnet-5-6), yang dibuat untuk beban kerja coding, agen, dan enterprise dengan cakupan yang jelas.
-  * December 21, 2026: [Output terstruktur pada model yang lebih baru dari Claude 5.5](https://platform.claude.com/docs/id/release-notes/overview#structured-outputs-later-models) — Pada model yang lebih baru dari Claude 5.5, respons dengan output terstruktur atau pemanggilan alat ketat dapat berhenti dengan alasan berhenti baru schema\_enforcement\_failed.
-  * December 21, 2026: [Pendaftaran Claude Academy di Admin API](https://platform.claude.com/docs/id/release-notes/overview#academy-enrollments) — Organisasi Claude Enterprise kini dapat menggunakan Admin API untuk membaca anggota mana yang mengikuti kursus Claude Academy mana dan siapa yang telah menyelesaikannya.
-  * December 21, 2026: [Mode cepat untuk Claude Opus 5.6 di Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/id/release-notes/overview#fast-mode-claude-opus-5-6-google-cloud-anthropic-managed) — Di Claude Models on Google Cloud (Anthropic managed), kami telah meluncurkan “fast mode” (mode cepat) untuk Claude Opus 5.6.
 
   [Catatan rilis](https://platform.claude.com/docs/id/release-notes/overview)
 

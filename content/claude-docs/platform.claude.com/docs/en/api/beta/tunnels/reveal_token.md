@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/tunnels/reveal_token
-fetched_at: 2026-12-22T02:12:03.361829Z
-sha256: 67f63b4488b0667270fac997eb03d9e585f74ccefc6105e1d82c346504947f8e
+fetched_at: 2026-12-23T02:12:19.958008Z
+sha256: 1f6b581a51b48c1469c0ff12fa7682d32c7a58f33aed424068cc12519b9a9aaf
 ---
 
 ---
@@ -149,6 +149,8 @@ Reveals a tunnel's connector token. The value is fetched live on each call; Anth
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
+
+  - `"resumption-2026-10-08"`
 
 - `"anthropic-workspace-id": optional string`
 

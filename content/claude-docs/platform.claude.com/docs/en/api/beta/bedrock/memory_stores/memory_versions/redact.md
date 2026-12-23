@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/bedrock/memory_stores/memory_versions/redact
-fetched_at: 2026-12-22T02:12:03.361829Z
-sha256: 9cc2d53f1bfe41c787e5d699a1f328bab061a0a7944cdaf5216ac3e6cc144b16
+fetched_at: 2026-12-23T02:12:19.958008Z
+sha256: 2822b383ee6bc2d2d63dde90c11386dc9e36aa3e1dc88454916951e3b14e8f9f
 ---
 
 ---
@@ -151,6 +151,8 @@ Redact a Memory Version
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
+
+  - `"resumption-2026-10-08"`
 
 ## Returns
 

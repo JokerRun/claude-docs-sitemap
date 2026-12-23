@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/models/opus-5-6/whats-new-opus-5-6
-fetched_at: 2026-12-22T02:12:03.361829Z
-sha256: 642349d72b5ee4713f067a3c3da4e1ad164c0c99f7fbc6151bf91641852aac71
+fetched_at: 2026-12-23T02:12:19.958008Z
+sha256: a59a4f735f07fb4a1ca5aff7786dc65881626308bc7d54b84d29b338aad5b79b
 ---
 
 ---
@@ -36,7 +36,7 @@ Untuk memperbarui kode Anda, ikuti [panduan migrasi Claude Opus 5.6](https://pla
 
 ### Retensi data 30 hari diwajibkan, kecuali untuk organisasi yang memenuhi syarat
 
-Claude Opus 5.6 mewajibkan retensi data 30 hari kecuali organisasi Anda memenuhi syarat untuk menggunakannya dengan “zero data retention” (retensi data nol), atau ZDR. Di Claude API, permintaan yang tidak memenuhi persyaratan ini mengembalikan error 400. Claude Opus 5.5 tidak memiliki persyaratan seperti itu.
+Claude Opus 5.6 mewajibkan retensi data 30 hari kecuali organisasi Anda memenuhi syarat untuk menggunakannya dengan “zero data retention” (retensi data nol), atau ZDR. Di Claude API, permintaan yang tidak memenuhi persyaratan ini mengembalikan error 400. Di Claude Models on Google Cloud (Google managed), permintaan seperti itu mengembalikan error 403 hingga Anda [mengaktifkan berbagi data](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/google-managed#data-sharing). Claude Opus 5.5 tidak memiliki persyaratan seperti itu.
 
 Jika Anda menggunakan [Legacy ZDR](https://platform.claude.com/docs/id/manage-claude/api-and-data-retention#zero-data-retention-zdr-scope) atau platform cloud, [periksa apakah Anda perlu mengaktifkan retensi](https://platform.claude.com/docs/id/models/opus-5-6/migration-guide#data-retention) sebelum beralih.
 
@@ -102,7 +102,7 @@ Claude Opus 5.6 dapat membangun adegan 3D, simulasi, dan penjelasan animasi deng
 
 ## Dukungan fitur
 
-Penalaran terbawa dari lebih banyak model. Claude Opus 5.6 membaca blok thinking dari Claude Sonnet 5.6, Claude Fable 5.2, dan Claude Mythos 5.2. Claude Opus 5.5 tidak dapat membaca blok tersebut. Percakapan yang berpindah ke Claude Opus 5.6 dari salah satu model ini atau dari Claude Opus 5.5 [mempertahankan penalarannya](https://platform.claude.com/docs/id/models/opus-5-6/migration-guide#switching-models).
+Claude Opus 5.6 membaca blok thinking dari Claude Sonnet 5.6, Claude Fable 5.2, dan Claude Mythos 5.2. Claude Opus 5.5 tidak dapat membaca blok tersebut. Percakapan yang berpindah ke Claude Opus 5.6 dari salah satu model ini atau dari Claude Opus 5.5 [mempertahankan penalarannya](https://platform.claude.com/docs/id/models/opus-5-6/migration-guide#switching-models).
 
 Claude Opus 5.6 memiliki [batas kompleksitas skema](https://platform.claude.com/docs/id/build-with-claude/structured-outputs/schema-rules#explicit-limits) yang lebih tinggi. Satu permintaan dapat memiliki 256 alat strict, dibandingkan dengan 20 di Claude Opus 5.5.
 
@@ -112,7 +112,7 @@ Dengan `display: "titles"`, Claude Opus 5.6 dapat melakukan streaming judul sing
 
 Ketika pengklasifikasi keamanan menolak suatu permintaan, Anda mendapatkan respons normal dengan `stop_reason: "refusal"`. Respons juga dapat menyebutkan [kategori penolakan](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback/reference/categories). Antisipasi perbedaan berikut dari Claude Opus 5.5:
 
-* **Biologi:** Claude Opus 5.6 mungkin menolak beberapa permintaan biologi yang dijawab oleh Claude Opus 5.5. Penolakan ini memiliki kategori `"bio"`, yang juga dapat dipicu oleh pekerjaan ilmu hayati yang bermanfaat. Jika penolakan tersebut menghambat pekerjaan organisasi Anda, ajukan permohonan ke [Life Sciences Verification Program](https://www.anthropic.com/news/life-sciences-verification-program).
+* **Biologi:** Claude Opus 5.6 mungkin menolak beberapa permintaan biologi yang dijawab oleh Claude Opus 5.5. Penolakan ini memiliki kategori `"bio"`, yang juga dapat dipicu oleh pekerjaan ilmu hayati yang bermanfaat. Jika penolakan tersebut menghambat pekerjaan organisasi Anda di Claude API, ajukan permohonan ke [Life Sciences Verification Program](https://www.anthropic.com/news/life-sciences-verification-program).
 * **Pengembangan LLM:** Kategori penolakan `"frontier_llm"` mencakup permintaan yang mungkin melibatkan pekerjaan yang dapat mempercepat pengembangan AI frontier. Dalam kategori ini, Claude Opus 5.6 menolak lebih banyak permintaan daripada Claude Opus 5.5 tentang [aspek spesifik pengembangan LLM](https://platform.claude.com/docs/id/build-with-claude/prompt-engineering/prompting-claude-opus-5-6#safeguard-refusals), seperti riset pretraining.
 * **Riset kriptografi dan matematika:** Kedua model dapat menolak riset yang bertujuan membobol kriptografi yang banyak digunakan. Claude Opus 5.6 lebih mungkin daripada Claude Opus 5.5 untuk menolak riset yang mungkin secara tidak langsung membantu membobol kriptografi tersebut. Riset tersebut mencakup [kriptografi, matematika, dan ilmu komputer teoretis](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback/reference/categories#math-research-refusals), termasuk sebagian pekerjaan tidak berbahaya yang tampak tidak berkaitan. Semua penolakan ini memiliki kategori `"cryptanalysis"`.
 * **Penolakan yang dipersoalkan:** Jika aplikasi Anda memberi tahu Claude Opus 5.6 tentang suatu penolakan lalu melanjutkan, model mungkin mengatakan bahwa penolakan tersebut tampak keliru. Untuk mengurangi komentar semacam itu, [jelaskan penolakan dengan kata-kata yang disarankan](https://platform.claude.com/docs/id/build-with-claude/prompt-engineering/prompting-claude-opus-5-6#after-a-classifier-stop).

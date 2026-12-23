@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/apps/project_tag_keys/values/list
-fetched_at: 2026-12-22T02:12:03.361829Z
-sha256: 8a2a45458cfc00343c7a7fb3a5b71a07253c5c98b93015f5dd4fc9cdbd1f7878
+fetched_at: 2026-12-23T02:12:19.958008Z
+sha256: 11d02249804f2df16f671ec6cceb2000954c8298b9067378364255c97eb789ab
 ---
 
 ---
@@ -181,6 +181,8 @@ Every request must include the beta header `anthropic-beta: ce-project-tags-2026
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
+
+  - `"resumption-2026-10-08"`
 
 ## Returns
 

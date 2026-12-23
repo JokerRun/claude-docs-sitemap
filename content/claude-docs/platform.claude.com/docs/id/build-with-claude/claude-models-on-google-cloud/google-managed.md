@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/google-managed
-fetched_at: 2026-12-22T02:12:03.361829Z
-sha256: d76fdae56dced22cf11e57d2251a8739e60a47819c8a066c69004d31c1fedb13
+fetched_at: 2026-12-23T02:12:19.958008Z
+sha256: 1f7b39c4f4720c75ffa76e6a340507d4c00ee2ab5d48974511d29c117a1f8051
 ---
 
 ---
@@ -28,7 +28,7 @@ Untuk menggunakan Claude Models on Google Cloud (Google managed), Anda memerluka
    * **SDK:** Klien menggunakan Application Default Credentials. Untuk menyiapkannya, Anda mungkin perlu menjalankan `gcloud auth application-default login`.
    * **cURL:** Anda dapat memperoleh token dari `gcloud auth print-access-token`. Perintah tersebut menggunakan login milik gcloud CLI sendiri, jadi jalankan `gcloud auth login` atau `gcloud init` terlebih dahulu.
 
-5. Untuk setiap contoh yang memanggil Claude Opus 5.6, proyek yang memenuhi [persyaratan retensi data](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/google-managed#data-retention) model tersebut.
+5. Untuk setiap contoh yang memanggil Claude Opus 5.6, proyek dengan [“data sharing” (berbagi data) yang diaktifkan](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/google-managed#data-sharing) atau zero data retention yang disetujui untuk model tersebut. Jika tidak, permintaan akan mengembalikan error 403.
 
 ### Menginstal SDK
 
@@ -64,8 +64,8 @@ Untuk menggunakan Claude Models on Google Cloud (Google managed), Anda memerluka
     <Tabs>
       <Tab title="Gradle">
         ```kotlin
-        implementation("com.anthropic:anthropic-java:3.26.0")
-        implementation("com.anthropic:anthropic-java-vertex:3.26.0")
+        implementation("com.anthropic:anthropic-java:3.27.0")
+        implementation("com.anthropic:anthropic-java-vertex:3.27.0")
         ```
       </Tab>
 
@@ -74,12 +74,12 @@ Untuk menggunakan Claude Models on Google Cloud (Google managed), Anda memerluka
         <dependency>
             <groupId>com.anthropic</groupId>
             <artifactId>anthropic-java</artifactId>
-            <version>3.26.0</version>
+            <version>3.27.0</version>
         </dependency>
         <dependency>
             <groupId>com.anthropic</groupId>
             <artifactId>anthropic-java-vertex</artifactId>
-            <version>3.26.0</version>
+            <version>3.27.0</version>
         </dependency>
         ```
       </Tab>
@@ -531,6 +531,8 @@ Fitur-fitur yang didukung di Claude Models on Google Cloud (Google managed) meli
 
 * [Output terstruktur](https://platform.claude.com/docs/id/build-with-claude/structured-outputs)
 
+* [Resumable Messages](https://platform.claude.com/docs/id/build-with-claude/resumption), dalam beta
+
 * [“Fast mode” (mode cepat)](https://platform.claude.com/docs/id/build-with-claude/fast-mode) pada [model yang didukung](https://platform.claude.com/docs/id/build-with-claude/fast-mode#feature-availability)
 
 [Ikhtisar fitur](https://platform.claude.com/docs/id/build-with-claude/overview) mencantumkan setiap fitur. Halaman masing-masing fitur menunjukkan apakah Claude Models on Google Cloud (Google managed) mendukungnya.
@@ -544,9 +546,9 @@ Claude Models on Google Cloud (Google managed) tidak mendukung hal-hal berikut:
 * **Infrastruktur agen:** Agent Skills, konektor MCP, dan pemanggilan alat terprogram
 * **Endpoint API:** Message Batches API, Models API, Admin API, Compliance API, serta Usage and Cost API
 * **Claude Managed Agents**
-* **Fallback sisi server:** [Parameter `fallbacks`](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback#server-side-fallback)
+* **Fallback sisi server:** [Parameter `fallbacks`](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback/server-side-fallback)
 
-Sebagai pengganti fallback sisi server, gunakan [pola fallback sisi klien](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback#client-side-fallback).
+Sebagai pengganti fallback sisi server, gunakan pola [fallback sisi klien](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback/client-side-fallback).
 
 ### Jendela konteks
 
@@ -570,7 +572,28 @@ Google Cloud mengatur penanganan data untuk Claude Models on Google Cloud (Googl
 
 [Covered Models](https://platform.claude.com/docs/id/manage-claude/api-and-data-retention#model-specific-data-retention-requirements), termasuk Claude Opus 5.6, memerlukan retensi data selama 30 hari kecuali Anda memenuhi syarat untuk menggunakannya dengan retensi data nol. Jika Anda memerlukan retensi data nol, tanyakan kepada tim akun Anda apakah Anda memenuhi syarat.
 
-Untuk memenuhi persyaratan retensi, buka halaman model dari [Model Claude Anthropic di Google Cloud](https://docs.cloud.google.com/gemini/platform/models/partner-models/claude) dan ikuti langkah-langkah untuk mengaktifkan model di proyek Anda.
+Untuk memenuhi persyaratan retensi untuk Claude Opus 5.6, aktifkan berbagi data. Untuk Covered Model lainnya, buka halamannya dari [Model Claude Anthropic di Google Cloud](https://docs.cloud.google.com/gemini/platform/models/partner-models/claude) dan ikuti langkah-langkah untuk mengaktifkannya.
+
+#### Mengaktifkan berbagi data untuk Claude Opus 5.6
+
+Permintaan ke Claude Opus 5.6 akan mengembalikan error 403 hingga Anda mengaktifkan berbagi data. Pesan error tersebut menyertakan `requires data sharing`. Proyek yang disetujui untuk menggunakan model dengan zero data retention dikecualikan.
+
+<Warning>
+  Berbagi data memberikan Anthropic akses ke prompt Anda untuk model ini beserta responsnya. Jika Anda memerlukan zero data retention, biarkan berbagi data tetap nonaktif dan hubungi tim akun Google Cloud atau Anthropic Anda.
+</Warning>
+
+Untuk mengaktifkan berbagi data:
+
+1. Di Model Garden, berikan persetujuan terhadap Advanced AI Safety Addendum untuk proyek Anda.
+
+2. Pada [kartu model Claude Opus 5.6](https://console.cloud.google.com/agent-platform/publishers/anthropic/model-garden/claude-opus-5-6), klik **Enable**, jawab pertanyaan-pertanyaannya, dan terima ketentuannya. Jika Anda memiliki penawaran privat, terima penawaran tersebut di Cloud Marketplace sebagai gantinya dan aktifkan lokasi model dengan API `enableModel`.
+
+3. Untuk setiap lokasi yang Anda gunakan, seperti `global` atau `us`, [kirim permintaan `setPublisherModelConfig`](https://docs.cloud.google.com/gemini/platform/models/capabilities/request-response-logging#share-requests-responses-with-maas-partners) untuk `claude-opus-5-6` dengan field berikut:
+
+   * Atur `publisherModelConfig.dataSharingEnabledProvider` ke `ANTHROPIC`.
+   * Atur `updateMask` ke `dataSharingEnabledProvider`. Tanpa field ini, permintaan akan menggantikan pengaturan Anda yang lain untuk model tersebut, seperti logging.
+
+VPC Service Controls memblokir berbagi data secara default. Jika VPC Service Controls melindungi proyek Anda, ajukan kasus dukungan ke Google Cloud untuk mengizinkan berbagi data.
 
 ### Pemantauan dan logging
 
@@ -581,6 +604,8 @@ Anthropic merekomendasikan agar Anda menyimpan setidaknya log 30 hari terakhir. 
 <Note>
   Mengaktifkan layanan ini tidak memberikan Google atau Anthropic akses apa pun ke konten Anda.
 </Note>
+
+[Berbagi data](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/google-managed#data-sharing) adalah pengaturan terpisah. Untuk tetap mengaktifkan berbagi data saat Anda mengubah logging, atur `updateMask` ke `loggingConfig` dalam permintaan `setPublisherModelConfig` Anda.
 
 ## Migrasi dari Claude Models on Google Cloud (Anthropic managed)
 

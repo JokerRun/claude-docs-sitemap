@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/reference/responses
-fetched_at: 2026-12-22T02:12:03.361829Z
-sha256: 5d8648d1885b914b86d4a91455fe8babdb2973b9871dc2cec525527cce49a322
+fetched_at: 2026-12-23T02:12:19.958008Z
+sha256: 619390fb1dcd886e03a515fc75e5c0dbf29250654d8f8356e72a5df802c0aa70
 ---
 
 ---
@@ -50,6 +50,8 @@ A refusal is a 200 response with `stop_reason: "refusal"`.
 * `stop_details` is `null` for every other stop reason.
 * `fallback_credit_token` and `fallback_has_prefill_claim` are present with one of the [fallback credit betas](https://platform.claude.com/docs/en/build-with-claude/fallback-credit/redemption#betas).
 * `recommended_model` is present only on requests that set `fallbacks`. It’s a hint, and the request might not be valid for that model.
+
+With [Resumable Messages](https://platform.claude.com/docs/en/build-with-claude/resumption) turned on, every response has `stop_details`, and its `type` repeats `stop_reason`. [Resumable Messages responses and streams](https://platform.claude.com/docs/en/build-with-claude/resumption-responses#stop-reasons) has the fields.
 
 ## When a refusal arrives
 

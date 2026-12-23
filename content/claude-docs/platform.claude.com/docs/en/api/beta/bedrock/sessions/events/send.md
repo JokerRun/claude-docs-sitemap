@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/bedrock/sessions/events/send
-fetched_at: 2026-12-22T02:12:03.361829Z
-sha256: 9185ebf19f087afc346940eea8d968cb94a695ccd3502420e14c5bf55fae0892
+fetched_at: 2026-12-23T02:12:19.958008Z
+sha256: bf62e71d878e239e0b944a8a8a069fe901bd815b1adc7cbc197327b2673ded41
 ---
 
 ---
@@ -147,6 +147,8 @@ Sends events to the session. Unless it holds only `user.interrupt` events, the r
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
+
+  - `"resumption-2026-10-08"`
 
 ## Body parameters
 

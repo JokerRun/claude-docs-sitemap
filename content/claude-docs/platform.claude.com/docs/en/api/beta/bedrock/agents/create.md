@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/bedrock/agents/create
-fetched_at: 2026-12-22T02:12:03.361829Z
-sha256: 6d265d2e3ab70d114f6c7054b1f4a8c15f6609a5307fc574fdd97cbb3feee0cf
+fetched_at: 2026-12-23T02:12:19.958008Z
+sha256: 51713d310a7ee3099b0a68aee97f373c5d78bd934e26829816846c2601064ac5
 ---
 
 ---
@@ -141,6 +141,8 @@ Create Agent
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
+
+  - `"resumption-2026-10-08"`
 
 ## Body parameters
 

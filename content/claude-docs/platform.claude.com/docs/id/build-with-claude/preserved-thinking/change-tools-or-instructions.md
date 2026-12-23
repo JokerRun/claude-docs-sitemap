@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/preserved-thinking/change-tools-or-instructions
-fetched_at: 2026-12-22T02:12:03.361829Z
-sha256: 014675614fd5bcba4037f6b5bfe0629cb97ce970a2dfd45eb7082f6b16506d11
+fetched_at: 2026-12-23T02:12:19.958008Z
+sha256: 877f26b9285aca501431de40c1842165cb0cf6ef0642e06757ae55b735117b59
 ---
 
 ---
@@ -37,7 +37,7 @@ Pada [model dengan “preserved thinking” (pemikiran yang dipertahankan)](http
 
 ## Kirim kembali giliran asisten persis apa adanya
 
-Kirim kembali seluruh array `content` dari setiap respons, secara berurutan, termasuk “thinking blocks” (blok pemikiran) yang teksnya kosong. Blok dengan teks kosong itu lengkap, karena `signature`-nya menyimpan penalaran dalam bentuk terenkripsi. Giliran yang berisi [blok `fallback`](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback#continuing-the-conversation) memiliki aturannya sendiri.
+Kirim kembali seluruh array `content` dari setiap respons, secara berurutan, termasuk “thinking blocks” (blok pemikiran) yang teksnya kosong. Blok dengan teks kosong itu lengkap, karena `signature`-nya menyimpan penalaran dalam bentuk terenkripsi. Giliran yang berisi [blok `fallback`](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback/server-side-fallback/responses#send-the-turn-back) memiliki aturannya sendiri.
 
 [Serializer, filter, dan parser stream](https://platform.claude.com/docs/id/build-with-claude/preserved-thinking/change-tools-or-instructions#append-assistant-turns-exactly-as-returned-details) dapat merusak hal ini.
 
@@ -139,7 +139,7 @@ Setelah hasil yang diinjeksi, giliran-giliran berikutnya mungkin sudah bertindak
 
 Claude kehilangan penalaran yang tidak Anda sertakan. Yang tidak Anda sertakan boleh blok yang paling lama, yang paling baru, atau semuanya, tetapi jangan ada yang di antaranya. Setiap blok mencatat blok yang mendahuluinya saat blok itu dihasilkan, sehingga celah membuat blok-blok setelahnya tidak valid. Blok pemikiran yang tidak dipisahkan oleh blok lain dalam satu giliran diperiksa bersama-sama, jadi yang tidak disertakan harus semuanya atau tidak sama sekali. Setelah sebuah blok tidak disertakan, tetap jangan sertakan blok itu.
 
-Selama panggilan alat masih terbuka, [kirim kembali pemikiran giliran tersebut](https://platform.claude.com/docs/id/build-with-claude/thinking#preserving-thinking-blocks), sehingga Claude menyelesaikan putaran itu dengan penalarannya.
+Selama panggilan alat masih terbuka, [kirim kembali pemikiran giliran tersebut](https://platform.claude.com/docs/id/build-with-claude/thinking/reference/blocks#send-thinking-blocks-back), sehingga Claude menyelesaikan putaran itu dengan penalarannya.
 
 ### Instruksi Anda dalam loop alat
 

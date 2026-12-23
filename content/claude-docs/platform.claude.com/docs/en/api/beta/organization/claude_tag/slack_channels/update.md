@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/claude_tag/slack_channels/update
-fetched_at: 2026-12-22T02:12:03.361829Z
-sha256: 8fdd52749ecb620b8de74b03eab017fa183a47ef0abc64e2f86b9326f7044d5d
+fetched_at: 2026-12-23T02:12:19.958008Z
+sha256: d7efb0df51e0956e6da792788a82d0467136a3ca224baae2618c8f6c95395414
 ---
 
 ---
@@ -147,6 +147,8 @@ Change the settings a Slack channel stores. The update is partial: a setting lef
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
+
+  - `"resumption-2026-10-08"`
 
 ## Body parameters
 

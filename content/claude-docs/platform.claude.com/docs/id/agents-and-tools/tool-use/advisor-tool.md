@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/agents-and-tools/tool-use/advisor-tool
-fetched_at: 2026-12-22T02:12:03.361829Z
-sha256: 254e1cc9c301eb9155a08aec00e52ffbba95cd1d327754c7b11e03a089cc619f
+fetched_at: 2026-12-23T02:12:19.958008Z
+sha256: 5a10a07a5e97afa176579ba2cb53cbe8fde9a5a91835cace859f4a647a421981
 ---
 
 ---
@@ -365,6 +365,8 @@ Advisor berjalan di bawah prompt sistem miliknya sendiri yang disediakan Anthrop
 | `caching` | object \| null | `null` (mati) | Mengaktifkan [caching prompt](https://platform.claude.com/docs/id/build-with-claude/prompt-caching) untuk transkrip advisor sendiri di seluruh panggilan dalam satu percakapan. Lihat [Caching prompt advisor](https://platform.claude.com/docs/id/agents-and-tools/tool-use/advisor-tool#advisor-prompt-caching). |
 
 Batas `max_uses` berlaku untuk seluruh giliran, dan satu giliran dapat mencakup beberapa permintaan. Sebuah permintaan melanjutkan giliran ketika permintaan tersebut [dilanjutkan setelah `pause_turn`](https://platform.claude.com/docs/id/agents-and-tools/tool-use/advisor-tool#resuming-a-paused-turn) atau ketika pesan terakhirnya hanya berisi blok `tool_result`. Panggilan advisor dari permintaan sebelumnya dalam giliran tersebut dihitung terhadap batas.
+
+Jika Anda melanjutkan giliran dengan token pelanjutan, `max_uses` berlaku untuk setiap permintaan, bukan untuk seluruh giliran. Giliran tersebut kemudian dapat melakukan lebih dari `max_uses` pemanggilan. Untuk Resumable Messages, yang masih dalam versi beta, lihat [Mengendalikan pengeluaran](https://platform.claude.com/docs/id/build-with-claude/resumption-pricing#controlling-spend) di Harga Resumable Messages.
 
 Objek `caching` memiliki bentuk `{"type": "ephemeral", "ttl": "5m" | "1h"}`. Tidak seperti `cache_control` pada blok konten, ini bukan penanda breakpoint. Ini adalah sakelar hidup/mati. Server yang menentukan di mana batas cache ditempatkan.
 
@@ -850,6 +852,8 @@ Anda dapat menghapus alat advisor dari `tools` pada permintaan lanjutan sementar
 ### Melanjutkan giliran yang dijeda
 
 Respons dapat berakhir dengan `stop_reason: "pause_turn"` sementara panggilan advisor masih tertunda. Ketika itu terjadi, respons berisi blok `server_tool_use` milik advisor tanpa `advisor_tool_result` untuknya. Untuk melanjutkan, tambahkan pesan asisten tersebut ke `messages` dengan kontennya tidak diubah, pertahankan blok `server_tool_use`, dan kirim ulang permintaan dengan alat advisor dan header beta yang sama. Anda tidak perlu menambahkan pesan pengguna atau blok `tool_result`. API menjalankan panggilan advisor yang tertunda dan melanjutkan giliran executor dalam respons baru. Giliran yang dilanjutkan dapat dijeda lagi. Jika demikian, ulangi langkah yang sama. Menghilangkan alat advisor dari permintaan lanjutan akan mengembalikan 400 `invalid_request_error`, karena blok `server_tool_use` yang tertunda tidak memiliki definisi alat untuk dijalankan; sertakan alat tersebut setiap kali ada panggilan yang tertunda. Jika sebaliknya executor memanggil salah satu alat Anda dalam giliran yang sama, respons berakhir dengan `stop_reason: "tool_use"` sementara panggilan advisor masih tertunda. Kirim blok `tool_result` seperti biasa, dan panggilan advisor yang tertunda berjalan di awal permintaan berikutnya tersebut. Lihat [Mencampur alat server dan alat klien dalam satu giliran](https://platform.claude.com/docs/id/agents-and-tools/tool-use/server-tools#mixing-server-tools-and-client-tools-in-one-turn).
+
+Jika permintaan mengaktifkan Resumable Messages, yang masih dalam beta, lanjutkan respons `pause_turn` dengan token pelanjutannya. Permintaan lanjutan yang mengaktifkan Resumable Messages dan tidak memiliki token dapat mengembalikan error 400. Untuk langkah-langkahnya, lihat [Alat server](https://platform.claude.com/docs/id/build-with-claude/resumption-special-cases#server-tools) di Resumable Messages dengan fitur lain.
 
 ### Dorongan di tengah percakapan untuk executor yang jarang memanggil
 
@@ -1462,7 +1466,7 @@ Pengujian Anthropic terhadap dorongan pada giliran 2 memberikan hasil berikut:
 Untuk memaksa panggilan advisor pada suatu permintaan, tetapkan `tool_choice` (java, php: `toolChoice`; csharp, go: `ToolChoice`) ke `{"type": "tool", "name": "advisor"}`. API mengembalikan `400 invalid_request_error` dalam salah satu kasus berikut:
 
 * Executor adalah [model yang menolak penggunaan alat yang dipaksa](https://platform.claude.com/docs/id/agents-and-tools/tool-use/define-tools#forcing-tool-use).
-* Permintaan menggunakan [pemikiran diperpanjang](https://platform.claude.com/docs/id/build-with-claude/extended-thinking) manual (`thinking: {type: "enabled"}`) alih-alih [pemikiran adaptif](https://platform.claude.com/docs/id/build-with-claude/thinking).
+* Permintaan menggunakan [pemikiran diperpanjang](https://platform.claude.com/docs/id/build-with-claude/extended-thinking) manual (`thinking: {type: "enabled"}`) alih-alih [pemikiran adaptif](https://platform.claude.com/docs/id/build-with-claude/thinking/adaptive).
 
 Jika Anda tidak dapat memaksa panggilan, gunakan prompt untuk memintanya. Untuk executor Opus, ikuti [Meningkatkan panggilan advisor pada executor Opus](https://platform.claude.com/docs/id/agents-and-tools/tool-use/advisor-tool#increasing-advisor-calls-on-opus-executors). Untuk executor lain, gunakan [dorongan di tengah percakapan](https://platform.claude.com/docs/id/agents-and-tools/tool-use/advisor-tool#mid-conversation-nudge-for-under-calling-executors). Prompt tidak menjamin terjadinya panggilan, jadi ukur seberapa sering executor Anda melakukannya.
 

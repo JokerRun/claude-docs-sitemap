@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/batch-processing
-fetched_at: 2026-12-22T02:12:03.361829Z
-sha256: 14b1c0bcb590f9fc32c16bb12ed0d0266fdc2412f2c15e33a0478090274b0cfc
+fetched_at: 2026-12-23T02:12:19.958008Z
+sha256: 82b255d521076831e47629c6b65456918b551a8e9d4404e919ad5ca154929a05
 ---
 
 ---
@@ -96,6 +96,8 @@ Hampir semua permintaan yang dapat Anda buat ke Messages API dapat disertakan da
 * Pemikiran diperpanjang
 * Sebagian besar fitur beta
 
+Resumable Messages, yang masih dalam tahap beta, tidak tersedia dalam permintaan batch. Lihat [Message Batches](https://platform.claude.com/docs/id/build-with-claude/resumption-special-cases#message-batches) di Resumable Messages dengan fitur lain.
+
 Karena setiap permintaan dalam batch diproses secara independen, Anda dapat mencampur berbagai jenis permintaan dalam satu batch.
 
 Sejumlah kecil parameter Messages API **tidak** didukung dalam permintaan batch. Menyertakan salah satu dari parameter ini akan menghasilkan error validasi:
@@ -104,9 +106,10 @@ Sejumlah kecil parameter Messages API **tidak** didukung dalam permintaan batch.
 | ----- | ----- |
 | `stream: true` | Hasil batch dikembalikan sebagai satu file, bukan stream. |
 | `speed` ([Mode cepat](https://platform.claude.com/docs/id/build-with-claude/fast-mode)) | Mode cepat menyetel latensi sinkron, yang tidak berlaku untuk pemrosesan batch asinkron. |
-| `fallbacks` ([Fallback sisi server](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback#server-side-fallback)) | Fallback sisi server tidak berlaku untuk batch. Untuk mencoba ulang permintaan yang ditolak, lihat [Penolakan dalam Message Batches](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback#refusals-in-message-batches). |
+| `fallbacks` ([Fallback sisi server](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback/server-side-fallback)) | Fallback sisi server tidak berlaku untuk batch. Untuk mencoba ulang permintaan yang ditolak, lihat [Mencoba ulang permintaan batch yang ditolak](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback/examples/retrying-refused-batch-requests). |
 | `max_tokens: 0` | Lihat [Batasan batch](https://platform.claude.com/docs/id/build-with-claude/batch-processing#batch-limitations). |
 | `status` pada blok `tool_result` dan alat `wait_20261101` ([Alat asinkron](https://platform.claude.com/docs/id/agents-and-tools/tool-use/async-tools)) | Alat asinkron tidak tersedia dalam permintaan batch. |
+| `server_timeout_minutes` ([Server timeout](https://platform.claude.com/docs/id/build-with-claude/resumption-requests#server-timeout), beta) | Permintaan batch tidak dapat menetapkan server timeout-nya sendiri. |
 
 Karena batch dapat memerlukan waktu lebih dari 5 menit untuk diproses, pertimbangkan untuk menggunakan [durasi cache 1 jam](https://platform.claude.com/docs/id/build-with-claude/prompt-caching#1-hour-cache-duration) dengan caching prompt untuk tingkat cache hit yang lebih baik saat memproses batch dengan konteks bersama.
 
@@ -1713,7 +1716,7 @@ Worker batch juga membatasi `web_search` untuk setiap organisasi sehingga pemros
 
 Gunakan output diperpanjang untuk respons panjang dalam satu giliran, seperti draf sepanjang buku, dokumentasi teknis, ekstraksi data yang menyeluruh, scaffold kode berukuran besar, dan rantai penalaran yang panjang. Kirimkan header beta `output-300k-2026-03-24` untuk menaikkan batas `max_tokens` (java, php: `maxTokens`; csharp, go: `MaxTokens`) permintaan batch dari 128.000 menjadi 300.000.
 
-Output diperpanjang hanya berfungsi di Message Batches API. Gunakan model yang memiliki batas atas batch dalam [tabel batas output](https://platform.claude.com/docs/id/build-with-claude/thinking#output-limits). Pada Claude Opus 5.6 dan Claude Sonnet 5.6, permintaan untuk lebih dari 128.000 token output akan gagal, bahkan dengan header tersebut. Anda mungkin tidak melihat error tersebut hingga batch berakhir.
+Output diperpanjang hanya berfungsi di Message Batches API. Gunakan model yang memiliki batas atas batch dalam [tabel batas output](https://platform.claude.com/docs/id/build-with-claude/thinking/reference/configuration#output-limit). Pada Claude Opus 5.6 dan Claude Sonnet 5.6, permintaan untuk lebih dari 128.000 token output akan gagal, bahkan dengan header tersebut. Anda mungkin tidak melihat error tersebut hingga batch berakhir.
 
 Contoh berikut meminta output diperpanjang dari Claude Opus 5.5:
 
@@ -2013,7 +2016,7 @@ Perhatikan bahwa kegagalan satu permintaan dalam batch tidak memengaruhi pemrose
   </Accordion>
 
   <Accordion title="Dapatkah saya menggunakan Message Batches API dengan fitur API lainnya?">
-    Ya, Message Batches API mendukung hampir semua fitur yang tersedia di Messages API, termasuk sebagian besar fitur beta. Sejumlah kecil parameter (`stream`, `speed`, `fallbacks`, dan `max_tokens: 0`) tidak didukung. [Alat asinkron](https://platform.claude.com/docs/id/agents-and-tools/tool-use/async-tools) juga tidak tersedia. Lihat [Apa yang dapat di-batch](https://platform.claude.com/docs/id/build-with-claude/batch-processing#what-can-be-batched) untuk daftar lengkapnya.
+    Ya, Message Batches API mendukung hampir semua fitur yang tersedia di Messages API, termasuk sebagian besar fitur beta. Sejumlah kecil parameter (`stream`, `speed`, `fallbacks`, `server_timeout_minutes`, dan `max_tokens: 0`) tidak didukung. [Alat asinkron](https://platform.claude.com/docs/id/agents-and-tools/tool-use/async-tools) juga tidak tersedia. Lihat [Apa yang dapat di-batch](https://platform.claude.com/docs/id/build-with-claude/batch-processing#what-can-be-batched) untuk daftar lengkapnya.
   </Accordion>
 
   <Accordion title="Bagaimana Message Batches API memengaruhi harga?">

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/home
-fetched_at: 2026-12-22T02:12:03.361829Z
-sha256: d814e8664acc3a2690832e17d4d651421016950611b6eae3417051ce630c5550
+fetched_at: 2026-12-23T02:12:19.958008Z
+sha256: 18ea4b1169535af021857fae39508788764a789eafa8486cae1c2c730d2ffee7
 ---
 
 ---
@@ -168,7 +168,7 @@ description: Build with Claude models through the Messages API or Claude Managed
   * [Maven Central](https://central.sonatype.com/artifact/com.anthropic/anthropic-java)
 
   ```kotlin
-  implementation("com.anthropic:anthropic-java:3.26.0")
+  implementation("com.anthropic:anthropic-java:3.27.0")
   ```
 
   ```java Java
@@ -349,11 +349,11 @@ description: Build with Claude models through the Messages API or Claude Managed
 
   ## What’s new
 
+  * December 22, 2026: [New null values in Claude Enterprise cost and usage reports](https://platform.claude.com/docs/en/release-notes/overview#analytics-api-rows-without-model-or-product) — Claude Enterprise cost and usage reports can now have null in model, product, and context\_window.
+  * December 22, 2026: [Claude Tag Bundle credentials and domains](https://platform.claude.com/docs/en/release-notes/overview#claude-tag-bundle-credentials-and-domains) — The Claude Tag API can now manage a Claude Tag Bundle’s service credentials and allowed or blocked domains.
+  * December 22, 2026: [Resumable Messages](https://platform.claude.com/docs/en/release-notes/overview#resumption) — We’ve launched Resumable Messages in beta with the resumption-2026-10-08 beta header.
   * December 21, 2026: [Claude Opus 5.6](https://platform.claude.com/docs/en/release-notes/overview#claude-opus-5-6) — We’ve launched Claude Opus 5.6 (claude-opus-5-6), built for long-running agentic coding and knowledge work.
   * December 21, 2026: [Claude Sonnet 5.6](https://platform.claude.com/docs/en/release-notes/overview#claude-sonnet-5-6) — We’ve launched Claude Sonnet 5.6 (claude-sonnet-5-6), built for well-scoped coding, agent, and enterprise workloads.
-  * December 21, 2026: [Structured outputs on models later than Claude 5.5](https://platform.claude.com/docs/en/release-notes/overview#structured-outputs-later-models) — On models later than Claude 5.5, a response with structured outputs or strict tool calls can stop with the new stop reason schema\_enforcement\_failed.
-  * December 21, 2026: [Claude Academy enrollments in the Admin API](https://platform.claude.com/docs/en/release-notes/overview#academy-enrollments) — Claude Enterprise organizations can now use the Admin API to read which members took which Claude Academy courses and who completed them.
-  * December 21, 2026: [Fast mode for Claude Opus 5.6 on Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/en/release-notes/overview#fast-mode-claude-opus-5-6-google-cloud-anthropic-managed) — On Claude Models on Google Cloud (Anthropic managed), we’ve launched fast mode for Claude Opus 5.6.
 
   [Release notes](https://platform.claude.com/docs/en/release-notes/overview)
 

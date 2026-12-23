@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/cli-sdks-libraries/middleware
-fetched_at: 2026-12-22T02:12:03.361829Z
-sha256: de2b15705a93ec1749cf954a08b6333a5c68d4866ff6608b4661dedddc9e45e8
+fetched_at: 2026-12-23T02:12:19.958008Z
+sha256: 05f9552dbc86a1c96859751f1f08997d878f4da184970d2433fe3c00e10a755b
 ---
 
 ---
@@ -448,7 +448,7 @@ Klien HTTP kustom tidak melompati middleware. Permintaan mencapai klien HTTP set
 
 SDK menyertakan middleware refusal-fallback. Saat Claude menolak permintaan yang dikirim melalui `client.beta.messages` (csharp, go: `client.Beta.Messages`; java: `client.beta().messages()`; php: `$client->beta->messages`) (`stop_reason: "refusal"`), middleware ini secara otomatis mengirim permintaan tersebut lagi ke model fallback. Permintaan kedua tersebut hanya melewati middleware yang didaftarkan setelah middleware refusal-fallback. Pada permintaan streaming, middleware refusal-fallback dapat mengembalikan penolakan ke kode Anda tanpa mengirim permintaan tersebut lagi, bahkan ketika masih ada model fallback yang tersisa. Middleware refusal-fallback hanya dijalankan jika Anda mendaftarkannya.
 
-[Penolakan dan fallback](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback) mencantumkan model-model yang pengklasifikasi keamanannya dapat menolak permintaan. [Fallback sisi klien dengan middleware SDK](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback#client-side-fallback) membahas penyiapan serta memberikan contoh untuk setiap bahasa.
+[Penolakan dan fallback](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback) mencantumkan model-model yang pengklasifikasi keamanannya dapat menolak permintaan. [Fallback sisi klien](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback/client-side-fallback) membahas penyiapan serta memberikan contoh untuk setiap bahasa.
 
 ## Ketersediaan
 

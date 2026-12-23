@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/compliance/review/items
-fetched_at: 2026-12-22T02:12:03.361829Z
-sha256: 7919ba2511137116cf98c515af548e680d7d1bdde84b6a21ac24ccc95711d14f
+fetched_at: 2026-12-23T02:12:19.958008Z
+sha256: ba5b2ff22ca64d9d49606da987054617608c4ad76f47869b6b9bf6a4e8712f2d
 ---
 
 ---
@@ -4341,6 +4341,25 @@ curl https://api.anthropic.com/v1/compliance/review/items/$ITEM_ID \
   "user_profile_id": "user_profile_id",
   "workspace_id": "workspace_id"
 }
+```
+
+### Example (Claude Platform on AWS)
+
+```bash
+curl https://aws-external-anthropic.$AWS_REGION.api.aws/v1/compliance/review/items/$ITEM_ID \
+    -H 'anthropic-version: 2026-10-21' \
+    --aws-sigv4 "aws:amz:$AWS_REGION:aws-external-anthropic" \
+    --user "$AWS_ACCESS_KEY_ID:$AWS_SECRET_ACCESS_KEY" \
+    -H "x-amz-security-token: $AWS_SESSION_TOKEN" \
+    -H "anthropic-workspace-id: $ANTHROPIC_AWS_WORKSPACE_ID"
+```
+
+### Example (Google Cloud, Anthropic managed)
+
+```bash
+curl https://claude.googleapis.com/v1/projects/$ANTHROPIC_GOOGLE_CLOUD_PROJECT/locations/global/claudeOrganization/invoke/v1/compliance/review/items/$ITEM_ID \
+    -H 'anthropic-version: 2026-10-21' \
+    -H "Authorization: Bearer $(gcloud auth application-default print-access-token)"
 ```
 
 ## Domain types

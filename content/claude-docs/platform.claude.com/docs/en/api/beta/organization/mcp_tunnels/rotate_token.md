@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/mcp_tunnels/rotate_token
-fetched_at: 2026-12-22T02:12:03.361829Z
-sha256: 5fe31634fccac3b5ec3047424cb85ad05807fa57095921584e21e99099127766
+fetched_at: 2026-12-23T02:12:19.958008Z
+sha256: 8a74643e5a19f336a99558d9a622029d08db8f85baa023c6d23fbc233ae72e38
 ---
 
 ---
@@ -155,6 +155,8 @@ restarted after rotation must use the new value. An optional
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
+
+  - `"resumption-2026-10-08"`
 
 ## Body parameters
 

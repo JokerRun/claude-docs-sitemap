@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/build-with-claude/thinking
-fetched_at: 2026-12-22T02:12:03.361829Z
-sha256: c50c7e247c61137ddae811592a759c358c54be860e5913e39c341b5b60986ea0
+fetched_at: 2026-12-23T02:12:19.958008Z
+sha256: 40bb0f58eb2ff6545114c4e7176d4dc613881b8a1736de513b1d9011e8f2b03e
 ---
 
 ---
@@ -871,7 +871,7 @@ In Managed Agents, thinking is always on, and an agent has no `thinking` field. 
 ## Considerations
 
 * **Cost:** You pay for all thinking as output tokens, whether or not you see it. [Thinking pricing](https://platform.claude.com/docs/en/build-with-claude/thinking/pricing) shows how to measure and limit it.
-* **Cut-off answers:** Long thinking can use all of `max_tokens` before the answer starts. Raise the limit or lower effort.
+* **Cut-off answers:** Long thinking can use all of `max_tokens` before the answer starts. Raise the limit or lower effort. [Resumable Messages](https://platform.claude.com/docs/en/build-with-claude/resumption) lets Claude continue the same reasoning in another request.
 * **Context:** Earlier thinking blocks stay in the conversation and count as input. [Thinking block clearing](https://platform.claude.com/docs/en/build-with-claude/context-editing#thinking-block-clearing) frees that space.
 * **Caching:** Changing the thinking type between requests makes cached messages miss. [Thinking context and caching](https://platform.claude.com/docs/en/build-with-claude/thinking/reference/context-and-caching) lists what each change invalidates.
 * **Edited history:** Changing the system prompt, tools, or earlier messages can make later thinking blocks invalid. [Preserved thinking](https://platform.claude.com/docs/en/build-with-claude/preserved-thinking) says which edits are safe.

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/managed-agents/self-hosted/kubernetes
-fetched_at: 2026-12-22T02:12:03.361829Z
-sha256: 0a66968bbdcf8bbe242f9dc0d2593e486c8255ddad69b455d09dd4513b067ee3
+fetched_at: 2026-12-23T02:12:19.958008Z
+sha256: be519a58c4b6327736b6a30affd659e6cad2e7009c1b7e2d78a662b75148b746
 ---
 
 ---
@@ -112,12 +112,12 @@ Database PostgreSQL Anda tetap berada di luar keduanya. Pada jenis klaster lain,
     ```bash
     kubectl create namespace cma
     kubectl label namespace cma pod-security.kubernetes.io/enforce=restricted pod-security.kubernetes.io/enforce-version=latest
-    openssl req -x509 -newkey ec -pkeyopt ec_paramgen_curve:P-256 -nodes -days 825 \
+    (umask 077 && openssl req -x509 -newkey ec -pkeyopt ec_paramgen_curve:P-384 -pkeyopt ec_param_enc:named_curve -nodes -days 825 \
       -subj "/CN=cma-dispatcher.cma.svc" \
       -addext "subjectAltName=DNS:cma-dispatcher.cma.svc,DNS:cma-dispatcher.cma.svc.cluster.local" \
-      -keyout tls.key -out tls.crt
-    kubectl -n cma create secret tls cma-dispatcher-tls --cert=tls.crt --key=tls.key --dry-run=client -o yaml | kubectl apply -f -
-    kubectl -n cma create configmap cma-dispatcher-ca --from-file=ca.crt=tls.crt --dry-run=client -o yaml | kubectl apply -f -
+      -keyout tls.key -out tls.crt)
+    kubectl -n cma create secret tls cma-dispatcher-tls --cert=tls.crt --key=tls.key --dry-run=client -o yaml | kubectl apply -f - &&
+    kubectl -n cma create configmap cma-dispatcher-ca --from-file=ca.crt=tls.crt --dry-run=client -o yaml | kubectl apply -f - && rm -f tls.key
     ```
   </Step>
 
@@ -163,6 +163,10 @@ Database PostgreSQL Anda tetap berada di luar keduanya. Pada jenis klaster lain,
   </Step>
 
   <Step title="Menginstal sandbox">
+    <Warning>
+      Dengan `egress.mode: publicInternet`, kode di sandbox dapat mengirim data apa pun yang dapat dibacanya ke internet publik. Jika agen Anda menangani data sensitif atau konten yang tidak tepercaya, [pilih mode yang lebih sempit](https://platform.claude.com/docs/id/managed-agents/self-hosted/kubernetes#what-sandboxes-can-reach) sebelum Anda menginstal.
+    </Warning>
+
     Simpan ini sebagai `cma-values.yaml`, dengan registry Anda dan alamat dari langkah sebelumnya:
 
     ```yaml
@@ -183,7 +187,7 @@ Database PostgreSQL Anda tetap berada di luar keduanya. Pada jenis klaster lain,
 
     Salin baris `release` dari `cma-server-values.yaml` ke file ini, karena chart ini juga menolak `helm upgrade` tanpanya.
 
-    `egress.cmaServer` membuka jalur ke server Anda. Untuk membandingkan `publicInternet` dengan dua mode lainnya, lihat [Apa yang dapat dijangkau sandbox](https://platform.claude.com/docs/id/managed-agents/self-hosted/kubernetes#what-sandboxes-can-reach).
+    `egress.cmaServer` membuka jalur ke server Anda.
 
     Jika klaster Anda menggunakan salah satu penyiapan DNS ini, tambahkan satu baris ke file tersebut:
 
@@ -251,15 +255,59 @@ Untuk memeriksanya dari luar klaster, jalankan `curl -s https://<host>/cma-serve
 
 ## Apa yang dapat dijangkau sandbox
 
-Di `cma-values.yaml`, `egress.mode: publicInternet` memungkinkan sandbox menjangkau internet publik.
-
-Tabel ini membandingkannya dengan dua mode lainnya:
+Di `cma-values.yaml`, `egress.mode` menentukan apa yang dapat dijangkau sandbox:
 
 | `egress.mode` | Apa yang dapat dijangkau sandbox |
 | ----- | ----- |
 | `closed`, nilai default | Server Anda dan dispatcher, tanpa server DNS |
 | `publicInternet` | Server Anda, dispatcher, server DNS, dan internet publik |
 | `gateway` | Server Anda, dispatcher, dan, melalui egress gateway, host yang Anda cantumkan. Lihat [Aktifkan gateway di Kubernetes](https://platform.claude.com/docs/id/managed-agents/self-hosted/agent-identity#turn-on-the-gateway-on-kubernetes). |
+
+“Prompt injection” (injeksi prompt) dapat membuat agen mengirim data ke alamat mana pun yang dapat dijangkau sandbox-nya. Gunakan mode tersempit yang masih memungkinkan perintah agen Anda berfungsi:
+
+* **`closed`, jika perintah tidak memerlukan jaringan:** Perintah seperti `pip install` dan `curl` ke situs web gagal dalam mode ini. Lihat [Memblokir akses internet](https://platform.claude.com/docs/id/managed-agents/self-hosted/kubernetes#closed-mode).
+* **`gateway`, jika perintah hanya memerlukan host tertentu:** Cantumkan hanya host tersebut. Kode di sandbox dapat mengirim data ke host mana pun dalam daftar yang menerima unggahan, seperti host Git. Jangan cantumkan `api.anthropic.com`. Sandbox ini tidak memerlukannya, dan kode yang membawa kunci API pengembang miliknya sendiri dapat mengirim data keluar melaluinya. Jika Anda belum menginstal sandbox, ganti `upgrade` dengan `install` pada perintah `helm` terakhir dalam [langkah-langkah gateway](https://platform.claude.com/docs/id/managed-agents/self-hosted/agent-identity#install-the-gateway).
+* **`publicInternet`, jika perintah memerlukan seluruh internet:** Gunakan hanya untuk agen yang tidak menangani data sensitif maupun konten yang tidak tepercaya.
+
+Pilih mode sebelum Anda menjalankan sesi nyata. Setelah perubahan ke atau dari `closed` atau `gateway`, sandbox yang ada berhenti berfungsi, dan menggantinya akan menghapus file `/workspace` miliknya.
+
+Mode ini hanya membatasi lalu lintas milik sandbox itu sendiri. Server Anda melakukan panggilan model dan terhubung ke server MCP, sehingga keduanya berfungsi dalam setiap mode. Agen tetap dapat mengirim data melalui keduanya.
+
+### Memblokir akses internet
+
+Di AKS, penuhi terlebih dahulu [persyaratan untuk mode `closed`](https://platform.claude.com/docs/id/managed-agents/self-hosted/kubernetes#other-clusters). Di klaster mana pun, sandbox tidak dimulai dalam mode ini jika dapat menjangkau server DNS di node-nya, seperti NodeLocal DNSCache. Lihat [Pemeriksaan saat startup](https://platform.claude.com/docs/id/managed-agents/self-hosted/kubernetes#startup-checks).
+
+Sandbox `closed` tidak memiliki DNS, sehingga memerlukan alamat IP server Anda. Cetak alamat tersebut setelah Anda menginstal server:
+
+```bash
+kubectl -n cma-server get svc cma-server -o jsonpath='{.spec.clusterIP}'
+```
+
+Jika file values server Anda memiliki `earlierNames: true`, Service tersebut bernama `cma-onprem`. Gunakan nama itu dalam perintah ini dan dalam nilai `name` pada blok berikutnya.
+
+Di `cma-values.yaml`, ganti seluruh blok `egress` dengan blok ini dan atur alamat server Anda:
+
+```yaml
+egress:
+  mode: closed
+  closed:
+    hosts:
+      - name: cma-server.cma-server.svc
+        address: 10.96.0.20   # your server's address
+  cmaServer:
+    pods:
+      namespace: cma-server
+      matchLabels:
+        anthropic.com/role: server
+    port: 8400
+```
+
+Kemudian, terapkan file tersebut:
+
+* **Pada instalasi pertama:** Instal sandbox seperti pada langkah terakhir [Menginstal stack](https://platform.claude.com/docs/id/managed-agents/self-hosted/kubernetes#install-the-stack).
+* **Pada instalasi yang sudah ada:** Ini menghapus secara permanen file `/workspace` setiap sesi, bahkan jika sesi tersebut telah selesai. Biarkan sesi yang sedang berjalan selesai dan [salin file yang Anda perlukan](https://platform.claude.com/docs/id/managed-agents/self-hosted/restore-a-backup#copy-files) terlebih dahulu. Ikuti langkah “Hapus sandbox dari sesi-sesi sebelumnya” di [Instal gateway egress](https://platform.claude.com/docs/id/managed-agents/self-hosted/agent-identity#install-the-gateway). Kemudian, jalankan `helm upgrade cma kubernetes/chart --namespace cma -f cma-values.yaml --wait`.
+
+Data masih dapat keluar dari sandbox `closed`. Misalnya, kode yang membawa kunci atau token miliknya sendiri untuk server Anda dapat menyimpan data di sana. Sebelum agen melakukan pekerjaan nyata, [periksa bahwa ping diblokir](https://platform.claude.com/docs/id/managed-agents/self-hosted/kubernetes#check-pings) dan [cegah sandbox menjangkau DNS klaster](https://platform.claude.com/docs/id/managed-agents/self-hosted/kubernetes#cluster-dns). Kemudian, tinjau batasan lain dari mode ini di [dokumentasi di arsip rilis Anda](https://platform.claude.com/docs/id/managed-agents/self-hosted#where-to-start).
 
 ### Memeriksa bahwa ping diblokir
 

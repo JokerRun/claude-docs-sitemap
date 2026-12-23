@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/bedrock/memory_stores/memories/retrieve
-fetched_at: 2026-12-22T02:12:03.361829Z
-sha256: c3b60025d13a6d71ddf9c0355221e0dc92f6412e41274aae0f88c5317e27a4b1
+fetched_at: 2026-12-23T02:12:19.958008Z
+sha256: 57891b83c56a3a21d667b0237396ad6c5525e3932429f7953b4ce82c23541465
 ---
 
 ---
@@ -167,6 +167,8 @@ Retrieve a Memory
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
+
+  - `"resumption-2026-10-08"`
 
 ## Returns
 

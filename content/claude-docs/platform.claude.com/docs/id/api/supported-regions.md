@@ -1,15 +1,17 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/api/supported-regions
-fetched_at: 2026-11-06T02:14:07.030986Z
-sha256: 6b869e55405bb153e887f3b512e4843bd97d05c8506895cfba5b5a8a55e449dd
+fetched_at: 2026-12-23T02:12:19.958008Z
+sha256: d58101a021416ced2b5d434c4f144bee45ecbd6e0cfceaaf6f637d51f3d06b8a
 ---
 
 ---
 title: Wilayah yang didukung
 url: https://platform.claude.com/docs/id/api/supported-regions
-description: "Berikut adalah negara, wilayah, dan teritori tempat Anthropic dapat mendukung akses:"
+description: Periksa di mana Anthropic mendukung akses ke Claude API.
 ---
+
+Claude API tersedia di negara dan wilayah berikut, dengan tunduk pada [Kebijakan Wilayah yang Didukung](https://www.anthropic.com/legal/supported-regions). Lihat kebijakan tersebut untuk aturannya mengenai teritori, wilayah dependensi, dan lokasi fisik pengguna. Kebijakan tersebut juga memiliki aturan mengenai tempat suatu organisasi didirikan atau berkantor pusat, serta pihak yang memiliki atau mengendalikannya.
 
 * Albania
 * Aljazair
@@ -41,11 +43,13 @@ description: "Berikut adalah negara, wilayah, dan teritori tempat Anthropic dapa
 * Kamboja
 * Kamerun
 * Kanada
+* Republik Afrika Tengah
 * Chad
 * Chile
 * Kolombia
 * Komoro
-* Kongo, Republik
+* Kongo (Brazzaville)
+* Kongo, Republik Demokratik (RDK)
 * Kosta Rika
 * Pantai Gading
 * Kroasia
@@ -59,8 +63,10 @@ description: "Berikut adalah negara, wilayah, dan teritori tempat Anthropic dapa
 * Mesir
 * El Salvador
 * Guinea Khatulistiwa
+* Eritrea
 * Estonia
 * Eswatini
+* Etiopia
 * Fiji
 * Finlandia
 * Prancis
@@ -76,7 +82,6 @@ description: "Berikut adalah negara, wilayah, dan teritori tempat Anthropic dapa
 * Guinea-Bissau
 * Guyana
 * Haiti
-* Takhta Suci (Kota Vatikan)
 * Honduras
 * Hungaria
 * Islandia
@@ -99,6 +104,7 @@ description: "Berikut adalah negara, wilayah, dan teritori tempat Anthropic dapa
 * Lebanon
 * Lesotho
 * Liberia
+* Libya
 * Liechtenstein
 * Lituania
 * Luksemburg
@@ -106,6 +112,7 @@ description: "Berikut adalah negara, wilayah, dan teritori tempat Anthropic dapa
 * Malawi
 * Malaysia
 * Maladewa
+* Mali
 * Malta
 * Kepulauan Marshall
 * Mauritania
@@ -123,6 +130,7 @@ description: "Berikut adalah negara, wilayah, dan teritori tempat Anthropic dapa
 * Nepal
 * Belanda
 * Selandia Baru
+* Nikaragua
 * Niger
 * Nigeria
 * Makedonia Utara
@@ -156,10 +164,13 @@ description: "Berikut adalah negara, wilayah, dan teritori tempat Anthropic dapa
 * Slowakia
 * Slovenia
 * Kepulauan Solomon
+* Somalia
 * Afrika Selatan
 * Korea Selatan
+* Sudan Selatan
 * Spanyol
 * Sri Lanka
+* Sudan
 * Suriname
 * Swedia
 * Swiss
@@ -167,22 +178,23 @@ description: "Berikut adalah negara, wilayah, dan teritori tempat Anthropic dapa
 * Tajikistan
 * Tanzania
 * Thailand
-* Timor-Leste, Republik Demokratik
+* Timor-Leste
 * Togo
 * Tonga
 * Trinidad dan Tobago
 * Tunisia
-* Turki
+* Türkiye (Turki)
 * Turkmenistan
 * Tuvalu
 * Uganda
-* Ukraina (kecuali wilayah Krimea, Donetsk, dan Luhansk)
+* Ukraina (kecuali wilayah Krimea, Donetsk, Kherson, Luhansk, dan Zaporizhzhia)
 * Uni Emirat Arab
 * Britania Raya
 * Amerika Serikat
 * Uruguay
 * Uzbekistan
 * Vanuatu
+* Kota Vatikan
 * Vietnam
 * Zambia
 * Zimbabwe

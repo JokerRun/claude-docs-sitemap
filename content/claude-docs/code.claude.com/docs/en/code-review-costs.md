@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/code-review-costs
-fetched_at: 2026-12-22T02:12:03.361829Z
-sha256: 55f7657cb9943dfe3b9c51263a2fa00df6a99b022ade7df9fec21e5a2b136c72
+fetched_at: 2026-12-23T02:12:19.958008Z
+sha256: 764a7864e1f7d005224e603ce6eff840614e57a04610d23ba719aaac96450d67
 ---
 
 ---
@@ -46,6 +46,8 @@ Comment commands, drafts, and pull requests from forks adjust those counts:
 * **Drafts and pull requests from forks**: [automatic reviews skip both](https://code.claude.com/docs/en/code-review-pull-requests.md#review-drafts-and-pull-requests-from-forks), so pushes to them don't add reviews
 
 In a repository with a [Claude Approvals](https://code.claude.com/docs/en/approvals-setup.md#what-approvals-costs) policy file, reviews can start that the **Review runs** setting wouldn't start, and [automatic ones can stop](https://code.claude.com/docs/en/approvals-policy.md#advisory).
+
+To pay for fewer reviews where [PR Steward](https://code.claude.com/docs/en/pr-steward.md) pushes fixes, you can [skip Code Review on its pushes](https://code.claude.com/docs/en/pr-steward-setup.md#skip-code-review-on-pr-steward’s-pushes).
 
 ## Estimate your spend
 

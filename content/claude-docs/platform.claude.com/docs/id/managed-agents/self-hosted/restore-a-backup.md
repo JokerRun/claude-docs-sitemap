@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/managed-agents/self-hosted/restore-a-backup
-fetched_at: 2026-12-17T02:12:45.298633Z
-sha256: 22a09f8c2dcf61969452aa791721d06cacb495354d3775b8174a7fa137ff5d80
+fetched_at: 2026-12-23T02:12:19.958008Z
+sha256: 7cf9be9310bf6127182c7ec5788672acd8c961acacb6b1b7da2a0c143404e1c3
 ---
 
 ---
@@ -40,6 +40,7 @@ Jika Anda menggunakan workload authorization grants, pemulihan dapat menghapus k
 Untuk memulihkan cadangan, Anda memerlukan hal-hal berikut:
 
 * **Cadangan dan kunci cadangannya:** Anda membuat keduanya saat Anda [mencadangkan database](https://platform.claude.com/docs/id/managed-agents/self-hosted/upgrade#back-up-the-database). Dalam perintah, ganti `cma_server-<old-version>.dump.age` dan `cma-backup.agekey` dengan path keduanya.
+* **`age`:** Perintah yang memuat cadangan akan mendekripsinya dengan [alat enkripsi `age`](https://age-encryption.org). Gunakan versi 1.4.0 atau yang lebih baru.
 * **Arsip dan pengaturan rilis lama:** Jika belum, [siapkan file rilis lama](https://platform.claude.com/docs/id/managed-agents/self-hosted/roll-back#prepare-the-old-files) dan [matikan pembersihan idle](https://platform.claude.com/docs/id/managed-agents/self-hosted/roll-back#turn-off-idle-cleanup).
 * **Ruang disk untuk dua database:** Database Anda saat ini tetap ada hingga Anda menghapusnya.
 * **Login administrator database, jika Anda melakukan deployment di Kubernetes:** Anda menggunakannya untuk membuat, mengganti nama, dan menghapus database.
@@ -67,7 +68,7 @@ Setiap role PostgreSQL dapat terhubung ke database baru dan membaca teks sesi ak
          | PGSSLMODE=require pg_restore -d '<connection-string-for-restored-database>' --no-owner --exit-on-error
        ```
 
-    Pemuatan yang berhasil tidak mencetak apa pun. Jika Anda mendapatkan error, perbaiki penyebabnya, jalankan `DROP DATABASE <database>_restored;`, lalu ulangi langkah 2 dan 3.
+    Jika Anda mendapatkan error, perbaiki penyebabnya, jalankan `DROP DATABASE <database>_restored;`, lalu ulangi langkah 2 dan 3.
   </Tab>
 
   <Tab title="Docker Compose">
@@ -446,7 +447,7 @@ Dalam perintah, ganti `cma_server-<old-version>.dump.age` dan `cma-backup.agekey
          | PGSSLMODE=require pg_restore -d '<connection-string-for-restored-database>' --no-owner --exit-on-error
        ```
 
-    Pemuatan yang berhasil tidak mencetak apa pun. Jika Anda mendapatkan error, perbaiki penyebabnya, jalankan `DROP DATABASE <database>_restored;`, lalu ulangi langkah 2 dan 3.
+    Jika Anda mendapatkan error, perbaiki penyebabnya, jalankan `DROP DATABASE <database>_restored;`, lalu ulangi langkah 2 dan 3.
 
     Setelah selesai, hapus database kedua sebagai administrator database:
 

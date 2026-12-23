@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/academy/enrollments/list
-fetched_at: 2026-12-22T02:12:03.361829Z
-sha256: 6dc9b9295fe7f58ac6b7455c6dee328f3d2ba1bdeb81b89c6a6f92c51eccdb67
+fetched_at: 2026-12-23T02:12:19.958008Z
+sha256: 0ac885ebaeb753d1036ee097475685a4ba64c8625cc095c4b310ca6d7da6f30c
 ---
 
 ---
@@ -207,6 +207,8 @@ This endpoint is available to Claude Enterprise organizations only. It is not av
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
+
+  - `"resumption-2026-10-08"`
 
 ## Returns
 

@@ -1,14 +1,14 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/thinking-troubleshooting
-fetched_at: 2026-12-22T02:12:03.361829Z
-sha256: 2ab787203ad579fd6d89f8d5f2674a61064c4148fe72a08ce22034e3e50d1730
+fetched_at: 2026-12-23T02:12:19.958008Z
+sha256: 9efd52ac1126c69b403fa46e4a2cd92c63d06a71935601f5d9d1a643a5ef888e
 ---
 
 ---
-title: Pemecahan masalah thinking
+title: Pemecahan masalah pemikiran
 url: https://platform.claude.com/docs/id/build-with-claude/thinking-troubleshooting
-description: "Diagnosis dan perbaiki kegagalan thinking: error 400 konfigurasi, blok thinking kosong atau hilang, penghentian max_tokens, dan cache miss."
+description: Perbaiki blok pemikiran yang kosong atau hilang, jawaban yang terpotong, cache hit yang hilang, dan error terkait blok pemikiran.
 featureMetadata:
   status: stable
   zdr:
@@ -45,260 +45,196 @@ featureMetadata:
     Microsoft Foundry: stable
 ---
 
-<Note>
-  Untuk mempelajari bagaimana “zero data retention” (retensi data nol), atau ZDR, berlaku untuk fitur ini, lihat [API dan retensi data](https://platform.claude.com/docs/id/manage-claude/api-and-data-retention).
-</Note>
+## Field thinking kosong
 
-Halaman ini membahas kegagalan saat mengonfigurasi thinking atau melakukan round-trip blok thinking (mengirim kembali blok thinking yang dikembalikan dalam permintaan berikutnya). Bagian pertama memetakan setiap model ke konfigurasi thinking yang didukungnya dan yang ditolaknya. Setiap bagian setelahnya dimulai dari gejala yang Anda amati, sehingga Anda dapat mencocokkan pesan error atau respons yang tidak terduga langsung dengan penyebab dan perbaikannya. Untuk mempelajari cara kerja thinking, lihat ikhtisar [Pemikiran](https://platform.claude.com/docs/id/build-with-claude/thinking).
+Atur `display` ke `"summarized"` di `thinking`. Banyak model secara default menggunakan `"omitted"`, yang mengembalikan blok pemikiran dengan signature dan tanpa teks. [Default display berdasarkan model](https://platform.claude.com/docs/id/build-with-claude/thinking/reference/configuration#display-defaults-by-model), dalam Konfigurasi pemikiran, mencantumkan model-model tersebut. Dengan `"titles"`, hanya permintaan streaming yang mendapatkan [judul pemikiran](https://platform.claude.com/docs/id/build-with-claude/thinking/titles), dan tidak setiap blok mendapatkannya.
 
-## Dukungan thinking, default, dan konfigurasi yang ditolak per model
+Dengan `"summarized"`, Claude Opus 5.6 dan Claude Sonnet 5.6 tetap dapat [mengembalikan blok kosong](https://platform.claude.com/docs/id/build-with-claude/thinking/reference/blocks#missing-summary), bahkan dalam respons yang berakhir secara normal. Periksa alasan berhenti untuk melihat apakah [penolakan](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback) atau [batas output](https://platform.claude.com/docs/id/build-with-claude/thinking-troubleshooting#stopped-at-max-tokens) yang memotong penalaran tersebut.
 
-Sebagian besar error konfigurasi thinking adalah ketidakcocokan antara nilai `thinking.type` dalam permintaan dan apa yang didukung model. Pada sebagian besar model, thinking berjalan sebagai `thinking: {type: "adaptive"}`, dan banyak model mengaktifkannya secara default. Beberapa model yang lebih lama justru menggunakan [“extended thinking” (pemikiran diperpanjang)](https://platform.claude.com/docs/id/build-with-claude/extended-thinking), mode manual lama yang dikonfigurasi sebagai `thinking: {type: "enabled", budget_tokens: N}`.
+Blok kosong tetap valid jika memiliki signature. Kirim kembali blok tersebut seperti blok lainnya.
 
-“Extended thinking” (pemikiran diperpanjang) (`thinking.type: "enabled"` dengan `budget_tokens`) sudah tidak digunakan lagi (deprecated) pada model Claude 4.6 (permintaan yang menggunakannya masih berhasil). Claude 4.7 dan model yang lebih baru tidak mendukungnya dan menolak permintaan yang menggunakannya, dengan mengembalikan error 400. Pada Claude 4.5 dan model sebelumnya yang mendukung thinking, pemikiran diperpanjang adalah satu-satunya mode thinking yang tersedia. Claude Mythos Preview mendukung kedua mode tersebut. Jika kedua mode tersedia, gunakan [adaptive thinking](https://platform.claude.com/docs/id/build-with-claude/thinking) (pemikiran adaptif) sebagai gantinya.
+## Teks pemikiran datang terlambat dalam stream
 
-Tabel ini mencantumkan jenis thinking setiap model, nilai default-nya, dan nilai `thinking.type` yang ditolaknya dengan error 400. Setiap model kecuali Claude Sonnet 5.5 juga menolak `"between_tools"`. Untuk mengetahui fungsi setiap nilai yang diterima, lihat [Mengonfigurasi pemikiran](https://platform.claude.com/docs/id/build-with-claude/thinking#configuring-thinking).
+Biarkan stream tetap terbuka. Pada Claude Opus 5.6 dan Claude Sonnet 5.6, [setiap ringkasan tiba setelah penalaran berakhir](https://platform.claude.com/docs/id/build-with-claude/thinking/reference/blocks#summaries-that-dont-stream), dan tidak ada pengaturan permintaan yang dapat mengubah hal tersebut. Untuk menampilkan progres saat Claude berpikir, stream [perkiraan jumlah token](https://platform.claude.com/docs/id/build-with-claude/thinking/reference/blocks#showing-progress), yang masih dalam beta. Untuk menampilkan apa yang sedang dikerjakan Claude, minta [judul pemikiran](https://platform.claude.com/docs/id/build-with-claude/thinking/titles), yang juga masih dalam beta, sebagai pengganti ringkasan.
 
-| Model | Jenis thinking | Default | Ditolak dengan 400 |
-| ----- | ----- | ----- | ----- |
-| Claude Fable 5.2 | Hanya adaptif | Selalu aktif | `"enabled"`, `"disabled"` |
-| Claude Mythos 5.2 | Hanya adaptif | Selalu aktif | `"enabled"`, `"disabled"` |
-| Claude Fable 5.1 | Hanya adaptif | Selalu aktif | `"enabled"`, `"disabled"` |
-| Claude Mythos 5.1 | Hanya adaptif | Selalu aktif | `"enabled"`, `"disabled"` |
-| Claude Fable 5 | Hanya adaptif | Selalu aktif | `"enabled"`, `"disabled"` |
-| Claude Mythos 5 | Hanya adaptif | Selalu aktif | `"enabled"`, `"disabled"` |
-| Claude Mythos Preview | Adaptif, diperpanjang | Selalu aktif | `"disabled"` |
-| Claude Opus 5.6 | Hanya adaptif | Selalu aktif | `"enabled"`, `"disabled"` |
-| Claude Opus 5.5 | Hanya adaptif | Selalu aktif | `"enabled"`, `"disabled"` |
-| Claude Opus 5 | Hanya adaptif | Aktif | `"enabled"`, `"disabled"`<sup>2</sup> |
-| Claude Opus 4.8 | Hanya adaptif | Nonaktif | `"enabled"` |
-| Claude Opus 4.7 | Hanya adaptif | Nonaktif | `"enabled"` |
-| Claude Sonnet 5.6 | Hanya adaptif | Selalu aktif | `"enabled"`, `"disabled"` |
-| Claude Sonnet 5.5 | Adaptif, `between_tools`<sup>2</sup> | Aktif | `"enabled"`, `"disabled"` |
-| Claude Sonnet 5 | Hanya adaptif | Aktif | `"enabled"` |
-| Claude Haiku 5.5 | Hanya adaptif | Aktif | `"enabled"`, `"disabled"`<sup>2</sup> |
-| Claude Opus 4.6 | Adaptif, diperpanjang (usang)<sup>1</sup> | Nonaktif | Tidak ada |
-| Claude Sonnet 4.6 | Adaptif, diperpanjang (usang)<sup>1</sup> | Nonaktif | Tidak ada |
-| Claude Opus 4.5 | Hanya diperpanjang | Nonaktif | `"adaptive"` |
-| Claude Haiku 4.5 | Hanya diperpanjang | Nonaktif | `"adaptive"` |
-| Claude Sonnet 4.5 | Hanya diperpanjang | Nonaktif | `"adaptive"` |
+## Stream mengalami timeout saat Claude berpikir
 
-*<sup>1</sup> `enabled` dan `budget_tokens` masih berfungsi pada model-model ini tetapi sudah usang; gunakan pemikiran adaptif sebagai gantinya.*\
-*<sup>2</sup> Model ini menerima nilai ini hanya pada [effort](https://platform.claude.com/docs/id/build-with-claude/effort) `high` atau lebih rendah. Saat thinking nonaktif, [perubahan effort per pesan](https://platform.claude.com/docs/id/build-with-claude/thinking-troubleshooting#error-effort-cannot-change) dapat mengembalikan error 400.*
+Setel ulang timer klien atau proxy Anda pada setiap event, atau naikkan timeout-nya. [Menghindari timeout saat Claude berpikir](https://platform.claude.com/docs/id/build-with-claude/thinking/reference/blocks#avoiding-timeouts), dalam Blok pemikiran, berisi langkah-langkahnya.
 
-Anda tidak dapat menonaktifkan thinking pada model yang ditandai “Selalu aktif.” Untuk menonaktifkannya pada model yang ditandai “Aktif,” kirim `thinking: {type: "disabled"}`. Pengecualiannya adalah Claude Sonnet 5.5, yang menggunakan `thinking: {type: "between_tools"}` untuk menonaktifkan thinking di awal (thinking sebelum respons).
+## Kode gagal pada blok konten pertama
 
-Claude Opus 4.1 hanya mendukung pemikiran diperpanjang. Lihat [Penghentian model](https://platform.claude.com/docs/id/about-claude/model-deprecations) untuk ketersediaannya.
+Pilih blok berdasarkan `type` dan baca jawaban dari blok `text`. Respons yang menyertakan pemikiran dimulai dengan blok `thinking`, sehingga `content[0]` tidak memiliki field `text`.
 
-## Error 400 menyatakan `"thinking.type.enabled"` tidak didukung
+## Beberapa respons tidak memiliki blok pemikiran
 
-Permintaan gagal dengan error 400 yang pesannya berbunyi:
+Naikkan [effort](https://platform.claude.com/docs/id/build-with-claude/effort) jika permintaan tersebut memerlukan lebih banyak penalaran. Periksa penyebab berikut, dimulai dari yang paling mungkin:
 
-```text wrap
-"thinking.type.enabled" is not supported for this model. Use "thinking.type.adaptive" and "output_config.effort" to control thinking behavior.
-```
+* **Claude tidak perlu berpikir:** Dengan [pemikiran adaptif](https://platform.claude.com/docs/id/build-with-claude/thinking/adaptive), Claude melewati pemikiran pada permintaan yang dapat dijawabnya secara langsung. Tidak ada level effort yang menjamin adanya blok.
+* **Model tidak berpikir secara default:** Pada beberapa model, pemikiran nonaktif hingga Anda mengatur `thinking`. [Tipe pemikiran berdasarkan model](https://platform.claude.com/docs/id/build-with-claude/thinking/reference/configuration#thinking-types-by-model), dalam Konfigurasi pemikiran, menunjukkan model mana saja.
+* **Anda memaksakan pemanggilan alat:** Dengan `tool_choice` diatur ke `any` atau alat bernama, respons dimulai dengan pemanggilan tersebut. Gunakan `auto` dan sebutkan dalam prompt kapan harus memanggil alat tersebut.
+* **Pengaturan berubah selama loop alat:** API dapat membuang pemikiran untuk permintaan tersebut, tanpa error. Ubah pengaturan di antara giliran. [Perubahan selama satu giliran](https://platform.claude.com/docs/id/build-with-claude/thinking/reference/tool-use#changes-during-a-turn), dalam Pemikiran dengan penggunaan alat, berisi aturannya.
 
-Ini terjadi karena model yang Anda minta tidak mendukung pemikiran diperpanjang (lihat [tabel konfigurasi per model](https://platform.claude.com/docs/id/build-with-claude/thinking-troubleshooting#rejected-configurations)).
+## Agen diam di antara pemanggilan alat
 
-Ubah permintaan ke `thinking: {type: "adaptive"}` dan arahkan kedalaman thinking dengan `effort` alih-alih `budget_tokens`. [Migrasi ke pemikiran adaptif](https://platform.claude.com/docs/id/build-with-claude/extended-thinking#migrating-to-adaptive-thinking) memandu Anda melalui konversinya.
+Tampilkan [pembaruan progres](https://platform.claude.com/docs/id/build-with-claude/thinking/progress-updates). Pada model yang menulisnya, catatan di antara pemanggilan alat dikembalikan sebagai blok pemikiran, yang kosong secara default.
 
-## Error 400 setelah mengirim `thinking: {type: "disabled"}`
+## Biaya naik setelah beralih model
 
-Pesan error dan perbaikannya bergantung pada model.
+Turunkan effort dan bandingkan `usage.output_tokens_details.thinking_tokens` sebelum dan sesudahnya. Model Claude 5 dan yang lebih baru berpikir secara default, dan pemikiran ditagih sebagai output. Kode dari model yang pemikirannya nonaktif secara default akan membayar pemikiran pada model-model ini.
 
-**[Model dengan thinking yang selalu aktif](https://platform.claude.com/docs/id/build-with-claude/thinking-troubleshooting#rejected-configurations)**, seperti Claude Opus 5.6 dan Claude Sonnet 5.6, mengembalikan pesan ini:
+## Respons berhenti sebelum jawaban selesai
 
-```text wrap
-"thinking.type.disabled" is not supported for this model. Use "thinking.type.adaptive" and to minimize thinking, set "output_config.effort" to "low".
-```
+Naikkan `max_tokens` jika permintaan tersebut memerlukan penalaran, atau turunkan effort jika tidak. `stop_reason` bernilai `max_tokens` berarti pemikiran dan teks bersama-sama mencapai batas. Batas yang cukup untuk jawaban saja sering kali terlalu kecil begitu Claude berpikir tentang permintaan yang sulit.
 
-Hilangkan field `thinking` (csharp, go: `Thinking`). Untuk mengurangi biaya atau latensi, turunkan level [effort](https://platform.claude.com/docs/id/build-with-claude/effort). Jika tujuan Anda adalah menyembunyikan teks thinking, model-model ini sudah [menghilangkannya secara default](https://platform.claude.com/docs/id/build-with-claude/thinking#controlling-thinking-display).
+Saat pemikiran menggunakan seluruh `max_tokens`, [Resumable Messages](https://platform.claude.com/docs/id/build-with-claude/resumption) memungkinkan Claude melanjutkan penalaran yang sama dalam permintaan lain.
 
-Claude Mythos Preview menggunakan perbaikan yang sama, tetapi pesannya berbunyi:
+## SDK menolak nilai `max_tokens` yang besar
+
+Stream permintaan tersebut dan kumpulkan pesan akhir dengan helper SDK. SDK dapat menolak permintaan yang dapat berjalan lebih dari 10 menit tanpa streaming. [Permintaan panjang](https://platform.claude.com/docs/id/build-with-claude/thinking/reference/configuration#long-requests) berisi ambang batas untuk setiap SDK.
+
+## Cache hit menurun setelah perubahan pengaturan
+
+Jaga agar `thinking.type` dan effort tingkat atas tetap sama untuk seluruh percakapan. Keduanya merupakan bagian dari prompt yang di-cache, sehingga perubahan dapat membuat konten yang di-cache tidak lagi cocok. Untuk mengubah effort di tengah jalan dan mempertahankan cache, gunakan [effort per pesan](https://platform.claude.com/docs/id/build-with-claude/effort-per-message).
+
+## Token output lebih tinggi daripada teks yang terlihat
+
+Baca `usage.output_tokens_details.thinking_tokens` untuk melihat porsi yang digunakan untuk pemikiran. Token output menghitung pemikiran secara penuh, sedangkan respons menampilkan ringkasan atau tidak menampilkan apa pun. [Harga pemikiran](https://platform.claude.com/docs/id/build-with-claude/thinking/pricing#how-usage-is-counted) berisi contohnya.
+
+## Claude menolak menulis penalarannya dalam jawaban
+
+Baca ringkasan pemikiran alih-alih meminta penalaran dalam teks respons. Claude dapat menolak permintaan seperti itu, dengan `reasoning_extraction` sebagai `stop_details.category`. [Kategori penolakan](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback/reference/categories) menjelaskan model mana yang melakukannya dan apa yang harus diminta.
+
+## Error
+
+Error tentang `"enabled"` ada di [Pemecahan masalah pemikiran diperpanjang](https://platform.claude.com/docs/id/build-with-claude/extended-thinking/troubleshooting), dan error tentang `"disabled"` dan `"between_tools"` ada di [Pemecahan masalah menonaktifkan pemikiran](https://platform.claude.com/docs/id/build-with-claude/thinking/turn-off/troubleshooting). Untuk error yang menyertakan `The block is bound to a different conversation`, lihat [Perbaiki blok pemikiran yang terikat ke percakapan lain](https://platform.claude.com/docs/id/build-with-claude/preserved-thinking/fix-bound-to-a-different-conversation).
+
+Salah satu penyebab error tersebut adalah [pemanggilan alat asinkron](https://platform.claude.com/docs/id/agents-and-tools/tool-use/async-tools) yang sedang berjalan selama [compaction pada ambang batas token](https://platform.claude.com/docs/id/build-with-claude/compaction-threshold) dan kemudian Anda edit atau hapus. Biarkan pemanggilan tersebut dan hasil terbarunya apa adanya di `messages` (csharp, go: `Messages`), dan kirimkan hasil-hasil berikutnya dalam blok baru. [Pemikiran yang dipertahankan](https://platform.claude.com/docs/id/agents-and-tools/tool-use/async-tools-with-other-features#preserved-thinking), dalam Alat asinkron dengan fitur lain, berisi aturannya.
+
+Error-error ini merupakan respons 400 `invalid_request_error`.
+
+### Blok pemikiran telah dimodifikasi
 
 ```text wrap
-"thinking.type.disabled" is not supported for this model. Thinking defaults to adaptive mode when not specified; use "thinking.type.enabled" with "budget_tokens" for extended thinking.
+messages.{i}.content.{j}: `thinking` or `redacted_thinking` blocks in the latest assistant message cannot be modified. These blocks must remain as they were in the original response.
 ```
 
-**Claude Sonnet 5.5** mengembalikan pesan ini di setiap level effort:
+Sebuah blok pemikiran diedit, diurutkan ulang, atau dihapus dari rangkaian blok. Ini dapat terjadi di giliran asisten mana pun, meskipun pesan menyebutkan `latest`. Kirim kembali setiap giliran asisten persis seperti yang diterima, termasuk blok `redacted_thinking`.
+
+### Signature tidak valid
 
 ```text wrap
-To turn thinking off on this model, send "thinking": {"type": "between_tools"} instead of {"type": "disabled"}. The model does not think before responding. The short updates it writes between tool calls come back as thinking blocks.
+messages.{i}.content.{j}: Invalid `signature` in `thinking` block
 ```
 
-Untuk menonaktifkan thinking di awal, kirim `thinking: {type: "between_tools"}` pada effort `high` atau lebih rendah.
+Signature terpotong, diubah, atau dikirim kosong. Simpan signature secara utuh. Saat Anda melakukan streaming, bangun pesan dengan helper SDK agar event `signature_delta` tetap disimpan.
 
-**Claude Opus 5 dan Claude Haiku 5.5** mengembalikan [pesan tentang level effort](https://platform.claude.com/docs/id/build-with-claude/thinking-troubleshooting#error-effort-thinking-disabled) pada `xhigh` atau `max`. Turunkan effort ke `high` atau lebih rendah, atau kirim `thinking: {type: "adaptive"}`.
-
-## Error 400 menyatakan `"thinking.type.between_tools"` tidak didukung
-
-Permintaan gagal dengan error 400 yang pesannya diawali dengan:
+### Signature hilang
 
 ```text wrap
-"thinking.type.between_tools" is not supported for this model.
+messages.{i}.content.{j}.thinking.signature: Field required
 ```
 
-Hilangkan field `thinking` (csharp, go: `Thinking`) atau kirim [nilai yang diterima model Anda](https://platform.claude.com/docs/id/build-with-claude/thinking#configuring-thinking). Hanya Claude Sonnet 5.5 yang menerima `"between_tools"`.
+Blok dibangun ulang tanpa signature-nya. Kirim kembali blok dari respons. Blok pemikiran tidak dapat ditulis secara manual.
 
-Jika Anda beralih ke Claude Sonnet 5.6, antisipasi perubahan berikut:
-
-* **Thinking selalu aktif.** Untuk membatasi biaya dan latensi yang dapat ditambahkannya, [mulailah pada effort `low`](https://platform.claude.com/docs/id/models/sonnet-5-6/migration-guide#turn-off-up-front-thinking).
-* **Pembaruan progres yang lebih panjang dari satu atau dua kalimat disembunyikan secara default.** Pembaruan tersebut dikembalikan sebagai blok `thinking` kosong kecuali Anda [mengatur tampilan thinking untuk menampilkannya](https://platform.claude.com/docs/id/models/sonnet-5-6/migration-guide#show-thinking-text).
-
-## Error 400 menyatakan level effort tidak didukung saat thinking dinonaktifkan
-
-Permintaan gagal dengan error 400 yang pesannya menyebutkan level effort yang Anda kirim:
+### Blok pemikiran dalam pesan pengguna
 
 ```text wrap
-output_config.effort 'xhigh' is not supported when thinking is disabled on this model. Use effort 'high' or below, or enable thinking.
+messages.{i}.content: thinking blocks may only be in `assistant` messages
 ```
 
-Turunkan [effort](https://platform.claude.com/docs/id/build-with-claude/effort) ke `high` atau lebih rendah. Batas tersebut berlaku saat Anda menonaktifkan thinking dengan `"disabled"` pada Claude Opus 5 dan Claude Haiku 5.5, atau dengan `"between_tools"` pada Claude Sonnet 5.5.
+Sebuah blok pemikiran berada dalam pesan `user`. Pindahkan blok tersebut kembali ke pesan asisten asalnya.
 
-Untuk berjalan pada `xhigh` atau `max`, gunakan pemikiran adaptif: hilangkan field `thinking` (csharp, go: `Thinking`) atau kirim `thinking: {type: "adaptive"}`. Itulah yang dimaksud error tersebut dengan “enable thinking.” Jangan kirim `"enabled"`, yang ditolak oleh model-model ini.
-
-## Error 400 menyatakan effort tidak dapat berubah saat thinking dinonaktifkan
-
-Permintaan yang menetapkan [effort per pesan](https://platform.claude.com/docs/id/build-with-claude/effort-per-message) gagal dengan error 400 seperti ini:
+### Breakpoint cache pada blok pemikiran
 
 ```text wrap
-messages.N: output_config.effort 'low' differs from the 'high' in effect before it; effort cannot change when thinking is disabled on this model. Use effort 'high', or enable thinking.
+messages.{i}.content.{j}.thinking.cache_control: Extra inputs are not permitted
 ```
 
-Hapus effort per pesan pada posisi `N` di `messages`, atau atur ke level yang sedang berlaku. [Beberapa model tidak dapat mengubah effort di tengah percakapan](https://platform.claude.com/docs/id/build-with-claude/effort-per-message#errors) selama `thinking.type` bernilai `"disabled"` atau `"between_tools"`.
+Sebuah blok pemikiran memiliki breakpoint cache. Letakkan `cache_control` pada blok yang lebih belakang. Pemikiran sebelumnya akan di-cache bersamanya.
 
-Untuk memvariasikan effort pada setiap giliran, gunakan pemikiran adaptif: hilangkan field `thinking` (csharp, go: `Thinking`) atau kirim `thinking: {type: "adaptive"}`. Itulah yang dimaksud error tersebut dengan “enable thinking.”
+### Permintaan diakhiri dengan pemikiran
 
-## Error 400 menyatakan pemikiran adaptif tidak didukung
+```text wrap
+messages.{i}: The final block in an assistant message cannot be `thinking`.
+```
 
-Permintaan gagal dengan error 400 yang pesannya berbunyi:
+Permintaan diakhiri dengan pesan asisten yang blok terakhirnya adalah pemikiran, sering kali dari respons yang terpotong. Tambahkan pesan `user` setelahnya atau hapus pesan yang terpotong tersebut dan kirim ulang permintaan dengan `max_tokens` yang lebih tinggi.
+
+### Pemikiran adaptif tidak didukung
 
 ```text wrap
 adaptive thinking is not supported on this model
 ```
 
-Ini terjadi karena model tersebut hanya mendukung pemikiran diperpanjang (lihat [tabel konfigurasi per model](https://platform.claude.com/docs/id/build-with-claude/thinking-troubleshooting#rejected-configurations)).
+Model tersebut hanya memiliki pemikiran diperpanjang, yang sudah usang. Beralihlah ke model yang memiliki pemikiran adaptif atau gunakan [pemikiran diperpanjang](https://platform.claude.com/docs/id/build-with-claude/extended-thinking) hingga Anda melakukannya.
 
-Gunakan `thinking: {type: "enabled", budget_tokens: N}` sebagai gantinya. Lihat [Pemikiran diperpanjang](https://platform.claude.com/docs/id/build-with-claude/extended-thinking) untuk konfigurasinya. Untuk mendapatkan pemikiran adaptif, [bermigrasilah ke model yang lebih baru](https://platform.claude.com/docs/id/about-claude/models/migration-guide).
-
-## Error 400 menyatakan blok thinking tidak dapat dimodifikasi
-
-Permintaan yang mengembalikan hasil alat gagal dengan 400 `invalid_request_error` yang pesannya berisi:
+### Anggaran dengan pemikiran adaptif
 
 ```text wrap
-`thinking` or `redacted_thinking` blocks in the latest assistant message cannot be modified
+thinking.adaptive.budget_tokens: Extra inputs are not permitted
 ```
 
-Dalam percakapan multi-giliran dan penggunaan alat, Anda mengirim pesan asisten sebelumnya kembali ke API, termasuk blok `thinking` dan `redacted_thinking`-nya. API memverifikasi signature-nya.
+Pemikiran adaptif tidak menggunakan anggaran token. Hapus `budget_tokens` dan atur [effort](https://platform.claude.com/docs/id/build-with-claude/effort).
 
-Error ini dapat berarti bahwa blok thinking dalam permintaan tidak cocok dengan yang dikembalikan API. Ketidakcocokan tersebut dapat terjadi di giliran asisten mana pun, meskipun pesan error menyebutkan “latest.”
-
-Gemakan kembali giliran asisten secara verbatim, termasuk blok thinking. Lihat [Mempertahankan blok thinking](https://platform.claude.com/docs/id/build-with-claude/thinking#preserving-thinking-blocks) untuk aturannya, dan contoh perjalanan bolak-balik lengkap di [Thinking dalam alur kerja alat dan multi-giliran](https://platform.claude.com/docs/id/build-with-claude/thinking-tool-workflows#two-turn-tool-use-round-trip) untuk kode yang benar di setiap SDK.
-
-## Error 400 menyatakan signature blok thinking tidak valid
-
-Permintaan yang memutar ulang blok thinking ke [model dengan pemikiran yang dipertahankan](https://platform.claude.com/docs/id/build-with-claude/preserved-thinking/prefix-checks#outcomes) dapat gagal dengan 400 `invalid_request_error` yang pesannya diawali dengan:
+### Nilai display tidak diterima
 
 ```text wrap
-messages.{i}.content.{j}: Invalid `signature` in `thinking` block. The block is bound to a different conversation. Remove the block, or set `thinking.block_binding.prefix_mismatch_behavior` to "drop_block".
+thinking.{type}.display: Input should be 'summarized', 'omitted'
 ```
 
-Blok tersebut gagal dalam [pemeriksaan prefiks](https://platform.claude.com/docs/id/build-with-claude/preserved-thinking/prefix-checks#prefix-check): prompt `system`, `tools`, atau pesan-pesan sebelumnya berubah di antara permintaan. Error ini akan terus berulang selama riwayat yang tersimpan masih memuat perubahan tersebut, bahkan setelah Anda memperbaiki kode Anda. Untuk melanjutkan percakapan, lakukan salah satu dari hal berikut:
+Nilai `display` tidak dikenal, atau bernilai `"updates"` dan permintaan tidak menyertakan beta. Kirim nilai yang tercantum, atau beta `thinking-display-updates-2026-08-18` untuk [pembaruan progres](https://platform.claude.com/docs/id/build-with-claude/thinking/progress-updates). Nilai `"titles"` memerlukan beta `thinking-display-titles-2026-12-01` untuk [judul pemikiran](https://platform.claude.com/docs/id/build-with-claude/thinking/titles).
 
-* **Biarkan API membuang thinking yang tidak valid.** Pada percobaan ulang dan setiap permintaan berikutnya, kirimkan header beta `thinking-binding-controls-2026-08-01` dan atur `thinking.block_binding.prefix_mismatch_behavior` ke `"drop_block"`. Ini memerlukan `thinking: {type: "adaptive"}`, jadi gunakan opsi berikutnya untuk tetap menonaktifkan thinking.
-* **Hapus sendiri thinking yang tidak valid.** Hapus blok yang disebutkan dalam error dan setiap blok `thinking` dan `redacted_thinking` setelahnya, dan jangan sertakan blok-blok tersebut dalam permintaan berikutnya. Pada beberapa riwayat, Anda perlu [menghapus semua blok thinking](https://platform.claude.com/docs/id/build-with-claude/preserved-thinking/fix-bound-to-a-different-conversation#remove-by-hand).
+## Tips debugging
 
-Kemudian, perbaiki penyebabnya agar percakapan baru tidak mengalami error tersebut. Bagian selanjutnya dari pesan error dapat [menyebutkan apa yang berubah](https://platform.claude.com/docs/id/build-with-claude/preserved-thinking/fix-bound-to-a-different-conversation#prefix-mismatch-error-details). Penyebabnya meliputi hal-hal berikut:
+* **Lihat apakah Claude berpikir:** Cari blok `thinking` di `content` dan baca `usage.output_tokens_details.thinking_tokens`.
+* **Baca penalarannya:** Kirim ulang permintaan dengan `display` diatur ke `"summarized"` untuk melihat di mana Claude salah membaca prompt.
+* **Periksa model:** Baca `capabilities.thinking.types` dari [Models API](https://platform.claude.com/docs/id/models/overview#using-the-models-api) untuk melihat nilai mana yang diterimanya.
+* **Minta bantuan:** Kirimkan kepada tim dukungan header `request-id` dari respons dan pesan error secara lengkap.
 
-* Giliran yang diedit, diurutkan ulang, atau dihapus
-* Pengingat per giliran yang disisipkan lalu kemudian dihapus
-* Prompt `system` atau array `tools` yang dibangun ulang
-* Compaction di sisi klien yang mempertahankan giliran terbaru beserta thinking-nya secara verbatim
-* [Pemanggilan alat asinkron](https://platform.claude.com/docs/id/agents-and-tools/tool-use/async-tools) yang sedang berjalan selama [compaction pada ambang batas token](https://platform.claude.com/docs/id/build-with-claude/compaction-threshold) dan kemudian diedit atau dihapus (lihat [Preserved thinking](https://platform.claude.com/docs/id/agents-and-tools/tool-use/async-tools-with-other-features#preserved-thinking) dalam Alat asinkron dengan fitur lain)
+## Selengkapnya tentang pemikiran
 
-Untuk pemanggilan seperti itu, error berasal dari pengeditan atau penghapusan yang Anda lakukan, bukan dari compaction. Setelah ringkasan, Claude tetap menerima pemanggilan yang sedang berjalan pada saat itu beserta hasil terbarunya. Biarkan pemanggilan tersebut dan hasil itu apa adanya di `messages`. Kirimkan hasil-hasil berikutnya dari pemanggilan tersebut dalam blok baru.
-
-Untuk menghindari perubahan tersebut, jaga agar riwayat tetap append-only (hanya ditambah di akhir). Kirimkan kembali giliran sebelumnya persis seperti yang dikirim dan diterima, dan tambahkan instruksi dengan [pesan sistem di tengah percakapan](https://platform.claude.com/docs/id/build-with-claude/mid-conversation-system-messages) alih-alih mengedit `system` atau `tools`. Untuk memangkas riwayat, gunakan [pengeditan konteks](https://platform.claude.com/docs/id/build-with-claude/context-editing) atau [compaction pada ambang batas token](https://platform.claude.com/docs/id/build-with-claude/compaction-threshold) di sisi server, yang tidak pernah menyebabkan error ini. Jika Anda menggunakan [compaction sesuai permintaan](https://platform.claude.com/docs/id/build-with-claude/compaction-on-demand), giliran yang Anda pertahankan harus memenuhi [syarat untuk thinking yang dipertahankan](https://platform.claude.com/docs/id/build-with-claude/compaction-thinking-blocks#conditions-for-kept-thinking-to-stay-valid).
-
-Dua masalah serupa bukan merupakan kegagalan pemeriksaan prefiks:
-
-* **Signature yang rusak:** Jika pesan error berhenti setelah ``Invalid `signature` in `thinking` block``, signature terpotong, diubah, atau dikirim kembali dalam keadaan kosong. Kirim kembali signature persis seperti yang diterima. Pengaturan `"drop_block"` tidak menghilangkan error ini.
-* **Blok yang tidak dapat dibaca model:** Setelah [peralihan model](https://platform.claude.com/docs/id/build-with-claude/preserved-thinking#switching-models), API membuang blok seperti itu tanpa error.
-
-## Field thinking kosong dalam respons
-
-Respons berisi blok `thinking`, tetapi field `thinking`-nya adalah string kosong dan hanya field `signature` yang terisi.
-
-Ini memang diharapkan pada model Claude 4.7 dan yang lebih baru serta Claude Mythos Preview, di mana [`display` secara default bernilai `"omitted"`](https://platform.claude.com/docs/id/build-with-claude/thinking#controlling-thinking-display). Untuk menerima teks, atur `display` (ruby: `display_`; csharp, go: `Display`) dalam konfigurasi thinking Anda ke salah satu nilai berikut:
-
-* `"summarized"` mengembalikan ringkasan penalaran Claude.
-* `"updates"` masih dalam beta dan hanya mengembalikan [pembaruan progres](https://platform.claude.com/docs/id/build-with-claude/thinking#progress-updates) yang ditulis beberapa model di antara pemanggilan alat.
-* `"titles"` masih dalam beta dan mengembalikan [judul pemikiran](https://platform.claude.com/docs/id/build-with-claude/thinking#thinking-titles) singkat. Hanya permintaan streaming yang mendapatkannya, dan tidak setiap blok mendapatkannya.
-
-Dengan `"summarized"`, Claude Opus 5.6 dan Claude Sonnet 5.6 tetap dapat [mengembalikan blok kosong](https://platform.claude.com/docs/id/build-with-claude/thinking#missing-summary), bahkan dalam respons yang berakhir secara normal. Periksa alasan berhenti untuk melihat apakah [penolakan](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback) atau [batas token output](https://platform.claude.com/docs/id/build-with-claude/thinking-troubleshooting#stopped-at-max-tokens) yang memotong penalaran tersebut.
-
-Blok yang field `thinking` (csharp, go: `Thinking`)-nya kosong tetap valid jika memiliki signature. Saat Anda [mengirim kembali giliran tersebut](https://platform.claude.com/docs/id/build-with-claude/preserved-thinking/change-tools-or-instructions#append-assistant-turns-exactly-as-returned), sertakan blok tersebut seperti blok lainnya.
-
-## Teks thinking datang terlambat saat streaming
-
-Dengan `display: "summarized"`, blok `thinking` terbuka tetapi hanya men-stream delta kosong hingga Claude selesai bernalar.
-
-Ini memang diharapkan pada Claude Opus 5.6 dan Claude Sonnet 5.6, di mana [setiap ringkasan tiba setelah penalaran berakhir](https://platform.claude.com/docs/id/build-with-claude/thinking#summaries-that-dont-stream). Tidak ada pengaturan permintaan yang dapat mengubah hal tersebut.
-
-Biarkan stream tetap terbuka. Untuk menampilkan progres saat Claude berpikir, stream [perkiraan jumlah token](https://platform.claude.com/docs/id/build-with-claude/thinking#showing-progress), yang masih dalam beta. Untuk menampilkan apa yang sedang dikerjakan Claude, minta [judul pemikiran](https://platform.claude.com/docs/id/build-with-claude/thinking#thinking-titles), yang juga masih dalam beta, sebagai pengganti ringkasan.
-
-## Tidak ada blok thinking yang muncul pada beberapa giliran
-
-Beberapa respons tidak berisi blok `thinking` sama sekali, meskipun thinking telah dikonfigurasi.
-
-Ini normal dengan pemikiran adaptif: Claude melewati thinking ketika menilai bahwa ia dapat menjawab secara langsung. Untuk thinking yang lebih banyak, naikkan level effort atau [arahkan dengan prompting](https://platform.claude.com/docs/id/build-with-claude/thinking-steering-and-cost#tuning-thinking-behavior).
-
-Pada model yang menerimanya, [penggunaan alat yang dipaksakan](https://platform.claude.com/docs/id/agents-and-tools/tool-use/define-tools#forcing-tool-use) (pilihan alat bernilai `any` atau `tool`) juga melewati thinking. Agar Claude dapat berpikir terlebih dahulu, gunakan `tool_choice: {"type": "auto"}` dan sebutkan dalam prompt kapan harus menggunakan alat tersebut.
-
-## Pemanggilan alat atau tag XML muncul dalam output teks
-
-Respons sesekali menulis pemanggilan alat ke dalam teksnya alih-alih menghasilkan blok `tool_use`, atau menyertakan `<thinking>` atau tag XML internal lainnya dalam teks yang terlihat. Pemanggilan alat yang bocor tidak pernah dijalankan, dan dalam loop agentik teks yang bocor tetap berada dalam riwayat percakapan, sehingga giliran berikutnya juga terpengaruh.
-
-Ini terjadi pada Claude Opus 5 ketika thinking dinonaktifkan, paling sering pada beban kerja yang banyak menggunakan alat seperti pencarian. Aturan prompt sistem yang menginstruksikan model untuk tidak berpikir atau tidak bernalar meningkatkan kebocoran tag.
-
-Aktifkan kembali thinking (default) dan gunakan level `effort` yang lebih rendah untuk mengontrol biaya token sebagai gantinya. Jika integrasi Anda harus tetap menonaktifkan thinking, terapkan mitigasi prompting di [Menjalankan dengan thinking dinonaktifkan](https://platform.claude.com/docs/id/build-with-claude/prompt-engineering/prompting-claude-opus-5#running-with-thinking-disabled).
-
-## Respons berhenti dengan `stop_reason: "max_tokens"`
-
-Respons berakhir dengan `stop_reason: "max_tokens"`, sering kali dengan blok teks yang terpotong atau hilang.
-
-Ini terjadi karena token thinking dihitung dalam `max_tokens`, sehingga proses thinking yang panjang dapat menghabiskan anggaran sebelum respons teks selesai.
-
-Naikkan `max_tokens` untuk menyisakan ruang bagi thinking dan teks, atau turunkan `effort` agar Claude menghabiskan lebih sedikit untuk thinking; lihat [Kontrol biaya](https://platform.claude.com/docs/id/build-with-claude/thinking-steering-and-cost#cost-control) dan [Thinking dan jendela konteks](https://platform.claude.com/docs/id/build-with-claude/thinking#thinking-and-the-context-window).
-
-## Cache hit menurun setelah mengubah pengaturan thinking
-
-`cache_read_input_tokens` turun menjadi nol pada permintaan yang sebelumnya mengenai cache.
-
-Ini terjadi karena konfigurasi thinking dan level effort (atau defaultnya) merupakan bagian dari prefiks prompt yang di-cache, sehingga mengubah salah satunya memulai prefiks baru. Beralih mode thinking dan mengubah `budget_tokens` menginvalidasi breakpoint cache pesan, dan mengubah nilai effort dapat menginvalidasinya. Perubahan tersebut juga dapat menginvalidasi breakpoint alat dan prompt sistem, tergantung di mana model merender konfigurasi tersebut.
-
-Jaga agar konfigurasi thinking dan level effort tetap konstan di seluruh permintaan yang berbagi percakapan; menetapkan parameter secara eksplisit ke nilai defaultnya setara dengan menghilangkannya dan tidak menginvalidasi. Lihat [Thinking dan caching prompt](https://platform.claude.com/docs/id/build-with-claude/thinking#thinking-and-prompt-caching).
-
-## Menetapkan effort tidak mengubah thinking
-
-Anda mengubah `effort` tetapi frekuensi atau kedalaman thinking tetap sama.
-
-Ini terjadi karena effort adalah pengungkit thinking utama hanya dalam mode adaptive. Pada model yang hanya mendukung pemikiran diperpanjang, kedalaman thinking diatur oleh `budget_tokens` sebagai gantinya.
-
-Sesuaikan `budget_tokens` pada model-model tersebut, atau periksa mode mana yang dijalankan model Anda; lihat [Thinking dan effort](https://platform.claude.com/docs/id/build-with-claude/thinking#thinking-and-effort). Pada Claude Opus 4.5, satu-satunya model khusus pemikiran diperpanjang yang mendukung effort, effort berpadu dengan anggaran; lihat [Aturan dan penyetelan anggaran](https://platform.claude.com/docs/id/build-with-claude/extended-thinking#budget-rules-and-tuning).
-
-## Langkah selanjutnya
-
-<CardGroup cols={3}>
+<CardGroup cols={2}>
   <Card title="Pemikiran" icon="brain" href="https://platform.claude.com/docs/id/build-with-claude/thinking">
-    Ikhtisar: apa itu thinking, cara mengonfigurasinya, dan bagaimana interaksinya dengan alat, caching, dan streaming.
+    Biarkan Claude bernalar melalui suatu masalah sebelum menjawab, dan pilih seberapa banyak penalaran tersebut yang Anda lihat.
   </Card>
 
-  <Card title="Error" icon="book" href="https://platform.claude.com/docs/id/api/errors">
-    Referensi error lengkap, termasuk error 400 konfigurasi thinking dengan pesan server persisnya.
+  <Card title="Harga" icon="coins" href="https://platform.claude.com/docs/id/build-with-claude/thinking/pricing">
+    Cara token pemikiran ditagih, di mana respons melaporkannya, dan cara membatasi biaya pemikiran.
   </Card>
 
-  <Card title="Migrasi ke pemikiran adaptif" icon="arrow-right" href="https://platform.claude.com/docs/id/build-with-claude/extended-thinking#migrating-to-adaptive-thinking">
-    Konversi permintaan `budget_tokens` ke pemikiran adaptif dengan effort.
+  <Card title="FAQ" icon="help" href="https://platform.claude.com/docs/id/build-with-claude/thinking/faq">
+    Jawaban singkat tentang apa yang ditampilkan pemikiran, berapa biayanya, dan apa yang harus disimpan dan dikirim kembali.
+  </Card>
+</CardGroup>
+
+## Referensi
+
+<CardGroup cols={2}>
+  <Card title="Konfigurasi pemikiran" icon="file" href="https://platform.claude.com/docs/id/build-with-claude/thinking/reference/configuration">
+    Field `thinking`, apa yang dilakukan setiap model dengan setiap nilai, default display, dan batas yang berlaku dengan pemikiran.
+  </Card>
+
+  <Card title="Blok pemikiran" icon="file" href="https://platform.claude.com/docs/id/build-with-claude/thinking/reference/blocks">
+    Blok pemikiran dan pemikiran yang disamarkan dalam respons, ringkasan dan signature-nya, cara di-stream, dan cara mengirimkannya kembali.
+  </Card>
+
+  <Card title="Pemikiran dengan penggunaan alat" icon="file" href="https://platform.claude.com/docs/id/build-with-claude/thinking/reference/tool-use">
+    Cara kerja pemikiran dalam loop alat, dengan blok yang harus dikirim kembali, perubahan selama giliran, pilihan alat, dan di mana pemikiran muncul.
+  </Card>
+
+  <Card title="Konteks dan caching pemikiran" icon="file" href="https://platform.claude.com/docs/id/build-with-claude/thinking/reference/context-and-caching">
+    Blok pemikiran sebelumnya mana yang dipertahankan setiap model, bagaimana pemikiran dihitung terhadap jendela konteks, dan apa yang membatalkan cache prompt.
+  </Card>
+</CardGroup>
+
+## Contoh
+
+<CardGroup cols={2}>
+  <Card title="Streaming ringkasan pemikiran" icon="lightbulb" href="https://platform.claude.com/docs/id/build-with-claude/thinking/examples/streaming-thinking-summaries">
+    Tampilkan ringkasan pemikiran Claude saat tiba, lalu jawabannya.
+  </Card>
+
+  <Card title="Membangun agen yang berpikir di seluruh panggilan alat" icon="graduation-cap" href="https://platform.claude.com/docs/id/build-with-claude/thinking/examples/think-with-tools-across-turns">
+    Bangun agen inventaris kecil yang bernalar di antara pemanggilan alat dan mempertahankan penalarannya dari satu giliran ke giliran berikutnya.
   </Card>
 </CardGroup>

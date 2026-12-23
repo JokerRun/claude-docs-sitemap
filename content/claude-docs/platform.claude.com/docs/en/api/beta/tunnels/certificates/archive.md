@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/tunnels/certificates/archive
-fetched_at: 2026-12-22T02:12:03.361829Z
-sha256: 06a8b3bcb117c4d970226d2f7507edef16ecff0f008fcb3b74dce8c9b3ae9386
+fetched_at: 2026-12-23T02:12:19.958008Z
+sha256: 8ac56c08dc5a5584c4846e46a8fa167032030a0270977e06df53909e8cec5d3a
 ---
 
 ---
@@ -153,6 +153,8 @@ Archives a tunnel certificate, removing it from the set Anthropic trusts for the
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
+
+  - `"resumption-2026-10-08"`
 
 - `"anthropic-workspace-id": optional string`
 

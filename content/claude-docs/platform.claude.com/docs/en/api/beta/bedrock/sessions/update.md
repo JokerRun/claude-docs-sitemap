@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/bedrock/sessions/update
-fetched_at: 2026-12-22T02:12:03.361829Z
-sha256: 727de85947f49c94139bf80d47890b8bd182610125756cec4369ce33cde624c6
+fetched_at: 2026-12-23T02:12:19.958008Z
+sha256: 7fc6675148419bec7e2ef8a9956a900852a6a8d1aea8809e882ed644b8a3bb39
 ---
 
 ---
@@ -147,6 +147,8 @@ Update Session
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
+
+  - `"resumption-2026-10-08"`
 
 ## Body parameters
 

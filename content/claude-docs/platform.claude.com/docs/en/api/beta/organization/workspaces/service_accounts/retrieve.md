@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/workspaces/service_accounts/retrieve
-fetched_at: 2026-12-22T02:12:03.361829Z
-sha256: 847435c9f9366f4b3e812099bc575ea56a85fd02a47943f23264bba1dc1ba1da
+fetched_at: 2026-12-23T02:12:19.958008Z
+sha256: 9ae2a5605ec1aa654de16e1fcfce13a3cb166b34375c4dce316ecd8f71a9f777
 ---
 
 ---
@@ -160,6 +160,8 @@ account returns 404.
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
+
+  - `"resumption-2026-10-08"`
 
 ## Returns
 

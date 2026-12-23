@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/bedrock/memory_stores/list
-fetched_at: 2026-12-22T02:12:03.361829Z
-sha256: ad5e01a14393eb8eee4426388cf92af3ca3f9a8e066ba421a8e54242bcbb8b08
+fetched_at: 2026-12-23T02:12:19.958008Z
+sha256: a57c4b6270b23426caf7e22a6993cfcfdef20d412dc2977b70b978577fb7287b
 ---
 
 ---
@@ -173,6 +173,8 @@ List Memory Stores
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
+
+  - `"resumption-2026-10-08"`
 
 ## Returns
 

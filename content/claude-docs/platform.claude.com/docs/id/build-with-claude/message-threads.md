@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/message-threads
-fetched_at: 2026-12-22T02:12:03.361829Z
-sha256: 2143f9e23f37eeb84b7e13a96ca4d8643cdc4748bd85b79b9648338441f3002d
+fetched_at: 2026-12-23T02:12:19.958008Z
+sha256: 0749534b6c746b6f25d5b456773752da1613cd34a6f22c26867a36fee294bc7d
 ---
 
 ---
@@ -655,7 +655,7 @@ API tidak menyimpan URL server MCP, token otorisasi MCP, atau `id` container. Ki
 
 Helper thread SDK secara otomatis mengecualikan `system` dan `tools` dari permintaan continue dan mengirim ulang field-field tetap pada setiap giliran.
 
-Jika Anda menggunakan [fallback sisi server](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback#server-side-fallback), kirim field `fallbacks` pada setiap permintaan dalam thread atau tidak sama sekali. Lihat [Menggunakan fallback dengan thread](https://platform.claude.com/docs/id/build-with-claude/message-threads#fallbacks).
+Jika Anda menggunakan [fallback sisi server](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback/server-side-fallback), kirim field `fallbacks` pada setiap permintaan dalam thread atau tidak sama sekali. Lihat [Menggunakan fallback dengan thread](https://platform.claude.com/docs/id/build-with-claude/message-threads#fallbacks).
 
 ### Kirim hanya pesan-pesan baru
 
@@ -666,6 +666,8 @@ API tidak mencocokkan pesan-pesan Anda dengan pesan-pesan yang sudah dimilikinya
 Thread bersifat “append-only” (hanya dapat ditambahkan), dan setiap `id` respons hanya dapat dilanjutkan satu kali. Selalu lanjutkan dari `id` respons terbaru dalam thread. Untuk mengedit atau membuat cabang dari pesan sebelumnya, mulai thread baru dengan permintaan create. Untuk mengganti giliran-giliran sebelumnya dengan ringkasan, lihat [Memadatkan percakapan](https://platform.claude.com/docs/id/build-with-claude/message-threads#compaction).
 
 Jika respons berhenti dengan [`stop_reason: "pause_turn"`](https://platform.claude.com/docs/id/build-with-claude/handling-stop-reasons#pause-turn), lanjutkan dengan permintaan continue dari `id` respons tersebut dan daftar `messages` kosong (`"messages": []`). Jika permintaan tersebut mengembalikan error 404, putar ulang seluruh percakapan, termasuk respons yang dijeda, dalam permintaan create baru. Jangan mengirim pesan `user` baru saat giliran sedang dijeda: API akan menolaknya. Dengan helper thread SDK, panggil `send()` (go, csharp: `Send()`; ruby: `send_message()`) tanpa pesan: helper mengirim permintaan ini dan melakukan pemutaran ulang jika terjadi error 404.
+
+Jika permintaan mengaktifkan Resumable Messages, yang masih dalam versi beta, langkah-langkah lain berlaku setelah penghentian `max_tokens`, `server_timeout`, atau `pause_turn`. Ikuti [Thread pesan](https://platform.claude.com/docs/id/build-with-claude/resumption-special-cases#message-threads) di Resumable Messages dengan fitur lain.
 
 ### Mengubah field khusus create atau field tetap
 
@@ -707,6 +709,7 @@ Permintaan continue mengembalikan error 404 dengan `error.details.error_code` di
 * Respons sebelumnya masih dalam proses pembuatan.
 * Permintaan berasal dari organisasi atau workspace yang berbeda.
 * Permintaan berasal dari pengguna atau akun layanan yang berbeda dari yang membuat thread. Thread yang dibuat dengan [kunci workspace (lama)](https://platform.claude.com/docs/id/manage-claude/api-keys#key-types) tetap terikat pada kunci tersebut, jadi gunakan kunci yang sama untuk seluruh thread.
+* Permintaan menambahkan, mengubah, atau tidak menyertakan ID profil pengguna `passthrough` dibandingkan dengan permintaan create. Jika itu adalah kesalahan, perbaiki ID tersebut dan coba lagi, karena pemutaran ulang [dapat kehilangan blok thinking sebelumnya](https://platform.claude.com/docs/id/manage-claude/user-profiles/attribute-requests#if-the-id-changes-during-a-conversation).
 * Pesan-pesan baru menambahkan sesuatu yang tidak dapat diterima oleh percakapan yang tersimpan. Misalnya, gambar pertama dalam percakapan yang sebelumnya tidak memiliki gambar dapat mengembalikan error ini. Dengan [“async tools” (alat asinkron)](https://platform.claude.com/docs/id/agents-and-tools/tool-use/async-tools), hal yang sama dapat terjadi pada blok `tool_result` dengan `status: "running"` atau blok `tool_result` berikutnya untuk pemanggilan tersebut. [Alat asinkron pada thread pesan](https://platform.claude.com/docs/id/agents-and-tools/tool-use/async-tools-with-other-features#async-tools-on-a-message-thread) mencantumkan kasus-kasusnya.
 * Respons sebelumnya berisi blok `compaction`, atau pesan-pesan baru berisi blok `compaction` yang memiliki ringkasan. Lihat [Thread pesan di Compaction pada ambang batas token](https://platform.claude.com/docs/id/build-with-claude/compaction-threshold#message-threads).
 
@@ -722,7 +725,7 @@ Jika model fallback yang menulis respons sebelumnya, lihat [Menggunakan fallback
 
 Dengan alat asinkron, pesan-pesan baru mungkin memiliki blok `tool_result` dengan `status: "running"` atau blok berikutnya untuk pemanggilan tersebut. Jika demikian, kirimkan pesan-pesan tersebut bersama percakapan pada langkah 2 karena permintaan create menerima setiap hasil yang diterima oleh permintaan tanpa `thread`. Blok seperti itu dalam permintaan berikutnya dapat kembali mengembalikan error tersebut bahkan tepat setelah pemutaran ulang. Hal itu tidak selalu berarti API tidak dapat menyimpan percakapan: [Alat asinkron pada thread pesan](https://platform.claude.com/docs/id/agents-and-tools/tool-use/async-tools-with-other-features#async-tools-on-a-message-thread) mencantumkan kasus-kasusnya.
 
-Beberapa penyebab ini bergantung pada siapa yang mengirim permintaan. Untuk menyingkirkannya, gunakan workspace yang sama dan kunci API, pengguna, atau akun layanan yang sama untuk setiap permintaan dalam sebuah thread. Di Claude Platform on AWS, tandatangani setiap permintaan dalam sebuah thread dengan kredensial untuk peran IAM atau pengguna IAM yang membuat thread tersebut.
+Beberapa penyebab ini bergantung pada siapa yang mengirim permintaan. Untuk menyingkirkannya, gunakan workspace yang sama dan kunci API, pengguna, atau akun layanan yang sama untuk setiap permintaan dalam sebuah thread. Kirim ID profil pengguna `passthrough` yang sama pada semua permintaan tersebut atau tidak sama sekali. Di Claude Platform on AWS, tandatangani setiap permintaan dalam sebuah thread dengan kredensial untuk peran IAM atau pengguna IAM yang membuat thread tersebut.
 
 Permintaan untuk model yang tidak ada juga mengembalikan error 404, jadi periksa `error.details.error_code` sebelum Anda memutar ulang.
 
@@ -742,7 +745,7 @@ Mulai thread baru dengan permintaan create yang tidak menyertakan respons terseb
 
 ### Menggunakan fallback dengan thread
 
-[Fallback sisi server](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback#server-side-fallback) tersedia dengan thread di Claude API. Tentukan saat Anda membuat thread: kirim `fallbacks` pada setiap permintaan dalam thread, atau tidak sama sekali. Nilai `fallbacks` dapat berubah antarpermintaan. Permintaan continue yang menambahkan `fallbacks` atau tidak lagi menyertakannya mengembalikan error 400 dengan kode `thread_fingerprint_mismatch`.
+[Fallback sisi server](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback/server-side-fallback) tersedia dengan thread di Claude API. Tentukan saat Anda membuat thread: kirim `fallbacks` pada setiap permintaan dalam thread, atau tidak sama sekali. Nilai `fallbacks` dapat berubah antarpermintaan. Permintaan continue yang menambahkan `fallbacks` atau tidak lagi menyertakannya mengembalikan error 400 dengan kode `thread_fingerprint_mismatch`.
 
 Thread mempertahankan satu model, sehingga API tidak menyimpan giliran yang ditulis oleh model fallback. Anda menerima respons seperti biasa, tetapi Anda tidak dapat melanjutkan dari `id`-nya. Setelah setiap respons, ikuti langkah-langkah berikut:
 
@@ -752,16 +755,16 @@ Thread mempertahankan satu model, sehingga API tidak menyimpan giliran yang ditu
 
 3. Jika ada, model fallback yang menulis respons tersebut. Kirim seluruh percakapan, termasuk respons tersebut dan pesan Anda berikutnya, dalam permintaan create baru. Pertahankan header beta `server-side-fallback-2026-07-01` pada permintaan tersebut. Pilih salah satu dari dua permintaan berikut:
 
-   * **Permintaan yang sama lagi.** Pertahankan `model`, `fallbacks`, dan parameter Anda lainnya tanpa perubahan, seperti yang dilakukan helper thread SDK. Jika model yang Anda minta menjawab, API menyimpan thread baru tersebut. Jika model fallback menjawab, ulangi langkah ini pada giliran berikutnya. Dengan [perutean persisten](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback#sticky-routing), Anda mungkin mengirim seluruh percakapan pada setiap giliran.
+   * **Permintaan yang sama lagi.** Pertahankan `model`, `fallbacks`, dan parameter Anda lainnya tanpa perubahan, seperti yang dilakukan helper thread SDK. Jika model yang Anda minta menjawab, API menyimpan thread baru tersebut. Jika model fallback menjawab, ulangi langkah ini pada giliran berikutnya. Dengan [sticky routing](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback/server-side-fallback/responses#sticky-routing), Anda mungkin mengirim seluruh percakapan pada setiap giliran.
    * **Thread baru pada model fallback.** Atur `model` ke `model` dalam entri `fallback_message` tersebut, jangan sertakan `fallbacks`, dan gunakan parameter yang diterima oleh model ini. API langsung menyimpan thread ini, dan thread tetap berada pada model fallback. Percobaan fallback mungkin berjalan dengan pengaturan yang berbeda dari yang Anda kirimkan, sehingga API mungkin menolak nilai yang disalin dari permintaan pertama Anda.
 
 4. Kembali ke langkah 1 dengan respons dari permintaan tersebut. Ketika respons tidak memiliki entri `fallback_message`, lanjutkan thread baru dari `id`-nya.
 
 Langkah-langkah ini tidak berlaku ketika respons dari model yang lebih baru dari Claude 5.5 berhenti dengan `schema_enforcement_failed`. Lihat [Setelah output yang tidak pernah cocok](https://platform.claude.com/docs/id/build-with-claude/message-threads#after-output-that-never-matches).
 
-[Perutean persisten](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback#sticky-routing) dimulai setelah sebuah permintaan beralih ke fallback (permintaan create, atau permintaan tanpa `thread`). Selama sekitar satu jam, fitur ini mungkin mengirim permintaan create berikutnya yang menyertakan `fallbacks` dan ditujukan untuk percakapan yang sama langsung ke model fallback, tanpa mencoba model yang Anda minta. API tidak menyimpan satu pun dari giliran tersebut, dan setiap giliran yang dijawab memulai ulang hitungan satu jam tersebut. Permintaan continue tidak pernah memulai perutean ini dan tidak pernah menggunakannya. Perutean persisten tidak berlaku jika organisasi atau workspace Anda menggunakan zero data retention atau kunci enkripsi yang dikelola pelanggan.
+[Sticky routing](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback/server-side-fallback/responses#sticky-routing) dimulai setelah sebuah permintaan beralih ke fallback (permintaan create, atau permintaan tanpa `thread`). Selama sekitar satu jam, fitur ini mungkin mengirim permintaan create berikutnya yang menyertakan `fallbacks` dan ditujukan untuk percakapan yang sama langsung ke model fallback, tanpa mencoba model yang Anda minta. API tidak menyimpan satu pun dari giliran tersebut, dan setiap giliran yang dijawab memulai ulang hitungan satu jam tersebut. Permintaan continue tidak pernah memulai perutean ini dan tidak pernah menggunakannya. Sticky routing tidak berlaku jika organisasi atau workspace Anda menggunakan zero data retention atau kunci enkripsi yang dikelola pelanggan.
 
-Jika API tidak dapat membangun ulang percakapan suatu thread untuk model fallback, API akan melewati model tersebut tanpa error. Misalnya, API mungkin melewati Claude Opus 5.5 pada thread Claude Opus 5.6 atau Claude Sonnet 5.5 pada thread Claude Sonnet 5.6. Jika model yang Anda minta menolak dan tidak ada model fallback yang tersisa, Anda akan menerima penolakan tersebut. Untuk beralih ke model yang dilewati, kirimkan percakapan lengkap tanpa thread.
+Jika API tidak dapat membangun ulang percakapan sebuah thread untuk model fallback, API melewati model tersebut tanpa error. Misalnya, API mungkin melewati Claude Opus 5.5 pada thread Claude Opus 5.6 atau Claude Sonnet 5.5 pada thread Claude Sonnet 5.6. Jika model yang Anda minta menolak dan tidak ada model fallback yang tersisa, Anda mendapatkan penolakan tersebut. Untuk beralih ke model yang dilewati, kirim seluruh percakapan tanpa thread.
 
 ## Memadatkan percakapan
 

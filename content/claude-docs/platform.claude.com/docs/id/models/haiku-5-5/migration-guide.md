@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/models/haiku-5-5/migration-guide
-fetched_at: 2026-12-19T02:10:55.234426Z
-sha256: 4b3198ff487885305982be7f502a7223f5aee330ad6fc1d50b71d8a1021a4ffe
+fetched_at: 2026-12-23T02:12:19.958008Z
+sha256: 45f104b57f17a1e9291bb007d9da902dd355068bcdebcfbd3e292fa5d39b7ff2
 ---
 
 ---
@@ -126,11 +126,11 @@ Sesudahnya, permintaan yang sama ke Claude Haiku 5.5 menggunakan pemikiran adapt
 
 Hilangkan field `thinking` atau kirim `thinking: {"type": "adaptive"}`, dan gunakan [effort](https://platform.claude.com/docs/id/build-with-claude/effort) sebagai kontrolnya. Jika Claude Haiku 4.5 berjalan tanpa pemikiran, atau dengan anggaran kecil untuk menghemat token, pilih tingkat effort yang lebih rendah. Pada tingkat yang lebih rendah, model berpikir lebih sedikit, dan dapat melewati pemikiran sepenuhnya pada permintaan yang lebih sederhana. Untuk panduan prompting, lihat [Gunakan effort untuk mengontrol pemikiran](https://platform.claude.com/docs/id/build-with-claude/prompt-engineering/prompting-claude-haiku-5-5#use-effort-to-control-thinking).
 
-Pemikiran adaptif aktif kecuali Anda [menonaktifkan pemikiran](https://platform.claude.com/docs/id/build-with-claude/thinking#turning-thinking-off) dengan `thinking: {"type": "disabled"}`. Antisipasi perilaku berikut bahkan jika permintaan Anda tidak mengatur `thinking`:
+Pemikiran adaptif aktif kecuali Anda [menonaktifkan pemikiran](https://platform.claude.com/docs/id/build-with-claude/thinking/turn-off) dengan `thinking: {"type": "disabled"}`. Antisipasi perilaku berikut bahkan jika permintaan Anda tidak mengatur `thinking`:
 
 * **Respons dapat dimulai dengan blok pemikiran.** Pilih blok konten berdasarkan field `type`-nya alih-alih berdasarkan posisi. Kirim balik blok `thinking` tanpa modifikasi bersama hasil alat.
 * **Pemikiran dihitung terhadap `max_tokens`.** Permintaan dengan batas kecil dapat berhenti dengan `stop_reason: "max_tokens"` sebelum ada teks apa pun. Naikkan batas tersebut untuk memberi ruang bagi pemikiran, atau pilih tingkat effort yang lebih rendah.
-* **Pemikiran sebelumnya menambah token input.** Claude Haiku 5.5 [mempertahankan blok pemikiran dari giliran sebelumnya](https://platform.claude.com/docs/id/build-with-claude/thinking#thinking-block-preservation-by-model) dalam konteks, sedangkan Claude Haiku 4.5 hanya mempertahankan blok dari giliran terakhir. Untuk menghapus blok yang lebih lama, gunakan [pembersihan blok pemikiran](https://platform.claude.com/docs/id/build-with-claude/context-editing#thinking-block-clearing).
+* **Pemikiran sebelumnya menambah token input.** Claude Haiku 5.5 [mempertahankan blok pemikiran dari giliran sebelumnya](https://platform.claude.com/docs/id/build-with-claude/thinking/reference/context-and-caching#blocks-kept-by-model) dalam konteks, sedangkan Claude Haiku 4.5 hanya mempertahankan blok dari giliran terakhir. Untuk menghapus blok yang lebih lama, gunakan [pembersihan blok pemikiran](https://platform.claude.com/docs/id/build-with-claude/context-editing#thinking-block-clearing).
 * **Teks pemikiran kosong secara default.** Setiap blok memiliki field `thinking` kosong dan hanya `signature`. Untuk menerima pemikiran yang diringkas, seperti pada Claude Haiku 4.5, atur `thinking: {"type": "adaptive", "display": "summarized"}`.
 * **Panggilan alat yang dipaksakan melewati pemikiran.** Dengan `tool_choice` diatur ke `any` atau alat bernama, respons dimulai dengan panggilan alat. Untuk membiarkan model berpikir terlebih dahulu, gunakan `tool_choice: {"type": "auto"}` dan sebutkan dalam prompt kapan harus menggunakan alat tersebut.
 

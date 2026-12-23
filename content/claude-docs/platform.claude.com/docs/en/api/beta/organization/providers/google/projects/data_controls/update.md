@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/providers/google/projects/data_controls/update
-fetched_at: 2026-12-22T02:12:03.361829Z
-sha256: ba4f6041855511ac27a674809bd6296e921b4ad19a643323be9b67fb216f0e5a
+fetched_at: 2026-12-23T02:12:19.958008Z
+sha256: 79e19aa9c48fa557697812c5a084b5279f21343ea0b9ea1ddec76d2e4874b29f
 ---
 
 ---
@@ -151,6 +151,8 @@ Your organization must have proved that it owns the project. Only one organizati
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
+
+  - `"resumption-2026-10-08"`
 
 ## Body parameters
 

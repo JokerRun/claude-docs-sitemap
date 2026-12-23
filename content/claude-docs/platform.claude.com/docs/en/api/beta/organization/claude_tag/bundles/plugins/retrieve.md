@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/claude_tag/bundles/plugins/retrieve
-fetched_at: 2026-12-22T02:12:03.361829Z
-sha256: 653bf2e8c62231275a3760960d7daeef554bb4345238cb03b92f8f6795a99ccb
+fetched_at: 2026-12-23T02:12:19.958008Z
+sha256: 9ba3ba3edb5d2ae92720c9da2a26ff4174c8d139ef2de48b80f5d496a66c48d7
 ---
 
 ---
@@ -147,6 +147,8 @@ Get the identifiers of the Plugins a Bundle holds.
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
+
+  - `"resumption-2026-10-08"`
 
 ## Returns
 

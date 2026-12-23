@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/models/opus-5-6/migration-guide
-fetched_at: 2026-12-22T02:12:03.361829Z
-sha256: 4cee34927c42049a8be04a7b057a1f44f76b5f93d8a795785f1c8a8da30379b9
+fetched_at: 2026-12-23T02:12:19.958008Z
+sha256: 2644fd544ec184be761885cfc351e22210de72b1b945420123524b442d190754
 ---
 
 ---
@@ -101,7 +101,7 @@ Pilih model Anda di bawah **Migrasi dari** untuk melihat perubahannya dan [dafta
 
 ## Perbarui ID model
 
-Ganti ID model Anda, seperti <Where from-model="opus-5-5" label="Claude Opus 5.5">`claude-opus-5-5`</Where> <Where from-model="opus-5" label="Claude Opus 5">`claude-opus-5`</Where> <Where from-model="opus-4-8" label="Claude Opus 4.8">`claude-opus-4-8`</Where> <Where from-model="opus-4-7" label="Claude Opus 4.7">`claude-opus-4-7`</Where> <Where from-model="opus-4-6" label="Claude Opus 4.6">`claude-opus-4-6`</Where> <Where from-model="opus-4-5" label="Claude Opus 4.5">`claude-opus-4-5`</Where> <Where from-model="opus-4-1" label="Claude Opus 4.1">`claude-opus-4-1`</Where> <Where from-model="sonnet-5-5" label="Claude Sonnet 5.5">`claude-sonnet-5-5`</Where> <Where from-model="sonnet-5" label="Claude Sonnet 5">`claude-sonnet-5`</Where><Where from-model="sonnet-5-6" label="Claude Sonnet 5.6">`claude-sonnet-5-6`</Where>, dengan ID Claude Opus 5.6 untuk platform Anda:
+Ganti ID model Anda, seperti <Where from-model="opus-5-5" label="Claude Opus 5.5">`claude-opus-5-5`</Where> <Where from-model="opus-5" label="Claude Opus 5">`claude-opus-5`</Where> <Where from-model="opus-4-8" label="Claude Opus 4.8">`claude-opus-4-8`</Where> <Where from-model="opus-4-7" label="Claude Opus 4.7">`claude-opus-4-7`</Where> <Where from-model="opus-4-6" label="Claude Opus 4.6">`claude-opus-4-6`</Where> <Where from-model="opus-4-5" label="Claude Opus 4.5">`claude-opus-4-5`</Where> <Where from-model="opus-4-1" label="Claude Opus 4.1">`claude-opus-4-1`</Where> <Where from-model="sonnet-5-5" label="Claude Sonnet 5.5">`claude-sonnet-5-5`</Where> <Where from-model="sonnet-5" label="Claude Sonnet 5">`claude-sonnet-5`</Where> <Where from-model="sonnet-5-6" label="Claude Sonnet 5.6">`claude-sonnet-5-6`</Where>, dengan ID Claude Opus 5.6 untuk platform Anda:
 
 | Platform | Claude Opus 5.6 |
 | ----- | ----- |
@@ -118,7 +118,7 @@ Ganti ID model Anda, seperti <Where from-model="opus-5-5" label="Claude Opus 5.5
 * **Framework dan gateway:** Jika milik Anda menyesuaikan permintaan berdasarkan ID model, periksa apakah rilis Anda mengenali ID ini. Jika tidak, ID tersebut mungkin ditolak atau pengaturan yang ditolak Claude Opus 5.6 mungkin terkirim.
 * **Endpoint Amazon Bedrock:** ID dalam tabel adalah untuk `bedrock-runtime` (API `InvokeModel` dan `Converse`). Jika Anda memanggil `bedrock-mantle`, periksa [model yang didukungnya](https://platform.claude.com/docs/id/build-with-claude/claude-in-amazon-bedrock#supported-models). Jika Claude Opus 5.6 tidak tercantum, panggil `bedrock-runtime` sebagai gantinya. Sebelum Anda mengganti endpoint, periksa [dukungan untuk fitur yang Anda gunakan](https://platform.claude.com/docs/id/build-with-claude/claude-on-amazon-bedrock-legacy#feature-support), seperti penghitungan token.
 * **Region Amazon Bedrock:** Prefiks `global` memungkinkan AWS merutekan permintaan Anda ke seluruh dunia. Untuk mempertahankannya dalam satu wilayah geografis, Anda memerlukan prefiks wilayah geografis tersebut. Sebelum Anda beralih, [periksa prefiks mana yang diterima Claude Opus 5.6](https://platform.claude.com/docs/id/build-with-claude/claude-on-amazon-bedrock-legacy#api-model-ids), karena model ini mungkin tidak menerima prefiks Anda.
-* **Microsoft Foundry:** Buat deployment Claude Opus 5.6, dan kirim namanya sebagai ID model. Model ini [hanya di-host di Anthropic](https://platform.claude.com/docs/id/build-with-claude/claude-in-microsoft-foundry#hosting-options). <Where from-model="opus-5-5 opus-5 opus-4-8 sonnet-5-5 sonnet-5" label="Claude Opus 5.5 or Claude Opus 5 or Claude Opus 4.8 or Claude Sonnet 5.5 or Claude Sonnet 5">Jika deployment Anda saat ini di-host di Azure, peralihan ini mengubah tempat prompt Anda diproses.</Where><Where from-model="sonnet-5-6" label="Claude Sonnet 5.6">Jika deployment Anda saat ini di-host di Azure, peralihan ini mengubah tempat prompt Anda diproses.</Where>
+* **Microsoft Foundry:** Buat deployment Claude Opus 5.6, dan kirim namanya sebagai ID model. Model ini [hanya di-host di Anthropic](https://platform.claude.com/docs/id/build-with-claude/claude-in-microsoft-foundry#hosting-options). <Where from-model="opus-5-5 opus-5 opus-4-8 sonnet-5-5 sonnet-5 sonnet-5-6" label="Claude Opus 5.5 or Claude Opus 5 or Claude Opus 4.8 or Claude Sonnet 5.5 or Claude Sonnet 5 or Claude Sonnet 5.6">Jika deployment Anda saat ini di-host di Azure, peralihan ini mengubah tempat prompt Anda diproses.</Where>
 
 <Where from-model="opus-4-6 opus-4-5 opus-4-1" label="Claude Opus 4.6 or Claude Opus 4.5 or Claude Opus 4.1">
 
@@ -359,6 +359,8 @@ Di Claude API, permintaan yang tidak memenuhi persyaratan mengembalikan error 40
 Jika pengaturan Legacy ZDR Anda tidak mencakup Claude Opus 5.6, [aktifkan retensi 30 hari untuk sebuah workspace](https://platform.claude.com/docs/id/manage-claude/api-and-data-retention#enable-30-day-retention-for-a-workspace) dan panggil model dari sana. Pengaturan ini berlaku untuk seluruh workspace, jadi simpan workload apa pun yang memerlukan Legacy ZDR di workspace lain, pada model yang tidak mewajibkan retensi.
 
 Persyaratan ini juga berlaku di platform cloud, tempat Anda [mungkin perlu mengaktifkan retensi data](https://platform.claude.com/docs/id/manage-claude/api-and-data-retention#model-specific-data-retention-requirements). Di Amazon Bedrock, retensi yang sudah diaktifkan akun Anda untuk model lain juga dapat berlaku untuk model ini. Sebelum Anda beralih, baca tentang [retensi data di Amazon Bedrock](https://platform.claude.com/docs/id/build-with-claude/claude-on-amazon-bedrock-legacy#data-retention), termasuk siapa yang dapat menggunakan model ini di AWS GovCloud (US).
+
+Di Claude Models on Google Cloud (Google managed), permintaan mengembalikan error 403 hingga Anda [mengaktifkan berbagi data](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/google-managed#data-sharing). Proyek yang disetujui untuk menggunakan model ini dengan ZDR dikecualikan.
 
 <Where from-model="opus-5 opus-4-8 opus-4-7 opus-4-6 opus-4-5 opus-4-1 sonnet-5" label="Claude Opus 5 or Claude Opus 4.8 or Claude Opus 4.7 or Claude Opus 4.6 or Claude Opus 4.5 or Claude Opus 4.1 or Claude Sonnet 5">
 
@@ -1007,7 +1009,7 @@ Render setiap blok `text` dan setiap blok `thinking` yang tidak kosong secara be
 
 ### Mengedit giliran sebelumnya mengembalikan error secara default
 
-Pada Claude Opus 5.6, [percakapan harus bersifat append-only](https://platform.claude.com/docs/id/models/opus-5-6/whats-new-opus-5-6#editing-earlier-turns). Saat Anda mengirim kembali blok thinking, API memeriksa bahwa prompt `system` (ruby: `system_`; csharp, go: `System`), `tools` (csharp, go: `Tools`), dan pesan-pesan sebelumnya tidak berubah. Secara default, permintaan yang gagal dalam [pemeriksaan prefiks](https://platform.claude.com/docs/id/build-with-claude/preserved-thinking/prefix-checks#prefix-check) ini mengembalikan [error 400 “bound to a different conversation”](https://platform.claude.com/docs/id/api/errors#thinking-block-conversation-mismatch). <Where from-model="opus-5-5 sonnet-5-5" label="Claude Opus 5.5 or Claude Sonnet 5.5">Pada model Anda saat ini, permintaan yang sama [mungkin tidak mengembalikan error](https://platform.claude.com/docs/id/build-with-claude/preserved-thinking/prefix-checks#possible-400-error).</Where> <Where from-model="opus-5 opus-4-8 opus-4-7 opus-4-6 opus-4-5 opus-4-1 sonnet-5" label="Claude Opus 5 or Claude Opus 4.8 or Claude Opus 4.7 or Claude Opus 4.6 or Claude Opus 4.5 or Claude Opus 4.1 or Claude Sonnet 5">Pemeriksaan ini tidak berjalan pada model Anda saat ini.</Where><Where from-model="sonnet-5-6" label="Claude Sonnet 5.6">Model Anda saat ini memiliki aturan yang sama. Pertahankan juga giliran sebelumnya tanpa perubahan saat percakapan berganti model.</Where>
+Pada Claude Opus 5.6, [percakapan harus bersifat append-only](https://platform.claude.com/docs/id/models/opus-5-6/whats-new-opus-5-6#editing-earlier-turns). Saat Anda mengirim kembali blok thinking, API memeriksa bahwa prompt `system` (ruby: `system_`; csharp, go: `System`), `tools` (csharp, go: `Tools`), dan pesan-pesan sebelumnya tidak berubah. Secara default, permintaan yang gagal dalam [pemeriksaan prefiks](https://platform.claude.com/docs/id/build-with-claude/preserved-thinking/prefix-checks#prefix-check) ini mengembalikan [error 400 “bound to a different conversation”](https://platform.claude.com/docs/id/api/errors#thinking-block-conversation-mismatch). <Where from-model="opus-5-5 sonnet-5-5" label="Claude Opus 5.5 or Claude Sonnet 5.5">Pada model Anda saat ini, permintaan yang sama [mungkin tidak mengembalikan error](https://platform.claude.com/docs/id/build-with-claude/preserved-thinking/prefix-checks#possible-400-error).</Where> <Where from-model="opus-5 opus-4-8 opus-4-7 opus-4-6 opus-4-5 opus-4-1 sonnet-5" label="Claude Opus 5 or Claude Opus 4.8 or Claude Opus 4.7 or Claude Opus 4.6 or Claude Opus 4.5 or Claude Opus 4.1 or Claude Sonnet 5">Pemeriksaan ini tidak berjalan pada model Anda saat ini.</Where> <Where from-model="sonnet-5-6" label="Claude Sonnet 5.6">Model Anda saat ini memiliki aturan yang sama. Pertahankan juga giliran sebelumnya tanpa perubahan saat percakapan berganti model.</Where>
 
 Jika produk seperti Claude Agent SDK mengelola riwayat Anda, cari tahu [apakah pemeriksaan ini memengaruhi Anda](https://platform.claude.com/docs/id/build-with-claude/preserved-thinking/prefix-checks#who-is-affected).
 
@@ -1034,7 +1036,7 @@ Untuk menyiapkan kode Anda:
 
 #### Jika Anda tidak dapat menghindari editan
 
-Percakapan yang sedang berjalan mungkin sudah memiliki editan atau memerlukan editan yang diminta panduan ini, seperti definisi alat yang berubah. <Where from-model="opus-5-5 sonnet-5-5" label="Claude Opus 5.5 or Claude Sonnet 5.5">Pemeriksaan ini juga mencakup blok thinking dari sebelum peralihan.</Where> <Where from-model="opus-5 opus-4-8 opus-4-7 opus-4-6 opus-4-5 opus-4-1 sonnet-5" label="Claude Opus 5 or Claude Opus 4.8 or Claude Opus 4.7 or Claude Opus 4.6 or Claude Opus 4.5 or Claude Opus 4.1 or Claude Sonnet 5">Editan dapat menggagalkan pemeriksaan hanya jika percakapan sudah memiliki blok dari [model dengan pemikiran yang dipertahankan](https://platform.claude.com/docs/id/build-with-claude/preserved-thinking/prefix-checks#outcomes), seperti Claude Opus 5.6.</Where><Where from-model="sonnet-5-6" label="Claude Sonnet 5.6">Pemeriksaan ini juga mencakup blok thinking dari sebelum peralihan.</Where> Jika pemeriksaan akan gagal, selesaikan percakapan pada model Anda saat ini tanpa perubahan dari panduan ini, atau minta API membuang blok yang gagal.
+Percakapan yang sedang berjalan mungkin sudah memiliki editan atau memerlukan editan yang diminta panduan ini, seperti definisi alat yang berubah. <Where from-model="opus-5-5 sonnet-5-5 sonnet-5-6" label="Claude Opus 5.5 or Claude Sonnet 5.5 or Claude Sonnet 5.6">Pemeriksaan ini juga mencakup blok thinking dari sebelum peralihan.</Where> <Where from-model="opus-5 opus-4-8 opus-4-7 opus-4-6 opus-4-5 opus-4-1 sonnet-5" label="Claude Opus 5 or Claude Opus 4.8 or Claude Opus 4.7 or Claude Opus 4.6 or Claude Opus 4.5 or Claude Opus 4.1 or Claude Sonnet 5">Editan dapat menggagalkan pemeriksaan hanya jika percakapan sudah memiliki blok dari [model dengan pemikiran yang dipertahankan](https://platform.claude.com/docs/id/build-with-claude/preserved-thinking/prefix-checks#outcomes), seperti Claude Opus 5.6.</Where> Jika pemeriksaan akan gagal, selesaikan percakapan pada model Anda saat ini tanpa perubahan dari panduan ini, atau minta API membuang blok yang gagal.
 
 Untuk membuangnya, ubah setiap permintaan yang tersisa dalam percakapan. Kirim header `anthropic-beta: thinking-binding-controls-2026-08-01`, dan tambahkan `block_binding` ke field `thinking`, di samping pengaturan `display` apa pun:
 
@@ -1424,7 +1426,7 @@ Dengan [output terstruktur](https://platform.claude.com/docs/id/build-with-claud
 Pindah ke [versi terbaru SDK Anda](https://platform.claude.com/docs/id/cli-sdks-libraries/overview#latest-versions), dan perbarui kode yang membaca respons:
 
 * **Periksa alasan berhenti terlebih dahulu:** Gunakan output JSON hanya pada `end_turn`, dan jalankan pemanggilan alat hanya pada `tool_use`.
-* **Tangani `schema_enforcement_failed`:** Alasan berhenti ini datang dengan status 200. Buang [output yang tidak valid](https://platform.claude.com/docs/id/build-with-claude/structured-outputs/output-that-never-matches), dan coba ulang dalam jumlah terbatas. Amazon Bedrock justru melaporkan kegagalan sebagai error 400 atau, pada stream, sebagai event `error`.
+* **Tangani `schema_enforcement_failed`:** Alasan berhenti ini datang dengan status 200. Buang [output yang tidak valid](https://platform.claude.com/docs/id/build-with-claude/structured-outputs/output-that-never-matches), dan coba ulang dalam jumlah terbatas. Amazon Bedrock justru melaporkan kegagalan sebagai error 400, atau sebagai event `error` jika Anda melakukan streaming respons.
 * **Baca output JSON dari blok `text` terakhir:** Blok sebelumnya dapat berisi JSON yang belum selesai.
 * **Baca nilai berdasarkan kunci:** Field opsional, dan semua field input alat strict, dapat datang dalam urutan apa pun.
 * **Tangkap error parsing:** Di Python dan TypeScript, `client.messages.parse()` dapat memunculkan error JSON.
@@ -2204,9 +2206,9 @@ Anda dapat mencoba ulang permintaan yang ditolak pada model lain. Model fallback
 
 <Where from-model="opus-5-5" label="Claude Opus 5.5">Dalam pengembangan LLM serta dalam [riset kriptografi dan matematika](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback/reference/categories#math-research-refusals), Claude Opus 5.6 dapat menolak lebih banyak permintaan dibandingkan Claude Opus 5.5. Model ini juga mungkin menolak beberapa permintaan biologi yang dijawab Claude Opus 5.5.</Where> <Where from-model="opus-5" label="Claude Opus 5">Pengklasifikasi Claude Opus 5.6 mencakup lebih banyak kategori dibandingkan milik Claude Opus 5.</Where> <Where from-model="sonnet-5-5" label="Claude Sonnet 5.5">Claude Opus 5.6 dapat menolak lebih banyak permintaan biologi dibandingkan Claude Sonnet 5.5.</Where> Antisipasi [penolakan safeguard](https://platform.claude.com/docs/id/build-with-claude/prompt-engineering/prompting-claude-opus-5-6#safeguard-refusals) jika Anda bekerja di bidang-bidang berikut:
 
-* **Riset biologi:** Penolakan memiliki kategori `bio`. Jika penolakan ini memengaruhi pekerjaan ilmu hayati organisasi Anda, ajukan permohonan ke [Life Sciences Verification Program](https://www.anthropic.com/news/life-sciences-verification-program).
+* **Riset biologi:** Penolakan memiliki kategori `bio`. Jika penolakan ini memengaruhi pekerjaan ilmu hayati organisasi Anda di Claude API, ajukan permohonan ke [Life Sciences Verification Program](https://www.anthropic.com/news/life-sciences-verification-program).
 * **Pengembangan LLM:** Penolakan memiliki kategori `frontier_llm`. Untuk latar belakang, lihat [tulisan Anthropic tentang safeguard riset AI](https://www.anthropic.com/news/expanding-safeguards-ai-research).
-* **Riset kriptografi dan matematika terkait:** Penolakan memiliki kategori `cryptanalysis`.
+* **Riset kriptografi dan matematika:** Penolakan memiliki kategori `cryptanalysis`.
 * **Keamanan siber:** Jika pekerjaan keamanan yang sah mendapatkan penolakan `cyber`, ajukan permohonan ke [Cyber Verification Program](https://support.claude.com/en/articles/14604842-real-time-cyber-safeguards-on-claude-opus-and-sonnet). Program ini tidak mencabut penolakan kriptografi.
 
 ## Perubahan yang direkomendasikan
@@ -2322,13 +2324,7 @@ Untuk bermigrasi ke Claude Opus 5.6, lakukan perubahan berikut:
 
 </Where>
 
-<Where from-model="sonnet-5-5" label="Claude Sonnet 5.5">
-
-* [Ganti model Sonnet apa pun](https://platform.claude.com/docs/id/models/opus-5-6/migration-guide#request-requirements) yang Anda tetapkan sebagai advisor atau fallback.
-
-</Where>
-
-<Where from-model="sonnet-5-6" label="Claude Sonnet 5.6">
+<Where from-model="sonnet-5-5 sonnet-5-6" label="Claude Sonnet 5.5 or Claude Sonnet 5.6">
 
 * [Ganti model Sonnet apa pun](https://platform.claude.com/docs/id/models/opus-5-6/migration-guide#request-requirements) yang Anda tetapkan sebagai advisor atau fallback.
 

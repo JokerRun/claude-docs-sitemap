@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/models/sonnet-5/overview
-fetched_at: 2026-12-22T02:12:03.361829Z
-sha256: f924f31a43a78643b86de2850d6baecafe31cf31fc709a847fcf89d7c40c921e
+fetched_at: 2026-12-23T02:12:19.958008Z
+sha256: d586cae1c687c90f3e6def298209b32a23bc3388cea788e4695287bfeb6f67cc
 ---
 
 ---
@@ -108,7 +108,7 @@ Context window: 1M tokens · Max output: 128K tokens · Input pricing: $2 / MTok
     Perbedaan perilaku dan pola prompting yang khusus untuk Claude Sonnet 5.
   </Card>
 
-  <Card title="Pemikiran adaptif" icon="brain" href="https://platform.claude.com/docs/id/build-with-claude/thinking">
+  <Card title="Pemikiran adaptif" icon="brain" href="https://platform.claude.com/docs/id/build-with-claude/thinking/adaptive">
     Aktif secara default pada Claude Sonnet 5. Atur kedalaman dengan `effort`.
   </Card>
 

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/managed-agents/quickstart
-fetched_at: 2026-12-22T02:12:03.361829Z
-sha256: 4a8a9bbcf82022abb921d850e1c775171c1390bbad7b1f5e6bf082b968ce617a
+fetched_at: 2026-12-23T02:12:19.958008Z
+sha256: 231708c512e23edbc4abb69a73ce91583d5c85ca7b1e093340d9f7ebf03c0e8f
 ---
 
 ---
@@ -201,7 +201,7 @@ On Windows, you can install the CLI inside [Windows Subsystem for Linux (WSL)](h
     <Tabs>
       <Tab title="Gradle">
         ```kotlin
-        implementation("com.anthropic:anthropic-java:3.26.0")
+        implementation("com.anthropic:anthropic-java:3.27.0")
         ```
       </Tab>
 
@@ -210,7 +210,7 @@ On Windows, you can install the CLI inside [Windows Subsystem for Linux (WSL)](h
         <dependency>
             <groupId>com.anthropic</groupId>
             <artifactId>anthropic-java</artifactId>
-            <version>3.26.0</version>
+            <version>3.27.0</version>
         </dependency>
         ```
       </Tab>

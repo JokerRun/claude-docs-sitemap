@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/claude_tag/bundles/repositories/retrieve
-fetched_at: 2026-12-22T02:12:03.361829Z
-sha256: f11d598de9a57c31c9c48d5dde1fc36551fff2a2514614aea39cdd8d11bac04f
+fetched_at: 2026-12-23T02:12:19.958008Z
+sha256: 31b65a65cea5160441aa2dc644dcf2438fd70bbed9ca5d39326abc5306d196ad
 ---
 
 ---
@@ -147,6 +147,8 @@ Get the GitHub repositories a Bundle grants Claude write access or read-only acc
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
+
+  - `"resumption-2026-10-08"`
 
 ## Returns
 

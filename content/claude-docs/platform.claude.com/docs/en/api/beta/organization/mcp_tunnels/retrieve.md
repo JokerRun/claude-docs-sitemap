@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/mcp_tunnels/retrieve
-fetched_at: 2026-12-22T02:12:03.361829Z
-sha256: 5dce4f7e2251cf3b9e7ddaf0e1d421934aec9d9cad19fbcc6c09d9fb4ccd35d9
+fetched_at: 2026-12-23T02:12:19.958008Z
+sha256: 1901a764268f57aeddc439280c15e1ecf5b8ab95f38e8fa7844514da8ab00fc3
 ---
 
 ---
@@ -151,6 +151,8 @@ Retrieve a single tunnel in the caller's organization by ID.
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
+
+  - `"resumption-2026-10-08"`
 
 ## Returns
 

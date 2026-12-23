@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/service_accounts/update
-fetched_at: 2026-12-22T02:12:03.361829Z
-sha256: 97d94e5c8dadd48d18520062ee5f5284adf46ac8e4b8dda6efdc8ec70dc7cb01
+fetched_at: 2026-12-23T02:12:19.958008Z
+sha256: cc406e5705dc3ab5393b1713105f43adf7c303511b1ca5990669cb16051e7f5b
 ---
 
 ---
@@ -154,6 +154,8 @@ interactive credential (a user OAuth token or a Console session).
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
+
+  - `"resumption-2026-10-08"`
 
 ## Body parameters
 

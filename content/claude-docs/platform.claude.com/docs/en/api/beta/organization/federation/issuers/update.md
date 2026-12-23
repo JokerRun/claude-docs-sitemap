@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/federation/issuers/update
-fetched_at: 2026-12-22T02:12:03.361829Z
-sha256: 345eb2225e1fe04481770fdd4c8b105f9aca657dc1e5da8bd9deb0d8f18233c1
+fetched_at: 2026-12-23T02:12:19.958008Z
+sha256: 4107b4ed8ca2dffa58e86e13741aa915c8282cd1438d1073ecd23f6e064b47b8
 ---
 
 ---
@@ -156,6 +156,8 @@ session.
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
+
+  - `"resumption-2026-10-08"`
 
 ## Body parameters
 

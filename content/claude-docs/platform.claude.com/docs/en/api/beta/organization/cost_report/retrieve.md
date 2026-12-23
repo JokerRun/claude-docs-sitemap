@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/cost_report/retrieve
-fetched_at: 2026-12-22T02:12:03.361829Z
-sha256: eee0922c4b50e32d242bb0b0cab24f84283b7a04b455a73b40c4cacee6074c42
+fetched_at: 2026-12-23T02:12:19.958008Z
+sha256: f25be3657bf1f2ba5512869d3ad6b401ef9d7f0d4b6ccf0e11aadc030cc1b52e
 ---
 
 ---
@@ -182,6 +182,8 @@ This endpoint is part of the legacy Usage and Cost API. For new integrations, us
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
+
+  - `"resumption-2026-10-08"`
 
 ## Returns
 

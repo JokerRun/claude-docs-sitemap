@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/preserved-thinking/fix-bound-to-a-different-conversation
-fetched_at: 2026-12-22T02:12:03.361829Z
-sha256: 8b20816852629981efaa5e3ec54227f601378520334cfc6b63a0dd20e43dcf23
+fetched_at: 2026-12-23T02:12:19.958008Z
+sha256: c35c9ac392984decd1fa36d40d576c60da91cc0cbaea0f12b0e0a62a0b21eff1
 ---
 
 ---
@@ -43,7 +43,7 @@ messages.1.content.0: Invalid `signature` in `thinking` block. The block is boun
 
 “A different conversation” berarti konten yang berbeda sebelum blok tersebut: [pemeriksaan prefiks](https://platform.claude.com/docs/id/build-with-claude/preserved-thinking/prefix-checks#prefix-check) tidak membandingkan sesi atau pengguna. Pesan error menyuruh Anda menghapus blok tersebut, tetapi [menghapus hanya blok itu tidak cukup](https://platform.claude.com/docs/id/build-with-claude/preserved-thinking/fix-bound-to-a-different-conversation#remove-by-hand). [Error lain](https://platform.claude.com/docs/id/build-with-claude/preserved-thinking/fix-bound-to-a-different-conversation#similar-errors) dapat terlihat mirip.
 
-Jika aplikasi tersebut bukan milik Anda, mulailah percakapan baru dan beri tahu pengelolanya. Jika Anda [menghapus rahasia, data pribadi, atau teks yang disisipkan](https://platform.claude.com/docs/id/build-with-claude/preserved-thinking/change-tools-or-instructions#remove-sensitive-content), atau permintaan Anda [menonaktifkan pemikiran](https://platform.claude.com/docs/id/build-with-claude/thinking#turning-thinking-off), [hapus pemikiran secara manual](https://platform.claude.com/docs/id/build-with-claude/preserved-thinking/fix-bound-to-a-different-conversation#remove-by-hand) alih-alih melakukan langkah 1.
+Jika aplikasi tersebut bukan milik Anda, mulailah percakapan baru dan beri tahu pengelolanya. Jika Anda [menghapus rahasia, data pribadi, atau teks yang disisipkan](https://platform.claude.com/docs/id/build-with-claude/preserved-thinking/change-tools-or-instructions#remove-sensitive-content), atau permintaan Anda [menonaktifkan pemikiran](https://platform.claude.com/docs/id/build-with-claude/thinking/turn-off), [hapus pemikiran secara manual](https://platform.claude.com/docs/id/build-with-claude/preserved-thinking/fix-bound-to-a-different-conversation#remove-by-hand) alih-alih melakukan langkah 1.
 
 <Steps>
   <Step title="Hentikan error sekarang">
@@ -166,15 +166,16 @@ Gunakan cara ini ketika Anda tidak dapat mengirim pengaturan tersebut, atau dala
 * Setelah Anda menghapus rahasia, data pribadi, atau teks yang disisipkan, karena `"drop_block"` membiarkan pemikiran tetap ada di riwayat tersimpan Anda.
 * Ketika pemikiran dinonaktifkan (`"disabled"` atau `"between_tools"`), karena `"drop_block"` memerlukan `"adaptive"`, yang akan mengaktifkan pemikiran dan menambah token output.
 
-1. Hapus blok yang disebutkan error, serta setiap blok `thinking` dan [`redacted_thinking`](https://platform.claude.com/docs/id/build-with-claude/thinking#redacted-thinking-blocks) setelahnya, atau error yang sama kemudian akan menyebutkan blok tidak valid berikutnya. Namun, jika riwayat Anda memuat pesan `role: "system"`, atau dua pesan dengan peran yang sama secara berturut-turut, hapus setiap blok `thinking` dan `redacted_thinking`. Error menghitung pesan semacam itu sebagai bagian dari pesan sebelumnya, sehingga posisi yang disebutkannya dapat lebih rendah daripada indeks dalam array Anda. `path` dari entri `input_transformations` menghitung setiap pesan secara terpisah.
+1. Hapus blok yang disebutkan error, serta setiap blok `thinking` dan [`redacted_thinking`](https://platform.claude.com/docs/id/build-with-claude/thinking/reference/blocks#redacted-thinking-blocks) setelahnya, atau error yang sama kemudian akan menyebutkan blok tidak valid berikutnya. Namun, jika riwayat Anda memuat pesan `role: "system"`, atau dua pesan dengan peran yang sama secara berturut-turut, hapus setiap blok `thinking` dan `redacted_thinking`. Error menghitung pesan semacam itu sebagai bagian dari pesan sebelumnya, sehingga posisi yang disebutkannya dapat lebih rendah daripada indeks dalam array Anda. `path` dari entri `input_transformations` menghitung setiap pesan secara terpisah.
 2. Pertahankan setiap blok lainnya, dan kirim permintaan lagi. Jangan kembalikan blok yang telah dihapus.
 
 ### Error yang terlihat seperti ini
 
 Error berikut tidak menyatakan bahwa blok terikat ke percakapan lain, dan mengatur `prefix_mismatch_behavior` mungkin tidak menghilangkannya:
 
-* Pesan yang berhenti setelah “Invalid `signature` in `thinking` block”, menyatakan “cannot be modified”, atau tentang `budget_tokens`: [Pemecahan masalah thinking](https://platform.claude.com/docs/id/build-with-claude/thinking-troubleshooting)
-* Pesan tentang `temperature` atau balasan yang diisi sebelumnya: [Batasan dan kompatibilitas fitur](https://platform.claude.com/docs/id/build-with-claude/thinking#limits-and-feature-compatibility)
+* Pesan yang berhenti setelah “Invalid `signature` in `thinking` block” atau menyatakan “cannot be modified”: [Pemecahan masalah pemikiran](https://platform.claude.com/docs/id/build-with-claude/thinking-troubleshooting)
+* Pesan tentang `budget_tokens`: [Pemecahan masalah pemikiran diperpanjang](https://platform.claude.com/docs/id/build-with-claude/extended-thinking/troubleshooting)
+* Pesan tentang `temperature` atau balasan yang diisi sebelumnya: [Field permintaan lainnya](https://platform.claude.com/docs/id/build-with-claude/thinking/reference/configuration#other-request-fields)
 
 ### Kapan Anda dapat berhenti mengirim `"drop_block"`
 

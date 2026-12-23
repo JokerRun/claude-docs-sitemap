@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/prompt-engineering/prompting-claude-fable-5-1
-fetched_at: 2026-12-18T02:11:50.851957Z
-sha256: 637b2d95cb1f3bda6113d4060398ea023258f4dda1c76bdc57b31bc37cd2d891
+fetched_at: 2026-12-23T02:12:19.958008Z
+sha256: 3fd7d1144bfe65bcc70256c4107729555fefc9eab252a7cacaa7bc1dabb4436c
 ---
 
 ---
@@ -35,7 +35,7 @@ Prompt Claude Fable 5 Anda yang sudah ada seharusnya berkinerja baik di Claude F
 <Note>
   Claude Fable 5.1 menjalankan pengklasifikasi keamanan dan dapat mengembalikan `stop_reason: "refusal"`. Lihat [Penolakan dan fallback](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback) dan [Kurangi positif palsu safeguard](https://platform.claude.com/docs/id/build-with-claude/prompt-engineering/prompting-claude-fable-5-1#reduce-safeguard-false-positives).
 
-  Prompt, skill, dan deskripsi alat yang meminta model untuk menuliskan pemikiran atau penalarannya mungkin ditolak dengan kategori `reasoning_extraction`. Sebagai gantinya, mintalah penjelasan singkat atau ringkasan tindakan yang diambil, atau baca penalaran dari blok [pemikiran yang diringkas](https://platform.claude.com/docs/id/build-with-claude/thinking#summarized-thinking) (`display: "summarized"`). Lihat [Simpan penalaran di blok thinking](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback#keep-reasoning-in-thinking-blocks).
+  Prompt, skill, dan deskripsi alat yang meminta model untuk menuliskan pemikiran atau penalarannya mungkin ditolak dengan kategori `reasoning_extraction`. Sebagai gantinya, mintalah penjelasan singkat atau ringkasan tindakan yang diambil, atau baca penalaran dari blok [pemikiran yang diringkas](https://platform.claude.com/docs/id/build-with-claude/thinking/reference/blocks#summaries) (`display: "summarized"`). Lihat [Ekstraksi penalaran](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback/reference/categories#reasoning-extraction).
 </Note>
 
 ## Pertimbangkan semua tingkat effort
@@ -50,7 +50,7 @@ Dua perilaku khusus effort memiliki bagiannya sendiri: pada `low`, Claude Fable 
 
 Perilaku default Claude Fable 5.1 adalah menulis lebih sedikit pembaruan yang ditujukan kepada pengguna selama giliran pemanggilan alat yang panjang dibandingkan Claude Fable 5. Hal ini menjadi lebih menonjol pada effort yang lebih tinggi dan dalam rantai alat yang lebih panjang. Pengguna melihat agen diam selama beberapa menit, atau pesan akhir yang hanya mencakup langkah terakhir alih-alih seluruh tugas.
 
-Pertama, periksa apakah klien Anda menerima pembaruan progres sama sekali. Catatan singkat model di antara panggilan alat, yaitu apa yang baru saja ditemukannya dan apa yang akan dilakukannya selanjutnya, dikembalikan sebagai [blok `thinking` pembaruan progres](https://platform.claude.com/docs/id/build-with-claude/thinking#progress-updates), dan blok tersebut kosong di bawah `thinking.display` default yaitu `"omitted"`. Setel `display: "updates"` (beta, header `thinking-display-updates-2026-08-18`) dan tampilkan setiap blok `thinking` yang tidak kosong sebagai baris status, atau setel `"summarized"` untuk menerimanya bersama dengan penalaran yang diringkas. Jika Anda tidak memintanya, pembaruan model mungkin saja tidak sampai ke pengguna Anda.
+Pertama, periksa apakah klien Anda menerima pembaruan progres sama sekali. Catatan singkat model di antara panggilan alat, yaitu apa yang baru saja ditemukannya dan apa yang akan dilakukannya selanjutnya, dikembalikan sebagai [blok `thinking` pembaruan progres](https://platform.claude.com/docs/id/build-with-claude/thinking/progress-updates), dan blok tersebut kosong di bawah `thinking.display` default yaitu `"omitted"`. Setel `display: "updates"` (beta, header `thinking-display-updates-2026-08-18`) dan tampilkan setiap blok `thinking` yang tidak kosong sebagai baris status, atau setel `"summarized"` untuk menerimanya bersama dengan penalaran yang diringkas. Jika Anda tidak memintanya, pembaruan model mungkin saja tidak sampai ke pengguna Anda.
 
 Kedua, periksa prompt Anda untuk instruksi yang menekan narasi. Beberapa model sebelumnya sering memberikan pembaruan saat bekerja, yang menyebabkan adanya baris prompt sistem seperti “simpan semua temuan untuk respons akhir.” Hapus baris seperti itu sebelum menambahkan apa pun.
 
@@ -850,7 +850,7 @@ Loop berikut menunjukkan penempatan ini. Setiap giliran asisten dikirim kembali 
 
 ## Jaga riwayat percakapan agar hanya ditambahkan
 
-Tambahkan setiap giliran asisten ke riwayat persis seperti yang dikembalikan oleh API, termasuk blok thinking, dan jangan mengedit giliran sebelumnya di antara permintaan. [Pemeriksaan prefiks](https://platform.claude.com/docs/id/build-with-claude/preserved-thinking/prefix-checks#prefix-check) API meloloskan sebuah blok thinking hanya [selama semua yang ada sebelumnya tidak berubah](https://platform.claude.com/docs/id/build-with-claude/thinking#preserved-in-conversation): prompt sistem, daftar alat, dan setiap pesan sebelumnya.
+Tambahkan setiap giliran asisten ke riwayat persis seperti yang dikembalikan oleh API, termasuk blok thinking, dan jangan mengedit giliran sebelumnya di antara permintaan. [Pemeriksaan prefiks](https://platform.claude.com/docs/id/build-with-claude/preserved-thinking/prefix-checks#prefix-check) API meloloskan sebuah blok thinking hanya selama semua yang ada sebelumnya tidak berubah: prompt sistem, daftar alat, dan setiap pesan sebelumnya.
 
 Gagal dalam [pemeriksaan prefiks](https://platform.claude.com/docs/id/build-with-claude/preserved-thinking/prefix-checks#prefix-check) mungkin menghasilkan atau mungkin tidak menghasilkan [error 400](https://platform.claude.com/docs/id/api/errors#thinking-block-conversation-mismatch). Untuk mengidentifikasi dan menangani kedua kasus tersebut, lihat [Pemeriksaan prefiks pada blok pemikiran](https://platform.claude.com/docs/id/build-with-claude/preserved-thinking/prefix-checks).
 

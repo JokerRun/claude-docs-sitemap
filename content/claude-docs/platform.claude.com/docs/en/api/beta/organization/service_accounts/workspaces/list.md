@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/service_accounts/workspaces/list
-fetched_at: 2026-12-22T02:12:03.361829Z
-sha256: 62d0e7f605aaf4cbb1d2ff9ac0b24e5555a8a58d6db917bc139aef4e014a1f88
+fetched_at: 2026-12-23T02:12:19.958008Z
+sha256: 72397d471e42212ead950b90c9ae5925d69780c3672a9eb5634b7e1467438fe9
 ---
 
 ---
@@ -175,6 +175,8 @@ page to recover.
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
+
+  - `"resumption-2026-10-08"`
 
 ## Returns
 

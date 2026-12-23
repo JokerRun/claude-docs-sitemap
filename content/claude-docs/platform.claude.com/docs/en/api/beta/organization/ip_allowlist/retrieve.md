@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/ip_allowlist/retrieve
-fetched_at: 2026-12-22T02:12:03.361829Z
-sha256: 09b4c110473ddd462060325c6a68853a114745083315876bd711a11fd5be4982
+fetched_at: 2026-12-23T02:12:19.958008Z
+sha256: 94908ffe81416effb907430e17010ddbc413d2280a936d669c84d95181bc807d
 ---
 
 ---
@@ -147,6 +147,8 @@ Every request must include the beta header `anthropic-beta: admin-ip-allowlist-2
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
+
+  - `"resumption-2026-10-08"`
 
 ## Returns
 
