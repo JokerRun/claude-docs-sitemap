@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/claude_tag/bundles/list
-fetched_at: 2026-12-23T02:12:19.958008Z
-sha256: 79f9dc4f3df395fb2b553d6152d04fe7d055d5a7117bfb03758023858af67273
+fetched_at: 2026-12-24T02:12:15.003987Z
+sha256: 6627d3612a22595fc6dfa82bab0ec817b1af7f933b9bdb10bdd7daa970af54e1
 ---
 
 ---
@@ -150,11 +150,11 @@ List the organization's Bundles, newest first by `created_at`. A Bundle that Cla
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
-
-  - `"resumption-2026-10-08"`
 
 ## Returns
 

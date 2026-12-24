@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/vaults/credentials/archive
-fetched_at: 2026-12-23T02:12:19.958008Z
-sha256: bc759d6393514ef09156e46af1d3d0d0d0bede7edbe8f600cbb229787b770791
+fetched_at: 2026-12-24T02:12:15.003987Z
+sha256: 6dc00193e7ccc34f41a12a4eb87b3c3ed4f31565e058b665629686bc543b473f
 ---
 
 ---
@@ -148,11 +148,11 @@ Archive a Credential
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
-
-  - `"resumption-2026-10-08"`
 
 - `"anthropic-workspace-id": optional string`
 

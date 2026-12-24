@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/agent-sdk/cost-tracking
-fetched_at: 2026-12-17T02:12:45.298633Z
-sha256: 924496c827e703db20b615b51459b7167de6506757e8b9c70ba3e6966425568d
+fetched_at: 2026-12-24T02:12:15.003987Z
+sha256: 0afb3ca19e393328c2b08e5c1d9ff967ac156ac05b1e61aefeb4c793caf9b8a2
 ---
 
 ---
@@ -56,7 +56,7 @@ Cost tracking depends on understanding how the SDK scopes usage data:
 
 The following diagram shows the message stream from a single `query()` call, with token usage reported at each step and the cumulative estimate at the end:
 
-![Diagram showing a query producing two steps of messages. Step 1 has four assistant messages sharing the same ID and usage (count once), Step 2 has one assistant message with a new ID, and the final result message shows the estimated total\_cost\_usd.](https://mintcdn.com/claude-code/ikqp3_70mqIahteV/images/agent-sdk/message-usage-flow.svg?fit=max\&auto=format\&n=ikqp3_70mqIahteV\&q=85\&s=68497aee338e01cc745323af7aea378e)
+![Diagram showing a query producing two steps of messages. Step 1 has four assistant messages sharing the same ID and usage (count once), Step 2 has one assistant message with a new ID, and the final result message shows the estimated total\_cost\_usd.](https://mintcdn.com/claude-code/gL7ZNMqlDOLl_1GR/images/agent-sdk/message-usage-flow.svg?fit=max\&auto=format\&n=gL7ZNMqlDOLl_1GR\&q=85\&s=e2f05de043872c7b2392ccb4992cf090)
 
 **1. Each step produces assistant messages**
 

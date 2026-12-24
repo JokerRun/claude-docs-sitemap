@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/auto-mode-config
-fetched_at: 2026-12-22T02:12:03.361829Z
-sha256: 4f0a31c3ae4bcc50d030eb706ba29cca47398848418ff4bd90808ef9ca02c90b
+fetched_at: 2026-12-24T02:12:15.003987Z
+sha256: 50b72b3191eec658e396da54019e47ee9bf75bbe0f604694a34152ba93cf3d12
 ---
 
 ---
@@ -383,9 +383,9 @@ If Claude stops and you see a prompt that says `Blocked by auto mode` for an act
 
 > [!NOTE]
 >
-> In the desktop app, `/permissions` has no **Recently blocked** tab. If you don't see a prompt in the app for a blocked action you intended, [name the action and its specifics](https://code.claude.com/docs/en/permission-modes.md#approvals-you-state-in-conversation) in your next message to let Claude retry it.
+> In the [desktop app](https://code.claude.com/docs/en/desktop.md), you can also [name the action and its specifics](https://code.claude.com/docs/en/permission-modes.md#approvals-you-state-in-conversation) in your next message to let Claude retry it.
 
-If you don't see the `Blocked by auto mode` prompt in the terminal, or the prompt offers no way to allow the action, use the **Recently blocked** tab in `/permissions`:
+In the terminal, you can also approve a blocked action from the **Recently blocked** tab in `/permissions`:
 
 **1. Open the tab**
 
@@ -420,7 +420,7 @@ You can't approve an action from the tab when its row can't show all of its comm
 
 Notices read like `bash blocked by auto mode · /permissions · Auto mode: [Data Exfiltration]`. To read the command or URL behind one, use the **Recently blocked** tab, a hook, or the conversation:
 
-* **Recently blocked tab**: highlight the action's row. In [screen reader mode](https://code.claude.com/docs/en/accessibility.md), every command and input appears before the list.
+* **Recently blocked tab**: in the terminal, highlight the action's row. In [screen reader mode](https://code.claude.com/docs/en/accessibility.md), every command and input appears before the list.
 * **Hook**: to capture the exact input of denials programmatically, add a [`PermissionDenied` hook](https://code.claude.com/docs/en/hooks#permissiondenied), which receives it as `tool_input`. If your hook reads `reason`, expect no `Auto mode:` prefix, and text such as `Blocked by classifier` instead of `No reason provided`.
 * **Conversation**: find the tool call. If the call appears shortened or folded into a summary line, press `Ctrl+O` to open the [transcript viewer](https://code.claude.com/docs/en/interactive-mode.md#transcript-viewer).
 

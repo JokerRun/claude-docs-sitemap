@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/claude_tag/bundles/credentials/delete
-fetched_at: 2026-12-23T02:12:19.958008Z
-sha256: 626a7bbd0416fa330df630ba2d353d6da64f0cb5bc1d6759b4b066b2a0ccc833
+fetched_at: 2026-12-24T02:12:15.003987Z
+sha256: 18f1b860f51d4284bdf06f8ae9dfc11795a37f4528034432a33e5ed28d6aa7ce
 ---
 
 ---
@@ -148,11 +148,11 @@ Delete a credential and the access to hosts that it gave. Claude Tag stops sendi
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
-
-  - `"resumption-2026-10-08"`
 
 ## Returns
 

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/claude_tag/bundles/targets/retrieve
-fetched_at: 2026-12-23T02:12:19.958008Z
-sha256: 9791bdabd9b8fed8cd4a4089f7c878011042585b53ae08bd362ec85ad48bdd4e
+fetched_at: 2026-12-24T02:12:15.003987Z
+sha256: 695047960daba7efa17ef86ab8cdbd0801029ee610bf4526718eed231eeb75cf
 ---
 
 ---
@@ -148,11 +148,11 @@ Get one Bundle Target. Returns 404 when `target_id` is the identifier of another
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
-
-  - `"resumption-2026-10-08"`
 
 ## Returns
 

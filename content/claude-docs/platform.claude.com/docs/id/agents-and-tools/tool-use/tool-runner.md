@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/agents-and-tools/tool-use/tool-runner
-fetched_at: 2026-12-22T02:12:03.361829Z
-sha256: 2aa111aa280a46b70b688c58a61da3440f6710fb931811939a6a482ea944cb95
+fetched_at: 2026-12-24T02:12:15.003987Z
+sha256: 5a81ad0711fbadf487cedb110ffcb5182c0cb0a51596404df6040a138b01cfab
 ---
 
 ---
@@ -860,9 +860,9 @@ sequenceDiagram
   end
 ```
 
-### Ketika output tidak pernah cocok dengan skemanya
+### Ketika output tidak cocok dengan skemanya
 
-Pada [model yang lebih baru dari Claude 5.5](https://platform.claude.com/docs/id/build-with-claude/structured-outputs/later-models), permintaan dengan alat ketat atau format output JSON dapat berhenti dengan [`schema_enforcement_failed`](https://platform.claude.com/docs/id/build-with-claude/structured-outputs/output-that-never-matches). Kecuali kode Anda mengubah pesan pada giliran tersebut, runner keluar dari loop, jadi periksa alasan berhenti dari pesan akhir. Dengan format output JSON, runner dapat memunculkan error parsing sebagai gantinya. Untuk mencoba ulang, mulai runner baru tanpa giliran tersebut.
+Dalam kasus yang jarang terjadi, respons mungkin tidak cocok dengan skema Anda. Pada model yang lebih baru dari Claude 5.5, sebuah alasan berhenti dapat memberi tahu Anda kapan hal itu terjadi. Pada alasan berhenti tersebut, runner keluar dari loop, kecuali kode Anda mengubah pesan pada giliran tersebut. Dengan format output JSON, runner dapat memunculkan error parsing sebagai gantinya. Periksa pesan akhir untuk alasan berhenti `schema_enforcement_failed`. Untuk mencoba ulang, mulai runner baru tanpa giliran tersebut. Untuk mempelajari lebih lanjut, lihat [Pemecahan masalah output terstruktur](https://platform.claude.com/docs/id/build-with-claude/structured-outputs/troubleshooting#schema-enforcement-failed).
 
 Runner tidak menjalankan pemanggilan alat dari giliran yang gagal, kecuali dalam kasus berikut:
 
@@ -873,7 +873,7 @@ Runner tidak menjalankan pemanggilan alat dari giliran yang gagal, kecuali dalam
 
 Jika Anda menjalankan pemanggilan di kode Anda sendiri, periksa terlebih dahulu bahwa alasan berhenti adalah `tool_use`.
 
-Di tempat [thread pesan](https://platform.claude.com/docs/id/build-with-claude/message-threads) tersedia, runner menggunakan thread secara default. Beberapa stream di sana berakhir dengan error API alih-alih alasan berhenti ini. Lihat [Setelah output yang tidak pernah cocok](https://platform.claude.com/docs/id/build-with-claude/message-threads#after-output-that-never-matches) di Thread pesan. Untuk berjalan tanpa thread, lihat [Metode helper lainnya](https://platform.claude.com/docs/id/build-with-claude/message-threads#sdk-helper-more) di halaman yang sama.
+Di tempat [thread pesan](https://platform.claude.com/docs/id/build-with-claude/message-threads) tersedia, runner menggunakan thread secara default. Dalam kasus yang jarang ini, beberapa stream di sana berakhir dengan error API. Lihat [Setelah output yang tidak cocok](https://platform.claude.com/docs/id/build-with-claude/message-threads#after-output-that-does-not-match) di Thread pesan. Untuk berjalan tanpa thread, lihat [Metode helper lainnya](https://platform.claude.com/docs/id/build-with-claude/message-threads#sdk-helper-more) di halaman yang sama.
 
 ### Mengambil alih riwayat pesan
 

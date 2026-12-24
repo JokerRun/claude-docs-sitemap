@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/vaults/credentials/delete
-fetched_at: 2026-12-23T02:12:19.958008Z
-sha256: e512b606b776f8a1de4fcb3a8e2c71564b6694d9566e07061277787a3f4dfdfe
+fetched_at: 2026-12-24T02:12:15.003987Z
+sha256: f4c9e60af5fdcb9bd1382b94a87eb3abf4c0e02f8de9d058c2b018bba6876dcb
 ---
 
 ---
@@ -148,11 +148,11 @@ Delete a Credential
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
-
-  - `"resumption-2026-10-08"`
 
 - `"anthropic-workspace-id": optional string`
 

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/bedrock/sessions/create
-fetched_at: 2026-12-23T02:12:19.958008Z
-sha256: 63df066a8a09540c9b953129438433539f15795837a8fda3960e2bab34a7e522
+fetched_at: 2026-12-24T02:12:15.003987Z
+sha256: 148ecbf14f0556e7f9e8b43ba5e65444aad9db7d228a1255c7bff239bb2c9541
 ---
 
 ---
@@ -138,11 +138,11 @@ Creates a session. In a session that has an `s3_mount` or `s3_object` resource, 
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
-
-  - `"resumption-2026-10-08"`
 
 ## Body parameters
 

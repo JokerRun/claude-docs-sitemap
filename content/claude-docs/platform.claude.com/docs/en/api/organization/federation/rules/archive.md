@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/organization/federation/rules/archive
-fetched_at: 2026-12-16T02:11:42.247658Z
-sha256: ae384560c3594f80344e4512a21da9862eabfca6bbd5cd6f947f3926fc84df35
+fetched_at: 2026-12-24T02:12:15.003987Z
+sha256: 21e9a8e87ef198184263bbca62080bdfd076698c1011a4546b1742ab7f05ed02
 ---
 
 ---
@@ -22,9 +22,11 @@ Token exchange through this rule stops immediately. Idempotent;
 re-archiving returns the rule with its original `archived_at`. Archiving
 clears the rule's workspace targeting (`workspace_id` and
 `workspace_ids` are emptied). Tokens already minted before archive
-remain valid until they expire. OAuth callers may only manage rules
-whose `oauth_scope` is `workspace:developer` or `workspace:inference`;
-other scopes require a Console session.
+remain valid until they expire. With an OAuth token, you can
+manage rules whose `oauth_scope` is `workspace:developer` or
+`workspace:inference`. For other scopes, you may need a Console session. See
+[Permissions and
+constraints](https://platform.claude.com/docs/en/manage-claude/wif-admin-api?sdk_languages=http#permissions-and-constraints).
 
 ## Path parameters
 

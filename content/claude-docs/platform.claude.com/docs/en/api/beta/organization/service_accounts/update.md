@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/service_accounts/update
-fetched_at: 2026-12-23T02:12:19.958008Z
-sha256: cc406e5705dc3ab5393b1713105f43adf7c303511b1ca5990669cb16051e7f5b
+fetched_at: 2026-12-24T02:12:15.003987Z
+sha256: 895c04b2ba45c3f59e42818c69fc3f8e5344034850af74153b24a2c0887affd1
 ---
 
 ---
@@ -20,8 +20,10 @@ Update a service account.
 
 Only `description` and `organization_role` are mutable; `name` cannot be
 changed. Archived service accounts cannot be updated; this returns 400.
-Setting `organization_role` to `admin` (even when unchanged) requires an
-interactive credential (a user OAuth token or a Console session).
+To set `organization_role` to `admin` (even when unchanged), you may need an
+interactive credential (a user OAuth token or a Console session). See
+[Permissions and
+constraints](https://platform.claude.com/docs/en/manage-claude/wif-admin-api?sdk_languages=http#permissions-and-constraints).
 
 ## Path parameters
 
@@ -151,11 +153,11 @@ interactive credential (a user OAuth token or a Console session).
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
-
-  - `"resumption-2026-10-08"`
 
 ## Body parameters
 

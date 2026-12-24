@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/organization/service_accounts
-fetched_at: 2026-12-16T02:11:42.247658Z
-sha256: 9f4bc3b9653b1b0ec8fed55d64e147cd871b5b3847fecea2435373cb32341f22
+fetched_at: 2026-12-24T02:12:15.003987Z
+sha256: 06e10cb55661232ba88e296b5c3b9e543ac0d971a3484f0cf132d88e734f7235
 ---
 
 ---
@@ -23,9 +23,9 @@ Create a service account.
 A service account is a named workload identity that federation rules
 target. `organization_role` is `developer` (default) or `admin`. A token
 with `org:admin` scope can do only what the service account's roles allow.
-Creating an `admin`-role service account requires an interactive
-credential (a user OAuth token or a Console session) — a workload may only
-create `developer`-role service accounts.
+To create an `admin`-role service account, you may need an interactive
+credential (a user OAuth token or a Console session). See [Permissions and
+constraints](https://platform.claude.com/docs/en/manage-claude/wif-admin-api?sdk_languages=http#permissions-and-constraints).
 
 ### Headers
 
@@ -412,8 +412,10 @@ Update a service account.
 
 Only `description` and `organization_role` are mutable; `name` cannot be
 changed. Archived service accounts cannot be updated; this returns 400.
-Setting `organization_role` to `admin` (even when unchanged) requires an
-interactive credential (a user OAuth token or a Console session).
+To set `organization_role` to `admin` (even when unchanged), you may need an
+interactive credential (a user OAuth token or a Console session). See
+[Permissions and
+constraints](https://platform.claude.com/docs/en/manage-claude/wif-admin-api?sdk_languages=http#permissions-and-constraints).
 
 ### Path parameters
 

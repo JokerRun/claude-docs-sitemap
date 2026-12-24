@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/bedrock
-fetched_at: 2026-12-22T02:12:03.361829Z
-sha256: a8ae3f64d8a439e20827a534ec1f259960b902d6a6973d811db088521c688212
+fetched_at: 2026-12-24T02:12:15.003987Z
+sha256: 458f1dbc7fb5f58a98f56f0a888a85e4cade4847b70480906f834d2b0cc4f267
 ---
 
 ---
@@ -143,6 +143,8 @@ Create Agent
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"resumption-2026-10-08"`
 
   - `"thinking-display-titles-2026-12-01"`
 
@@ -2084,6 +2086,8 @@ List Agents
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
@@ -2401,6 +2405,8 @@ Get Agent
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"resumption-2026-10-08"`
 
   - `"thinking-display-titles-2026-12-01"`
 
@@ -3480,6 +3486,8 @@ Update Agent
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"resumption-2026-10-08"`
 
   - `"thinking-display-titles-2026-12-01"`
 
@@ -5369,6 +5377,8 @@ Archive Agent
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
@@ -6463,6 +6473,8 @@ List Agent Versions
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
@@ -6770,6 +6782,8 @@ Creates a session. In a session that has an `s3_mount` or `s3_object` resource, 
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"resumption-2026-10-08"`
 
   - `"thinking-display-titles-2026-12-01"`
 
@@ -9524,6 +9538,8 @@ List Sessions
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
@@ -9837,6 +9853,8 @@ Get Session
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"resumption-2026-10-08"`
 
   - `"thinking-display-titles-2026-12-01"`
 
@@ -11370,6 +11388,8 @@ Update Session
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"resumption-2026-10-08"`
 
   - `"thinking-display-titles-2026-12-01"`
 
@@ -13568,6 +13588,8 @@ Delete Session
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
@@ -13736,6 +13758,8 @@ Archive Session
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"resumption-2026-10-08"`
 
   - `"thinking-display-titles-2026-12-01"`
 
@@ -15392,6 +15416,8 @@ Lists the session's events. The result of a built-in tool call can be a `user.to
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"resumption-2026-10-08"`
 
   - `"thinking-display-titles-2026-12-01"`
 
@@ -18466,6 +18492,8 @@ Sends events to the session. Unless it holds only `user.interrupt` events, the r
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
@@ -19517,6 +19545,8 @@ Streams the session's events. The result of a built-in tool call can be a `user.
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"resumption-2026-10-08"`
 
   - `"thinking-display-titles-2026-12-01"`
 
@@ -22644,6 +22674,8 @@ List Session Threads
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
@@ -23744,6 +23776,8 @@ Get Session Thread
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
@@ -24832,6 +24866,8 @@ Archive Session Thread
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"resumption-2026-10-08"`
 
   - `"thinking-display-titles-2026-12-01"`
 
@@ -25936,6 +25972,8 @@ Lists the thread's events. The result of a built-in tool call can be a `user.too
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"resumption-2026-10-08"`
 
   - `"thinking-display-titles-2026-12-01"`
 
@@ -29023,6 +29061,8 @@ Streams the thread's events. The result of a built-in tool call can be a `user.t
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"resumption-2026-10-08"`
 
   - `"thinking-display-titles-2026-12-01"`
 
@@ -32134,6 +32174,8 @@ Create a Memory Store
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
@@ -32496,6 +32538,8 @@ List Memory Stores
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
@@ -32716,6 +32760,8 @@ Retrieve a Memory Store
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"resumption-2026-10-08"`
 
   - `"thinking-display-titles-2026-12-01"`
 
@@ -33019,6 +33065,8 @@ Update a Memory Store
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"resumption-2026-10-08"`
 
   - `"thinking-display-titles-2026-12-01"`
 
@@ -33347,6 +33395,8 @@ Delete a Memory Store
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
@@ -33517,6 +33567,8 @@ Archive a Memory Store
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"resumption-2026-10-08"`
 
   - `"thinking-display-titles-2026-12-01"`
 
@@ -33840,6 +33892,8 @@ Create a Memory
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
@@ -34133,6 +34187,8 @@ List Memories
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
@@ -34408,6 +34464,8 @@ Retrieve a Memory
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
@@ -34657,6 +34715,8 @@ Update a Memory
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"resumption-2026-10-08"`
 
   - `"thinking-display-titles-2026-12-01"`
 
@@ -34928,6 +34988,8 @@ Delete a Memory
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
@@ -35178,6 +35240,8 @@ List Memory Versions
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"resumption-2026-10-08"`
 
   - `"thinking-display-titles-2026-12-01"`
 
@@ -35568,6 +35632,8 @@ Retrieve a Memory Version
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
@@ -35931,6 +35997,8 @@ Redact a Memory Version
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"resumption-2026-10-08"`
 
   - `"thinking-display-titles-2026-12-01"`
 

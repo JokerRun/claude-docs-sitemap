@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/external_storage/list
-fetched_at: 2026-12-23T02:12:19.958008Z
-sha256: d977872436da18eb4f5c6e7ffdcfbb5d14a5ba16047ce802554f8794ec208396
+fetched_at: 2026-12-24T02:12:15.003987Z
+sha256: cee645046baa3cd649cc19436bc364fdbd6ed57f23163506ac915a2aafdc71ae
 ---
 
 ---
@@ -156,11 +156,11 @@ List the organization's External Storage, newest first.
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
-
-  - `"resumption-2026-10-08"`
 
 ## Returns
 

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/compliance_settings/retrieve
-fetched_at: 2026-12-23T02:12:19.958008Z
-sha256: 7df0a76a6f5a17cb05b9238b6636acc5c986a14b598d5ab7b2d7104198b271f6
+fetched_at: 2026-12-24T02:12:15.003987Z
+sha256: 05dd48e33fe0581f232a6fcacc7006bce9df934b528015c84b88ba1bd5ba1631
 ---
 
 ---
@@ -143,11 +143,11 @@ organization reads the state inherited from the parent's configuration.
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
-
-  - `"resumption-2026-10-08"`
 
 ## Returns
 

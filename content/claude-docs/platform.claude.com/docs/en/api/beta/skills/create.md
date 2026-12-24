@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/skills/create
-fetched_at: 2026-12-23T02:12:19.958008Z
-sha256: 6f7550f24ab3e28234506e81da99835c55b683694ad97f63702d0e8d8e0d0631
+fetched_at: 2026-12-24T02:12:15.003987Z
+sha256: 1e6b4769476326ad344401609b39d1e62a693114fd0aacc0f4456e7a5dec5b19
 ---
 
 ---
@@ -138,11 +138,11 @@ Create Skill
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
-
-  - `"resumption-2026-10-08"`
 
 - `"anthropic-workspace-id": optional string`
 

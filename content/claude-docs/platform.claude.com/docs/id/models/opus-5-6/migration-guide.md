@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/models/opus-5-6/migration-guide
-fetched_at: 2026-12-23T02:12:19.958008Z
-sha256: 2644fd544ec184be761885cfc351e22210de72b1b945420123524b442d190754
+fetched_at: 2026-12-24T02:12:15.003987Z
+sha256: 0d87caf5e36001f1584ed3c06e9561b582185a38971bb2c6f2199e5ead64b73c
 ---
 
 ---
@@ -1419,23 +1419,23 @@ Permintaan yang diakhiri dengan giliran asisten yang di-prefill mengembalikan er
 
 <Where from-model="opus-5-5 opus-5 opus-4-8 opus-4-7 opus-4-6 opus-4-5 opus-4-1 sonnet-5-5 sonnet-5" label="Claude Opus 5.5 or Claude Opus 5 or Claude Opus 4.8 or Claude Opus 4.7 or Claude Opus 4.6 or Claude Opus 4.5 or Claude Opus 4.1 or Claude Sonnet 5.5 or Claude Sonnet 5">
 
-### Output terstruktur dapat berhenti tanpa memenuhi skema Anda
+### Output terstruktur memiliki alasan berhenti baru untuk ketidaksesuaian skema yang jarang terjadi
 
-Dengan [output terstruktur](https://platform.claude.com/docs/id/build-with-claude/structured-outputs) atau [penggunaan alat ketat](https://platform.claude.com/docs/id/agents-and-tools/tool-use/strict-tool-use), Claude Opus 5.6 dapat [gagal memenuhi skema Anda](https://platform.claude.com/docs/id/models/opus-5-6/whats-new-opus-5-6#schema-checks). Respons kemudian berakhir dengan output yang hilang atau belum selesai.
+Respons yang tidak sesuai dengan skema Anda dapat memiliki alasan berhenti `schema_enforcement_failed`, yang tidak dikembalikan oleh model Anda saat ini. Amazon Bedrock justru mengembalikan error. Hal ini berlaku untuk [output terstruktur](https://platform.claude.com/docs/id/build-with-claude/structured-outputs) dan [penggunaan alat ketat](https://platform.claude.com/docs/id/agents-and-tools/tool-use/strict-tool-use). Untuk mempelajari lebih lanjut, lihat [Pemecahan masalah output terstruktur](https://platform.claude.com/docs/id/build-with-claude/structured-outputs/troubleshooting#schema-enforcement-failed).
 
 Pindah ke [versi terbaru SDK Anda](https://platform.claude.com/docs/id/cli-sdks-libraries/overview#latest-versions), dan perbarui kode yang membaca respons:
 
 * **Periksa alasan berhenti terlebih dahulu:** Gunakan output JSON hanya pada `end_turn`, dan jalankan pemanggilan alat hanya pada `tool_use`.
-* **Tangani `schema_enforcement_failed`:** Alasan berhenti ini datang dengan status 200. Buang [output yang tidak valid](https://platform.claude.com/docs/id/build-with-claude/structured-outputs/output-that-never-matches), dan coba ulang dalam jumlah terbatas. Amazon Bedrock justru melaporkan kegagalan sebagai error 400, atau sebagai event `error` jika Anda melakukan streaming respons.
+* **Tangani `schema_enforcement_failed`:** Buang respons, dan coba ulang dalam jumlah terbatas.
 * **Baca output JSON dari blok `text` terakhir:** Blok sebelumnya dapat berisi JSON yang belum selesai.
 * **Baca nilai berdasarkan kunci:** Field opsional, dan semua field input alat strict, dapat datang dalam urutan apa pun.
 * **Tangkap error parsing:** Di Python dan TypeScript, `client.messages.parse()` dapat memunculkan error JSON.
 
 Kemudian, perbarui permintaan Anda:
 
-* **Antisipasi nilai yang hilang:** Jika skema mewajibkan nilai yang tidak ada dalam teks sumber Anda, model dapat mengarang nilai atau gagal memenuhi skema. Percobaan ulang jarang membantu, jadi jadikan field tersebut opsional atau izinkan `null`. Jika prompt Anda meminta `null`, skema harus mengizinkannya.
+* **Antisipasi nilai yang hilang:** Jika skema mewajibkan nilai yang tidak ada dalam teks sumber Anda, model dapat mengarang nilai atau gagal memenuhi skema. Percobaan ulang mungkin tidak membantu, jadi jadikan field tersebut opsional atau izinkan `null`. Jika prompt Anda meminta `null`, skema harus mengizinkannya.
 * **Sisakan ruang di `max_tokens` (java, php: `maxTokens`; csharp, go: `MaxTokens`):** Respons dapat menggunakan lebih banyak token output daripada yang dikembalikannya. Sediakan sekitar dua kali lipat output yang Anda harapkan, termasuk thinking.
-* **Coba ulang error 429 dan 529:** API dapat mengembalikannya saat [mengompilasi skema output JSON](https://platform.claude.com/docs/id/build-with-claude/structured-outputs/later-models#schema-compilation).
+* **Coba ulang error 429 dan 529:** API dapat mengembalikannya saat [mengompilasi skema output JSON](https://platform.claude.com/docs/id/build-with-claude/structured-outputs/schema-rules#schema-compilation).
 
 Jika Anda melakukan streaming, lakukan dua perubahan lagi:
 

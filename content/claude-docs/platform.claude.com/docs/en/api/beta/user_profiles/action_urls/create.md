@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/user_profiles/action_urls/create
-fetched_at: 2026-12-23T02:12:19.958008Z
-sha256: 9636334c642d87b8aafa479d6e1a5b2ac3d322b15c986cfdd601b75a79f48707
+fetched_at: 2026-12-24T02:12:15.003987Z
+sha256: 169d2d8eff61bbe9ff2c78a316e96e669f967285ddb61ead192524c33f7a5115
 ---
 
 ---
@@ -146,11 +146,11 @@ See [Send an end customer a link to the Verification Portal](https://platform.cl
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
-
-  - `"resumption-2026-10-08"`
 
 - `"anthropic-workspace-id": optional string`
 

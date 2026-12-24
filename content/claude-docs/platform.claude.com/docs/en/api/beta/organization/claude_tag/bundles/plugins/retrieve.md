@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/claude_tag/bundles/plugins/retrieve
-fetched_at: 2026-12-23T02:12:19.958008Z
-sha256: 9ba3ba3edb5d2ae92720c9da2a26ff4174c8d139ef2de48b80f5d496a66c48d7
+fetched_at: 2026-12-24T02:12:15.003987Z
+sha256: a70dc163a400af163c026f53dee8b8ca8e33cd304577c7153e3e2bc13e395b8b
 ---
 
 ---
@@ -144,11 +144,11 @@ Get the identifiers of the Plugins a Bundle holds.
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
-
-  - `"resumption-2026-10-08"`
 
 ## Returns
 

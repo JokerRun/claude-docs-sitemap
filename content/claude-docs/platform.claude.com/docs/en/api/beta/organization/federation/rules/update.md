@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/federation/rules/update
-fetched_at: 2026-12-23T02:12:19.958008Z
-sha256: 7a9d09486429bb08ab2a34b88a2a91a0ddd7ecf2a8c6f26f25ff1a222cd06b56
+fetched_at: 2026-12-24T02:12:15.003987Z
+sha256: c9de2f549e7d175a72fff977bfa3dae445812a1276efac5e92c3333de552880a
 ---
 
 ---
@@ -30,9 +30,11 @@ identity claims (e.g. `claims.repository_owner`). On these issuers the
 requirement is re-checked on every update; if an existing rule's stored
 match does not yet constrain tenant identity, any update (even a rename
 or description change) must also supply a conforming `match` in the same
-request. OAuth callers may only manage rules whose `oauth_scope` is
-`workspace:developer` or `workspace:inference`; other scopes require a
-Console session.
+request. With an OAuth token, you can
+manage rules whose `oauth_scope` is `workspace:developer` or
+`workspace:inference`. For other scopes, you may need a Console session. See
+[Permissions and
+constraints](https://platform.claude.com/docs/en/manage-claude/wif-admin-api?sdk_languages=http#permissions-and-constraints).
 
 ## Path parameters
 
@@ -162,11 +164,11 @@ Console session.
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
-
-  - `"resumption-2026-10-08"`
 
 ## Body parameters
 
@@ -218,7 +220,7 @@ Console session.
 
 - `oauth_scope: optional string or null`
 
-  Replaces the space-separated OAuth scopes granted on minted tokens. OAuth callers may only set `workspace:developer` or `workspace:inference`; other scopes (such as `org:admin`) require a Console session.
+  Replaces the space-separated OAuth scopes granted on minted tokens. With an OAuth token, you can set `workspace:developer` or `workspace:inference`. To set other scopes, such as `org:admin`, you may need a Console session. See [Permissions and constraints](https://platform.claude.com/docs/en/manage-claude/wif-admin-api?sdk_languages=http#permissions-and-constraints).
 
   minLength: 1
 

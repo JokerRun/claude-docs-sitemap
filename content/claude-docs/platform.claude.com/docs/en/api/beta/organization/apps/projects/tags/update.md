@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/apps/projects/tags/update
-fetched_at: 2026-12-23T02:12:19.958008Z
-sha256: 92358c179f5102be7db82ba84708fd39403dfd3b164f7ea3c346c45c4924d561
+fetched_at: 2026-12-24T02:12:15.003987Z
+sha256: 91c29d518c05fbe66f6ae53dd30a40b7f9b92bbb8b3398188095524c312cb0af
 ---
 
 ---
@@ -156,11 +156,11 @@ A write that returns `503` may have applied. Retrying it is safe.
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
-
-  - `"resumption-2026-10-08"`
 
 ## Body parameters
 

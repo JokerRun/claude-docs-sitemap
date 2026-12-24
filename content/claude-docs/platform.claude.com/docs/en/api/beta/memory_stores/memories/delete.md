@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/memory_stores/memories/delete
-fetched_at: 2026-12-23T02:12:19.958008Z
-sha256: 03a83b114f86ec0c789ca43b6be3210eb0f0febc3ce0c93378240a7ee6fb00e3
+fetched_at: 2026-12-24T02:12:15.003987Z
+sha256: 37440133a722daca7bf46aac8e78d3dbcf340a8c6758cfc4c92136174ac0c37d
 ---
 
 ---
@@ -158,11 +158,11 @@ Delete a Memory
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
-
-  - `"resumption-2026-10-08"`
 
 - `"anthropic-workspace-id": optional string`
 

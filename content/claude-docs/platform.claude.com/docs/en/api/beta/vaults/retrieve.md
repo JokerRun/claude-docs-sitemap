@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/vaults/retrieve
-fetched_at: 2026-12-23T02:12:19.958008Z
-sha256: 0baa8b4547b3bde27218e667c9bbca5cbff5deba9e979a50c046accb2d076990
+fetched_at: 2026-12-24T02:12:15.003987Z
+sha256: 6ac81491141f2117784f1609fe705de0638d194bbba924746eb8d73e6e96ca7f
 ---
 
 ---
@@ -144,11 +144,11 @@ Retrieve a Vault
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
-
-  - `"resumption-2026-10-08"`
 
 - `"anthropic-workspace-id": optional string`
 

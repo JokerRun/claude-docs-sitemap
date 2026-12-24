@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/agent-sdk/hosting
-fetched_at: 2026-12-16T02:11:42.247658Z
-sha256: e184fb9873a8d54bb20ef17b8616e43b7ac82098d3f3e9742f890419a44c15e0
+fetched_at: 2026-12-24T02:12:15.003987Z
+sha256: 9ecefcb493392e97854c3684fe026c321c1c863054864ce1f0fee35ec39dd4b9
 ---
 
 ---
@@ -31,7 +31,7 @@ If you don't need to run the agent loop itself on your own infrastructure, consi
 
 Every hosting decision on this page follows from how the SDK runs the agent. When your code calls `query()`, the SDK spawns a separate `claude` CLI process and talks to it over stdio. That subprocess owns the shell, the working directory, and the JSONL session transcripts on local disk.
 
-![Request flow: client to your app, which spawns a claude CLI subprocess over stdio inside the container; the subprocess writes to local disk and calls api.anthropic.com over HTTPS](https://mintcdn.com/claude-code/ikqp3_70mqIahteV/images/agent-sdk/hosting-subprocess.svg?fit=max\&auto=format\&n=ikqp3_70mqIahteV\&q=85\&s=9dac857ca9d3b1410c3734900c386004)
+![Request flow: client to your app, which spawns a claude CLI subprocess over stdio inside the container; the subprocess writes to local disk and calls api.anthropic.com over HTTPS](https://mintcdn.com/claude-code/gL7ZNMqlDOLl_1GR/images/agent-sdk/hosting-subprocess.svg?fit=max\&auto=format\&n=gL7ZNMqlDOLl_1GR\&q=85\&s=ac9b000f48e372c99ff216f6070c0d9f)
 
 One agent session maps to one subprocess. Running N concurrent sessions takes N subprocesses, each with its own process tree and transcript file. By default they all inherit your application's working directory. When sessions need separate working directories, pass a distinct `cwd` in the options of each session's `query()` call:
 

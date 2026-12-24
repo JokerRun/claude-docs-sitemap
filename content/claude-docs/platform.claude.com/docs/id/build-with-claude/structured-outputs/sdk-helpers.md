@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/structured-outputs/sdk-helpers
-fetched_at: 2026-12-22T02:12:03.361829Z
-sha256: a852f84c4836cd282c9f6463cdadbd8e5d7fd9972d80d7097f57a362e8645abe
+fetched_at: 2026-12-24T02:12:15.003987Z
+sha256: 989f94b2fdbb81df6627048df62e411b49f633f155af62200496cc631fc0eeae
 ---
 
 ---
@@ -325,7 +325,7 @@ message.parsed_output
 
 <CardGroup cols={2}>
   <Card title="Aturan skema output terstruktur" icon="check" href="https://platform.claude.com/docs/id/build-with-claude/structured-outputs/schema-rules">
-    Fitur JSON Schema yang didukung, urutan properti, batas kompleksitas, dan caching.
+    Fitur JSON Schema yang didukung, urutan properti, batas kompleksitas, dan kompilasi skema.
   </Card>
 
   <Card title="Menggunakan skema JSON mentah untuk output terstruktur" icon="code-brackets" href="https://platform.claude.com/docs/id/build-with-claude/structured-outputs/raw-json-schema">

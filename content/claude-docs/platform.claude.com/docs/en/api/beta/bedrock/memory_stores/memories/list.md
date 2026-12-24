@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/bedrock/memory_stores/memories/list
-fetched_at: 2026-12-23T02:12:19.958008Z
-sha256: a9e10919376b5d887905d035cb6cdcd70f57548bf713e279a9ff5756e7e4fb71
+fetched_at: 2026-12-24T02:12:15.003987Z
+sha256: 41edb65153bd0cc0ad87bee99fcd8765778e025ab57f5484cc9149c76d0d2b68
 ---
 
 ---
@@ -186,11 +186,11 @@ List Memories
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
-
-  - `"resumption-2026-10-08"`
 
 ## Returns
 

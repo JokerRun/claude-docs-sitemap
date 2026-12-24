@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/models/sonnet-5-6/migration-guide
-fetched_at: 2026-12-23T02:12:19.958008Z
-sha256: 0e0d3d640febc947a6007046afab9ad0591eec41535f2e0f18a33a1ba53b6c95
+fetched_at: 2026-12-24T02:12:15.003987Z
+sha256: ace4ef6666f98f1c0e001fc962505e2b252dacc7c59e320bc75216cc5109898d
 ---
 
 ---
@@ -1476,13 +1476,11 @@ Replace each prefill according to what it was for:
 
 </Where>
 
-### Structured outputs have a new stop reason
+### Structured outputs have a new stop reason for rare schema mismatches
 
-With [structured outputs](https://platform.claude.com/docs/en/build-with-claude/structured-outputs) or [strict tool use](https://platform.claude.com/docs/en/agents-and-tools/tool-use/strict-tool-use), Claude Sonnet 5.6 can return a [new stop reason](https://platform.claude.com/docs/en/models/sonnet-5-6/whats-new-sonnet-5-6#schema-checks), `schema_enforcement_failed`, when the output doesn’t match your schema. It comes with a 200 status, and the output is missing or unfinished. Amazon Bedrock instead returns a 400 error or, on a stream, an `error` event.
+A response that doesn’t match your schema can have the stop reason `schema_enforcement_failed`, which your current model doesn’t return. Amazon Bedrock returns an error instead. This applies to [structured outputs](https://platform.claude.com/docs/en/build-with-claude/structured-outputs) and [strict tool use](https://platform.claude.com/docs/en/agents-and-tools/tool-use/strict-tool-use). To learn more, see [Troubleshooting structured outputs](https://platform.claude.com/docs/en/build-with-claude/structured-outputs/troubleshooting#schema-enforcement-failed).
 
-Discard the [invalid output](https://platform.claude.com/docs/en/build-with-claude/structured-outputs/output-that-never-matches), and retry a limited number of times. A retry might not help when your source text lacks a value that the schema requires.
-
-To make failures less likely, update your requests:
+Update your requests:
 
 * **Allow for missing values:** If the schema requires a value that your source text lacks, the model can make one up or fail to match the schema. Allow `null` for that value, such as with a `{"type": "null"}` branch in `anyOf`. Asking for `null` in your prompt isn’t enough.
 * **Leave room in `max_tokens` (java, php: `maxTokens`; csharp, go: `MaxTokens`):** A response can use more output tokens than it returns. Allow about twice the output that you expect, including thinking.
@@ -1490,10 +1488,11 @@ To make failures less likely, update your requests:
 Then, move to the [latest version of your SDK](https://platform.claude.com/docs/en/cli-sdks-libraries/overview#latest-versions), and update the code that reads responses:
 
 * **Check the stop reason first:** Use a JSON output only at `end_turn`, and run tool calls only at `tool_use`.
+* **Handle `schema_enforcement_failed`:** Discard the response, and retry a limited number of times.
 * **Read JSON from the last `text` block:** An earlier block can hold unfinished JSON.
 * **Read values by key:** Fields might not follow your schema’s order.
 * **Catch parse errors:** In Python and TypeScript, `client.messages.parse()` can raise a JSON error.
-* **Retry 429 and 529 errors:** The API can return them when it [compiles a JSON output schema](https://platform.claude.com/docs/en/build-with-claude/structured-outputs/later-models#schema-compilation).
+* **Retry 429 and 529 errors:** The API can return them when it [compiles a JSON output schema](https://platform.claude.com/docs/en/build-with-claude/structured-outputs/schema-rules#schema-compilation).
 
 If you stream, make two more changes:
 

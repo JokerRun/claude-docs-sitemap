@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/agent-sdk/agent-loop
-fetched_at: 2026-12-18T02:11:50.851957Z
-sha256: 40ec8e1c48e4d5be7a02f8ea9b09299b91ecd7dadc25cee68323f9892517eeef
+fetched_at: 2026-12-24T02:12:15.003987Z
+sha256: d0224dc430bcae72fa1e94823b36eb1944208a32237ba417bd18e91fcdf892a7
 ---
 
 ---
@@ -31,7 +31,7 @@ When you start an agent, the SDK runs the same [execution loop that powers Claud
 
 Every agent session follows the same cycle:
 
-![Diagram of the agent loop: your prompt enters the agentic loop, where Claude evaluates and either requests tool calls, whose results feed back into another evaluation, or returns the final answer](https://mintcdn.com/claude-code/ikqp3_70mqIahteV/images/agent-loop-diagram.svg?fit=max\&auto=format\&n=ikqp3_70mqIahteV\&q=85\&s=1c6e8f28d80dba14a7287419656f1237)
+![Diagram of the agent loop: your prompt enters the agentic loop, where Claude evaluates and either requests tool calls, whose results feed back into another evaluation, or returns the final answer](https://mintcdn.com/claude-code/gL7ZNMqlDOLl_1GR/images/agent-loop-diagram.svg?fit=max\&auto=format\&n=gL7ZNMqlDOLl_1GR\&q=85\&s=53e12bb15123b266228eaf3f034231b0)
 
 1. **Receive prompt.** Claude receives your prompt, along with the system prompt, tool definitions, and conversation history. The SDK yields a [`SystemMessage`](#message-types) with subtype `"init"` containing session metadata.
 2. **Evaluate and respond.** Claude evaluates the current state and determines how to proceed. It may respond with text, request one or more tool calls, or both. The SDK yields one or more [`AssistantMessage`](#message-types) objects, one for each content block, such as a text block or a tool call request.

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/memory_stores/update
-fetched_at: 2026-12-23T02:12:19.958008Z
-sha256: 2f0c4221f0b99ba105cde9f524ba49aa14623dfedf7d1199bfd0c73d6b97898e
+fetched_at: 2026-12-24T02:12:15.003987Z
+sha256: 11bb1e1da4ea0b98a76b4841a25dce629e6aec88b49edd0a6b835731dcf2beb1
 ---
 
 ---
@@ -148,11 +148,11 @@ Update a Memory Store
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
-
-  - `"resumption-2026-10-08"`
 
 - `"anthropic-workspace-id": optional string`
 

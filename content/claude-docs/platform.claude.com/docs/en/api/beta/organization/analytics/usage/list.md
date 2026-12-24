@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/analytics/usage/list
-fetched_at: 2026-12-23T02:12:19.958008Z
-sha256: 1e41ff7be34ed3387626184b4b364e7c3424c68360bd2fb8646739dd7590709a
+fetched_at: 2026-12-24T02:12:15.003987Z
+sha256: d6117800d06d44e8bd0a0853f1c3adf627fad478e29001aa316b5cd7fa7382c4
 ---
 
 ---
@@ -472,11 +472,11 @@ returns a 400 error.
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
-
-  - `"resumption-2026-10-08"`
 
 ## Returns
 

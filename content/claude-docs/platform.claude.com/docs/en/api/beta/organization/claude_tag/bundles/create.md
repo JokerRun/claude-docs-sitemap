@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/claude_tag/bundles/create
-fetched_at: 2026-12-23T02:12:19.958008Z
-sha256: 20812d81e4c40cf3de988424a22f131dba4e3c661f8027617013eed867eeac2b
+fetched_at: 2026-12-24T02:12:15.003987Z
+sha256: 3c604cfcb8038aa1bfc45db2196762a4ce57dac47570626330aa2e846d23350f
 ---
 
 ---
@@ -138,11 +138,11 @@ Create a Bundle. The new Bundle grants nothing and is not attached to anything. 
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
-
-  - `"resumption-2026-10-08"`
 
 ## Body parameters
 

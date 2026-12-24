@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/service_accounts/list
-fetched_at: 2026-12-23T02:12:19.958008Z
-sha256: 6cd8f14f3992e5257ce208abc96592791f94fbf0d59ed5bfb4bbe28946f76a17
+fetched_at: 2026-12-24T02:12:15.003987Z
+sha256: aeb754480740bb08f23292f5e6b346c01b8fe09b379a10ffb1d8e18aaf6fbfa8
 ---
 
 ---
@@ -162,11 +162,11 @@ archived service accounts.
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
-
-  - `"resumption-2026-10-08"`
 
 ## Returns
 

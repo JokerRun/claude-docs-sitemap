@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/connectors/rbac_roles
-fetched_at: 2026-12-22T02:12:03.361829Z
-sha256: c10eb436c3b9869c2d3228bc6ec947b7afebd6a3b01dd25ab8099c074a3e0c6a
+fetched_at: 2026-12-24T02:12:15.003987Z
+sha256: 67087855fd01357bcc28ae0a94a8394e00ddab4268548e11b32a6e407b657960
 ---
 
 ---
@@ -174,6 +174,8 @@ Every request must include the beta header `anthropic-beta: ce-connectors-2026-0
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"resumption-2026-10-08"`
 
   - `"thinking-display-titles-2026-12-01"`
 

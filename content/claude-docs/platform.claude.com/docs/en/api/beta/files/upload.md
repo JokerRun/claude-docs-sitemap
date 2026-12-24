@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/files/upload
-fetched_at: 2026-12-23T02:12:19.958008Z
-sha256: 366140b1f7b2bad9ea8c8429f0b069a17bd93f5c13bc7ffd28804c95cc0e3951
+fetched_at: 2026-12-24T02:12:15.003987Z
+sha256: 4c35ee189104ebe8c5d47cbf9c2e6410ee9eadc15050329d7ab47b02ee0b9358
 ---
 
 ---
@@ -138,11 +138,11 @@ Upload File
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
-
-  - `"resumption-2026-10-08"`
 
 - `"anthropic-workspace-id": optional string`
 

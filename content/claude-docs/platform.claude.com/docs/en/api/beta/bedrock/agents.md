@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/bedrock/agents
-fetched_at: 2026-12-22T02:12:03.361829Z
-sha256: 0e5e3645bcbd864f242e22755155783d2cdc85aef728fd26d3f7d2be3c5f3437
+fetched_at: 2026-12-24T02:12:15.003987Z
+sha256: a094178dede635732363ea5475294e619bbfd06a5deae904e614d2bc301e5c2b
 ---
 
 ---
@@ -141,6 +141,8 @@ Create Agent
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"resumption-2026-10-08"`
 
   - `"thinking-display-titles-2026-12-01"`
 
@@ -2082,6 +2084,8 @@ List Agents
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
@@ -2399,6 +2403,8 @@ Get Agent
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"resumption-2026-10-08"`
 
   - `"thinking-display-titles-2026-12-01"`
 
@@ -3478,6 +3484,8 @@ Update Agent
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"resumption-2026-10-08"`
 
   - `"thinking-display-titles-2026-12-01"`
 
@@ -5366,6 +5374,8 @@ Archive Agent
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"resumption-2026-10-08"`
 
   - `"thinking-display-titles-2026-12-01"`
 
@@ -9598,6 +9608,8 @@ List Agent Versions
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"resumption-2026-10-08"`
 
   - `"thinking-display-titles-2026-12-01"`
 

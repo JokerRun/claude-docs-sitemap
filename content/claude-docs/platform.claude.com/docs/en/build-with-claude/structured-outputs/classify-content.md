@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/build-with-claude/structured-outputs/classify-content
-fetched_at: 2026-12-22T02:12:03.361829Z
-sha256: fdd2514960d6f9caab45a2fef8f640e5d95023904545fff419e5410e8bdafd30
+fetched_at: 2026-12-24T02:12:15.003987Z
+sha256: cc843f53dd3e9ac06fd6d4a618509c4d9e2de3a55dbe07707a81fb6948425f9a
 ---
 
 ---
@@ -371,10 +371,10 @@ This request asks for the feedback’s category, confidence score, tags, and sen
 
 <CardGroup cols={2}>
   <Card title="Structured outputs schema rules" icon="check" href="https://platform.claude.com/docs/en/build-with-claude/structured-outputs/schema-rules">
-    Supported JSON Schema features, property order, complexity limits, and caching.
+    Supported JSON Schema features, property order, complexity limits, and schema compilation.
   </Card>
 
   <Card title="Troubleshooting structured outputs" icon="wrench" href="https://platform.claude.com/docs/en/build-with-claude/structured-outputs/troubleshooting">
-    Fix schema errors and output that doesn’t match your schema.
+    Fix cut-off JSON, schema errors, and unexpected values.
   </Card>
 </CardGroup>

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons
-fetched_at: 2026-12-23T02:12:19.958008Z
-sha256: 58cfbe45ac8f6213ce8cdb6f4da054dae506970e9fb8f5db2860dc86ce21cb2f
+fetched_at: 2026-12-24T02:12:15.003987Z
+sha256: 6c0899429fe8a45964c7b03f1dbec62a72acfc2b16ba430026965042e1afea19
 ---
 
 ---
@@ -27,7 +27,7 @@ For the full response schema, see the [Messages API reference](https://platform.
 | [`refusal`](https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons#refusal) | Claude declined to respond. | Read `stop_details` and [retry on a fallback model](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback). |
 | [`model_context_window_exceeded`](https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons#model-context-window-exceeded) | The response filled the model’s context window. | Treat the response as truncated. |
 | [`server_timeout`](https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons#server-timeout) (beta) | The API ended a request with Resumable Messages enabled at or before its [server timeout](https://platform.claude.com/docs/en/build-with-claude/resumption-requests#server-timeout). | Treat the response as truncated. [Resume the turn](https://platform.claude.com/docs/en/build-with-claude/resumption#resume-a-turn) if `stop_details.resumption` has the type `available`. |
-| [`schema_enforcement_failed`](https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons#schema-enforcement-failed) | The output didn’t match your schema. | Discard the response, and don’t run its tool calls. |
+| [`schema_enforcement_failed`](https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons#schema-enforcement-failed) | In rare cases, the output doesn’t match your schema. | Discard the response, and don’t run its tool calls. |
 
 With Resumable Messages, which are in beta, one turn can span several requests. If a request enables them, follow [Resumable Messages](https://platform.claude.com/docs/en/build-with-claude/resumption) instead of this page’s steps and samples for `max_tokens`, `tool_use`, `pause_turn`, `refusal`, and `model_context_window_exceeded`.
 
@@ -2363,9 +2363,7 @@ The API ended the request at or before its [server timeout](https://platform.cla
 
 ### schema\_enforcement\_failed
 
-Claude’s output didn’t match your schema. This is rare. On [models later than Claude 5.5](https://platform.claude.com/docs/en/build-with-claude/structured-outputs/later-models), a request with [structured outputs](https://platform.claude.com/docs/en/build-with-claude/structured-outputs) or [strict tool use](https://platform.claude.com/docs/en/agents-and-tools/tool-use/strict-tool-use) can return this stop reason as an HTTP 200 response.
-
-`content` can be empty or cut short. Discard the response, and don’t run its tool calls. You’re billed for the response. For the next steps, an example, and the requests that return an error instead, see [Handling output that doesn’t match a schema](https://platform.claude.com/docs/en/build-with-claude/structured-outputs/output-that-never-matches).
+In rare cases, a response with [structured outputs](https://platform.claude.com/docs/en/build-with-claude/structured-outputs) or [strict tool use](https://platform.claude.com/docs/en/agents-and-tools/tool-use/strict-tool-use) might not match your schema. On models later than Claude 5.5, this stop reason can tell you when. Discard the response, and don’t run its tool calls. To learn more, see [Troubleshooting structured outputs](https://platform.claude.com/docs/en/build-with-claude/structured-outputs/troubleshooting#schema-enforcement-failed).
 
 ## Best practices for handling stop reasons
 
@@ -3083,7 +3081,7 @@ It’s important to distinguish between `stop_reason` values and actual errors:
 
 * Part of the response body
 * Indicate why generation stopped normally
-* Response contains valid content, unless the stop reason is [`schema_enforcement_failed`](https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons#schema-enforcement-failed)
+* Response contains a message
 
 ### Errors (failed requests)
 

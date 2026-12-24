@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/environments/create
-fetched_at: 2026-12-23T02:12:19.958008Z
-sha256: f846e1bee5c6124c9e9dbdd79adcb432c612ab17735622ea5e9ba9cb6489458a
+fetched_at: 2026-12-24T02:12:15.003987Z
+sha256: df631bdb42bb02ee08f88ca5b973c86fea5803a7ed0233b1c880bf3e64702030
 ---
 
 ---
@@ -138,11 +138,11 @@ Create a new environment with the specified configuration.
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
-
-  - `"resumption-2026-10-08"`
 
 - `"anthropic-workspace-id": optional string`
 

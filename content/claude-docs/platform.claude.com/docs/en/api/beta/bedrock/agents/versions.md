@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/bedrock/agents/versions
-fetched_at: 2026-12-22T02:12:03.361829Z
-sha256: 4e4c1050d1c85991c139dca68f6bf695cbcde4a803839a7dad44f8a5519468ab
+fetched_at: 2026-12-24T02:12:15.003987Z
+sha256: ccf320c225c8c348dff5996377b36e108451a4c766c2576bbd0b4486dc11e518
 ---
 
 ---
@@ -157,6 +157,8 @@ List Agent Versions
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"resumption-2026-10-08"`
 
   - `"thinking-display-titles-2026-12-01"`
 

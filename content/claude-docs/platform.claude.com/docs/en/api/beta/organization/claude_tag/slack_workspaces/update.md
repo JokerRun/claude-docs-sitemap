@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/claude_tag/slack_workspaces/update
-fetched_at: 2026-12-23T02:12:19.958008Z
-sha256: 0d7a3f8cbcaf6d0775916372684dbe1c5f4c1eabb0802addf1f5b4d26919fbc3
+fetched_at: 2026-12-24T02:12:15.003987Z
+sha256: c7c3a336a40f8d6d5b426e18138103fd90eb834a10aaf466412b476f5e24bd28
 ---
 
 ---
@@ -144,11 +144,11 @@ Change the settings a Slack workspace stores. The update is partial: a setting l
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
-
-  - `"resumption-2026-10-08"`
 
 ## Body parameters
 

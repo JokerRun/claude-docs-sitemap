@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/webhooks
-fetched_at: 2026-12-22T02:12:03.361829Z
-sha256: 1ecf6c0d2a6c4b579899cbdc00a6b90437e2d5a244a9bc1e23bdac6d2b716b51
+fetched_at: 2026-12-24T02:12:15.003987Z
+sha256: 2fecdf77f3721dbe08f5adbc5a69a329afaf3d43f5becbf03aac7dfcc70519f6
 ---
 
 ---
@@ -147,6 +147,8 @@ Every request must include the beta header `anthropic-beta: webhooks-2026-10-07`
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"resumption-2026-10-08"`
 
   - `"thinking-display-titles-2026-12-01"`
 
@@ -448,6 +450,8 @@ Every request must include the beta header `anthropic-beta: webhooks-2026-10-07`
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
@@ -700,6 +704,8 @@ Every request must include the beta header `anthropic-beta: webhooks-2026-10-07`
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
@@ -933,6 +939,8 @@ Every request must include the beta header `anthropic-beta: webhooks-2026-10-07`
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"resumption-2026-10-08"`
 
   - `"thinking-display-titles-2026-12-01"`
 
@@ -1212,6 +1220,8 @@ Every request must include the beta header `anthropic-beta: webhooks-2026-10-07`
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
@@ -1406,6 +1416,8 @@ Every request must include the beta header `anthropic-beta: webhooks-2026-10-07`
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"resumption-2026-10-08"`
 
   - `"thinking-display-titles-2026-12-01"`
 

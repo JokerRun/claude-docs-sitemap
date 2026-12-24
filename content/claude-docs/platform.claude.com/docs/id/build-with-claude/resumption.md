@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/resumption
-fetched_at: 2026-12-23T02:12:19.958008Z
-sha256: 81abae8212de80aa8aefd932f559deafdd0d2732a82077ba945d607592f25585
+fetched_at: 2026-12-24T02:12:15.003987Z
+sha256: cd7320a00f7382fab0b7f736c3751613cf3682081245ea2717eac2791c4b69b0
 ---
 
 ---
@@ -927,7 +927,7 @@ Berhentilah ketika `stop_details` tidak memiliki token `available`. Pada penghen
 
 Kemudian, periksa `stop_reason`. Pada `tool_use`, `refusal`, `model_context_window_exceeded`, `max_tokens`, `server_timeout`, atau `pause_turn`, ikuti [Alasan berhenti](https://platform.claude.com/docs/id/build-with-claude/resumption-responses#stop-reasons). Jangan jalankan pemanggilan alat dari respons yang ditolak.
 
-Dengan nilai seperti `end_turn`, giliran berakhir. Tambahkan `content` dari respons ini ke pesan `assistant` yang sama, lalu kirim pesan `user` berikutnya tanpa token. Pada `schema_enforcement_failed`, [buang respons tersebut](https://platform.claude.com/docs/id/build-with-claude/structured-outputs/output-that-never-matches) sebagai gantinya, dan jangan jalankan pemanggilan alatnya.
+Dengan nilai seperti `end_turn`, giliran berakhir. Tambahkan `content` dari respons ini ke pesan `assistant` yang sama, lalu kirim pesan `user` berikutnya tanpa token. Dalam kasus langka [`schema_enforcement_failed`](https://platform.claude.com/docs/id/build-with-claude/structured-outputs/troubleshooting#schema-enforcement-failed), buang respons tersebut sebagai gantinya, dan jangan jalankan pemanggilan alatnya.
 
 Jika respons berhenti di dalam sebuah blok, `content` tidak menyertakan blok tersebut dan dapat kosong. Kecuali penghentiannya adalah `refusal`, Anda dapat menampilkan output tersebut. Bacalah dari [`incomplete_content`](https://platform.claude.com/docs/id/build-with-claude/resumption-responses#response-fields), atau dari [event stream](https://platform.claude.com/docs/id/build-with-claude/resumption-responses#stream-events) blok tersebut.
 

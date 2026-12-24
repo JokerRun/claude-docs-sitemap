@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/claude_code/managed_settings/rbac_groups/set
-fetched_at: 2026-12-23T02:12:19.958008Z
-sha256: 3b50007841f9845027024f882b1b376b5613921ec9da6444e3f8d1b8113bf569
+fetched_at: 2026-12-24T02:12:15.003987Z
+sha256: 997ab37ad39039bc784da5d0aee0fa8930b370ccf83552443dfd86b6e3f5b580
 ---
 
 ---
@@ -154,11 +154,11 @@ A write that returns `503` may have applied. Retrying it is safe.
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
-
-  - `"resumption-2026-10-08"`
 
 ## Body parameters
 

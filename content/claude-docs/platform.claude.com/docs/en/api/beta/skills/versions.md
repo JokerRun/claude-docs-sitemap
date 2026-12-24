@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/skills/versions
-fetched_at: 2026-12-23T02:12:19.958008Z
-sha256: 1032c3d391df2b359e778faf84eed062646b77a7e7c2e12fc04af2cdd15f7f71
+fetched_at: 2026-12-24T02:12:15.003987Z
+sha256: 160e4604f8a50ff0609706a27ea12510b97dc0d23e641d56cab19f0328a95c7a
 ---
 
 ---
@@ -147,6 +147,8 @@ Create Skill Version
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"resumption-2026-10-08"`
 
   - `"thinking-display-titles-2026-12-01"`
 
@@ -442,6 +444,8 @@ List Skill Versions
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
@@ -711,6 +715,8 @@ Download a skill version's content as a zip archive.
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
@@ -897,6 +903,8 @@ Get Skill Version
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"resumption-2026-10-08"`
 
   - `"thinking-display-titles-2026-12-01"`
 
@@ -1153,6 +1161,8 @@ Delete Skill Version
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"resumption-2026-10-08"`
 
   - `"thinking-display-titles-2026-12-01"`
 

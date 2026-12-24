@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/messages/count_tokens
-fetched_at: 2026-12-23T02:12:19.958008Z
-sha256: 51f0cef956ea6802fef6114de52ba5e4452f2ebe203188675c3e86e52c54fc2f
+fetched_at: 2026-12-24T02:12:15.003987Z
+sha256: ccf0742dd23e5660461af6e42868533a23d57cb13eafa0f650eda02ce0340fe6
 ---
 
 ---
@@ -142,11 +142,11 @@ Learn more about token counting in our [user guide](https://platform.claude.com/
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
-
-  - `"resumption-2026-10-08"`
 
 - `"anthropic-user-profile-id": optional string`
 
@@ -4279,6 +4279,22 @@ Each code below is the value of `error.details.error_code` in the response body.
 
   The request body holds more JSON values than the limit. Each string, number, boolean, null, array and object counts, at any depth; object keys do not. Send a request with fewer values.
 
+- `resumption_request_changed` (HTTP status 400)
+
+  The request differs from the paused request in a field that it must keep, or the blocks you appended are not the complete blocks returned before the pause. The message names the first field that differs. Send the same value, or the complete blocks.
+
+- `resumption_token_invalid` (HTTP status 400)
+
+  `resumption.token` is malformed or was not issued by Anthropic. Send the token from the paused response, unchanged.
+
+- `resumption_token_required` (HTTP status 400)
+
+  With `resumption` enabled, only a token can continue this response. Send the token from the paused response. If it has no token, start a new turn or disable `resumption`.
+
+- `resumption_token_unusable` (HTTP status 400)
+
+  The request could not continue from `resumption.token`. To start a new turn, remove the token and the blocks you appended, or on a Thread, create a new Thread.
+
 - `tool_name_conflict` (HTTP status 400)
 
   A tool made available in `messages` takes a name that an available tool of another kind, or of another MCP server, already holds.
@@ -4306,6 +4322,10 @@ Each code below is the value of `error.details.error_code` in the response body.
 - `compaction_unavailable` (HTTP status 529)
 
   The compaction could not be completed for a transient server reason. Retry the request.
+
+- `resumption_token_check_unavailable` (HTTP status 529)
+
+  The server cannot check `resumption.token`, for a temporary reason. The token stays usable. Send the same request again.
 
 ## Example
 

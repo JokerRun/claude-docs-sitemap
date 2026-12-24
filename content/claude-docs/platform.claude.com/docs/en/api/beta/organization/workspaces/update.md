@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/workspaces/update
-fetched_at: 2026-12-23T02:12:19.958008Z
-sha256: 0f401f47339bd13ad52986487eddc50e2ececef9673bff9e9c745942d98e3bff
+fetched_at: 2026-12-24T02:12:15.003987Z
+sha256: 3e3439658208a67ca3499c49f9a4a3ba352c88d699027dfee4b3300c7e91fc3c
 ---
 
 ---
@@ -142,11 +142,11 @@ Update Workspace
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
-
-  - `"resumption-2026-10-08"`
 
 ## Body parameters
 
@@ -409,6 +409,10 @@ Update Workspace
 Any method can also return the general [HTTP errors](https://platform.claude.com/docs/en/api/errors?sdk_languages=http).
 
 Each code below is the value of `error.details.error_code` in the response body.
+
+- `access_transparency_required` (HTTP status 400)
+
+  The request needs Access Transparency, which is off, and can't turn it on. The error's `message` says what to do next.
 
 - `approval_required` (HTTP status 400)
 

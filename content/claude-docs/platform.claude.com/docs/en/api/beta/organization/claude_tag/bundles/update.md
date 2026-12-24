@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/claude_tag/bundles/update
-fetched_at: 2026-12-23T02:12:19.958008Z
-sha256: 805329332188fe5747d78110cb44dedb5c55f71b6ead2134d8191e13af3852c6
+fetched_at: 2026-12-24T02:12:15.003987Z
+sha256: b8d0b5fc1ac9cc5d3094ce8b8b7376b945849f02e4b2515de2bd88d8c99d0fc5
 ---
 
 ---
@@ -144,11 +144,11 @@ Change a Bundle's name, description, or instructions. The update is partial: a f
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
-
-  - `"resumption-2026-10-08"`
 
 ## Body parameters
 

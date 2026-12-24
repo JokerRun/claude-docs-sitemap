@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback/server-side-fallback/responses
-fetched_at: 2026-12-23T02:12:19.958008Z
-sha256: 5cf4021c613d36051f3de09f666ea55f7a7b7a1cd7cfa816e403084e53aac5bb
+fetched_at: 2026-12-24T02:12:15.003987Z
+sha256: daa2e3c7734a35dc676696e0e9ae1a2632f24f311ebc9b997a700a3f3803adfb
 ---
 
 ---
@@ -124,17 +124,17 @@ Dengan [output terstruktur](https://platform.claude.com/docs/id/build-with-claud
 Kasus-kasus berikut berlaku dengan atau tanpa streaming:
 
 * Penolakan datang setelah output yang tidak cocok dengan skema Anda. Jika output tersebut adalah pemanggilan alat, penolakan tidak membawa token [kredit fallback](https://platform.claude.com/docs/id/build-with-claude/fallback-credit). Jika output tersebut berupa JSON, menukarkan token dapat mengembalikan error 400. Jika itu terjadi dan tidak ada alat server yang berjalan, kirim permintaan tanpa token. Jika alat server telah berjalan, kembalikan error tersebut ke pemanggil Anda, karena percobaan ulang akan menjalankan dan menagih alat itu lagi.
-* Model yang diminta menerima skema Anda, tetapi API tidak dapat menegakkannya pada model fallback. Misalnya, skema memiliki [kata kunci yang bukan bagian dari JSON Schema](https://platform.claude.com/docs/id/build-with-claude/structured-outputs/later-models#schema-keywords), atau permintaan melebihi [batas skema](https://platform.claude.com/docs/id/build-with-claude/structured-outputs/schema-rules#explicit-limits) model tersebut. API tidak menolak permintaan semacam itu di awal.
+* Model yang diminta menerima skema Anda, tetapi API tidak dapat menegakkannya pada model fallback. Misalnya, skema memiliki [kata kunci yang bukan bagian dari JSON Schema](https://platform.claude.com/docs/id/build-with-claude/structured-outputs/schema-rules#schema-keywords). Atau permintaan melebihi batas skema model tersebut, yang [lebih ketat pada model Claude 5.5 dan yang lebih lama](https://platform.claude.com/docs/id/build-with-claude/structured-outputs/earlier-models#complexity-limits). API tidak menolak permintaan semacam itu di awal.
 
 Kasus-kasus berikut hanya berlaku pada stream:
 
 * Penolakan memotong pemanggilan alat strict.
 * Stream telah mengirimkan teks, dan permintaan memiliki format output JSON.
 
-Jika permintaan memiliki skema dan model yang diminta adalah model Claude 5.5 atau yang lebih lama, aturan berikut juga berlaku:
+Jika permintaan memiliki skema dan model yang diminta adalah [model Claude 5.5 atau yang lebih lama](https://platform.claude.com/docs/id/build-with-claude/structured-outputs/earlier-models), aturan berikut juga berlaku:
 
-* Permintaan beralih ke model yang lebih baru dari Claude 5.5 hanya jika Anda mencantumkan model tersebut di `fallbacks`. Percobaan itu mengikuti aturan model tersebut, sehingga dapat berhenti dengan [`schema_enforcement_failed`](https://platform.claude.com/docs/id/build-with-claude/structured-outputs/output-that-never-matches).
-* Dengan `fallbacks: "default"`, API melewati [model yang lebih baru dari Claude 5.5](https://platform.claude.com/docs/id/build-with-claude/structured-outputs/later-models), sehingga penolakan dapat tetap berlaku.
+* Permintaan beralih ke model yang lebih baru dari Claude 5.5 hanya jika Anda mencantumkan model tersebut di `fallbacks`. Percobaan itu mengikuti aturan model tersebut, sehingga dalam kasus yang jarang terjadi percobaan itu berhenti dengan [`schema_enforcement_failed`](https://platform.claude.com/docs/id/build-with-claude/structured-outputs/troubleshooting#schema-enforcement-failed).
+* Dengan `fallbacks: "default"`, API melewati model yang lebih baru dari Claude 5.5, sehingga penolakan dapat tetap berlaku.
 * Jika Anda mencantumkan model yang lebih baru dari Claude 5.5 dan permintaan memiliki alat server strict selain eksekusi kode, API mengembalikan error 400.
 
 ## Saat tidak ada fallback yang berjalan

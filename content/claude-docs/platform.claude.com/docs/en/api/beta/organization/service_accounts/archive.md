@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/service_accounts/archive
-fetched_at: 2026-12-23T02:12:19.958008Z
-sha256: d51443e6d477567b3df67ceab821d74408ad88a241689ebe39d9d5688fac808c
+fetched_at: 2026-12-24T02:12:15.003987Z
+sha256: acaa121b45d1f6e06cbf719a99feb3092d7c715d1585ca5813e20ef86f3e3bda
 ---
 
 ---
@@ -151,11 +151,11 @@ those rules first or change their target to another service account.
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
-
-  - `"resumption-2026-10-08"`
 
 ## Returns
 

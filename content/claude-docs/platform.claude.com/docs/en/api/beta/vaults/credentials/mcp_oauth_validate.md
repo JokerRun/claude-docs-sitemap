@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/vaults/credentials/mcp_oauth_validate
-fetched_at: 2026-12-23T02:12:19.958008Z
-sha256: 8d4362296689b1ad280f19d6558bbf1de754f968ba0222b827d1373abecc244d
+fetched_at: 2026-12-24T02:12:15.003987Z
+sha256: fd56563950700f90777d01d320422dc54d56beb274ca9dbda64cb200fddd32e9
 ---
 
 ---
@@ -148,11 +148,11 @@ Validate an MCP OAuth Credential
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
-
-  - `"resumption-2026-10-08"`
 
 - `"anthropic-workspace-id": optional string`
 

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/memory_stores/memory_versions
-fetched_at: 2026-12-23T02:12:19.958008Z
-sha256: d4ef3ed41665026fd13b74a7712212c2899f7e86387a7fd9abbbf642c13822e7
+fetched_at: 2026-12-24T02:12:15.003987Z
+sha256: adab9f035ff4a0b6946b8f4d0e9d2a4ae5a8f2029a8b764ed9d7b325e6579b21
 ---
 
 ---
@@ -221,6 +221,8 @@ List Memory Versions
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"resumption-2026-10-08"`
 
   - `"thinking-display-titles-2026-12-01"`
 
@@ -583,6 +585,8 @@ Retrieve a Memory Version
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
@@ -924,6 +928,8 @@ Redact a Memory Version
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"resumption-2026-10-08"`
 
   - `"thinking-display-titles-2026-12-01"`
 

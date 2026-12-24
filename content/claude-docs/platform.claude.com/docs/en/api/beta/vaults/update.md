@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/vaults/update
-fetched_at: 2026-12-23T02:12:19.958008Z
-sha256: 70c0bb12f1f973d0b8e27f021a49e7d603266cc4528e238f777a641e7d2426e7
+fetched_at: 2026-12-24T02:12:15.003987Z
+sha256: ec407a1e7eca9a388439e49053b80a0764302f477458be07f874139b16ac4f77
 ---
 
 ---
@@ -144,11 +144,11 @@ Update a Vault
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
-
-  - `"resumption-2026-10-08"`
 
 - `"anthropic-workspace-id": optional string`
 

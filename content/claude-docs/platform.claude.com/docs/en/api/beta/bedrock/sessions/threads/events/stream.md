@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/bedrock/sessions/threads/events/stream
-fetched_at: 2026-12-23T02:12:19.958008Z
-sha256: fee66f8fd155844cb87f3a0edf683d4c79dd39040b28990ef7af4d0fb2d0ea2d
+fetched_at: 2026-12-24T02:12:15.003987Z
+sha256: 7758445b5aa22f33fd2c13c9de49aae8fdba2eef12028aded4105b12cdb4df43
 ---
 
 ---
@@ -158,11 +158,11 @@ Streams the thread's events. The result of a built-in tool call can be a `user.t
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
-
-  - `"resumption-2026-10-08"`
 
 ## Returns
 

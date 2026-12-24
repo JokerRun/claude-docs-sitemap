@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/agents-and-tools/tool-use/fine-grained-tool-streaming
-fetched_at: 2026-12-22T02:12:03.361829Z
-sha256: bf7a608b4acc372c1adf7b314c44ba791f2b35d21a55de6ef896919e7855eba9
+fetched_at: 2026-12-24T02:12:15.003987Z
+sha256: 1f4bdedf427b42cc831472cf42b8ddb1a0b814692b2626ad34a55fa2f76f403f
 ---
 
 ---
@@ -558,7 +558,7 @@ Complete tool input: {"filename": "poem.txt", "lines_of_text": ["The Wanderer's 
 
 Without `eager_input_streaming`, the API buffers and validates each parameter value before streaming it back, so nothing prints for a large parameter until Claude has finished generating it. With it, fragments arrive from the moment Claude starts the parameter, and they are typically longer, with fewer mid-word breaks.
 
-On [models later than Claude 5.5](https://platform.claude.com/docs/en/build-with-claude/structured-outputs/later-models), the input of a [strict tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/strict-tool-use) can arrive in larger parts or all at once at the end of the call. This happens even with fine-grained streaming on. The call’s block can stay open with its input cut short, so run the tool only when the stop reason is `tool_use`. Don’t send an open block back in your next request. See [Streaming strict tool calls](https://platform.claude.com/docs/en/agents-and-tools/tool-use/strict-tool-use#streaming-strict-tool-calls).
+The input of a [strict tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/strict-tool-use) can arrive in larger parts or all at once at the end of the call. This happens even with fine-grained streaming on. The call’s block can stay open with its input cut short, so run the tool only when the stop reason is `tool_use`. Don’t send an open block back in your next request. See [Streaming strict tool calls](https://platform.claude.com/docs/en/agents-and-tools/tool-use/strict-tool-use#streaming-strict-tool-calls).
 
 ## Accumulating tool input deltas
 

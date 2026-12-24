@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/bedrock/memory_stores/memory_versions
-fetched_at: 2026-12-22T02:12:03.361829Z
-sha256: ad1261e833947d8b136d8a8a67a0ef299e8aee09f4527d299e6911b684750b30
+fetched_at: 2026-12-24T02:12:15.003987Z
+sha256: 01809d5f6052d1684d91e206127b01efab50995de90248583a0781efa6b07312
 ---
 
 ---
@@ -219,6 +219,8 @@ List Memory Versions
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"resumption-2026-10-08"`
 
   - `"thinking-display-titles-2026-12-01"`
 
@@ -609,6 +611,8 @@ Retrieve a Memory Version
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
@@ -972,6 +976,8 @@ Redact a Memory Version
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"resumption-2026-10-08"`
 
   - `"thinking-display-titles-2026-12-01"`
 

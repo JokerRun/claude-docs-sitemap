@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/federation/rules/list
-fetched_at: 2026-12-23T02:12:19.958008Z
-sha256: b64e055034d4e333174b4f75a8f75d8c078b0305dee8c2543ea727c4fb565359
+fetched_at: 2026-12-24T02:12:15.003987Z
+sha256: d013d16cbea4026044c5392e7efd9da891fd808742124f4d6d396b9866f08a1b
 ---
 
 ---
@@ -165,11 +165,11 @@ unless `include_archived=true`.
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
-
-  - `"resumption-2026-10-08"`
 
 ## Returns
 

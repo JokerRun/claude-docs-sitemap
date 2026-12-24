@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/self-hosted-agent-proxy-data
-fetched_at: 2026-12-19T02:10:55.234426Z
-sha256: 93f80c030b89c95adfc1de350a4fd97f001f3e2be221446f34f48004969f7094
+fetched_at: 2026-12-24T02:12:15.003987Z
+sha256: a664ae174ea9a6bfad3c99bb646404ad3b87d8819d353c357ca4a3a1eb37031f
 ---
 
 ---
@@ -35,7 +35,7 @@ Anthropic tokens are the runner and session tokens that the Anthropic API accept
 
 This diagram shows the traffic that goes through the proxy, and what each path carries:
 
-![Diagram of data flow between a runner and its session, the self-hosted Agent Proxy, Anthropic, GitHub, and other services and hosts. Arrows A through H are described in the table that follows.](https://mintcdn.com/claude-code/3UF4C8bFzuw5Vn6B/images/self-hosted-agent-proxy-data-flow.svg?fit=max\&auto=format\&n=3UF4C8bFzuw5Vn6B\&q=85\&s=72f1aac3ded755b4ca8ff9e131d58b40)
+![Diagram of data flow between a runner and its session, the self-hosted Agent Proxy, Anthropic, GitHub, and other services and hosts. Arrows A through H are described in the table that follows.](https://mintcdn.com/claude-code/YB7cfQ3GGHWloF2k/images/self-hosted-agent-proxy-data-flow.svg?fit=max\&auto=format\&n=YB7cfQ3GGHWloF2k\&q=85\&s=8f44c60a6566151482455c55e4f2ce11)
 
 The following table lists each arrow in the diagram, with its path and what it carries:
 

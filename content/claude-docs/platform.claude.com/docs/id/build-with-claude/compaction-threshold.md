@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/compaction-threshold
-fetched_at: 2026-12-22T02:12:03.361829Z
-sha256: cac87acdb0df56dc86a6ff927576acf91e50b15a1e37020f1906e73909e948d0
+fetched_at: 2026-12-24T02:12:15.003987Z
+sha256: ef6728746f11f933e8ce8589c0bd5377f04d664f8ecc5d9e17d92082584ebfdc
 ---
 
 ---
@@ -2543,8 +2543,6 @@ Array `iterations` menunjukkan penggunaan untuk setiap iterasi sampling. Ketika 
 ### Alat server
 
 Saat menggunakan alat server (seperti pencarian web), pemicu compaction diperiksa di awal setiap iterasi sampling. Compaction dapat terjadi beberapa kali dalam satu permintaan, tergantung pada ambang batas pemicu Anda dan jumlah output yang dihasilkan.
-
-Pada [model yang lebih baru dari Claude 5.5](https://platform.claude.com/docs/id/build-with-claude/structured-outputs/later-models), compaction mungkin tidak berjalan lagi dalam sebuah permintaan setelah [panggilan alat ketat](https://platform.claude.com/docs/id/agents-and-tools/tool-use/strict-tool-use#when-a-call-does-not-match) tidak sesuai dengan skemanya.
 
 ### Thread pesan
 

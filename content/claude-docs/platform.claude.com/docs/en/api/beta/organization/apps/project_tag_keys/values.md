@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/apps/project_tag_keys/values
-fetched_at: 2026-12-22T02:12:03.361829Z
-sha256: c206ea9f9d3c203027827a109dd9deb43df0fe823d14e6b43a6c6f2b73be2f47
+fetched_at: 2026-12-24T02:12:15.003987Z
+sha256: 757ccb65b7d21e9a64503380d5f0d4d804e8e6c8f07c321615ce917fbf87a1f1
 ---
 
 ---
@@ -179,6 +179,8 @@ Every request must include the beta header `anthropic-beta: ce-project-tags-2026
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"resumption-2026-10-08"`
 
   - `"thinking-display-titles-2026-12-01"`
 
@@ -401,6 +403,8 @@ A write that returns `503` may have applied. Retrying it is safe.
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"resumption-2026-10-08"`
 
   - `"thinking-display-titles-2026-12-01"`
 

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/deployments/unpause
-fetched_at: 2026-12-23T02:12:19.958008Z
-sha256: 6abe54cdb645017d4e9603c7d7320a39fcc270c9b737b7a9f0d5590f8dbdd194
+fetched_at: 2026-12-24T02:12:15.003987Z
+sha256: 746731711944b23c8f40a485d16725aa211698788ecb77996db0991dcdd8376f
 ---
 
 ---
@@ -144,11 +144,11 @@ Unpause Deployment
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
-
-  - `"resumption-2026-10-08"`
 
 - `"anthropic-workspace-id": optional string`
 

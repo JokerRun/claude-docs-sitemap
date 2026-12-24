@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/agents/create
-fetched_at: 2026-12-23T02:12:19.958008Z
-sha256: ec7ac0da68fed78f05014ce05d4301e5a5153d417bb1e927b8d2ad65c0b57b77
+fetched_at: 2026-12-24T02:12:15.003987Z
+sha256: 6bcd1ae36041807e9e49c4bf9f61d50e3ac70256e127c954f3f5573b8ccf21d2
 ---
 
 ---
@@ -140,11 +140,11 @@ Create Agent
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
-
-  - `"resumption-2026-10-08"`
 
 - `"anthropic-workspace-id": optional string`
 

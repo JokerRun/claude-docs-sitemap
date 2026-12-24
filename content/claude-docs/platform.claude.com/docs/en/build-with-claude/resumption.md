@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/build-with-claude/resumption
-fetched_at: 2026-12-23T02:12:19.958008Z
-sha256: 488d1afa69739a3ca6507b6bebcd465a28bf24399c029cbd5e223363ffc7d4a7
+fetched_at: 2026-12-24T02:12:15.003987Z
+sha256: 55e880a8d90237fe2788fcf20edb325fd64c852e0425ae080ab6195f308e9639
 ---
 
 ---
@@ -927,7 +927,7 @@ Stop when `stop_details` has no `available` token. At a stop such as `end_turn` 
 
 Then, check `stop_reason`. At `tool_use`, `refusal`, `model_context_window_exceeded`, `max_tokens`, `server_timeout`, or `pause_turn`, follow [Stop reasons](https://platform.claude.com/docs/en/build-with-claude/resumption-responses#stop-reasons). Don’t run the tool calls of a refused response.
 
-With a value such as `end_turn`, the turn ends. Add this response’s `content` to the same `assistant` message, and send the next `user` message with no token. At `schema_enforcement_failed`, [discard the response](https://platform.claude.com/docs/en/build-with-claude/structured-outputs/output-that-never-matches) instead, and don’t run its tool calls.
+With a value such as `end_turn`, the turn ends. Add this response’s `content` to the same `assistant` message, and send the next `user` message with no token. In the rare case of [`schema_enforcement_failed`](https://platform.claude.com/docs/en/build-with-claude/structured-outputs/troubleshooting#schema-enforcement-failed), discard the response instead, and don’t run its tool calls.
 
 If the response stops inside a block, `content` leaves that block out and can be empty. Unless the stop is a `refusal`, you can show that output. Read it from [`incomplete_content`](https://platform.claude.com/docs/en/build-with-claude/resumption-responses#response-fields), or from the [stream events](https://platform.claude.com/docs/en/build-with-claude/resumption-responses#stream-events) of the block.
 

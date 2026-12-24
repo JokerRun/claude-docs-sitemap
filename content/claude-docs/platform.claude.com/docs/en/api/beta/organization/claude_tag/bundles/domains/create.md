@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/claude_tag/bundles/domains/create
-fetched_at: 2026-12-23T02:12:19.958008Z
-sha256: db3312171d094f5c65b40d42f9d789ee7002edfec852fee54e1dcab624c2b206
+fetched_at: 2026-12-24T02:12:15.003987Z
+sha256: 9377d0b49645cbf0acdb7b0919f107f6e08f8a0ed56e50728baaa78173671021
 ---
 
 ---
@@ -144,11 +144,11 @@ Allow or block requests in the sessions that can use a Bundle. In an Anthropic-h
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
-
-  - `"resumption-2026-10-08"`
 
 ## Body parameters
 

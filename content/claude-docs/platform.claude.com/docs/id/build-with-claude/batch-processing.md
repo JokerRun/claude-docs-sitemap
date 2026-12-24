@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/batch-processing
-fetched_at: 2026-12-23T02:12:19.958008Z
-sha256: 82b255d521076831e47629c6b65456918b551a8e9d4404e919ad5ca154929a05
+fetched_at: 2026-12-24T02:12:15.003987Z
+sha256: 4aaeb6e243a3ee233e8284e78378637eae761583c529d5c0a10f5cc8cbc7fd98
 ---
 
 ---
@@ -802,7 +802,7 @@ Setelah pemrosesan batch berakhir, setiap permintaan Messages dalam batch memili
 | `canceled` | Pengguna membatalkan batch sebelum permintaan ini dapat dikirim ke model. Anda tidak ditagih untuk permintaan ini. |
 | `expired` | Batch mencapai batas kedaluwarsa 24 jam sebelum permintaan ini dapat dikirim ke model. Anda tidak ditagih untuk permintaan ini. |
 
-Pada [model yang lebih baru dari Claude 5.5](https://platform.claude.com/docs/id/build-with-claude/structured-outputs/later-models), permintaan yang [outputnya tidak pernah cocok dengan skemanya](https://platform.claude.com/docs/id/build-with-claude/structured-outputs/output-that-never-matches) memiliki jenis hasil `succeeded`, dengan `stop_reason: "schema_enforcement_failed"`. Periksa alasan berhenti sebelum Anda menggunakan hasil. Anda ditagih untuk permintaan tersebut. Anda dapat mengirimkannya lagi, tetapi permintaan tersebut dapat gagal dengan cara yang sama.
+Jika Anda menggunakan [output terstruktur](https://platform.claude.com/docs/id/build-with-claude/structured-outputs), periksa alasan berhenti sebelum Anda menggunakan hasil `succeeded`. Dalam kasus yang jarang terjadi, hasilnya mungkin tidak cocok dengan skema Anda. Pada model yang lebih baru dari Claude 5.5, alasan berhenti dapat memberi tahu Anda kapan hal itu terjadi. Untuk mempelajari lebih lanjut, lihat [Pemecahan masalah output terstruktur](https://platform.claude.com/docs/id/build-with-claude/structured-outputs/troubleshooting#schema-enforcement-failed).
 
 Objek `request_counts` pada batch menghitung permintaan yang masih diproses dan permintaan untuk setiap jenis hasil.
 

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/inference-hooks-endpoint
-fetched_at: 2026-12-18T02:11:50.851957Z
-sha256: a9068e2d9ebcdf8e810c5f529fea80059e27059dfee9aad6c6e89890ea8d087c
+fetched_at: 2026-12-24T02:12:15.003987Z
+sha256: a122eb363a975b01bcbd6c1099740498725eed8b05e8a427eb744775f721b523
 ---
 
 ---
@@ -193,8 +193,8 @@ Body permintaan adalah objek JSON dengan field berikut:
 | `type` | string | Event hook: `"prompt"`, `"tool_call"` (lihat [Frame panggilan alat](https://platform.claude.com/docs/id/manage-claude/inference-hooks-endpoint#the-tool-call-frame)), atau `"file"` (lihat [Frame file](https://platform.claude.com/docs/id/manage-claude/inference-hooks-endpoint#the-file-frame)). Tangani nilai yang tidak dikenali dengan baik (lihat [Kompatibilitas ke depan](https://platform.claude.com/docs/id/manage-claude/inference-hooks-endpoint#forward-compatibility)). |
 | `request_id` | string | Pengidentifikasi opaque per frame untuk korelasi. Sama dengan header `webhook-id`. |
 | `tenant_id` | string atau null | Pengidentifikasi opaque untuk organisasi pemilik permintaan. |
-| `actor` | object | Principal yang menjadi atribusi permintaan, dibedakan berdasarkan `type` (`"user"` adalah satu-satunya nilai yang dikirim saat ini): `id` (pengidentifikasi bertag, stabil di seluruh permintaan untuk akun yang sama) dan `email_address` (jika tersedia). Baik `id` maupun `email_address` dapat bernilai null. |
-| `source` | object | Aplikasi asal: `application` (lihat [Nilai source](https://platform.claude.com/docs/id/manage-claude/inference-hooks-endpoint#source-values)). |
+| `actor` | object | Principal yang menjadi atribusi permintaan, dibedakan berdasarkan `type` (`"user"`; untuk nilai baru, lihat [Kompatibilitas ke depan](https://platform.claude.com/docs/id/manage-claude/inference-hooks-endpoint#forward-compatibility)). Objek ini memuat `id`, `email_address`, dan `groups` (lihat [Grup pengguna](https://platform.claude.com/docs/id/manage-claude/inference-hooks-endpoint#user-groups)) milik pengguna, yang masing-masing dapat bernilai null. `id` adalah pengidentifikasi bertag, seperti `user_01AbCd...`, yang stabil di seluruh permintaan untuk akun yang sama. |
+| `source` | object | Asal permintaan: produk Claude (`application`) dan jenis aplikasi (`client`). Lihat [Nilai source](https://platform.claude.com/docs/id/manage-claude/inference-hooks-endpoint#source-values). |
 | `messages` | array | Transkrip percakapan hingga panggilan model saat ini. Lihat [Blok konten](https://platform.claude.com/docs/id/manage-claude/inference-hooks-endpoint#content-blocks). |
 | `session_id` | string atau null | Pengidentifikasi percakapan opaque, jika ada. Jangan mem-parse-nya. Untuk Claude Code, ini adalah pengidentifikasi sesi best-effort yang dinyatakan oleh klien. |
 | `model` | string atau null | Pengidentifikasi model publik untuk permintaan ini, jika tersedia. |
@@ -210,10 +210,12 @@ Contoh body permintaan:
   "actor": {
     "type": "user",
     "id": "user_01AbCdEfGhIjKlMnOpQrStUv",
-    "email_address": "alice@example.com"
+    "email_address": "alice@example.com",
+    "groups": [{ "name": "Finance" }]
   },
   "source": {
-    "application": "claude-ai"
+    "application": "claude-ai",
+    "client": "web"
   },
   "session_id": "22222222-2222-2222-2222-222222222222",
   "model": "claude-sonnet-4-5",
@@ -238,6 +240,16 @@ Contoh body permintaan:
   "metadata": {}
 }
 ```
+
+### Grup pengguna
+
+`actor.groups` menyebutkan [grup](https://platform.claude.com/docs/id/manage-claude/user-management#groups-and-roles) tempat pengguna berada, baik yang dibuat di claude.ai maupun yang disediakan oleh penyedia identitas Anda. Tangani setiap kasus berikut:
+
+* **Daftar objek:** Setiap objek memberikan `name` dari satu grup.
+* **Daftar kosong:** Pengguna tidak berada dalam grup mana pun.
+* **Null atau tidak ada:** Grup tidak diketahui. Harapkan hal ini pada setiap permintaan yang `actor.id`-nya bernilai null, seperti uji koneksi dan banyak permintaan dari Claude Tag. Hal ini juga terjadi ketika Anthropic tidak dapat mencari grup tersebut. Jangan menganggapnya sebagai daftar kosong, dan berikan kebijakan default untuk kasus ini pada server Anda.
+
+Dua grup dapat memiliki nama yang sama, dan nama dapat berubah. Aturan yang mencocokkan nama berlaku untuk setiap grup dengan nama tersebut, dan berhenti berlaku untuk grup yang namanya diubah.
 
 ### Blok konten
 
@@ -268,9 +280,28 @@ Transkrip dikirim tanpa dipotong, sehingga percakapan panjang dengan lampiran be
 
 ### Nilai source
 
+`source.application` menyebutkan produk Claude, dan `source.client` menyebutkan jenis aplikasi tempat produk tersebut digunakan. Misalnya, Claude Code dapat digunakan di alat baris perintah atau aplikasi desktop.
+
 `source.application` adalah string terbuka, bukan enum tertutup. Nilai umum adalah `claude-ai`, `claude-code`, dan `cowork`; [uji koneksi](https://platform.claude.com/docs/id/manage-claude/inference-hooks-configuration) dan [pemeriksaan pemulihan](https://platform.claude.com/docs/id/manage-claude/inference-hooks-endpoint#circuit-breaker) circuit breaker otomatis menggunakan `config-test`. Nilai baru dapat muncul, dan server Anda tidak boleh menolak permintaan karena nilai yang tidak dikenalinya.
 
-Perlakukan `source.application` sebagai metadata perutean yang bersifat saran, bukan batas kepercayaan: jangan mendasarkan keputusan kebijakan yang kritis bagi keamanan hanya padanya.
+Dalam frame prompt dan frame panggilan alat, `source.client` biasanya menjelaskan aplikasi yang mengirim pesan terbaru pengguna dalam percakapan. Dalam frame file, nilai ini menjelaskan aplikasi yang mengunggah file. Nilainya adalah salah satu dari berikut ini:
+
+| `source.client` | Arti |
+| ----- | ----- |
+| `"mobile"` | Aplikasi di ponsel atau tablet. |
+| `"desktop"` | Aplikasi desktop. |
+| `"web"` | Halaman di browser, termasuk browser ponsel. |
+| `"cli"` | Alat baris perintah. |
+| `"ide"` | Ekstensi editor kode. |
+| `null` atau tidak ada | Aplikasi tidak diketahui atau bukan salah satu dari ini. |
+
+Saat Anda menulis aturan berdasarkan `source.client`, bersiaplah untuk kasus-kasus berikut:
+
+* **Nilainya dapat berupa `null` atau tidak ada untuk aplikasi apa pun, termasuk aplikasi seluler.** Nilainya juga dapat berupa `null` atau tidak ada untuk uji koneksi, skrip, dan eksekusi terjadwal. Berikan kebijakan default pada server Anda untuk nilai yang `null` atau tidak ada.
+* **Nilai baru dapat muncul.** Perlakukan nilai yang tidak Anda kenali sebagai `null`.
+* **Pengguna dapat mengendalikan sesi di komputernya dari ponsel.** Nilainya kemudian dapat berupa nilai milik komputer tersebut, seperti `"cli"`.
+
+Perlakukan `source.application` dan `source.client` sebagai metadata perutean yang bersifat saran, bukan batas kepercayaan. Keduanya dapat bergantung pada apa yang dilaporkan aplikasi tentang dirinya sendiri, yang tidak diverifikasi oleh Anthropic. Jangan mendasarkan keputusan kebijakan yang kritis bagi keamanan hanya pada keduanya.
 
 ## Frame panggilan alat
 
@@ -369,10 +400,12 @@ Contoh body permintaan, dengan **Send file content** nonaktif:
   "actor": {
     "type": "user",
     "id": "user_01AbCdEfGhIjKlMnOpQrStUv",
-    "email_address": "alice@example.com"
+    "email_address": "alice@example.com",
+    "groups": [{ "name": "Finance" }]
   },
   "source": {
-    "application": "claude-ai"
+    "application": "claude-ai",
+    "client": "web"
   },
   "metadata": {},
   "file": {
@@ -996,6 +1029,7 @@ Protokol berkembang tanpa merusak server yang ditulis dengan benar. Server Anda 
 * Field yang tidak dikenal di mana pun dalam frame. Argumen alat di `input` bukan field protokol, jadi jangan lewati argumen tersebut saat Anda memindai.
 * Kunci yang tidak dikenal di `metadata`.
 * Nilai `source.application` baru.
+* Nilai `source.client` baru. Perlakukan sebagai `null`.
 * Nilai `actor.type` baru. `actor` adalah union yang dibedakan berdasarkan `type`, dan `"user"` adalah satu-satunya jenis yang dikirim saat ini; jenis di masa mendatang hanya menjamin bahwa `type` ada.
 * Blok konten dengan `type` yang tidak dikenali.
 * Objek `sensitivity_labels` atau `content` dengan `type` yang tidak dikenali. Perlakukan yang pertama sebagai `not_checked` dan yang kedua sebagai `not_sent`.

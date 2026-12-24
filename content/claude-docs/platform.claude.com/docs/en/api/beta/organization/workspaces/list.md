@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/workspaces/list
-fetched_at: 2026-12-23T02:12:19.958008Z
-sha256: b1f19e016c037053cc7da217825d76a50c176263cca0c125ffdcbba88bc6b589
+fetched_at: 2026-12-24T02:12:15.003987Z
+sha256: 566216d3b84ddd1cdedb9b6c39fba68b6f62ace77f9ba64b5b3f681bbdecdfbe
 ---
 
 ---
@@ -178,11 +178,11 @@ List Workspaces
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
-
-  - `"resumption-2026-10-08"`
 
 ## Returns
 

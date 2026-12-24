@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/models/opus-5-6/migration-guide
-fetched_at: 2026-12-23T02:12:19.958008Z
-sha256: 9bd4581d74975f3ebade7bc482cb1dfeaa7bd37dd2f7603c40842a90fda957f2
+fetched_at: 2026-12-24T02:12:15.003987Z
+sha256: 2dd70e220fdeaf52a6c800e8e0e6e5590f81140e81c7c0a577429e950c626818
 ---
 
 ---
@@ -1419,14 +1419,14 @@ A request that ends with a prefilled assistant turn returns a 400 error. Use [st
 
 <Where from-model="opus-5-5 opus-5 opus-4-8 opus-4-7 opus-4-6 opus-4-5 opus-4-1 sonnet-5-5 sonnet-5" label="Claude Opus 5.5 or Claude Opus 5 or Claude Opus 4.8 or Claude Opus 4.7 or Claude Opus 4.6 or Claude Opus 4.5 or Claude Opus 4.1 or Claude Sonnet 5.5 or Claude Sonnet 5">
 
-### Structured outputs have a new stop reason
+### Structured outputs have a new stop reason for rare schema mismatches
 
-With [structured outputs](https://platform.claude.com/docs/en/build-with-claude/structured-outputs) or [strict tool use](https://platform.claude.com/docs/en/agents-and-tools/tool-use/strict-tool-use), Claude Opus 5.6 can return a [new stop reason](https://platform.claude.com/docs/en/models/opus-5-6/whats-new-opus-5-6#schema-checks), `schema_enforcement_failed`, when the output doesn’t match your schema. The output is then missing or unfinished.
+A response that doesn’t match your schema can have the stop reason `schema_enforcement_failed`, which your current model doesn’t return. Amazon Bedrock returns an error instead. This applies to [structured outputs](https://platform.claude.com/docs/en/build-with-claude/structured-outputs) and [strict tool use](https://platform.claude.com/docs/en/agents-and-tools/tool-use/strict-tool-use). To learn more, see [Troubleshooting structured outputs](https://platform.claude.com/docs/en/build-with-claude/structured-outputs/troubleshooting#schema-enforcement-failed).
 
 Move to the [latest version of your SDK](https://platform.claude.com/docs/en/cli-sdks-libraries/overview#latest-versions), and update the code that reads responses:
 
 * **Check the stop reason first:** Use a JSON output only at `end_turn`, and run tool calls only at `tool_use`.
-* **Handle `schema_enforcement_failed`:** This stop reason comes with a 200 status. Discard the [invalid output](https://platform.claude.com/docs/en/build-with-claude/structured-outputs/output-that-never-matches), and retry a limited number of times. Amazon Bedrock instead reports the failure as a 400 error, or as an `error` event if you stream the response.
+* **Handle `schema_enforcement_failed`:** Discard the response, and retry a limited number of times.
 * **Read a JSON output from the last `text` block:** An earlier block can hold unfinished JSON.
 * **Read values by key:** Optional fields, and all fields of a strict tool’s input, can come in any order.
 * **Catch parse errors:** In Python and TypeScript, `client.messages.parse()` can raise a JSON error.
@@ -1435,7 +1435,7 @@ Then, update your requests:
 
 * **Allow for missing values:** If the schema requires a value that your source text lacks, the model can make one up or fail to match the schema. A retry might not help, so make the field optional or allow `null`. If your prompt asks for `null`, the schema must allow it.
 * **Leave room in `max_tokens` (java, php: `maxTokens`; csharp, go: `MaxTokens`):** A response can use more output tokens than it returns. Allow about twice the output that you expect, including thinking.
-* **Retry 429 and 529 errors:** The API can return them when it [compiles a JSON output schema](https://platform.claude.com/docs/en/build-with-claude/structured-outputs/later-models#schema-compilation).
+* **Retry 429 and 529 errors:** The API can return them when it [compiles a JSON output schema](https://platform.claude.com/docs/en/build-with-claude/structured-outputs/schema-rules#schema-compilation).
 
 If you stream, make two more changes:
 

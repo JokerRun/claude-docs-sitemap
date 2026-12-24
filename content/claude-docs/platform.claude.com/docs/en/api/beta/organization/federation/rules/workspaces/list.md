@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/federation/rules/workspaces/list
-fetched_at: 2026-12-23T02:12:19.958008Z
-sha256: 10bba026bf1263b81f0eac1130343ad47800c78f03de8193879cd68d44d1a4d3
+fetched_at: 2026-12-24T02:12:15.003987Z
+sha256: e1dc86c084648ab435988a5502c316de1f89695d9beaa75a87d682e6e6f58a1b
 ---
 
 ---
@@ -164,11 +164,11 @@ rules with `applies_to_all_workspaces` or a legacy single
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
-
-  - `"resumption-2026-10-08"`
 
 ## Returns
 

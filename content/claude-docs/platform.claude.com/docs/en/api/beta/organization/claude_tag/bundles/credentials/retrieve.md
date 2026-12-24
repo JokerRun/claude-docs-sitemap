@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/claude_tag/bundles/credentials/retrieve
-fetched_at: 2026-12-23T02:12:19.958008Z
-sha256: dbaf092b0f084a897c1f8a061a67d910e8bc74484ac621a93498c8d86b4a74e4
+fetched_at: 2026-12-24T02:12:15.003987Z
+sha256: 24b316edcc9ab3dae5c76493181283465dc37ba646dfd1df82c5163ba905334c
 ---
 
 ---
@@ -148,11 +148,11 @@ Get one credential of a Bundle. No secret is returned.
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
-
-  - `"resumption-2026-10-08"`
 
 ## Returns
 

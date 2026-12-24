@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/environments/retrieve
-fetched_at: 2026-12-23T02:12:19.958008Z
-sha256: e15869cdf476ef63f03a0c7dc985ee73c5f3c80a91cb80cf9d3d2a096056739b
+fetched_at: 2026-12-24T02:12:15.003987Z
+sha256: 66ec962411fb1c4f9f561d4a2c6413384d31f45d9afed74a704b9a66f55a3efd
 ---
 
 ---
@@ -142,11 +142,11 @@ Retrieve a specific environment by ID.
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
-
-  - `"resumption-2026-10-08"`
 
 - `"anthropic-workspace-id": optional string`
 

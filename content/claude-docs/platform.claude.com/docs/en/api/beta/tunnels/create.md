@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/tunnels/create
-fetched_at: 2026-12-23T02:12:19.958008Z
-sha256: 821aa826c1fe1fcf1e43a8dcfdccdade4687e16be0cee3f5181b9881db2ffa5b
+fetched_at: 2026-12-24T02:12:15.003987Z
+sha256: fd7e11398160e1eed2f501082b0680a31c6eb254373a34b45ef5deed1498605b
 ---
 
 ---
@@ -140,11 +140,11 @@ Creates a tunnel. Creation allocates a fresh hostname and provisions the tunnel;
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
-
-  - `"resumption-2026-10-08"`
 
 - `"anthropic-workspace-id": optional string`
 
@@ -186,7 +186,7 @@ Creates a tunnel. Creation allocates a fresh hostname and provisions the tunnel;
 
   - `display_name: string or null`
 
-    Human-readable name for the tunnel (1-255 characters). Null if unset.
+    Human-readable name for the tunnel (1-255 characters). Null if unset or withheld.
 
   - `domain: string`
 

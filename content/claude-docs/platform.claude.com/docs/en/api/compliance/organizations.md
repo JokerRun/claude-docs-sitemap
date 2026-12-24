@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/compliance/organizations
-fetched_at: 2026-12-21T02:13:29.159046Z
-sha256: 894750aa6427582248ac6c38cee7b795ea4ac34b3e95ed092fd01b24996bac62
+fetched_at: 2026-12-24T02:12:15.003987Z
+sha256: 47f902d101714cdf8b59b75f836019fa4e8b15a71beff9efb0113d5e4e8c5f6c
 ---
 
 ---
@@ -267,7 +267,9 @@ List the personal preferences of an organization's current members.
 
 Returns each member's "Instructions for Claude" and Cowork "Global
 instructions" text. Both are account-level settings: the same text is
-returned under every organization the member belongs to. Members are
+returned under every Enterprise organization the member belongs to.
+Any other organization, such as a Console organization or one on the
+Team plan, returns a 404. Members are
 listed in the order they joined the organization, oldest first; use
 `limit` and `page` to paginate. A page may hold fewer than `limit`
 rows, or none at all, without being the last page: the server bounds

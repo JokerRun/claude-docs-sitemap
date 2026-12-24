@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/vaults/credentials/retrieve
-fetched_at: 2026-12-23T02:12:19.958008Z
-sha256: 3d4c0f53e86d571ce46407a8ab4a83ae5be1b7dd8eed58153558ecc91146af87
+fetched_at: 2026-12-24T02:12:15.003987Z
+sha256: e9fcc6480f12c6e8bf3e7af000f153d0891cb03fb54c8d121100a142ca1cf22c
 ---
 
 ---
@@ -148,11 +148,11 @@ Retrieve a Credential
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
-
-  - `"resumption-2026-10-08"`
 
 - `"anthropic-workspace-id": optional string`
 

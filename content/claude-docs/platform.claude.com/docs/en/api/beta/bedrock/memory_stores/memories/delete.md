@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/bedrock/memory_stores/memories/delete
-fetched_at: 2026-12-23T02:12:19.958008Z
-sha256: bcceeb2393393c73b33a0c77b2c876e158b0a9fe3cd719637a5491b41ee119d5
+fetched_at: 2026-12-24T02:12:15.003987Z
+sha256: 7ee8a7985aeb863c98c28f869e209594504379f48c05de8a2f8eb0bc6aa779db
 ---
 
 ---
@@ -154,11 +154,11 @@ Delete a Memory
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
-
-  - `"resumption-2026-10-08"`
 
 ## Returns
 

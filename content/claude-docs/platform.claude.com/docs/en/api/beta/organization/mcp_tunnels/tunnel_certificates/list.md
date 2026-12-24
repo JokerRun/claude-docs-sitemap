@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/mcp_tunnels/tunnel_certificates/list
-fetched_at: 2026-12-23T02:12:19.958008Z
-sha256: d456ca426f733ed091a674c90ca5324b10546b1d162e3eba92b0084d71aabaca
+fetched_at: 2026-12-24T02:12:15.003987Z
+sha256: 2c3a5a23bd731861a65c81f46b3c7408978cd6b8e49f9b1d757adeb6a2b0a139
 ---
 
 ---
@@ -170,11 +170,11 @@ Archived certificates are excluded unless `include_archived` is set.
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
-
-  - `"resumption-2026-10-08"`
 
 ## Returns
 
@@ -221,6 +221,16 @@ Archived certificates are excluded unless `include_archived` is set.
 - `next_page: string or null`
 
   Opaque cursor for the next page, or `null` if there are no more results.
+
+## Errors
+
+Any method can also return the general [HTTP errors](https://platform.claude.com/docs/en/api/errors?sdk_languages=http).
+
+Each code below is the value of `error.details.error_code` in the response body.
+
+- `sandbox_egress_restricted` (HTTP status 403)
+
+  The request came from a Claude sandbox with restricted network access, which is not allowed to make this request. Send it from outside the sandbox, or from a sandbox with unrestricted network access.
 
 ## Example
 

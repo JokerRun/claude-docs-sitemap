@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/mcp_tunnels/reveal_token
-fetched_at: 2026-12-23T02:12:19.958008Z
-sha256: 6be04e71e4b54bcb4ca3de007fad9038d5e43a6c8da1167331e483fe67166d74
+fetched_at: 2026-12-24T02:12:15.003987Z
+sha256: 1dfa3857dba1e6acba99b05b1b30e21dc19bd8502a423b764207bd38ddd8c181
 ---
 
 ---
@@ -153,11 +153,11 @@ access logs.
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
-
-  - `"resumption-2026-10-08"`
 
 ## Returns
 

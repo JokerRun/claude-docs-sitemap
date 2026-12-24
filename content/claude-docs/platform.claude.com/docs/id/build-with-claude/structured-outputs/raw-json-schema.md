@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/structured-outputs/raw-json-schema
-fetched_at: 2026-12-22T02:12:03.361829Z
-sha256: 1cf3fb58132161e8b7de1e318b9728b1678fcd6659232ab21cde6bbc5e78e8d7
+fetched_at: 2026-12-24T02:12:15.003987Z
+sha256: 8acaf5acb5e4425e6a9fe85c9a70cb8817e6490f0aa8a24a7ea95a3016b6c70c
 ---
 
 ---
@@ -49,7 +49,7 @@ featureMetadata:
 
 ## Meneruskan skema dalam permintaan
 
-Atur `additionalProperties` ke `false` pada setiap objek, dan hapus semua [fitur yang tidak didukung](https://platform.claude.com/docs/id/build-with-claude/structured-outputs/schema-rules#unsupported-features), yang mengembalikan error 400. Pada model yang lebih baru dari Claude 5.5, hapus juga [kata kunci yang bukan bagian dari JSON Schema](https://platform.claude.com/docs/id/build-with-claude/structured-outputs/later-models#schema-keywords), seperti `nullable` milik OpenAPI. Kemudian, teruskan skema dalam `output_config.format`:
+Atur `additionalProperties` ke `false` pada setiap objek, dan hapus semua [fitur yang tidak didukung](https://platform.claude.com/docs/id/build-with-claude/structured-outputs/schema-rules#unsupported-features), yang mengembalikan error 400. Hapus juga [kata kunci yang bukan bagian dari JSON Schema](https://platform.claude.com/docs/id/build-with-claude/structured-outputs/schema-rules#schema-keywords), seperti `nullable` milik OpenAPI. Kemudian, teruskan skema dalam `output_config.format`:
 
 <Tabs>
   <Tab title="cURL">
@@ -577,7 +577,7 @@ Atur `additionalProperties` ke `false` pada setiap objek, dan hapus semua [fitur
 
 <CardGroup cols={2}>
   <Card title="Aturan skema output terstruktur" icon="check" href="https://platform.claude.com/docs/id/build-with-claude/structured-outputs/schema-rules">
-    Fitur JSON Schema yang didukung, urutan properti, batas kompleksitas, dan caching.
+    Fitur JSON Schema yang didukung, urutan properti, batas kompleksitas, dan kompilasi skema.
   </Card>
 
   <Card title="Helper SDK untuk output terstruktur" icon="terminal" href="https://platform.claude.com/docs/id/build-with-claude/structured-outputs/sdk-helpers">

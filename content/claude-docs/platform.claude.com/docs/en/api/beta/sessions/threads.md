@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/sessions/threads
-fetched_at: 2026-12-23T02:12:19.958008Z
-sha256: fe4fa6c7efaff5e13a8676dc4db0d5491aae88978a4259747d57e8a666e3d2ca
+fetched_at: 2026-12-24T02:12:15.003987Z
+sha256: 470b172ad6b031d85092a23234da4a8cdccff725d9d6c523853ef8a4b86137a7
 ---
 
 ---
@@ -171,6 +171,8 @@ List Session Threads
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"resumption-2026-10-08"`
 
   - `"thinking-display-titles-2026-12-01"`
 
@@ -1289,6 +1291,8 @@ Get Session Thread
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
@@ -2396,6 +2400,8 @@ Archive Session Thread
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"resumption-2026-10-08"`
 
   - `"thinking-display-titles-2026-12-01"`
 
@@ -8384,6 +8390,8 @@ List Session Thread Events
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
@@ -11795,6 +11803,8 @@ Stream Session Thread Events
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"resumption-2026-10-08"`
 
   - `"thinking-display-titles-2026-12-01"`
 

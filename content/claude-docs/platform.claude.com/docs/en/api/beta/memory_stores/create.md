@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/memory_stores/create
-fetched_at: 2026-12-23T02:12:19.958008Z
-sha256: a89a7f6cb84cd39b57be409c2d8b4bee58e362ce0ee4304a3f8f8f4d0540ec10
+fetched_at: 2026-12-24T02:12:15.003987Z
+sha256: 1590e96b856d19241f10d585798c37082ca8d4444b2c68f70d99e54719b83478
 ---
 
 ---
@@ -140,11 +140,11 @@ Create a Memory Store
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
-
-  - `"resumption-2026-10-08"`
 
 - `"anthropic-workspace-id": optional string`
 

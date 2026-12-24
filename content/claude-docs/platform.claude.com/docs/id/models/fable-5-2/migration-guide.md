@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/models/fable-5-2/migration-guide
-fetched_at: 2026-12-23T02:12:19.958008Z
-sha256: 55648c120c48c6706825eecf13cb0c0bb03a6332a38e1454b12468158682d9d8
+fetched_at: 2026-12-24T02:12:15.003987Z
+sha256: 0f4ada3e11b9d94522bb83745d634419c273bf468ec73b7f13c3b6a54cdab31c
 ---
 
 ---
@@ -183,7 +183,7 @@ Sebagian besar langkah untuk Claude Opus 5.5 berlaku untuk Claude Opus 5.6, yang
 
 * **Peralihan model:** Claude Fable 5.2 tidak dapat membaca blok thinking Claude Opus 5.6, sehingga API tidak menyertakannya, tanpa memunculkan error. Jika sebuah percakapan memerlukan penalaran sebelumnya, selesaikan percakapan tersebut di Claude Opus 5.6. Peralihan dari Claude Fable 5.2 ke Claude Opus 5.6 mempertahankan penalaran.
 * **Model fallback:** Jika Anda menyebutkan `claude-opus-5-5` sebagai model fallback, ganti dengan salah satu [target fallback yang diizinkan](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback/reference/fallback-models#permitted-fallback-models) untuk Claude Fable 5.2.
-* **Output terstruktur:** Periksa permintaan Anda terhadap [batas kompleksitas skema](https://platform.claude.com/docs/id/build-with-claude/structured-outputs/schema-rules#schema-complexity-limits) Claude Fable 5.2 yang lebih rendah, seperti 20 alat ketat alih-alih 256. Permintaan yang melebihi batas mengembalikan error 400.
+* **Output terstruktur:** Periksa permintaan Anda terhadap [batas kompleksitas skema](https://platform.claude.com/docs/id/build-with-claude/structured-outputs/earlier-models#complexity-limits) Claude Fable 5.2 yang lebih rendah, seperti 20 alat ketat alih-alih 256. Permintaan yang melebihi batas mengembalikan error 400.
 * **Pemeriksaan prefiks:** Jika kode Anda lolos [pemeriksaan prefiks](https://platform.claude.com/docs/id/build-with-claude/preserved-thinking/prefix-checks#prefix-check) di Claude Opus 5.6, Anda tidak perlu mengujinya lagi. Claude Fable 5.2 memeriksa pengeditan yang sama pada giliran sebelumnya.
 
 Kemudian, kerjakan [Migrasi ke Claude Fable 5.2 dari Claude Opus 5.5](https://platform.claude.com/docs/id/models/fable-5-2/migration-guide#migrating-from-claude-opus-5-5-to-claude-fable-5-2) dengan `claude-opus-5-6` sebagai ID model yang Anda ganti. Jika Anda menggunakan mode cepat, periksa [Ketersediaan mode cepat](https://platform.claude.com/docs/id/build-with-claude/fast-mode#feature-availability) untuk platform setiap model.

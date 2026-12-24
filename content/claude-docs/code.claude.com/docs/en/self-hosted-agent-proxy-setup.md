@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/self-hosted-agent-proxy-setup
-fetched_at: 2026-12-20T02:11:22.297106Z
-sha256: b66e4cdace8dc279b985dfebe74c44e7d5be2bb68486f08b93def8fef1e33578
+fetched_at: 2026-12-24T02:12:15.003987Z
+sha256: d58c8a7d7b1a81a03189cd56f3e0c79795d0a5a03a1adeb301bdab5a338c3e87
 ---
 
 ---
@@ -75,7 +75,7 @@ Set inbound and outbound rules for the proxy, its runners, and any [orchestrator
 
 This diagram numbers the paths to allow and marks the paths to block:
 
-![Diagram of network rules for runners, the Agent Proxy, the orchestrator, and monitoring. Numbered arrows 1 through 6 are allowed paths, described in the table that follows. Red dashed arrows marked X are blocked: anything else to runners or the proxy, and runners to everything but the proxy, including the Anthropic API except for runners that register directly or during a proxy rollback. The proxy's outbound access is open, except internal ranges sessions don't need. SSH to VMs isn't shown.](https://mintcdn.com/claude-code/3UF4C8bFzuw5Vn6B/images/self-hosted-agent-proxy-network-rules.svg?fit=max\&auto=format\&n=3UF4C8bFzuw5Vn6B\&q=85\&s=b5143e8bf9e54a745fa683507e54aafa)
+![Diagram of network rules for runners, the Agent Proxy, the orchestrator, and monitoring. Numbered arrows 1 through 6 are allowed paths, described in the table that follows. Red dashed arrows marked X are blocked: anything else to runners or the proxy, and runners to everything but the proxy, including the Anthropic API except for runners that register directly or during a proxy rollback. The proxy's outbound access is open, except internal ranges sessions don't need. SSH to VMs isn't shown.](https://mintcdn.com/claude-code/YB7cfQ3GGHWloF2k/images/self-hosted-agent-proxy-network-rules.svg?fit=max\&auto=format\&n=YB7cfQ3GGHWloF2k\&q=85\&s=e4327ae066bce9cc303f280560bb26f2)
 
 The following table shows what to allow and block on each machine, with numbers that match the diagram's arrows:
 

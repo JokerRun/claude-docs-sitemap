@@ -1,14 +1,14 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/structured-outputs/schema-rules
-fetched_at: 2026-12-22T02:12:03.361829Z
-sha256: c8b9f427fa09b1fa4146e9e612fd2a91f1985dd4669338f22057760d2735a1ee
+fetched_at: 2026-12-24T02:12:15.003987Z
+sha256: 72f2bd4c1bf75e697724e90247ce8d73d92735d1c44ff187da437dfd084bf153
 ---
 
 ---
 title: Aturan skema output terstruktur
 url: https://platform.claude.com/docs/id/build-with-claude/structured-outputs/schema-rules
-description: Fitur JSON Schema yang didukung output terstruktur, urutan properti, batas kompleksitas, dan caching skema.
+description: Fitur JSON Schema yang didukung output terstruktur, urutan properti, batas kompleksitas, dan kompilasi skema.
 featureMetadata:
   status: stable
   zdr:
@@ -45,6 +45,8 @@ featureMetadata:
     Microsoft Foundry: stable
 ---
 
+Beberapa aturan dan batas berbeda pada Claude 5.5 dan model yang lebih lama. Lihat [Output terstruktur pada Claude 5.5 dan sebelumnya](https://platform.claude.com/docs/id/build-with-claude/structured-outputs/earlier-models).
+
 ## Batasan JSON Schema
 
 Output terstruktur mendukung JSON Schema standar dengan beberapa batasan. Output JSON dan [penggunaan alat ketat](https://platform.claude.com/docs/id/agents-and-tools/tool-use/strict-tool-use) berbagi batasan-batasan ini.
@@ -54,7 +56,7 @@ Output terstruktur mendukung JSON Schema standar dengan beberapa batasan. Output
 Anda dapat menggunakan fitur-fitur berikut dalam skema:
 
 * Semua tipe dasar: object, array, string, integer, number, boolean, null
-* `enum` dan `const` (hanya string, angka, boolean, atau null), dengan [catatan tentang kapitalisasi](https://platform.claude.com/docs/id/build-with-claude/structured-outputs/troubleshooting#enum-value-casing)
+* `enum` dan `const` (hanya string, angka, boolean, atau null), yang dicocokkan persis oleh output
 * `anyOf` dan `allOf`, kecuali penggunaan yang tercantum di bawah [Fitur yang tidak didukung](https://platform.claude.com/docs/id/build-with-claude/structured-outputs/schema-rules#unsupported-features)
 * `$ref`, `$defs`, dan `definitions`
 * Properti `default` untuk semua tipe yang didukung
@@ -79,13 +81,27 @@ Fitur-fitur berikut mengembalikan error 400 beserta detailnya:
 * Batasan array selain `minItems` bernilai 0 atau 1
 * `additionalProperties` yang diatur ke nilai apa pun selain `false` (lihat [Objek dengan kunci arbitrer](https://platform.claude.com/docs/id/build-with-claude/structured-outputs/schema-rules#objects-with-arbitrary-keys))
 
-Pada model yang lebih baru dari Claude 5.5, [lebih banyak kata kunci yang mengembalikan error](https://platform.claude.com/docs/id/build-with-claude/structured-outputs/later-models#schema-keywords).
+Sebagian besar [kata kunci yang bukan bagian dari JSON Schema](https://platform.claude.com/docs/id/build-with-claude/structured-outputs/schema-rules#schema-keywords) juga mengembalikan error 400.
 
 API menerima `minLength` dan `maxLength` tetapi tidak menerapkannya, jadi periksa panjang string dalam kode Anda sendiri.
 
-API juga menerima referensi ke skema root (`"$ref": "#"`) di luar `$defs` dan `definitions`. Pada Claude 5.5 dan model sebelumnya, Claude tidak dapat menyarangkan nilai di sana, sehingga output memiliki nilai yang kosong atau tidak valid, tanpa error. Untuk mengembalikan struktur pohon, gunakan array datar yang setiap itemnya menyebutkan induknya.
+API juga menerima referensi ke skema root (`"$ref": "#"`) di luar `$defs` dan `definitions`, tetapi skema rekursif tidak didukung. Untuk mengembalikan struktur pohon, gunakan array datar yang setiap itemnya menyebutkan induknya.
 
 Sebagian besar helper SDK dapat [mentransformasi skema](https://platform.claude.com/docs/id/build-with-claude/structured-outputs/sdk-helpers#how-sdk-transformation-works) yang menggunakan batasan yang tidak didukung.
+
+### Kata kunci nonstandar
+
+Sebagian besar kata kunci yang bukan bagian dari JSON Schema mengembalikan error 400 yang menyebutkan nama kata kunci tersebut:
+
+* **Contoh:** `nullable` dari OpenAPI dan `x-order` kustom.
+* **Sumber:** `json_schema_extra` dari Pydantic, `.meta()` dari Zod, `.configure()` dari ArkType, atau skema dari server MCP yang Anda kirimkan sebagai alat ketat. Helper Python dan TypeScript untuk output JSON memindahkan kata kunci ini ke dalam `description`. Alat ketat dan skema mentah tetap mempertahankannya, jadi hapus kata kunci tersebut di sana.
+* **Sebagai pengganti `nullable`:** Gunakan daftar tipe dengan `null`, seperti `"type": ["string", "null"]`. Jika skema memiliki `enum`, `const`, atau `allOf`, jadikan skema tersebut salah satu cabang dari `anyOf` dan jadikan `{"type": "null"}` cabang lainnya.
+
+Kata kunci berikut mengembalikan error 400 hanya pada objek atau di samping `anyOf` atau `$ref`. Di tempat lain, API menerimanya tetapi tidak menerapkannya:
+
+* `example`
+* `ge`, `gt`, `le`, dan `lt` dari Pydantic
+* `multiple_of`, `max_digits`, dan `decimal_places` dari Pydantic
 
 ### Pola regex
 
@@ -133,76 +149,50 @@ Jika Anda tidak mengetahui kuncinya sebelumnya, gunakan array sebagai gantinya. 
 
 ## Urutan properti
 
-Bagian ini menjelaskan Claude 5.5 dan model sebelumnya. Untuk model yang lebih baru, lihat [Respons](https://platform.claude.com/docs/id/build-with-claude/structured-outputs/later-models#responses) di Output terstruktur pada model yang lebih baru.
+Baca nilai berdasarkan kunci, bukan berdasarkan posisi:
 
-Claude menulis properti sesuai urutan yang dicantumkan dalam skema Anda, baik properti tersebut wajib maupun opsional. Claude dapat melewati properti opsional, dan tidak dapat kembali ke properti tersebut setelah menulis properti yang muncul setelahnya.
+* **Properti wajib:** Dalam output JSON, properti ini mempertahankan urutan `properties` dalam skema Anda.
+* **Properti opsional:** Pada sebagian besar skema, properti ini dapat muncul di posisi mana pun.
+* **Input alat ketat:** Properti dapat muncul dalam urutan apa pun.
 
-Dalam skema ini, `notes` yang opsional muncul sebelum properti wajib:
-
-```json
-{
-  "type": "object",
-  "properties": {
-    "notes": { "type": "string" },
-    "name": { "type": "string" },
-    "email": { "type": "string" },
-    "age": { "type": "integer" }
-  },
-  "required": ["name", "email"],
-  "additionalProperties": false
-}
-```
-
-Jika Claude memulai dengan `name`, output tidak dapat menyertakan `notes`, bahkan ketika input Anda memiliki nilai untuknya. Permintaan tetap berhasil:
-
-```json
-{
-  "name": "John Smith",
-  "email": "john@example.com",
-  "age": 35
-}
-```
-
-Untuk menghindari nilai yang hilang, tandai semua properti sebagai wajib, dan izinkan `null` untuk nilai yang mungkin tidak ada dalam input Anda. Jika Anda tetap menggunakan properti opsional, cantumkan setelah properti wajib.
+Agar tidak kehilangan nilai pada model mana pun, sebaiknya jadikan setiap properti wajib dan izinkan `null` untuk nilai yang mungkin tidak ada dalam input Anda. Pada Claude 5.5 dan model yang lebih lama, properti yang mengizinkan `null` dihitung terhadap [batas tipe union](https://platform.claude.com/docs/id/build-with-claude/structured-outputs/earlier-models#complexity-limits). Lihat [Sebuah nilai dikarang atau hilang](https://platform.claude.com/docs/id/build-with-claude/structured-outputs/troubleshooting#a-value-is-made-up-or-missing) dan [Array berhenti setelah item pertamanya](https://platform.claude.com/docs/id/build-with-claude/structured-outputs/troubleshooting#an-array-stops-after-its-first-item) di Pemecahan masalah output terstruktur.
 
 ## Batas kompleksitas skema
 
-Output terstruktur bekerja dengan mengompilasi skema JSON Anda menjadi sebuah “grammar” (tata bahasa). Skema yang lebih kompleks menghasilkan grammar yang lebih besar dan membutuhkan waktu kompilasi lebih lama. Untuk mencegah waktu kompilasi yang berlebihan, API menerapkan beberapa batas kompleksitas.
+API mengompilasi skema JSON Anda. Skema yang lebih kompleks membutuhkan waktu kompilasi lebih lama. Untuk mencegah waktu kompilasi yang berlebihan, API membatasi seberapa kompleks skema Anda.
 
 ### Batas eksplisit
 
-Batas berikut berlaku untuk Claude 5.5 dan model sebelumnya. Pada model yang lebih baru, satu-satunya batas kompleksitas adalah 256 alat ketat per permintaan dan [batas internal tambahan](https://platform.claude.com/docs/id/build-with-claude/structured-outputs/schema-rules#additional-internal-limits).
-
-| Batas | Nilai | Deskripsi |
-| ----- | ----- | ----- |
-| Alat ketat per permintaan | 20 | Jumlah maksimum alat dengan `strict: true`. Alat yang tidak ketat tidak dihitung dalam batas ini. |
-| Parameter opsional | 24 | Total parameter opsional di seluruh skema alat ketat dan skema output JSON. Setiap parameter yang tidak tercantum dalam `required` dihitung dalam batas ini. |
-| Parameter dengan tipe union | 16 | Total parameter yang menggunakan `anyOf` atau array tipe (misalnya, `"type": ["string", "null"]`) di seluruh skema ketat. Parameter ini sangat mahal karena menimbulkan biaya kompilasi eksponensial. |
-
-Batas-batas ini berlaku untuk total gabungan di seluruh skema ketat dalam satu permintaan. Misalnya, empat alat ketat yang masing-masing memiliki enam parameter opsional mencapai batas 24 parameter, meskipun tidak ada satu alat pun yang tampak kompleks.
+Satu-satunya batas eksplisit adalah 256 alat dengan `strict: true` di setiap permintaan.
 
 ### Batas internal tambahan
 
-Batas internal tambahan berlaku untuk ukuran grammar yang dikompilasi. Fitur seperti parameter opsional, tipe union, objek bertingkat, dan jumlah alat saling berinteraksi dengan cara yang dapat membuat grammar yang dikompilasi menjadi sangat besar secara tidak proporsional. Sebuah permintaan dapat melampaui batas ini meskipun memenuhi setiap batas eksplisit.
+Batas internal tambahan berlaku untuk ukuran skema yang dikompilasi. Fitur seperti parameter opsional, tipe union, objek bertingkat, dan jumlah alat saling berinteraksi dengan cara yang dapat membuat hasil kompilasi menjadi sangat besar secara tidak proporsional. Sebuah permintaan dapat melampaui batas ini meskipun memenuhi batas eksplisit.
 
-Permintaan yang melampaui batas internal mengembalikan error 400 dengan pesan `Schema is too complex for compilation.` Error ini berarti kompleksitas gabungan skema Anda melebihi apa yang dapat dikompilasi secara efisien. Sebagai batas akhir, API juga menerapkan **batas waktu kompilasi 180 detik**. Skema yang lolos semua pemeriksaan eksplisit tetapi menghasilkan grammar terkompilasi yang sangat besar mungkin mencapainya. Untuk memperbaiki keduanya, [kurangi kompleksitas skema Anda](https://platform.claude.com/docs/id/build-with-claude/structured-outputs/troubleshooting#tips-for-reducing-schema-complexity).
+Permintaan yang melampaui batas internal mengembalikan error 400 dengan pesan `Schema is too complex for compilation.` Error ini berarti kompleksitas gabungan skema Anda melebihi apa yang dapat dikompilasi secara efisien. Sebagai batas akhir, API juga menerapkan **batas waktu kompilasi 180 detik**. Skema yang lolos pemeriksaan eksplisit tetapi menghasilkan hasil kompilasi yang sangat besar mungkin mencapainya. Untuk memperbaiki keduanya, [kurangi kompleksitas skema Anda](https://platform.claude.com/docs/id/build-with-claude/structured-outputs/troubleshooting#tips-for-reducing-schema-complexity).
 
-## Kompilasi dan caching grammar
+## Kompilasi skema
 
-Bagian ini menjelaskan Claude 5.5 dan model sebelumnya. Untuk model yang lebih baru, lihat [Kompilasi skema](https://platform.claude.com/docs/id/build-with-claude/structured-outputs/later-models#schema-compilation) di Output terstruktur pada model yang lebih baru.
+API mengompilasi skema output JSON sebelum Claude berjalan, yang dapat menambah latensi untuk skema yang besar. Kompilasi terjadi setelah setiap perubahan pada skema, termasuk pada `description`, dan dapat terjadi lagi dengan skema yang sama.
 
-API mengompilasi setiap skema menjadi grammar dan menyimpannya dalam cache:
+Permintaan dengan skema output JSON dapat mengembalikan salah satu error berikut sebelum Claude berjalan:
 
-* **Latensi permintaan pertama:** Pertama kali Anda menggunakan skema tertentu, terdapat latensi tambahan selama grammar dikompilasi.
-* **Caching otomatis:** Grammar yang telah dikompilasi disimpan dalam cache selama 24 jam sejak penggunaan terakhir, sehingga permintaan berikutnya jauh lebih cepat.
-* **Invalidasi cache:** Mengubah struktur skema JSON akan menginvalidasi cache grammar. Ketika sebuah permintaan menggunakan output terstruktur dan penggunaan alat sekaligus, mengubah kumpulan alatnya juga akan menginvalidasinya. Mengubah hanya field `description` tidak menginvalidasinya.
-* **Status grammar:** Status grammar direset di antara bagian, sehingga [pemikiran](https://platform.claude.com/docs/id/build-with-claude/thinking) tetap bebas dari skema.
+* **429 `rate_limit_error`** dengan kode error `schema_compilation_rate_limit_exceeded`. Organisasi Anda telah menghabiskan jatah waktu kompilasinya, misalnya dengan mengirimkan banyak skema yang berbeda. Skema yang pernah dikompilasi sebelumnya kemudian juga dapat mendapatkan error ini. Coba lagi nanti, atau kirimkan lebih sedikit skema yang berbeda. Pada Claude Models on Google Cloud (Google managed) dan Amazon Bedrock, kasus ini mengembalikan error 529.
+* **529 `overloaded_error`** ketika API sedang sibuk mengompilasi skema. Coba lagi nanti.
+
+Dalam sebuah batch, API mencoba ulang permintaan hingga batch tersebut kedaluwarsa.
+
+Permintaan berikut lebih mungkin mendapatkan error ini, bahkan dengan satu skema. Kirimkan dengan lebih lambat:
+
+* Permintaan pada Claude Models on Google Cloud (Google managed) atau Amazon Bedrock
+* Permintaan dari organisasi yang mengaktifkan [kesiapan HIPAA](https://platform.claude.com/docs/id/manage-claude/api-and-data-retention#hipaa-readiness)
+* Permintaan dalam workspace dengan [kunci enkripsi yang dikelola pelanggan](https://platform.claude.com/docs/id/manage-claude/cmek)
 
 ## Langkah selanjutnya
 
 <CardGroup cols={2}>
   <Card title="Pemecahan masalah output terstruktur" icon="wrench" href="https://platform.claude.com/docs/id/build-with-claude/structured-outputs/troubleshooting">
-    Perbaiki error skema dan output yang tidak sesuai dengan skema Anda.
+    Perbaiki JSON yang terpotong, kesalahan skema, dan nilai yang tidak terduga.
   </Card>
 
   <Card title="Helper SDK untuk output terstruktur" icon="terminal" href="https://platform.claude.com/docs/id/build-with-claude/structured-outputs/sdk-helpers">

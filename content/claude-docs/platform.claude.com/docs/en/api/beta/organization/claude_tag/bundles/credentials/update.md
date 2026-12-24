@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/claude_tag/bundles/credentials/update
-fetched_at: 2026-12-23T02:12:19.958008Z
-sha256: 0a340017ce6cfda6a99e8f2a0c25aef9021f0083fd4b079290a0958d9e05c558
+fetched_at: 2026-12-24T02:12:15.003987Z
+sha256: 1216dbb878e7e4efaade3ba1adbdc9e490003c7c485889a0be0310dbffd44aa7
 ---
 
 ---
@@ -148,11 +148,11 @@ Change a credential of a Bundle. It keeps its identifier. If any field is refuse
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
-
-  - `"resumption-2026-10-08"`
 
 ## Body parameters
 

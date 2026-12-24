@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/skills/versions/delete
-fetched_at: 2026-12-23T02:12:19.958008Z
-sha256: a1cca592613184e3b978e38c3eef64afb6edc1107fc4cce1aa404a597300a27d
+fetched_at: 2026-12-24T02:12:15.003987Z
+sha256: c38104c37b02ae934b46990e0684485974ab854a73f7eaa3f19e7d7203211140
 ---
 
 ---
@@ -152,11 +152,11 @@ Delete Skill Version
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
-
-  - `"resumption-2026-10-08"`
 
 - `"anthropic-workspace-id": optional string`
 

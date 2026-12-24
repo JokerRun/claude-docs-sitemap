@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/agents-and-tools/tool-use/fine-grained-tool-streaming
-fetched_at: 2026-12-22T02:12:03.361829Z
-sha256: 4377e66034f4fdfcfc4f1b11865054467060f130b1c3b324d255158558ae5955
+fetched_at: 2026-12-24T02:12:15.003987Z
+sha256: e95dfdfc22394d4067f699a075e3060246674e5abcfd046fcc0210bce8203e97
 ---
 
 ---
@@ -558,7 +558,7 @@ Complete tool input: {"filename": "poem.txt", "lines_of_text": ["The Wanderer's 
 
 Tanpa `eager_input_streaming`, API melakukan buffering dan memvalidasi setiap nilai parameter sebelum melakukan streaming kembali, sehingga tidak ada yang tercetak untuk parameter besar sampai Claude selesai menghasilkannya. Dengannya, fragmen tiba sejak Claude memulai parameter, dan biasanya lebih panjang, dengan lebih sedikit pemotongan di tengah kata.
 
-Pada [model yang lebih baru dari Claude 5.5](https://platform.claude.com/docs/id/build-with-claude/structured-outputs/later-models), input dari [alat ketat](https://platform.claude.com/docs/id/agents-and-tools/tool-use/strict-tool-use) dapat tiba dalam bagian-bagian yang lebih besar atau sekaligus di akhir pemanggilan. Hal ini terjadi bahkan ketika streaming fine-grained aktif. Blok pemanggilan tersebut dapat tetap terbuka dengan inputnya terpotong, jadi jalankan alat hanya ketika alasan berhentinya adalah `tool_use`. Jangan kirim blok yang masih terbuka kembali dalam permintaan Anda berikutnya. Lihat [Streaming pemanggilan alat ketat](https://platform.claude.com/docs/id/agents-and-tools/tool-use/strict-tool-use#streaming-strict-tool-calls).
+Input dari [alat ketat](https://platform.claude.com/docs/id/agents-and-tools/tool-use/strict-tool-use) dapat tiba dalam bagian-bagian yang lebih besar atau sekaligus di akhir pemanggilan. Hal ini terjadi bahkan ketika streaming fine-grained aktif. Blok pemanggilan tersebut dapat tetap terbuka dengan inputnya terpotong, jadi jalankan alat hanya ketika alasan berhentinya adalah `tool_use`. Jangan kirim blok yang masih terbuka kembali dalam permintaan Anda berikutnya. Lihat [Streaming pemanggilan alat ketat](https://platform.claude.com/docs/id/agents-and-tools/tool-use/strict-tool-use#streaming-strict-tool-calls).
 
 ## Mengakumulasi delta input alat
 

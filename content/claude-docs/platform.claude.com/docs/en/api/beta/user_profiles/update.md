@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/user_profiles/update
-fetched_at: 2026-12-23T02:12:19.958008Z
-sha256: eac9de263ee00a3deb715e05c11b6612ba449fa77b19f52ec1b608aedab90406
+fetched_at: 2026-12-24T02:12:15.003987Z
+sha256: 817fcda69801beb5d30ee413652973b4195692ad839ae1c9ab648dec246833e4
 ---
 
 ---
@@ -146,11 +146,11 @@ See the [User profiles guide](https://platform.claude.com/docs/en/manage-claude/
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
-
-  - `"resumption-2026-10-08"`
 
 - `"anthropic-workspace-id": optional string`
 

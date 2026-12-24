@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/agents-and-tools/tool-use/strict-tool-use
-fetched_at: 2026-12-22T02:12:03.361829Z
-sha256: f635ed79782d387a3be673a55f042b3f5c7e79857c899a212171d3b88b1e5dc7
+fetched_at: 2026-12-24T02:12:15.003987Z
+sha256: fc0affe5d2481cf65f505cc10ff9ef05f35fbe9a2aad00b0e5d87b86a879c869
 ---
 
 ---
@@ -58,15 +58,11 @@ Penggunaan alat ketat memvalidasi parameter alat, sehingga fungsi Anda mendapatk
 
 Membangun sistem agentik yang andal memerlukan kesesuaian skema yang terjamin. Tanpa mode ketat, Claude mungkin mengembalikan tipe yang tidak kompatibel (`"2"` alih-alih `2`) atau menghilangkan field wajib, sehingga merusak fungsi Anda dan menyebabkan error runtime.
 
-Pada Claude 5.5 dan model sebelumnya, penggunaan alat ketat menjamin parameter yang type-safe:
-
-* Argumen fungsi yang bertipe benar setiap saat
-* Tidak perlu memvalidasi dan mencoba ulang pemanggilan alat
-* Agen siap produksi yang bekerja secara konsisten dalam skala besar
+Penggunaan alat ketat menjamin parameter yang type-safe ketika alasan berhenti adalah `tool_use`.
 
 Sebagai contoh, misalkan sistem pemesanan memerlukan `passengers: int`. Tanpa mode ketat, Claude mungkin memberikan `passengers: "two"` atau `passengers: "2"`. Dengan `strict: true`, respons berisi `passengers: 2`.
 
-Untuk model yang lebih baru dari Claude 5.5, lihat [Ketika pemanggilan tidak sesuai](https://platform.claude.com/docs/id/agents-and-tools/tool-use/strict-tool-use#when-a-call-does-not-match).
+Lihat juga [Ketika pemanggilan tidak sesuai](https://platform.claude.com/docs/id/agents-and-tools/tool-use/strict-tool-use#when-a-call-does-not-match) dan [Pertimbangan output terstruktur](https://platform.claude.com/docs/id/build-with-claude/structured-outputs#important-considerations). Jika Anda menggunakan Claude 5.5 atau model sebelumnya, lihat [Output terstruktur pada Claude 5.5 dan sebelumnya](https://platform.claude.com/docs/id/build-with-claude/structured-outputs/earlier-models).
 
 ## Mulai cepat
 
@@ -471,14 +467,11 @@ Entri toolset [penggunaan komputer](https://platform.claude.com/docs/id/agents-a
 
 ### Ketika pemanggilan tidak sesuai
 
-Pada [model yang lebih baru dari Claude 5.5](https://platform.claude.com/docs/id/build-with-claude/structured-outputs/later-models), Claude mungkin tidak menghasilkan pemanggilan alat ketat yang sesuai dengan skemanya. Dalam permintaan dengan alat ketat, pemanggilan ke alat klien yang tidak ada dalam permintaan juga dihitung sebagai pemanggilan yang tidak sesuai. Rencanakan untuk hasil-hasil berikut:
+Pemanggilan alat ketat mungkin tidak sesuai dengan skemanya atau mungkin menyebut alat klien yang tidak ada dalam permintaan. Pada model yang lebih baru dari Claude 5.5, respons kemudian dapat berisi lebih sedikit pemanggilan alat daripada yang Anda harapkan, tanpa error. Dalam kasus yang jarang terjadi, respons berhenti dengan `schema_enforcement_failed`. Buang respons seperti itu, dan jangan jalankan pemanggilan di dalamnya. Untuk mempelajari lebih lanjut, lihat [Pemecahan masalah output terstruktur](https://platform.claude.com/docs/id/build-with-claude/structured-outputs/troubleshooting#schema-enforcement-failed).
 
-* **Respons berhasil.** Respons dapat berisi lebih sedikit pemanggilan alat daripada yang Anda harapkan, tanpa error.
-* **Output tidak pernah sesuai.** Respons dapat berhenti dengan `stop_reason: "schema_enforcement_failed"`. Buang respons tersebut, dan jangan jalankan pemanggilan di dalamnya. Untuk langkah selanjutnya dan permintaan yang justru mendapatkan error, lihat [Menangani output yang tidak pernah cocok dengan skema](https://platform.claude.com/docs/id/build-with-claude/structured-outputs/output-that-never-matches).
+Pemanggilan seperti itu dapat mengubah sisa permintaan:
 
-Pemanggilan yang tidak sesuai dapat mengubah sisa permintaan:
-
-* Pemikiran yang tidak dikembalikan oleh respons dapat dihitung terhadap batas token output Anda, dan respons mungkin tidak menyertakan blok pemikiran lagi. Lihat [Penagihan](https://platform.claude.com/docs/id/build-with-claude/structured-outputs/later-models#billing) di Output terstruktur pada model yang lebih baru.
+* Pemikiran yang tidak dikembalikan oleh respons dapat dihitung terhadap batas token output Anda, dan respons mungkin tidak menyertakan blok pemikiran lagi.
 * [Compaction pada ambang batas token](https://platform.claude.com/docs/id/build-with-claude/compaction-threshold) dan [penghapusan hasil alat](https://platform.claude.com/docs/id/build-with-claude/context-editing) mungkin tidak berjalan lagi hingga permintaan Anda berikutnya.
 * Dalam permintaan yang diatur oleh [Inference hooks](https://platform.claude.com/docs/id/manage-claude/inference-hooks), respons dapat berhenti dengan `schema_enforcement_failed` alih-alih menjalankan alat server atau alat MCP.
 
@@ -486,7 +479,7 @@ Alat server ketat hanya berjalan pada pemanggilan yang sesuai. Eksekusi kode ada
 
 ### Streaming pemanggilan alat ketat
 
-Pada model yang lebih baru dari Claude 5.5, input alat ketat dapat tiba sekaligus ketika pemanggilan berakhir atau satu parameter dalam satu waktu. Sebagai contoh, seluruh pemanggilan tiba di akhir dalam permintaan dengan [format output JSON](https://platform.claude.com/docs/id/build-with-claude/structured-outputs) dan dalam permintaan yang diatur oleh Inference hooks. Rencanakan untuk keduanya. Blok `tool_use` dimulai ketika input pertamanya siap.
+Input alat ketat dapat tiba sekaligus ketika pemanggilan berakhir atau satu parameter dalam satu waktu. Sebagai contoh, seluruh pemanggilan tiba di akhir dalam permintaan dengan [format output JSON](https://platform.claude.com/docs/id/build-with-claude/structured-outputs) dan dalam permintaan yang diatur oleh Inference hooks. Rencanakan untuk keduanya. Blok `tool_use` dimulai ketika input pertamanya siap.
 
 Pemanggilan dapat berakhir belum selesai setelah Anda menerima sebagiannya. Dalam hal ini, blok tetap terbuka: blok tidak mendapatkan event `content_block_stop`, inputnya terpotong, dan tidak ada blok yang mengikutinya. Stream berakhir dengan `stop_reason: "schema_enforcement_failed"`, penghentian dini seperti `max_tokens`, atau event `error`. Jangan kirim kembali blok yang terbuka tersebut dalam permintaan Anda berikutnya.
 

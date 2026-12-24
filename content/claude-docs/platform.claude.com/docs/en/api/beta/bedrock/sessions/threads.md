@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/bedrock/sessions/threads
-fetched_at: 2026-12-22T02:12:03.361829Z
-sha256: d8393736aaaef231fe851ff5b0f8a401e49df25d790c013b1b3156e01d79e0e1
+fetched_at: 2026-12-24T02:12:15.003987Z
+sha256: 07e2ce363ba8512260d2ae83a1ea278714b9a08958570f9a162889035e00bd4f
 ---
 
 ---
@@ -157,6 +157,8 @@ List Session Threads
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"resumption-2026-10-08"`
 
   - `"thinking-display-titles-2026-12-01"`
 
@@ -1258,6 +1260,8 @@ Get Session Thread
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
@@ -2346,6 +2350,8 @@ Archive Session Thread
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"resumption-2026-10-08"`
 
   - `"thinking-display-titles-2026-12-01"`
 
@@ -7983,6 +7989,8 @@ Lists the thread's events. The result of a built-in tool call can be a `user.too
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
@@ -11069,6 +11077,8 @@ Streams the thread's events. The result of a built-in tool call can be a `user.t
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"resumption-2026-10-08"`
 
   - `"thinking-display-titles-2026-12-01"`
 

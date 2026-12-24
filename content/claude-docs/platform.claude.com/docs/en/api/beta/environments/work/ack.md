@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/environments/work/ack
-fetched_at: 2026-12-23T02:12:19.958008Z
-sha256: cd867b595c59615b2d04f7779551762ceac837c83ea4df25dc3cd0b9fcd04eea
+fetched_at: 2026-12-24T02:12:15.003987Z
+sha256: cd6b99681c0839df28f3f45d7cc77636743029239ea91418ca25dc8099d35e76
 ---
 
 ---
@@ -146,11 +146,11 @@ Acknowledge receipt of a work item, transitioning it from 'queued' to 'starting'
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
-
-  - `"resumption-2026-10-08"`
 
 ## Returns
 

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/agents-and-tools/tool-use/tool-search-tool
-fetched_at: 2026-12-22T02:12:03.361829Z
-sha256: d7ae65da000f0b21648d65bce46095432180fa198b2c015ab7b18f0a05408b33
+fetched_at: 2026-12-24T02:12:15.003987Z
+sha256: 39575e5fad10454e372f411f45a30d3d417209fd8bb92e8c5c5ecff465105a00
 ---
 
 ---
@@ -660,9 +660,9 @@ Toolset penggunaan komputer dan browser use (`computer_toolset_20260801` dan `br
 
 Kedua varian pencarian alat (`regex` dan `bm25`) mencari nama alat, deskripsi, nama argumen, dan deskripsi argumen.
 
-Secara internal, API mengecualikan alat yang ditangguhkan dari prefiks prompt sistem. Ketika Claude menemukan alat yang ditangguhkan melalui pencarian alat, API menambahkan blok `tool_reference` secara inline dalam percakapan, lalu memperluasnya menjadi definisi alat lengkap sebelum meneruskannya ke Claude. Grammar untuk [mode strict](https://platform.claude.com/docs/id/agents-and-tools/tool-use/strict-tool-use) dibangun dari daftar lengkap alat, sehingga penggunaan `defer_loading` dengan mode strict tidak membuat API mengompilasi ulang grammar.
+Secara internal, API mengecualikan alat yang ditangguhkan dari prefiks prompt sistem. Ketika Claude menemukan alat yang ditangguhkan melalui pencarian alat, API menambahkan blok `tool_reference` secara inline dalam percakapan, lalu memperluasnya menjadi definisi alat lengkap sebelum meneruskannya ke Claude.
 
-Apa yang dijelaskan bagian ini tentang grammar berlaku untuk Claude 5.5 dan model sebelumnya. Untuk model yang lebih baru, lihat [Ketika pemanggilan tidak sesuai](https://platform.claude.com/docs/id/agents-and-tools/tool-use/strict-tool-use#when-a-call-does-not-match) di Penggunaan alat ketat.
+Pada [Claude 5.5 dan model sebelumnya](https://platform.claude.com/docs/id/build-with-claude/structured-outputs/earlier-models#grammar-compilation-and-caching), grammar untuk [mode strict](https://platform.claude.com/docs/id/agents-and-tools/tool-use/strict-tool-use) dibangun dari daftar lengkap alat, sehingga penggunaan `defer_loading` dengan mode strict tidak membuat API mengompilasi ulang grammar.
 
 ## Format respons
 

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/organization/workspaces
-fetched_at: 2026-12-23T02:12:19.958008Z
-sha256: 80ef8fb1b3e6fff48a0236c7bfa04dd3a72a22b589e23f80666f1846ad05eca8
+fetched_at: 2026-12-24T02:12:15.003987Z
+sha256: bc2de043f219b5279c6bcc1394594cb127ea35b8a4765811a4065f14cc0ab602
 ---
 
 ---
@@ -423,6 +423,10 @@ Create Workspace
 Any method can also return the general [HTTP errors](https://platform.claude.com/docs/en/api/errors?sdk_languages=http).
 
 Each code below is the value of `error.details.error_code` in the response body.
+
+- `access_transparency_required` (HTTP status 400)
+
+  The request needs Access Transparency, which is off, and can't turn it on. The error's `message` says what to do next.
 
 - `external_key_validation_failed` (HTTP status 400)
 
@@ -899,6 +903,10 @@ Update Workspace
 Any method can also return the general [HTTP errors](https://platform.claude.com/docs/en/api/errors?sdk_languages=http).
 
 Each code below is the value of `error.details.error_code` in the response body.
+
+- `access_transparency_required` (HTTP status 400)
+
+  The request needs Access Transparency, which is off, and can't turn it on. The error's `message` says what to do next.
 
 - `baa_confirmation_required` (HTTP status 400)
 

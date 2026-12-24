@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/cli-sdks-libraries/libraries/openai-sdk
-fetched_at: 2026-12-23T02:12:19.958008Z
-sha256: e96c7bf696104e77a1e3f129d4f092ea507f0561b02eb9c640a0c3974f7944ca
+fetched_at: 2026-12-24T02:12:15.003987Z
+sha256: 4f85014505ba385295ab1932c23f8cf23f7f5fbba1a6e202514a9d8094a53d43
 ---
 
 ---
@@ -216,8 +216,8 @@ Berikut adalah perbedaan paling substansial dibandingkan menggunakan OpenAI:
 * Responses API (`POST /v1/responses`) tidak didukung. Gunakan Chat Completions (`POST /v1/chat/completions`).
 * Parameter `strict` untuk function calling diabaikan, yang berarti JSON penggunaan alat tidak dijamin mengikuti skema yang diberikan. Untuk penegakan skema, gunakan [Claude API native dengan output terstruktur](https://platform.claude.com/docs/id/build-with-claude/structured-outputs).
 * `response_format` hanya menerima `json_schema` dengan `strict: true`. Permintaan yang menetapkan `json_object` atau `text` mengembalikan error 400.
-* Pada [model yang lebih baru dari Claude 5.5](https://platform.claude.com/docs/id/build-with-claude/structured-outputs/later-models), permintaan dengan `response_format` berakhir dengan `finish_reason: "length"` jika [output tidak pernah cocok dengan skema](https://platform.claude.com/docs/id/build-with-claude/structured-outputs/output-that-never-matches). Respons yang mencapai batas token berakhir dengan nilai yang sama. JSON dapat terpotong atau tidak ada, jadi buang JSON tersebut dan kirim ulang permintaan dengan `max_tokens` atau `max_completion_tokens` yang lebih tinggi. Jika permintaan berakhir dengan cara yang sama, berhentilah mengirim ulang dan periksa apakah prompt dan skema Anda meminta kunci dan nilai yang sama.
-* Pada model yang lebih baru dari Claude 5.5, skema `response_format` tidak boleh memiliki [kata kunci yang bukan bagian dari JSON Schema](https://platform.claude.com/docs/id/build-with-claude/structured-outputs/later-models#schema-keywords), seperti `x-order` kustom. Permintaan seperti itu mengembalikan error 400. `nullable` adalah pengecualiannya: lapisan ini menerimanya pada string, angka, boolean, array, dan enum. Lapisan ini mengembalikan error 400 untuk `nullable` pada objek, di samping `anyOf`, `allOf`, atau `$ref`, dan di dalam `allOf`.
+* Jika permintaan dengan `response_format` berakhir dengan `finish_reason: "length"`, JSON dapat terpotong atau tidak ada. Buang JSON tersebut, dan kirim ulang permintaan dengan `max_tokens` atau `max_completion_tokens` yang lebih tinggi. Jika permintaan berakhir dengan cara yang sama, berhentilah mengirim ulang, dan periksa apakah prompt dan skema Anda meminta kunci dan nilai yang sama. Pada model yang lebih baru dari Claude 5.5, nilai ini juga dapat berarti bahwa respons tidak cocok dengan skema Anda. Untuk mempelajari lebih lanjut, lihat [Pemecahan masalah output terstruktur](https://platform.claude.com/docs/id/build-with-claude/structured-outputs/troubleshooting#schema-enforcement-failed).
+* Kecuali pada [model Claude 5.5 dan yang lebih lama](https://platform.claude.com/docs/id/build-with-claude/structured-outputs/earlier-models#schema-rules), skema `response_format` tidak boleh memiliki [kata kunci yang bukan bagian dari JSON Schema](https://platform.claude.com/docs/id/build-with-claude/structured-outputs/schema-rules#schema-keywords), seperti `x-order` kustom. Permintaan seperti itu mengembalikan error 400. `nullable` adalah pengecualiannya: lapisan ini menerimanya pada string, angka, boolean, array, dan enum. `nullable` mengembalikan error 400 pada objek, di samping `anyOf`, `allOf`, atau `$ref`, dan di dalam `allOf`.
 * Pada model Claude 4.7 dan yang lebih baru serta Claude Mythos Preview, `temperature` di bawah 1 atau `top_p` selain `0.99` mengembalikan error 400. Hilangkan kedua field tersebut.
 * Pada [beberapa model](https://platform.claude.com/docs/id/agents-and-tools/tool-use/define-tools#forcing-tool-use), `tool_choice` yang memaksa pemanggilan alat (`"required"` atau fungsi bernama) mengembalikan error 400. Gunakan `"auto"` sebagai gantinya.
 * `reasoning_effort` diabaikan. Untuk cara kerja pemikiran melalui lapisan kompatibilitas, lihat [Dukungan pemikiran](https://platform.claude.com/docs/id/cli-sdks-libraries/libraries/openai-sdk#thinking-support).

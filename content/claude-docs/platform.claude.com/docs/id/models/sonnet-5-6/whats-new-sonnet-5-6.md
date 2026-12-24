@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/models/sonnet-5-6/whats-new-sonnet-5-6
-fetched_at: 2026-12-23T02:12:19.958008Z
-sha256: 8d597accb79aa5fd3240eadfd90dac20823b9b19bdda348784e8b4eadcbaca34
+fetched_at: 2026-12-24T02:12:15.003987Z
+sha256: 3dd8f2715e386069579cfaa86ff9dd6339a5838af762f506f2c8081478860fcd
 ---
 
 ---
@@ -24,7 +24,7 @@ Perubahan ini dapat merusak kode yang ditulis untuk Claude Sonnet 5.5:
 * [Thinking tidak dapat dinonaktifkan](https://platform.claude.com/docs/id/models/sonnet-5-6/whats-new-sonnet-5-6#thinking-cant-be-disabled)
 * [Respons dapat dimulai dengan blok thinking](https://platform.claude.com/docs/id/models/sonnet-5-6/whats-new-sonnet-5-6#responses-can-start-with-thinking-blocks)
 * [Mengedit giliran sebelumnya mengembalikan error secara default](https://platform.claude.com/docs/id/models/sonnet-5-6/whats-new-sonnet-5-6#editing-earlier-turns)
-* [Output terstruktur dapat berhenti tanpa memenuhi skema Anda](https://platform.claude.com/docs/id/models/sonnet-5-6/whats-new-sonnet-5-6#schema-checks)
+* [Output terstruktur memiliki alasan berhenti baru untuk ketidaksesuaian skema yang jarang terjadi](https://platform.claude.com/docs/id/models/sonnet-5-6/whats-new-sonnet-5-6#schema-checks)
 * [Sebagian besar kata kunci skema nonstandar mengembalikan error](https://platform.claude.com/docs/id/models/sonnet-5-6/whats-new-sonnet-5-6#schema-keywords)
 * [Penggunaan komputer memerlukan toolset](https://platform.claude.com/docs/id/models/sonnet-5-6/whats-new-sonnet-5-6#computer-use-toolset)
 * [Alat advisor menerima lebih sedikit advisor](https://platform.claude.com/docs/id/models/sonnet-5-6/whats-new-sonnet-5-6#advisor-tool)
@@ -57,9 +57,9 @@ Saat Anda mengirim kembali blok thinking, API memeriksa bahwa prompt sistem, ala
 
 Permintaan yang sama mungkin berhasil pada Claude Sonnet 5.5, jadi [periksa apakah kode Anda mengedit giliran sebelumnya](https://platform.claude.com/docs/id/models/sonnet-5-6/migration-guide#keep-earlier-turns-unchanged) sebelum Anda beralih. Jika perbaikan lain di halaman ini mengubah alat Anda, terapkan pada percakapan baru.
 
-### Output terstruktur dapat berhenti tanpa memenuhi skema Anda
+### Output terstruktur memiliki alasan berhenti baru untuk ketidaksesuaian skema yang jarang terjadi
 
-Dengan [output terstruktur](https://platform.claude.com/docs/id/build-with-claude/structured-outputs) atau [penggunaan alat ketat](https://platform.claude.com/docs/id/agents-and-tools/tool-use/strict-tool-use), Claude Sonnet 5.6 dapat gagal menghasilkan output yang sesuai dengan skema Anda. Respons kemudian berakhir dengan alasan berhenti `schema_enforcement_failed`. Amazon Bedrock mengembalikan error sebagai gantinya.
+Respons yang tidak sesuai dengan skema Anda dapat memiliki alasan berhenti `schema_enforcement_failed`, yang tidak dikembalikan oleh Claude Sonnet 5.5. Amazon Bedrock mengembalikan error sebagai gantinya. Hal ini berlaku untuk [output terstruktur](https://platform.claude.com/docs/id/build-with-claude/structured-outputs) dan [penggunaan alat ketat](https://platform.claude.com/docs/id/agents-and-tools/tool-use/strict-tool-use). Untuk mempelajari lebih lanjut, lihat [Pemecahan masalah output terstruktur](https://platform.claude.com/docs/id/build-with-claude/structured-outputs/troubleshooting#schema-enforcement-failed).
 
 Sebelum Anda mem-parsing JSON atau menjalankan panggilan alat strict, [periksa alasan berhenti dan tangani kegagalan](https://platform.claude.com/docs/id/models/sonnet-5-6/migration-guide#schema-checks).
 

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/sessions/threads/list
-fetched_at: 2026-12-23T02:12:19.958008Z
-sha256: f3b6c94c3953a53ed79d11a6ecbb1095aa355642e9659e293e54d48b591af4e6
+fetched_at: 2026-12-24T02:12:15.003987Z
+sha256: 988ad1ec5f969951d7cbcdbbea7ae3bc46a081122dcdd7b34029feaf438905e4
 ---
 
 ---
@@ -170,11 +170,11 @@ List Session Threads
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
-
-  - `"resumption-2026-10-08"`
 
 - `"anthropic-workspace-id": optional string`
 

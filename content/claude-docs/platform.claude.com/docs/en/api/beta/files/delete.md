@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/files/delete
-fetched_at: 2026-12-23T02:12:19.958008Z
-sha256: 5bd8654fa13715f5d672b27638950a107adc1d893441dba1fdab58c026bade8c
+fetched_at: 2026-12-24T02:12:15.003987Z
+sha256: 7f3c101e04e68840534017ad38a22ff850ab5adb602bb18494975a009cb80bd5
 ---
 
 ---
@@ -144,11 +144,11 @@ Delete File
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
-
-  - `"resumption-2026-10-08"`
 
 - `"anthropic-workspace-id": optional string`
 

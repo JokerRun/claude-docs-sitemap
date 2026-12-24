@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/cost_report/retrieve
-fetched_at: 2026-12-23T02:12:19.958008Z
-sha256: f25be3657bf1f2ba5512869d3ad6b401ef9d7f0d4b6ccf0e11aadc030cc1b52e
+fetched_at: 2026-12-24T02:12:15.003987Z
+sha256: 006bfb33d1b09570821ff70d43f87e42e41e359e4dd40a9ed8b542fcd6c7d4b7
 ---
 
 ---
@@ -179,11 +179,11 @@ This endpoint is part of the legacy Usage and Cost API. For new integrations, us
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
-
-  - `"resumption-2026-10-08"`
 
 ## Returns
 

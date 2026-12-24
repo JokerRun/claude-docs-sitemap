@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/sessions/update
-fetched_at: 2026-12-23T02:12:19.958008Z
-sha256: 2b38ebbe5e676184ca40239f6fa95872a633cc8d7e2c88e861891835d04d6269
+fetched_at: 2026-12-24T02:12:15.003987Z
+sha256: 35fb053939c20389e5c2a97d55752edeb827107cfa50c939de268af0b9c1a6f2
 ---
 
 ---
@@ -144,11 +144,11 @@ Update Session
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
-
-  - `"resumption-2026-10-08"`
 
 - `"anthropic-workspace-id": optional string`
 

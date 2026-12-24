@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/providers/google/projects/data_controls/update
-fetched_at: 2026-12-23T02:12:19.958008Z
-sha256: 79e19aa9c48fa557697812c5a084b5279f21343ea0b9ea1ddec76d2e4874b29f
+fetched_at: 2026-12-24T02:12:15.003987Z
+sha256: 6092a1e67b46ed97537569bd09dfd7a34dc2c804c0b3e1993780c169b3a47f42
 ---
 
 ---
@@ -148,11 +148,11 @@ Your organization must have proved that it owns the project. Only one organizati
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
-
-  - `"resumption-2026-10-08"`
 
 ## Body parameters
 

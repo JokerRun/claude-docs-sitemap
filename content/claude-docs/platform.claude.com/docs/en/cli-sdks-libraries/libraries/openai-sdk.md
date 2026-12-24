@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/cli-sdks-libraries/libraries/openai-sdk
-fetched_at: 2026-12-23T02:12:19.958008Z
-sha256: 0c2f048e4a1df1f83a2b6af24914521dff5c3f5f27fd4638590c8114a333c436
+fetched_at: 2026-12-24T02:12:15.003987Z
+sha256: dd267a0e94acb6efc6c9ae1d07b0ea21d7b0ef68d58dfe389f9ad3ab2b409179
 ---
 
 ---
@@ -216,8 +216,8 @@ Here are the most substantial differences from using OpenAI:
 * The Responses API (`POST /v1/responses`) is not supported. Use Chat Completions (`POST /v1/chat/completions`).
 * The `strict` parameter for function calling is ignored, which means the tool use JSON is not guaranteed to follow the supplied schema. For schema enforcement, use the native [Claude API with structured outputs](https://platform.claude.com/docs/en/build-with-claude/structured-outputs).
 * `response_format` accepts only `json_schema` with `strict: true`. A request that sets `json_object` or `text` returns a 400 error.
-* A request with `response_format` can end with `finish_reason: "length"` if the [output doesn’t match the schema](https://platform.claude.com/docs/en/build-with-claude/structured-outputs/output-that-never-matches). A response that reaches the token limit ends with the same value. The JSON can be cut short or absent, so discard it and send the request again with a higher `max_tokens` or `max_completion_tokens`. If it ends the same way, stop resending and check that your prompt and your schema ask for the same keys and values.
-* On models later than Claude 5.5, a `response_format` schema can’t have a [keyword that isn’t part of JSON Schema](https://platform.claude.com/docs/en/build-with-claude/structured-outputs/later-models#schema-keywords), such as a custom `x-order`. Such a request returns a 400 error. `nullable` is the exception: this layer accepts it on strings, numbers, booleans, arrays, and enums. It returns a 400 error on objects, next to `anyOf`, `allOf`, or `$ref`, and inside `allOf`.
+* If a request with `response_format` ends with `finish_reason: "length"`, the JSON can be cut short or absent. Discard it, and send the request again with a higher `max_tokens` or `max_completion_tokens`. If it ends the same way, stop resending, and check that your prompt and your schema ask for the same keys and values. On models later than Claude 5.5, this value can also mean that the response doesn’t match your schema. To learn more, see [Troubleshooting structured outputs](https://platform.claude.com/docs/en/build-with-claude/structured-outputs/troubleshooting#schema-enforcement-failed).
+* Except on [Claude 5.5 and earlier models](https://platform.claude.com/docs/en/build-with-claude/structured-outputs/earlier-models#schema-rules), a `response_format` schema can’t have a [keyword that isn’t part of JSON Schema](https://platform.claude.com/docs/en/build-with-claude/structured-outputs/schema-rules#schema-keywords), such as a custom `x-order`. Such a request returns a 400 error. `nullable` is the exception: this layer accepts it on strings, numbers, booleans, arrays, and enums. `nullable` returns a 400 error on objects, next to `anyOf`, `allOf`, or `$ref`, and inside `allOf`.
 * On Claude 4.7 and later models and Claude Mythos Preview, a `temperature` below 1 or a `top_p` other than `0.99` returns a 400 error. Omit both fields.
 * On [some models](https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools#forcing-tool-use), a `tool_choice` that forces a tool call (`"required"` or a named function) returns a 400 error. Use `"auto"` instead.
 * `reasoning_effort` is ignored. For how thinking works through the compatibility layer, see [Thinking support](https://platform.claude.com/docs/en/cli-sdks-libraries/libraries/openai-sdk#thinking-support).

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/build-with-claude/structured-outputs/raw-json-schema
-fetched_at: 2026-12-22T02:12:03.361829Z
-sha256: 4c8683e3449d6fb0a79674b5bc6c4ccd1875a7d5376bd79d57396d157db0c1d4
+fetched_at: 2026-12-24T02:12:15.003987Z
+sha256: 7f2911b983ce9fda93b13e67eb678c76215e2fc63ad1d7e4d3717618b32fc290
 ---
 
 ---
@@ -49,7 +49,7 @@ featureMetadata:
 
 ## Pass the schema in the request
 
-Set `additionalProperties` to `false` on every object, and remove any [unsupported features](https://platform.claude.com/docs/en/build-with-claude/structured-outputs/schema-rules#unsupported-features), which return a 400 error. On models later than Claude 5.5, also remove [keywords that aren’t part of JSON Schema](https://platform.claude.com/docs/en/build-with-claude/structured-outputs/later-models#schema-keywords), such as OpenAPI’s `nullable`. Then, pass the schema in `output_config.format`:
+Set `additionalProperties` to `false` on every object, and remove any [unsupported features](https://platform.claude.com/docs/en/build-with-claude/structured-outputs/schema-rules#unsupported-features), which return a 400 error. Also remove [keywords that aren’t part of JSON Schema](https://platform.claude.com/docs/en/build-with-claude/structured-outputs/schema-rules#schema-keywords), such as OpenAPI’s `nullable`. Then, pass the schema in `output_config.format`:
 
 <Tabs>
   <Tab title="cURL">
@@ -577,7 +577,7 @@ Set `additionalProperties` to `false` on every object, and remove any [unsupport
 
 <CardGroup cols={2}>
   <Card title="Structured outputs schema rules" icon="check" href="https://platform.claude.com/docs/en/build-with-claude/structured-outputs/schema-rules">
-    Supported JSON Schema features, property order, complexity limits, and caching.
+    Supported JSON Schema features, property order, complexity limits, and schema compilation.
   </Card>
 
   <Card title="Structured outputs SDK helpers" icon="terminal" href="https://platform.claude.com/docs/en/build-with-claude/structured-outputs/sdk-helpers">

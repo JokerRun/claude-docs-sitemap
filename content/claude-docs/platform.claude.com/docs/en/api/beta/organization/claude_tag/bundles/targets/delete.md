@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/claude_tag/bundles/targets/delete
-fetched_at: 2026-12-23T02:12:19.958008Z
-sha256: 4bbfd6477f293f9603ed2369cd1fa07c4dd5cc31c5025233d40b5075be2d0e2c
+fetched_at: 2026-12-24T02:12:15.003987Z
+sha256: d7d1b8fb56dcb7e232772ddd86b0147d48d2775f6817c0b8da7a98310dfbda20
 ---
 
 ---
@@ -148,11 +148,11 @@ Detach a Bundle from a Slack channel or a Slack workspace. A repeated detach ret
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
-
-  - `"resumption-2026-10-08"`
 
 ## Returns
 

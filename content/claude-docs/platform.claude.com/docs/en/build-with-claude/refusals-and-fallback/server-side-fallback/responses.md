@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/server-side-fallback/responses
-fetched_at: 2026-12-23T02:12:19.958008Z
-sha256: 0cbae825280018b7e8aeab56fca23213e5fb131d63aed8a560bdb81d8e35800f
+fetched_at: 2026-12-24T02:12:15.003987Z
+sha256: 2ba0411b097169192bcbf438f4e27318584eace9361d8c9fcc7a3982ac1e822b
 ---
 
 ---
@@ -124,17 +124,17 @@ With [structured outputs](https://platform.claude.com/docs/en/build-with-claude/
 These cases apply with or without streaming:
 
 * The refusal comes after output that didn’t match your schema. If that output was a tool call, the refusal carries no [fallback credit](https://platform.claude.com/docs/en/build-with-claude/fallback-credit) token. If it was JSON output, redeeming the token can return a 400 error. If it does and no server tool ran, send the request without the token. If a server tool ran, return the error to your caller, because a retry runs and bills the tool again.
-* The requested model accepts your schema, but the API can’t enforce it on the fallback model. For example, the schema has a [keyword that isn’t part of JSON Schema](https://platform.claude.com/docs/en/build-with-claude/structured-outputs/later-models#schema-keywords), or the request is over that model’s [schema limits](https://platform.claude.com/docs/en/build-with-claude/structured-outputs/schema-rules#explicit-limits). The API doesn’t reject such a request up front.
+* The requested model accepts your schema, but the API can’t enforce it on the fallback model. For example, the schema has a [keyword that isn’t part of JSON Schema](https://platform.claude.com/docs/en/build-with-claude/structured-outputs/schema-rules#schema-keywords). Or the request is over that model’s schema limits, which are [stricter on Claude 5.5 and earlier models](https://platform.claude.com/docs/en/build-with-claude/structured-outputs/earlier-models#complexity-limits). The API doesn’t reject such a request up front.
 
 These cases apply only on a stream:
 
 * The refusal cuts off a strict tool call.
 * The stream has already delivered text, and the request has a JSON output format.
 
-If the request has a schema and the requested model is a Claude 5.5 or earlier model, these rules also apply:
+If the request has a schema and the requested model is a [Claude 5.5 or earlier model](https://platform.claude.com/docs/en/build-with-claude/structured-outputs/earlier-models), these rules also apply:
 
-* The request falls back to a model later than Claude 5.5 only if you list that model in `fallbacks`. That attempt follows that model’s rules, so it can stop with [`schema_enforcement_failed`](https://platform.claude.com/docs/en/build-with-claude/structured-outputs/output-that-never-matches).
-* With `fallbacks: "default"`, the API skips [models later than Claude 5.5](https://platform.claude.com/docs/en/build-with-claude/structured-outputs/later-models), so the refusal can stand.
+* The request falls back to a model later than Claude 5.5 only if you list that model in `fallbacks`. That attempt follows that model’s rules, so in rare cases it stops with [`schema_enforcement_failed`](https://platform.claude.com/docs/en/build-with-claude/structured-outputs/troubleshooting#schema-enforcement-failed).
+* With `fallbacks: "default"`, the API skips models later than Claude 5.5, so the refusal can stand.
 * If you list a model later than Claude 5.5 and the request has a strict server tool other than code execution, the API returns a 400 error.
 
 ## When no fallback runs

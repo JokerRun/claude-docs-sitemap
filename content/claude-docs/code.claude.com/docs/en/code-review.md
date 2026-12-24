@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/code-review
-fetched_at: 2026-12-19T02:10:55.234426Z
-sha256: d77cd58878208bc8b9070f173f2c35e957b8998a399388e6ada7757350784b29
+fetched_at: 2026-12-24T02:12:15.003987Z
+sha256: 4f874ba7b8ab08683f1b131c7cbe3923557476c152ebde3a3e72b33c8456aafc
 ---
 
 ---
@@ -25,7 +25,7 @@ With [Code Review](https://claude.com/product/code-review), Claude reviews the p
 
 Findings appear as inline comments on the affected lines, ranked by [severity](https://code.claude.com/docs/en/code-review-pull-requests.md#severity-levels), with a check run on the pull request. By itself, a review doesn't approve or block the pull request. To set who has to approve based on the review's result, use a [Claude Approvals](https://code.claude.com/docs/en/approvals.md) policy file.
 
-![Diagram of a review in four stages. A pull request on GitHub goes to several agents that search in parallel on Anthropic infrastructure. A verification step drops false positives, the remaining findings are deduplicated and ranked by severity, and the review posts inline comments, a summary, and a check run back on GitHub.](https://mintcdn.com/claude-code/gLJVaPQEgKC8ZyUD/images/code-review-pipeline.svg?fit=max\&auto=format\&n=gLJVaPQEgKC8ZyUD\&q=85\&s=0351c96df9efa3105172eb00a672f130)
+![Diagram of a review in four stages. A pull request on GitHub goes to several agents that search in parallel on Anthropic infrastructure. A verification step drops false positives, the remaining findings are deduplicated and ranked by severity, and the review posts inline comments, a summary, and a check run back on GitHub.](https://mintcdn.com/claude-code/gL7ZNMqlDOLl_1GR/images/code-review-pipeline.svg?fit=max\&auto=format\&n=gL7ZNMqlDOLl_1GR\&q=85\&s=536ed72154271e9f16d87ecc91d7d854)
 
 > [!NOTE]
 >

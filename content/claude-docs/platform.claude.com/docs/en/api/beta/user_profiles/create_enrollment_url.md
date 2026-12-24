@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/user_profiles/create_enrollment_url
-fetched_at: 2026-12-23T02:12:19.958008Z
-sha256: 6f4a9110e346bbe981781ccc66df0fce4e7e47b033cd22ab47dcc9320262e0d8
+fetched_at: 2026-12-24T02:12:15.003987Z
+sha256: 45f49aaa8b1d1257e9c9ca44e2dc4cc8a79cd91668f7218fae29298dcf23fa2d
 ---
 
 ---
@@ -146,11 +146,11 @@ On the Claude API, create an action URL instead. See [Send an end customer a lin
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
-
-  - `"resumption-2026-10-08"`
 
 - `"anthropic-workspace-id": optional string`
 

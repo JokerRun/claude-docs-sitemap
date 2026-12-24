@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/agents/versions
-fetched_at: 2026-12-23T02:12:19.958008Z
-sha256: c5e0f4e7aa2324e499bf33a200ea27683ae9be4f8104595b2903a0750fbe8057
+fetched_at: 2026-12-24T02:12:15.003987Z
+sha256: 66fe03806cf4139877608896728707627533a19758069e05587f3a1f995706d4
 ---
 
 ---
@@ -159,6 +159,8 @@ List Agent Versions
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"resumption-2026-10-08"`
 
   - `"thinking-display-titles-2026-12-01"`
 

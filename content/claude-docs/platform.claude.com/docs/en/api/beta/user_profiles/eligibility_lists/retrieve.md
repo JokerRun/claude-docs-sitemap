@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/user_profiles/eligibility_lists/retrieve
-fetched_at: 2026-12-23T02:12:19.958008Z
-sha256: 7b0a78fd8f666ebdb263b921b94303a98e9ef423a46226092aea92eda89a5323
+fetched_at: 2026-12-24T02:12:15.003987Z
+sha256: 2db930eb436ead40a97c612f6ae7c1fcd5384a9ca3633cc166de8f5d88bc620a
 ---
 
 ---
@@ -144,11 +144,11 @@ Read one version of an eligibility list. Only platforms that Anthropic has appro
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
-
-  - `"resumption-2026-10-08"`
 
 - `"anthropic-workspace-id": optional string`
 

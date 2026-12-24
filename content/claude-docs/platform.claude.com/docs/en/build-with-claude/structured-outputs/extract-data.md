@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/build-with-claude/structured-outputs/extract-data
-fetched_at: 2026-12-22T02:12:03.361829Z
-sha256: acc0cf0577dcd9d9861a6b658e44e76dfba94c833791bc8a9c53d1d168634c0e
+fetched_at: 2026-12-24T02:12:15.003987Z
+sha256: 3ee693f3093b4464ee308b73c53d27d2e177cefc15e4ed3c93dc66d19ddf4004
 ---
 
 ---
@@ -541,10 +541,10 @@ This request extracts the invoice number, date, customer name, line items, and t
 
 <CardGroup cols={2}>
   <Card title="Structured outputs schema rules" icon="check" href="https://platform.claude.com/docs/en/build-with-claude/structured-outputs/schema-rules">
-    Supported JSON Schema features, property order, complexity limits, and caching.
+    Supported JSON Schema features, property order, complexity limits, and schema compilation.
   </Card>
 
   <Card title="Troubleshooting structured outputs" icon="wrench" href="https://platform.claude.com/docs/en/build-with-claude/structured-outputs/troubleshooting">
-    Fix schema errors and output that doesn’t match your schema.
+    Fix cut-off JSON, schema errors, and unexpected values.
   </Card>
 </CardGroup>

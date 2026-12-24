@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/federation/rules/workspaces/remove
-fetched_at: 2026-12-23T02:12:19.958008Z
-sha256: f854f5a3e0e1e4910f954220cdb6a86303279380c926011ba2eb49ccc2316af4
+fetched_at: 2026-12-24T02:12:15.003987Z
+sha256: 07a7b13893d096f6a353237002a753c9f947f19dea62fbc0b49e21f03d0c1a53
 ---
 
 ---
@@ -18,10 +18,11 @@ url: https://platform.claude.com/docs/en/api/beta/organization/federation/rules/
 
 Disable a federation rule for a workspace.
 
-Idempotent; succeeds even if the enablement was already removed. OAuth
-callers may only manage rules whose `oauth_scope` is
-`workspace:developer` or `workspace:inference`; other scopes require a
-Console session.
+Idempotent; succeeds even if the enablement was already removed. With an
+OAuth token, you can manage rules whose `oauth_scope` is
+`workspace:developer` or `workspace:inference`. For other scopes, you may
+need a Console session. See [Permissions and
+constraints](https://platform.claude.com/docs/en/manage-claude/wif-admin-api?sdk_languages=http#permissions-and-constraints).
 
 ## Path parameters
 
@@ -155,11 +156,11 @@ Console session.
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
-
-  - `"resumption-2026-10-08"`
 
 ## Returns
 

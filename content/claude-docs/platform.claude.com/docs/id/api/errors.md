@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/api/errors
-fetched_at: 2026-12-23T02:12:19.958008Z
-sha256: 4161bb1eac347df792fca99021072d8229663339150e9300ec6947dfde669c97
+fetched_at: 2026-12-24T02:12:15.003987Z
+sha256: eed22c9a73bdd60f2f94bc3add784f043bf295417d10f455b24e4c26ab5cd83e
 ---
 
 ---
@@ -18,8 +18,6 @@ Untuk mengetahui error SDK yang dihasilkan oleh suatu error API, lihat [Tipe err
 API mengikuti format kode error HTTP yang dapat diprediksi:
 
 * 400 - `invalid_request_error`: Terdapat masalah pada format atau konten permintaan Anda. API mungkin juga menggunakan tipe error ini untuk kode status 4XX lain yang tidak tercantum di bagian ini. API juga mengembalikan 400 ketika penggunaan mencapai [batas pengeluaran yang Anda tetapkan](https://platform.claude.com/docs/id/api/rate-limits#setting-your-own-spend-limit) untuk organisasi atau workspace. Batas pada [workspace Claude Code](https://platform.claude.com/docs/id/manage-claude/workspaces#claude-code-workspace) merupakan pengecualian: batas tersebut dapat mengembalikan 429 sebagai gantinya. Jika pesannya menyebutkan masalah pada permintaan Anda, cari masalah tersebut di [Error validasi umum](https://platform.claude.com/docs/id/api/errors#common-validation-errors).
-
-  Pada [model yang lebih baru dari Claude 5.5](https://platform.claude.com/docs/id/build-with-claude/structured-outputs/later-models), output yang tidak pernah cocok dengan skema Anda biasanya mengembalikan 200 dengan `stop_reason: "schema_enforcement_failed"`. Beberapa permintaan mengembalikan error sebagai gantinya. Lihat [Di mana hasilnya berbeda](https://platform.claude.com/docs/id/build-with-claude/structured-outputs/output-that-never-matches#where-the-result-differs).
 
 * 401 - `authentication_error`: Terdapat masalah pada kredensial Anda (misalnya, kunci API yang formatnya salah, telah dicabut, atau kedaluwarsa; lihat [Kedaluwarsa kunci](https://platform.claude.com/docs/id/manage-claude/api-keys#key-expiration)). Di Claude Platform on AWS, ini juga dapat menunjukkan masalah pada kredensial AWS atau tanda tangan SigV4 Anda. Untuk kredensial yang dapat Anda kirim, lihat [Autentikasi](https://platform.claude.com/docs/id/manage-claude/authentication). Untuk membuat kunci, lihat [Dapatkan kunci API Claude Anda](https://platform.claude.com/docs/id/get-api-key).
 
@@ -49,7 +47,7 @@ API mengikuti format kode error HTTP yang dapat diprediksi:
 
   Untuk membedakan batas pengeluaran dari batas laju dalam kode, periksa [kode error](https://platform.claude.com/docs/id/api/errors#error-codes).
 
-  Pada model yang lebih baru dari Claude 5.5, error 429 dapat memiliki kode error `schema_compilation_rate_limit_exceeded`. Ini berarti organisasi Anda telah menghabiskan jatah waktunya untuk mengompilasi skema output JSON. Coba ulang nanti, atau kirim lebih sedikit skema yang berbeda. Lihat [Kompilasi skema](https://platform.claude.com/docs/id/build-with-claude/structured-outputs/later-models#schema-compilation) di Output terstruktur pada model yang lebih baru.
+  Error 429 juga dapat memiliki kode error `schema_compilation_rate_limit_exceeded`. Ini berarti organisasi Anda telah menghabiskan jatah waktunya untuk mengompilasi skema output JSON. Coba ulang nanti, atau kirim lebih sedikit skema yang berbeda. Lihat [Kompilasi skema](https://platform.claude.com/docs/id/build-with-claude/structured-outputs/schema-rules#schema-compilation) di Aturan skema output terstruktur.
 
 * 500 - `api_error`: Terjadi error tak terduga di dalam sistem Anthropic. Jangan coba ulang jika header `x-should-retry` pada respons bernilai `false` (lihat [Percobaan ulang](https://platform.claude.com/docs/id/api/errors#retries)). Jika error berlanjut, hubungi dukungan dengan menyertakan [ID permintaan](https://platform.claude.com/docs/id/api/errors#request-id). Jika tipe error-nya justru `timeout_error`, lihat entri 504.
 
@@ -61,7 +59,7 @@ API mengikuti format kode error HTTP yang dapat diprediksi:
     Error 529 dapat terjadi ketika API mengalami lalu lintas tinggi di seluruh pengguna.
   </Warning>
 
-  Pada model yang lebih baru dari Claude 5.5, error 529 juga dapat berarti bahwa API tidak dapat mengompilasi skema output JSON Anda saat ini. Coba ulang nanti. Lihat [Kompilasi skema](https://platform.claude.com/docs/id/build-with-claude/structured-outputs/later-models#schema-compilation) di Output terstruktur pada model yang lebih baru.
+  Error 529 juga dapat berarti bahwa API tidak dapat mengompilasi skema output JSON Anda saat ini. Coba ulang nanti. Lihat [Kompilasi skema](https://platform.claude.com/docs/id/build-with-claude/structured-outputs/schema-rules#schema-compilation) di Aturan skema output terstruktur.
 
 Saat menerima respons [streaming](https://platform.claude.com/docs/id/build-with-claude/streaming) melalui “server-sent events” (peristiwa yang dikirim server), atau SSE, error dapat terjadi setelah API mengembalikan respons 200. Dalam kasus tersebut, penanganan error tidak mengikuti mekanisme standar ini. Lihat [Event error](https://platform.claude.com/docs/id/build-with-claude/streaming#error-events) untuk bentuk error di tengah stream.
 

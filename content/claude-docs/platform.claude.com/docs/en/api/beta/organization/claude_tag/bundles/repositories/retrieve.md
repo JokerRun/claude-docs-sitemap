@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/claude_tag/bundles/repositories/retrieve
-fetched_at: 2026-12-23T02:12:19.958008Z
-sha256: 31b65a65cea5160441aa2dc644dcf2438fd70bbed9ca5d39326abc5306d196ad
+fetched_at: 2026-12-24T02:12:15.003987Z
+sha256: ef9eff443952f2b84668f4fe2d5feb4981a112e8d17b264143c25817d8d024b4
 ---
 
 ---
@@ -144,11 +144,11 @@ Get the GitHub repositories a Bundle grants Claude write access or read-only acc
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
-
-  - `"resumption-2026-10-08"`
 
 ## Returns
 

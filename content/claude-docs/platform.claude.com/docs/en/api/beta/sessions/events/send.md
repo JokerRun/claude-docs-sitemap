@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/sessions/events/send
-fetched_at: 2026-12-23T02:12:19.958008Z
-sha256: 4fd44217bef918791b3819458abebe56f09c13757f042d6f07ba8e7d3dacbda7
+fetched_at: 2026-12-24T02:12:15.003987Z
+sha256: 7dafd07ee961b4d0027b7f932ed116675b36ae0be9770f8924400bfa161b26ce
 ---
 
 ---
@@ -144,11 +144,11 @@ Send Events
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
-
-  - `"resumption-2026-10-08"`
 
 - `"anthropic-workspace-id": optional string`
 

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/messages/batches/list
-fetched_at: 2026-12-23T02:12:19.958008Z
-sha256: 3cfd2bdebdd41250ed542aecffca26bed37b2ad047dc6ec61d0c83cfe41cd5b3
+fetched_at: 2026-12-24T02:12:15.003987Z
+sha256: f5e25b08b1d6bbffd7dc0df1ac657c57d0cc052133a8211090af13eddba4afa1
 ---
 
 ---
@@ -158,11 +158,11 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
-
-  - `"resumption-2026-10-08"`
 
 - `"anthropic-workspace-id": optional string`
 

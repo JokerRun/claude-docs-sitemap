@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/claude_tag/bundles/credentials/create
-fetched_at: 2026-12-23T02:12:19.958008Z
-sha256: 3538b94b627540f2e50c1843f183ecc783fc2706cd959781e729fe921ab1532e
+fetched_at: 2026-12-24T02:12:15.003987Z
+sha256: a660de776bd7ea7302c8479eab39a415098b4691e3b12fa1149a21967c1353e8
 ---
 
 ---
@@ -144,11 +144,11 @@ Add a credential to a Bundle. Sessions that use the Bundle can then reach the cr
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
-
-  - `"resumption-2026-10-08"`
 
 ## Body parameters
 

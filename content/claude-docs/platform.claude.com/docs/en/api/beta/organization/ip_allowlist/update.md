@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/ip_allowlist/update
-fetched_at: 2026-12-23T02:12:19.958008Z
-sha256: ed0f5fec0638f147a83f8e516b2c2003b1cd6eec1be198f286a7f23e22d73ab8
+fetched_at: 2026-12-24T02:12:15.003987Z
+sha256: 00c24caa19fdbe919c45b93b9700ecdb49e2fc563d31a516d51561467734f41f
 ---
 
 ---
@@ -152,11 +152,11 @@ Every request must include the beta header `anthropic-beta: admin-ip-allowlist-2
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
-
-  - `"resumption-2026-10-08"`
 
 ## Body parameters
 

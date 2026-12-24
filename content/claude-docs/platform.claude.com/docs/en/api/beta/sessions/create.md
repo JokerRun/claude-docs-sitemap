@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/sessions/create
-fetched_at: 2026-12-23T02:12:19.958008Z
-sha256: 25df22ef61aafde466d04f8935923ef5729211b1bfb42ea757dcf644d568f293
+fetched_at: 2026-12-24T02:12:15.003987Z
+sha256: f8137288f867bc422e08b17a3ba5b27defb33145ec13ba0e8f0e16d48db54c47
 ---
 
 ---
@@ -140,11 +140,11 @@ Create Session
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
-
-  - `"resumption-2026-10-08"`
 
 - `"anthropic-workspace-id": optional string`
 

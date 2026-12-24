@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/streaming
-fetched_at: 2026-12-23T02:12:19.958008Z
-sha256: 58dda8284c1d74837be903b686fc416a313f45e68bee1e4af49dfb5dd433e162
+fetched_at: 2026-12-24T02:12:15.003987Z
+sha256: 06e28936c3e0aec8d7336bd082dafedd15178caebc9f095767511caa99f8fb7b
 ---
 
 ---
@@ -417,7 +417,7 @@ data: {"type": "content_block_delta","index": 1,"delta": {"type": "input_json_de
 
 Secara default, API melakukan buffering pada setiap kunci dan nilai dalam `input` hingga lengkap. Dengan alat, mungkin ada jeda antar-event streaming selama model menghasilkan sebuah nilai. Setelah API memiliki kunci dan nilai `input` yang lengkap, API mengirimkannya sebagai beberapa event `content_block_delta` dengan JSON parsial yang dipecah-pecah.
 
-Pada [model yang lebih baru dari Claude 5.5](https://platform.claude.com/docs/id/build-with-claude/structured-outputs/later-models), input dari [pemanggilan alat ketat](https://platform.claude.com/docs/id/agents-and-tools/tool-use/strict-tool-use#streaming-strict-tool-calls) mungkin tiba sekaligus di akhir pemanggilan. Blok `tool_use` juga dapat tetap terbuka, tanpa event `content_block_stop`. Tidak ada blok yang mengikuti blok yang terbuka. Jalankan pemanggilan alat hanya ketika alasan berhentinya adalah `tool_use`.
+Input dari [pemanggilan alat ketat](https://platform.claude.com/docs/id/agents-and-tools/tool-use/strict-tool-use#streaming-strict-tool-calls) mungkin tiba sekaligus di akhir pemanggilan. Blok `tool_use` juga dapat tetap terbuka, tanpa event `content_block_stop`. Tidak ada blok yang mengikuti blok yang terbuka. Jalankan pemanggilan alat hanya ketika alasan berhentinya adalah `tool_use`.
 
 ### Delta thinking
 
@@ -1668,7 +1668,7 @@ Untuk model Claude 4.6 dan setelahnya, strategi tangkap-dan-lanjutkan yang sama 
 1. **Gunakan fitur SDK:** Andalkan kemampuan akumulasi pesan dan penanganan error bawaan SDK.
 2. **Tangani jenis konten:** Perhatikan bahwa pesan dapat berisi beberapa blok konten (`text`, `tool_use`, `thinking`). Blok penggunaan alat dan pemikiran tidak dapat dipulihkan sebagian. Anda dapat melanjutkan streaming dari blok teks terbaru.
 
-Jika stream dengan [output terstruktur](https://platform.claude.com/docs/id/build-with-claude/structured-outputs/later-models#streaming-structured-outputs) atau alat ketat terputus pada model yang lebih baru dari Claude 5.5, jangan melanjutkan dari output parsial. Buang output tersebut dan kirim ulang permintaannya.
+Stream dengan [output terstruktur](https://platform.claude.com/docs/id/build-with-claude/structured-outputs) atau alat ketat merupakan pengecualian. Jika stream tersebut terputus, jangan melanjutkan dari output parsial. Buang output tersebut dan kirim ulang permintaannya.
 
 ### Jika permintaan mengaktifkan Resumable Messages
 

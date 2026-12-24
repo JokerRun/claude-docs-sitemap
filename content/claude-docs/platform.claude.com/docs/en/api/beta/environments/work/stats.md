@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/environments/work/stats
-fetched_at: 2026-12-23T02:12:19.958008Z
-sha256: c560184520572450585b43dc83ed9df7710eb394f07757964ac7b156ae12a523
+fetched_at: 2026-12-24T02:12:15.003987Z
+sha256: ccbb53aea1e27d851f2debba078b1dce959c2bb8047335becea4cfc9ecd04d7c
 ---
 
 ---
@@ -142,11 +142,11 @@ Get statistics about the work queue for an environment.
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
-
-  - `"resumption-2026-10-08"`
 
 - `"anthropic-workspace-id": optional string`
 

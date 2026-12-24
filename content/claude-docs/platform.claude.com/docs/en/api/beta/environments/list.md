@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/environments/list
-fetched_at: 2026-12-23T02:12:19.958008Z
-sha256: a5b864408e18e7c1429861b6d124f07812f04459eb8e06e2b0e2fa3ab60f39db
+fetched_at: 2026-12-24T02:12:15.003987Z
+sha256: e78751e4ed1128e03cdf00ee1ee6ac27fd4364413df75a7b83652a2a0242233a
 ---
 
 ---
@@ -156,11 +156,11 @@ List environments with pagination support.
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
-
-  - `"resumption-2026-10-08"`
 
 - `"anthropic-workspace-id": optional string`
 

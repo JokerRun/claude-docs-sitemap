@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/message-threads
-fetched_at: 2026-12-23T02:12:19.958008Z
-sha256: 0749534b6c746b6f25d5b456773752da1613cd34a6f22c26867a36fee294bc7d
+fetched_at: 2026-12-24T02:12:15.003987Z
+sha256: b05e7c47eddadef9323d50e60b15bc38aa754ae035b7ad9ef9a934d3878afabd
 ---
 
 ---
@@ -704,7 +704,6 @@ Permintaan continue mengembalikan error 404 dengan `error.details.error_code` di
 
 * Thread telah kedaluwarsa.
 * API melayani giliran sebelumnya tetapi tidak menyimpannya. Misalnya, API tidak menyimpan respons yang berakhir dengan pemanggilan alat yang terpotong oleh `max_tokens`.
-* Pada [model yang lebih baru dari Claude 5.5](https://platform.claude.com/docs/id/build-with-claude/structured-outputs/later-models), respons sebelumnya berhenti dengan [`schema_enforcement_failed`](https://platform.claude.com/docs/id/build-with-claude/structured-outputs/output-that-never-matches) dan API tidak menyimpannya. Lihat [Setelah output yang tidak pernah cocok](https://platform.claude.com/docs/id/build-with-claude/message-threads#after-output-that-never-matches).
 * Respons sebelumnya ditulis oleh model fallback. Lihat [Menggunakan fallback dengan thread](https://platform.claude.com/docs/id/build-with-claude/message-threads#fallbacks).
 * Respons sebelumnya masih dalam proses pembuatan.
 * Permintaan berasal dari organisasi atau workspace yang berbeda.
@@ -719,7 +718,7 @@ Untuk memulihkan, ikuti langkah-langkah berikut:
 2. Kirim seluruh percakapan dari salinan Anda dalam permintaan create baru, dengan `system` dan `tools`. Jangan sertakan respons yang berhenti dengan `schema_enforcement_failed`.
 3. Lanjutkan dari `id` respons yang baru.
 
-Helper thread SDK mengirimkan permintaan create ini satu kali dengan sendirinya. Saat melakukannya, helper tidak menyertakan breakpoint `cache_control` dari giliran sebelumnya. Setelah `schema_enforcement_failed`, permintaan ini dapat menyertakan respons tersebut, jadi lihat [Setelah output yang tidak pernah cocok](https://platform.claude.com/docs/id/build-with-claude/message-threads#after-output-that-never-matches) terlebih dahulu.
+Helper thread SDK mengirimkan permintaan create ini satu kali dengan sendirinya. Saat melakukannya, helper tidak menyertakan breakpoint `cache_control` dari giliran sebelumnya. Permintaan ini dapat menyertakan respons yang berhenti dengan `schema_enforcement_failed`, jadi lihat [Setelah output yang tidak cocok](https://platform.claude.com/docs/id/build-with-claude/message-threads#after-output-that-does-not-match) terlebih dahulu.
 
 Jika model fallback yang menulis respons sebelumnya, lihat [Menggunakan fallback dengan thread](https://platform.claude.com/docs/id/build-with-claude/message-threads#fallbacks).
 
@@ -737,9 +736,9 @@ Ketika respons memiliki `stop_reason: "refusal"`, jangan lanjutkan thread. API m
 
 Jika respons berisi blok `compaction`, ringkasan tersebut ditolak dan API tidak menyimpan apa pun, sehingga bagian ini tidak berlaku. Lihat [Ketika thread tidak mendapatkan ringkasan](https://platform.claude.com/docs/id/build-with-claude/compaction-threshold#when-a-thread-gets-no-summary).
 
-### Setelah output yang tidak pernah cocok
+### Setelah output yang tidak cocok
 
-Pada model yang lebih baru dari Claude 5.5, respons dapat berhenti dengan [`schema_enforcement_failed`](https://platform.claude.com/docs/id/build-with-claude/structured-outputs/output-that-never-matches). Stream yang telah mengirimkan sebagian pemanggilan alat ketat justru berakhir dengan event `error`. Dalam kedua kasus, jangan jalankan pemanggilan alat dari respons tersebut dan jangan lanjutkan thread. Lakukan hal yang sama setelah stream terputus dengan alat ketat atau format output JSON. API dapat menyimpan respons dengan alasan berhenti ini. Dalam hal itu, permintaan continue berhasil dan mempertahankan output yang tidak cocok.
+Dalam kasus yang jarang terjadi, respons mungkin tidak cocok dengan skema Anda. Pada model yang lebih baru dari Claude 5.5, respons dapat berhenti dengan [`schema_enforcement_failed`](https://platform.claude.com/docs/id/build-with-claude/structured-outputs/troubleshooting#schema-enforcement-failed), atau dengan event `error` jika stream telah mengirimkan sebagian pemanggilan alat ketat. Jangan jalankan pemanggilan alat dari respons tersebut, dan jangan lanjutkan thread, bahkan jika API menyimpan respons tersebut. Lakukan hal yang sama setelah stream terputus dengan alat ketat atau format output JSON.
 
 Mulai thread baru dengan permintaan create yang tidak menyertakan respons tersebut dan diakhiri dengan pesan terakhir Anda. Helper thread SDK dapat menyimpan respons tersebut. Jika params-nya diakhiri dengan pesan `assistant` tersebut, hapus pesan itu dari `messages` sebelum Anda membuat thread baru. Lihat [Metode helper lainnya](https://platform.claude.com/docs/id/build-with-claude/message-threads#sdk-helper-more).
 
@@ -749,7 +748,7 @@ Mulai thread baru dengan permintaan create yang tidak menyertakan respons terseb
 
 Thread mempertahankan satu model, sehingga API tidak menyimpan giliran yang ditulis oleh model fallback. Anda menerima respons seperti biasa, tetapi Anda tidak dapat melanjutkan dari `id`-nya. Setelah setiap respons, ikuti langkah-langkah berikut:
 
-1. Jika `stop_reason` adalah `"refusal"`, ikuti [Setelah penolakan](https://platform.claude.com/docs/id/build-with-claude/message-threads#after-a-refusal).
+1. Jika `stop_reason` adalah `"refusal"`, ikuti [Setelah penolakan](https://platform.claude.com/docs/id/build-with-claude/message-threads#after-a-refusal). Jika nilainya `"schema_enforcement_failed"`, ikuti [Setelah output yang tidak cocok](https://platform.claude.com/docs/id/build-with-claude/message-threads#after-output-that-does-not-match).
 
 2. Jika tidak, cari entri `fallback_message` di `usage.iterations`. Pada stream, baca entri tersebut dari event `message_delta` terakhir. Jika tidak ada, lanjutkan thread seperti biasa.
 
@@ -759,8 +758,6 @@ Thread mempertahankan satu model, sehingga API tidak menyimpan giliran yang ditu
    * **Thread baru pada model fallback.** Atur `model` ke `model` dalam entri `fallback_message` tersebut, jangan sertakan `fallbacks`, dan gunakan parameter yang diterima oleh model ini. API langsung menyimpan thread ini, dan thread tetap berada pada model fallback. Percobaan fallback mungkin berjalan dengan pengaturan yang berbeda dari yang Anda kirimkan, sehingga API mungkin menolak nilai yang disalin dari permintaan pertama Anda.
 
 4. Kembali ke langkah 1 dengan respons dari permintaan tersebut. Ketika respons tidak memiliki entri `fallback_message`, lanjutkan thread baru dari `id`-nya.
-
-Langkah-langkah ini tidak berlaku ketika respons dari model yang lebih baru dari Claude 5.5 berhenti dengan `schema_enforcement_failed`. Lihat [Setelah output yang tidak pernah cocok](https://platform.claude.com/docs/id/build-with-claude/message-threads#after-output-that-never-matches).
 
 [Sticky routing](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback/server-side-fallback/responses#sticky-routing) dimulai setelah sebuah permintaan beralih ke fallback (permintaan create, atau permintaan tanpa `thread`). Selama sekitar satu jam, fitur ini mungkin mengirim permintaan create berikutnya yang menyertakan `fallbacks` dan ditujukan untuk percakapan yang sama langsung ke model fallback, tanpa mencoba model yang Anda minta. API tidak menyimpan satu pun dari giliran tersebut, dan setiap giliran yang dijawab memulai ulang hitungan satu jam tersebut. Permintaan continue tidak pernah memulai perutean ini dan tidak pernah menggunakannya. Sticky routing tidak berlaku jika organisasi atau workspace Anda menggunakan zero data retention atau kunci enkripsi yang dikelola pelanggan.
 
@@ -790,7 +787,7 @@ Yang dilakukan helper untuk Anda:
 Yang Anda tangani sendiri:
 
 * **Fallback.** Selama API terus menjawab dari model fallback, helper mengirimkan seluruh percakapan dalam permintaan create baru pada setiap giliran karena API tidak menyimpan satu pun dari giliran tersebut. Helper kembali ke permintaan continue setelah respons dari model yang Anda minta. Untuk memindahkan percakapan ke model fallback, mulai thread baru dari params dengan `model` tersebut dan tanpa `fallbacks`, seperti dalam [Menggunakan fallback dengan thread](https://platform.claude.com/docs/id/build-with-claude/message-threads#fallbacks).
-* **Stream yang terputus.** Jika stream berakhir di tengah respons, helper menyimpan blok yang sudah selesai dan teks apa pun yang sudah diterima, dan giliran berikutnya mengirim seluruh percakapan dalam permintaan create baru. Helper tidak mencoba ulang dengan sendirinya: untuk mengirim ulang giliran yang terputus, panggil `send()` (go, csharp: `Send()`; ruby: `send_message()`) tanpa pesan. Jika bagian yang disimpan berakhir dengan pemanggilan alat, jawab pemanggilan tersebut dalam pesan Anda berikutnya. Dengan alat ketat atau format output JSON pada model yang lebih baru dari Claude 5.5, jangan jalankan pemanggilan tersebut. Sebagai gantinya, ikuti [Setelah output yang tidak pernah cocok](https://platform.claude.com/docs/id/build-with-claude/message-threads#after-output-that-never-matches). Jika Anda berhenti membaca stream setelah stream menampilkan `stop_reason: "refusal"`, helper memperlakukan giliran tersebut sebagai penolakan.
+* **Stream yang terputus.** Jika stream berakhir di tengah respons, helper menyimpan blok yang sudah selesai dan teks apa pun yang sudah diterima, dan giliran berikutnya mengirim seluruh percakapan dalam permintaan create baru. Helper tidak mencoba ulang dengan sendirinya: untuk mengirim ulang giliran yang terputus, panggil `send()` (go, csharp: `Send()`; ruby: `send_message()`) tanpa pesan. Jika bagian yang disimpan berakhir dengan pemanggilan alat, jawab pemanggilan tersebut dalam pesan Anda berikutnya. Dengan alat ketat atau format output JSON, jangan jalankan pemanggilan tersebut. Sebagai gantinya, ikuti [Setelah output yang tidak cocok](https://platform.claude.com/docs/id/build-with-claude/message-threads#after-output-that-does-not-match). Jika Anda berhenti membaca stream setelah stream menampilkan `stop_reason: "refusal"`, helper memperlakukan giliran tersebut sebagai penolakan.
 * **Compaction pada ambang token.** Setelah respons dengan `stop_reason: "compaction"`, giliran berikutnya dari helper mendapatkan error 404. Helper kemudian memutar ulang seluruh percakapan, termasuk blok tersebut, dalam permintaan create baru, atau berhenti menggunakan `thread` (lihat **Error lainnya**). Pemutaran ulang memiliki pesan sebelum blok tersebut, sehingga API mungkin tidak menyimpannya. Jika tidak disimpan, helper memutar ulang pada setiap giliran atau berhenti menggunakan `thread`. Untuk hanya mengirim ringkasan, mulai thread baru dari params, dengan `messages` diatur ke pesan `assistant` yang hanya berisi blok tersebut. Periksa terlebih dahulu bahwa `content` dari blok tersebut bukan `null`. Jika `stop_reason` adalah `"refusal"`, helper menarik kembali pesan yang Anda berikan pada panggilan itu, jadi sertakan pesan tersebut dalam permintaan Anda berikutnya. Lihat [Thread pesan di Compaction pada ambang batas token](https://platform.claude.com/docs/id/build-with-claude/compaction-threshold#message-threads).
 * **Error lainnya.** Error `thread_fingerprint_mismatch` dan `thread_unsupported_request` diteruskan ke kode Anda. Untuk melanjutkan tanpa `thread` setelah error `thread_unsupported_request`, buat helper dengan `unsupported_request_behavior` (typescript, java, php: `unsupportedRequestBehavior`; go, csharp: `UnsupportedRequestBehavior`) diatur ke `continue_unthreaded` (ruby: `:continue_unthreaded`; java: `CONTINUE_UNTHREADED`; csharp: `ContinueUnthreaded`; go: `BetaMessageThreadUnsupportedRequestBehaviorContinueUnthreaded`). Dengan pengaturan tersebut, helper juga berhenti menggunakan `thread` ketika permintaan continue pertama setelah pemutaran ulang kembali mengembalikan `thread_not_found`. API mungkin tidak dapat menyimpan percakapan tersebut. Tanpa pengaturan tersebut, helper memutar ulang pada setiap giliran. Tool runner yang membuat thread-nya sendiri menggunakan pengaturan tersebut secara default.
 * **Alat asinkron.** Pemutaran ulang oleh helper mengirim ulang dua jenis blok sebagaimana Anda mengirimkannya: blok `tool_result` dengan `status: "running"` dan blok berikutnya untuk pemanggilan tersebut. Panggilan ke helper dapat gagal sebelum respons dimulai, misalnya, dengan error API. Helper kemudian membuang pesan yang Anda berikan pada panggilan itu, jadi kirimkan pesan tersebut lagi.

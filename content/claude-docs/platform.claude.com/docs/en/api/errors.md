@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/errors
-fetched_at: 2026-12-23T02:12:19.958008Z
-sha256: 9ed7fd4a474dddc2e4253916abd0fd45483c003e21c9ed6332aa1c6688737828
+fetched_at: 2026-12-24T02:12:15.003987Z
+sha256: 97b092fc32bc340bf577c094baa5088eb97c2243f60649eb99a82b745505b449
 ---
 
 ---
@@ -18,8 +18,6 @@ To find the SDK error that an API error becomes, see [SDK error types](https://p
 The API follows a predictable HTTP error code format:
 
 * 400 - `invalid_request_error`: There’s an issue with the format or content of your request. The API might also use this error type for other 4XX status codes not listed in this section. The API also returns a 400 when usage reaches an organization or workspace [spend limit you set](https://platform.claude.com/docs/en/api/rate-limits#setting-your-own-spend-limit). Limits on the [Claude Code workspace](https://platform.claude.com/docs/en/manage-claude/workspaces#claude-code-workspace) are the exception: they can return a 429 instead. If the message names a problem with your request, look for it in [Common validation errors](https://platform.claude.com/docs/en/api/errors#common-validation-errors).
-
-  A response that stops with `schema_enforcement_failed` has a 200 status. For output that doesn’t match your schema, some requests return an error instead. See [Where the result differs](https://platform.claude.com/docs/en/build-with-claude/structured-outputs/output-that-never-matches#where-the-result-differs).
 
 * 401 - `authentication_error`: There’s an issue with your credential (for example, an API key that’s malformed, revoked, or expired; see [Key expiration](https://platform.claude.com/docs/en/manage-claude/api-keys#key-expiration)). On Claude Platform on AWS, this can also indicate a problem with your AWS credentials or SigV4 signature. For the credentials you can send, see [Authentication](https://platform.claude.com/docs/en/manage-claude/authentication). To create a key, see [Get your Claude API key](https://platform.claude.com/docs/en/get-api-key).
 
@@ -49,7 +47,7 @@ The API follows a predictable HTTP error code format:
 
   To tell the spend cap from a rate limit in code, check the [error code](https://platform.claude.com/docs/en/api/errors#error-codes).
 
-  On models later than Claude 5.5, a 429 can have the error code `schema_compilation_rate_limit_exceeded`. It means that your organization used up its share of the time to compile JSON output schemas. Retry later, or send fewer different schemas. See [Schema compilation](https://platform.claude.com/docs/en/build-with-claude/structured-outputs/later-models#schema-compilation) in Structured outputs on later models.
+  A 429 can also have the error code `schema_compilation_rate_limit_exceeded`. It means that your organization used up its share of the time to compile JSON output schemas. Retry later, or send fewer different schemas. See [Schema compilation](https://platform.claude.com/docs/en/build-with-claude/structured-outputs/schema-rules#schema-compilation) in Structured outputs schema rules.
 
 * 500 - `api_error`: An unexpected error has occurred internal to Anthropic’s systems. Don’t retry if the response’s `x-should-retry` header is `false` (see [Retries](https://platform.claude.com/docs/en/api/errors#retries)). If the error persists, contact support with the [request ID](https://platform.claude.com/docs/en/api/errors#request-id). If the error type is `timeout_error` instead, see the 504 entry.
 
@@ -61,7 +59,7 @@ The API follows a predictable HTTP error code format:
     A 529 error can occur when the API experiences high traffic across all users.
   </Warning>
 
-  On models later than Claude 5.5, a 529 can also mean that the API can’t compile your JSON output schema right now. Retry later. See [Schema compilation](https://platform.claude.com/docs/en/build-with-claude/structured-outputs/later-models#schema-compilation) in Structured outputs on later models.
+  A 529 can also mean that the API can’t compile your JSON output schema right now. Retry later. See [Schema compilation](https://platform.claude.com/docs/en/build-with-claude/structured-outputs/schema-rules#schema-compilation) in Structured outputs schema rules.
 
 When receiving a [streaming](https://platform.claude.com/docs/en/build-with-claude/streaming) response over server-sent events (SSE), an error can occur after the API returns a 200 response. In that case, error handling doesn’t follow these standard mechanisms. See [Error events](https://platform.claude.com/docs/en/build-with-claude/streaming#error-events) for the shape of mid-stream errors.
 

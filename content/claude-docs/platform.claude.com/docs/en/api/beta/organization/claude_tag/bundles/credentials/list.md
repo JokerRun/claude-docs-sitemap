@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/claude_tag/bundles/credentials/list
-fetched_at: 2026-12-23T02:12:19.958008Z
-sha256: aa3c85212ab91eb0489074d590c43ed912b72e3a67319dd319e62b551a1cc4e7
+fetched_at: 2026-12-24T02:12:15.003987Z
+sha256: 4120a9a3112ce1523dc80aaeea07bd1846ce4642e2b138725b3f29868fc5c0d1
 ---
 
 ---
@@ -156,11 +156,11 @@ List the credentials a Bundle holds, newest first by `created_at`. No secret is 
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
-
-  - `"resumption-2026-10-08"`
 
 ## Returns
 

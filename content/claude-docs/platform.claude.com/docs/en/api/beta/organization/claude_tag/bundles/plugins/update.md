@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/claude_tag/bundles/plugins/update
-fetched_at: 2026-12-23T02:12:19.958008Z
-sha256: 3c20bb4b25d4e3af0704c0c302e90b77e1d98c93e858aff198c4051396f7c28f
+fetched_at: 2026-12-24T02:12:15.003987Z
+sha256: bd5b558e783c1724f220d7d73bf58b9309fe23ca94e127108e467bbe0f9b42b3
 ---
 
 ---
@@ -144,11 +144,11 @@ Replace the Plugins a Bundle holds. `plugin_ids` replaces the whole list, null o
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
-
-  - `"resumption-2026-10-08"`
 
 ## Body parameters
 

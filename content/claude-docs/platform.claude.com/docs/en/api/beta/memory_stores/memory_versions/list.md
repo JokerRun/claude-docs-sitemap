@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/memory_stores/memory_versions/list
-fetched_at: 2026-12-23T02:12:19.958008Z
-sha256: 9c0e3b9dc8cb4f5f2ed528feebf6e2b735b69edf61a2e80b1ceb2eb8b1c22718
+fetched_at: 2026-12-24T02:12:15.003987Z
+sha256: e28149e6fc792d3543aa14be7f9286a2423ef315f37b29e7f8a27a8996599bd8
 ---
 
 ---
@@ -220,11 +220,11 @@ List Memory Versions
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
-
-  - `"resumption-2026-10-08"`
 
 - `"anthropic-workspace-id": optional string`
 

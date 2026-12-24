@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/organization/workspaces/update
-fetched_at: 2026-12-23T02:12:19.958008Z
-sha256: 2e4899ab591ed3c5503b7585376f5074ed461b8d9296e8b843ae6e57fab79cc1
+fetched_at: 2026-12-24T02:12:15.003987Z
+sha256: 3a83c6f53b436146dc215e4c42cb6f48288f3b1e644612c5efe597b6a143cf77
 ---
 
 ---
@@ -195,6 +195,10 @@ Update Workspace
 Any method can also return the general [HTTP errors](https://platform.claude.com/docs/en/api/errors?sdk_languages=http).
 
 Each code below is the value of `error.details.error_code` in the response body.
+
+- `access_transparency_required` (HTTP status 400)
+
+  The request needs Access Transparency, which is off, and can't turn it on. The error's `message` says what to do next.
 
 - `baa_confirmation_required` (HTTP status 400)
 

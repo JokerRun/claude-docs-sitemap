@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/vaults/create
-fetched_at: 2026-12-23T02:12:19.958008Z
-sha256: 5346cc281e2f10d8a763bd6baab09e6b5c2981409c0171aafec01bc22435b2b1
+fetched_at: 2026-12-24T02:12:15.003987Z
+sha256: 463f7aa532650fdd26b4c2368a69252d4800b02fc4ea32a92dd18a902ee9430f
 ---
 
 ---
@@ -138,11 +138,11 @@ Create a Vault
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
-
-  - `"resumption-2026-10-08"`
 
 - `"anthropic-workspace-id": optional string`
 

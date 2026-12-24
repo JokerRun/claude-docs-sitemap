@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/service_accounts/workspaces
-fetched_at: 2026-12-22T02:12:03.361829Z
-sha256: ebe63853bab08af1b2cfb39af3ffb7a6d7e99844a956fa03948cdd6759c7bce5
+fetched_at: 2026-12-24T02:12:15.003987Z
+sha256: ae76723848be3c7105d7456d1af408fb162094cc46651723d2a104e1714241eb
 ---
 
 ---
@@ -154,6 +154,8 @@ rejected.
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"resumption-2026-10-08"`
 
   - `"thinking-display-titles-2026-12-01"`
 
@@ -413,6 +415,8 @@ page to recover.
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
@@ -632,6 +636,8 @@ to the implicit `workspace_user` membership. Archived workspaces return
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"resumption-2026-10-08"`
 
   - `"thinking-display-titles-2026-12-01"`
 

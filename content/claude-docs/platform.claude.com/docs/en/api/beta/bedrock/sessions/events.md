@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/bedrock/sessions/events
-fetched_at: 2026-12-22T02:12:03.361829Z
-sha256: 4fea6ec23ee8d91461d7b7f95787119032f42ab9caad66eb6b7f53072d89b522
+fetched_at: 2026-12-24T02:12:15.003987Z
+sha256: 5d85860b6d6284c97a7ce7384bcaa5d18e2342af95a862add75ab7594420c2cf
 ---
 
 ---
@@ -265,6 +265,8 @@ Lists the session's events. The result of a built-in tool call can be a `user.to
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"resumption-2026-10-08"`
 
   - `"thinking-display-titles-2026-12-01"`
 
@@ -3339,6 +3341,8 @@ Sends events to the session. Unless it holds only `user.interrupt` events, the r
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
@@ -4390,6 +4394,8 @@ Streams the session's events. The result of a built-in tool call can be a `user.
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"resumption-2026-10-08"`
 
   - `"thinking-display-titles-2026-12-01"`
 

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/vaults/archive
-fetched_at: 2026-12-23T02:12:19.958008Z
-sha256: 75f486b6680a72c35f200a82577221841701523303869e2d913f9e94016fba22
+fetched_at: 2026-12-24T02:12:15.003987Z
+sha256: 18e340791d14ef3273eff3b4ce71ffa5283232d5cd4c548d0658f086f865d6d6
 ---
 
 ---
@@ -144,11 +144,11 @@ Archive a Vault
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
-
-  - `"resumption-2026-10-08"`
 
 - `"anthropic-workspace-id": optional string`
 

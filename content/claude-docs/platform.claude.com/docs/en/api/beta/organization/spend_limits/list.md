@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/spend_limits/list
-fetched_at: 2026-12-23T02:12:19.958008Z
-sha256: b8fc0a4ef4e4be1ce2714616c9889e4a20e87eab5c0e1a32797c129a732b4962
+fetched_at: 2026-12-24T02:12:15.003987Z
+sha256: bee825aa764256a645d5e56d65ee057606a6280870d9538e6e1deea98f9f9946
 ---
 
 ---
@@ -181,11 +181,11 @@ come in a fixed order that is not creation order.
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
-
-  - `"resumption-2026-10-08"`
 
 ## Returns
 

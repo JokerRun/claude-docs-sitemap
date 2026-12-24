@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/analytics/usage
-fetched_at: 2026-12-23T02:12:19.958008Z
-sha256: 4afef25735ab332491b4d63db9000971443fcf8b3504d01d856fe8d08daa088b
+fetched_at: 2026-12-24T02:12:15.003987Z
+sha256: ae8b479f2eeecb7006a4b40db5f7453fac0e0dc62ecfd031869149823f8ba048
 ---
 
 ---
@@ -473,6 +473,8 @@ returns a 400 error.
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"resumption-2026-10-08"`
 
   - `"thinking-display-titles-2026-12-01"`
 

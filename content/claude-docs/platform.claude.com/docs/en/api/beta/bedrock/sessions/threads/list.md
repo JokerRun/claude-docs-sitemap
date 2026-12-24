@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/bedrock/sessions/threads/list
-fetched_at: 2026-12-23T02:12:19.958008Z
-sha256: f6e4f539415f0338fef345eaa50511aa6ce81e17d2a6d62094764a5ea69147df
+fetched_at: 2026-12-24T02:12:15.003987Z
+sha256: e7cdad0f8c5f302acc94542bb164cb24ace167fcc14091bcc59ac85eadbfa302
 ---
 
 ---
@@ -156,11 +156,11 @@ List Session Threads
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
-
-  - `"resumption-2026-10-08"`
 
 ## Returns
 

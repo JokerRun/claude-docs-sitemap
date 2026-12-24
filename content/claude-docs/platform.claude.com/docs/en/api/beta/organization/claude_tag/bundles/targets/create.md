@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/claude_tag/bundles/targets/create
-fetched_at: 2026-12-23T02:12:19.958008Z
-sha256: a1bfe003f881af0d4ced5f370724799e096fd56a73775914da0e53de05dcc3a8
+fetched_at: 2026-12-24T02:12:15.003987Z
+sha256: 5b3c541ed2409bd3784f93946545702738455b762c9ec121e7600a708fec06c5
 ---
 
 ---
@@ -144,11 +144,11 @@ Attach a Bundle to a Slack channel or a Slack workspace. A Bundle attached to a 
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
-
-  - `"resumption-2026-10-08"`
 
 ## Body parameters
 

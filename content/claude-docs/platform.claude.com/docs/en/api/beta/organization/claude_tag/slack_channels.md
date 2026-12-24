@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/claude_tag/slack_channels
-fetched_at: 2026-12-22T02:12:03.361829Z
-sha256: d3d8d0125acbcdee6aec864d6dc7884ebd1126944ef6e84b1f0b4f1d191846ba
+fetched_at: 2026-12-24T02:12:15.003987Z
+sha256: e1260f64153d52b4dbd9c44d9c8e5f150f2a2b3dd1191ad07dd6dace553e03d4
 ---
 
 ---
@@ -139,6 +139,8 @@ Set a Slack channel up for Claude Tag and return it with its identifier. If the 
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"resumption-2026-10-08"`
 
   - `"thinking-display-titles-2026-12-01"`
 
@@ -715,6 +717,8 @@ List the set-up Slack channels of one Slack workspace, newest first by `created_
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
@@ -1169,6 +1173,8 @@ Get one Slack channel and its settings. By default `settings` holds what the cha
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
@@ -1606,6 +1612,8 @@ Change the settings a Slack channel stores. The update is partial: a setting lef
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"resumption-2026-10-08"`
 
   - `"thinking-display-titles-2026-12-01"`
 
@@ -2136,6 +2144,8 @@ Remove a Slack channel from Claude Tag. This deletes the channel's stored settin
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"resumption-2026-10-08"`
 
   - `"thinking-display-titles-2026-12-01"`
 

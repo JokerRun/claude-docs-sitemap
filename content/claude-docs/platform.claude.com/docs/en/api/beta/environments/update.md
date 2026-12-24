@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/environments/update
-fetched_at: 2026-12-23T02:12:19.958008Z
-sha256: fa0f5022881eae8de587e981e19fc31e3ceef818c17685264878105814a6d857
+fetched_at: 2026-12-24T02:12:15.003987Z
+sha256: 5e2f01ea671ee12e84d141d9360bfd1a0c686dfbc2e14cc4b302bcc8cd8be7ed
 ---
 
 ---
@@ -142,11 +142,11 @@ Update an existing environment's configuration.
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
-
-  - `"resumption-2026-10-08"`
 
 - `"anthropic-workspace-id": optional string`
 

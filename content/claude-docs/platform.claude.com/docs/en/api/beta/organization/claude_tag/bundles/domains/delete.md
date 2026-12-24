@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/claude_tag/bundles/domains/delete
-fetched_at: 2026-12-23T02:12:19.958008Z
-sha256: 08e8148354abf4c2631c1a39cf0178a33c724641860fef2ca90bbd0337ce4955
+fetched_at: 2026-12-24T02:12:15.003987Z
+sha256: 75e7a3775a7e5c9c37ab2d6ee1bc96e6e5b6ced5366473680195740828af3fc7
 ---
 
 ---
@@ -148,11 +148,11 @@ Delete a Bundle Domain. Requests that it allowed or blocked are then decided by 
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
-
-  - `"resumption-2026-10-08"`
 
 ## Returns
 

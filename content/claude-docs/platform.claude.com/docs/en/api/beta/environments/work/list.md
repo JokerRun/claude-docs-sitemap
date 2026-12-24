@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/environments/work/list
-fetched_at: 2026-12-23T02:12:19.958008Z
-sha256: aaa3adfd0b87b849eabaed8f331349a110bd47c8d2e5b8e025ff45a7eaf695dd
+fetched_at: 2026-12-24T02:12:15.003987Z
+sha256: 2fb8a1d511bd0257808b089268a12b23dd7b220009e280e3366eb1c61cf4b534
 ---
 
 ---
@@ -156,11 +156,11 @@ This endpoint accepts the environment key as a bearer token. It rejects a Claude
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
-
-  - `"resumption-2026-10-08"`
 
 ## Returns
 

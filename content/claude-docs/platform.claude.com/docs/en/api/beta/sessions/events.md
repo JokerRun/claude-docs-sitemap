@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/sessions/events
-fetched_at: 2026-12-23T02:12:19.958008Z
-sha256: 629d90f4629353aa9cce97c31b94a699a0949753e35f89bfff6e298f6f448983
+fetched_at: 2026-12-24T02:12:15.003987Z
+sha256: 04e951e84c193822efbbd5c89472e55516363b62431af41e793ab74163a1369d
 ---
 
 ---
@@ -273,6 +273,8 @@ List Events
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"resumption-2026-10-08"`
 
   - `"thinking-display-titles-2026-12-01"`
 
@@ -3674,6 +3676,8 @@ Send Events
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
@@ -4727,6 +4731,8 @@ Stream Events
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"resumption-2026-10-08"`
 
   - `"thinking-display-titles-2026-12-01"`
 

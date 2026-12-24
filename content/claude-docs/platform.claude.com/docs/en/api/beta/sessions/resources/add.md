@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/sessions/resources/add
-fetched_at: 2026-12-23T02:12:19.958008Z
-sha256: aa967cb97ba916e09da947f3d659bd5f0e198b4ff1cbdcbd85c997cd78f1fa03
+fetched_at: 2026-12-24T02:12:15.003987Z
+sha256: 837004d99085df7eb82b2f6275a0e2cbd326d0562624d9c589aa2276337584f7
 ---
 
 ---
@@ -142,11 +142,11 @@ Add Session Resource
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
-
-  - `"resumption-2026-10-08"`
 
 - `"anthropic-workspace-id": optional string`
 

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/cost_report
-fetched_at: 2026-12-22T02:12:03.361829Z
-sha256: d3861b2358bc2c25de096f40c4449a402e84989dbdf4fbacfa42fedac68d79be
+fetched_at: 2026-12-24T02:12:15.003987Z
+sha256: ed2d61f008f5b72122794988be8674411d788ed77bc9dc4680b7a527da92d278
 ---
 
 ---
@@ -180,6 +180,8 @@ This endpoint is part of the legacy Usage and Cost API. For new integrations, us
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"resumption-2026-10-08"`
 
   - `"thinking-display-titles-2026-12-01"`
 

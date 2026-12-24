@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/providers/google
-fetched_at: 2026-12-22T02:12:03.361829Z
-sha256: 62eca823471eaa8f03e4f198b6b819339f2b844e566f01759b1f4e8e4a0c6b7d
+fetched_at: 2026-12-24T02:12:15.003987Z
+sha256: 5fe4196f9067384362ddad780a6e73d789a73691d3da6e45c1c7709a513ecdf7
 ---
 
 ---
@@ -149,6 +149,8 @@ Your organization must have proved that it owns the project.
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"resumption-2026-10-08"`
 
   - `"thinking-display-titles-2026-12-01"`
 
@@ -747,6 +749,8 @@ Your organization must have proved that it owns the project. Only one organizati
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"resumption-2026-10-08"`
 
   - `"thinking-display-titles-2026-12-01"`
 

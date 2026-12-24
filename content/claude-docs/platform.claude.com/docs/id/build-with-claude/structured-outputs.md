@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/structured-outputs
-fetched_at: 2026-12-22T02:12:03.361829Z
-sha256: cb6eb8bb10e0d9b7c482cd38e6b3b6c41c6a60d6373b33aa6b97355a00babe3e
+fetched_at: 2026-12-24T02:12:15.003987Z
+sha256: 376367527bbf9bc3d3981d6335ae348441422c102524bc7c16c962a2d2bea563
 ---
 
 ---
@@ -56,21 +56,15 @@ Gunakan output terstruktur ketika Anda:
 * Menghasilkan laporan terstruktur atau [memformat respons API](https://platform.claude.com/docs/id/build-with-claude/structured-outputs/format-api-responses)
 * Mendapatkan JSON yang tidak valid, bidang yang hilang, tipe yang tidak konsisten, atau pelanggaran skema lainnya, bahkan dengan prompting yang cermat
 
-Jika input alat yang tidak valid merusak aplikasi Anda, gunakan [penggunaan alat ketat](https://platform.claude.com/docs/id/agents-and-tools/tool-use/strict-tool-use) (`strict: true`) untuk menjamin validasi skema pada nama dan input alat. Anda dapat menggunakan output JSON dan penggunaan alat ketat secara terpisah atau [bersama-sama dalam permintaan yang sama](https://platform.claude.com/docs/id/build-with-claude/structured-outputs/combine-with-strict-tool-use).
+Jika input alat yang tidak valid merusak aplikasi Anda, gunakan [penggunaan alat ketat](https://platform.claude.com/docs/id/agents-and-tools/tool-use/strict-tool-use) (`strict: true`) untuk menjamin validasi skema pada nama dan input alat. Anda dapat menggunakan output JSON dan penggunaan alat ketat secara terpisah atau bersama-sama dalam permintaan yang sama. Jika menggunakan keduanya, Claude mungkin memanggil alat terlebih dahulu (blok `tool_use`) atau merespons dengan JSON (blok `text`), jadi periksa tipe setiap blok.
+
+Jika Anda menggunakan Claude 5.5 atau model sebelumnya, lihat [Output terstruktur pada Claude 5.5 dan sebelumnya](https://platform.claude.com/docs/id/build-with-claude/structured-outputs/earlier-models).
 
 ## Cara kerja output terstruktur
 
 Untuk mengambil nama dan alamat email dari email penjualan, Anda menjelaskan kedua bidang tersebut, dan jawaban Claude berupa JSON dengan bidang-bidang tersebut. Anda menjelaskan struktur sebagai skema JSON atau sebagai tipe dalam bahasa pemrograman Anda, lalu mengirimkannya bersama permintaan. Claude mengembalikan JSON yang mengikuti skema Anda di blok konten teks respons.
 
-Pada Claude 5.5 dan model sebelumnya, output terstruktur menjamin respons yang sesuai skema:
-
-* **Selalu valid:** Tidak ada kesalahan parsing JSON
-* **Aman tipe:** Tipe bidang dan bidang wajib terjamin
-* **Andal:** Tidak perlu percobaan ulang karena pelanggaran skema
-
-Pada model yang lebih baru dari Claude 5.5, output mungkin tidak pernah cocok dengan skema Anda, dan streaming, aturan skema, serta penagihan berbeda. Lihat [Output terstruktur pada model yang lebih baru](https://platform.claude.com/docs/id/build-with-claude/structured-outputs/later-models).
-
-Untuk kasus di mana respons tidak cocok dengan skema Anda, lihat [Pemecahan masalah output terstruktur](https://platform.claude.com/docs/id/build-with-claude/structured-outputs/troubleshooting).
+Dalam kasus yang jarang terjadi, respons mungkin tidak cocok dengan skema Anda. Pada model yang lebih baru dari Claude 5.5, alasan berhenti dapat memberi tahu Anda kapan hal ini terjadi. Untuk mempelajari lebih lanjut, lihat [Pemecahan masalah output terstruktur](https://platform.claude.com/docs/id/build-with-claude/structured-outputs/troubleshooting#schema-enforcement-failed).
 
 Skema respons hanya berlaku untuk output langsung Claude, bukan untuk panggilan alat, hasil alat, atau [pemikiran](https://platform.claude.com/docs/id/build-with-claude/thinking). Claude dapat berpikir secara bebas dan tetap menghasilkan output terstruktur dalam respons akhir.
 
@@ -532,11 +526,29 @@ Cantumkan setiap kunci sebuah objek dalam skema Anda, karena tipe map, dictionar
 
 ## Pertimbangan
 
-* **Output tidak valid:** Parse output JSON hanya ketika alasan berhenti adalah `end_turn`. Penolakan atau batas `max_tokens` dapat mengakhiri respons yang tidak cocok dengan skema Anda. Pada model yang lebih baru dari Claude 5.5, output juga mungkin [tidak pernah cocok dengan skema Anda](https://platform.claude.com/docs/id/build-with-claude/structured-outputs/output-that-never-matches). Pada Claude 5.5 dan model sebelumnya, nilai `enum` atau `const` juga dapat dikembalikan dengan [kapitalisasi yang berbeda](https://platform.claude.com/docs/id/build-with-claude/structured-outputs/troubleshooting#enum-value-casing), tanpa kesalahan.
+* **Alasan berhenti:** Periksa [alasan berhenti](https://platform.claude.com/docs/id/build-with-claude/handling-stop-reasons) sebelum Anda melakukan parse. Penolakan atau batas token dapat mengakhiri respons lebih awal.
+* **Nilai yang tidak diterapkan:** API tidak menerapkan [panjang string](https://platform.claude.com/docs/id/build-with-claude/structured-outputs/schema-rules#unsupported-features) atau [beberapa kata kunci nonstandar](https://platform.claude.com/docs/id/build-with-claude/structured-outputs/schema-rules#schema-keywords). Periksa nilai-nilai ini dalam kode Anda. Hal yang sama berlaku untuk input alat ketat.
+* **Alat server:** Dengan [alat server](https://platform.claude.com/docs/id/agents-and-tools/tool-use/server-tools), baca JSON dari blok `text` terakhir. Blok sebelumnya dapat berisi JSON atau teks yang ditulis Claude di sekitar panggilan alat, seperti pencarian web. Helper parse Python dan TypeScript membaca blok `text` pertama, jadi panggil `client.messages.create()` untuk permintaan ini.
 * **Dukungan skema:** Output terstruktur mendukung JSON Schema standar, dengan tunduk pada [batasan JSON Schema](https://platform.claude.com/docs/id/build-with-claude/structured-outputs/schema-rules#json-schema-limitations) dan [batas kompleksitas](https://platform.claude.com/docs/id/build-with-claude/structured-outputs/schema-rules#schema-complexity-limits).
-* **Latensi:** Permintaan pertama dengan suatu skema membutuhkan waktu lebih lama karena [kompilasi grammar](https://platform.claude.com/docs/id/build-with-claude/structured-outputs/schema-rules#grammar-compilation-and-caching). Model yang lebih baru dari Claude 5.5 [mengompilasi skema secara berbeda](https://platform.claude.com/docs/id/build-with-claude/structured-outputs/later-models#schema-compilation).
+* **Latensi:** API [mengompilasi skema output JSON](https://platform.claude.com/docs/id/build-with-claude/structured-outputs/schema-rules#schema-compilation) sebelum Claude berjalan, yang dapat menambah latensi untuk skema yang besar.
 * **Biaya token:** Claude secara otomatis menerima prompt sistem tambahan yang menjelaskan format output. Hal ini sedikit meningkatkan jumlah token input Anda, dan membebankan token seperti prompt sistem lainnya. Untuk tarif token, lihat [Harga](https://platform.claude.com/docs/id/about-claude/pricing).
+* **Penagihan:** Anda mungkin dikenai biaya dalam [kasus langka ketika Claude tidak dapat memenuhi skema Anda](https://platform.claude.com/docs/id/build-with-claude/structured-outputs/troubleshooting#schema-enforcement-failed).
 * **Caching prompt:** Mengubah `output_config.format` menginvalidasi [cache prompt](https://platform.claude.com/docs/id/build-with-claude/prompt-caching) apa pun untuk thread percakapan tersebut.
+
+## Streaming output terstruktur
+
+Output terstruktur di-streaming dalam potongan yang ukurannya dapat berubah. Selama jeda yang panjang, API mengirimkan [event `ping`](https://platform.claude.com/docs/id/build-with-claude/streaming#ping-events). Event ini dapat berjarak 30 detik, jadi atur batas waktu idle lebih tinggi dari itu.
+
+* **Output JSON** tiba satu kunci dan nilai pada satu waktu. Setelah 200 byte pertamanya, nilai string yang panjang biasanya tiba kata demi kata.
+* **Input alat ketat** dapat tiba sekaligus di akhir panggilan atau satu parameter pada satu waktu. Lihat [Streaming pemanggilan alat ketat](https://platform.claude.com/docs/id/agents-and-tools/tool-use/strict-tool-use#streaming-strict-tool-calls).
+
+Dalam output JSON, nilai-nilai berikut dapat tiba sekaligus:
+
+* Daftar string atau angka
+* String dengan `enum`, `const`, `format`, atau `pattern`
+* String panjang apa pun di Claude Models on Google Cloud (Google managed) atau Amazon Bedrock
+
+Periksa alasan berhenti dalam event `message_delta` sebelum Anda menggunakan output.
 
 ## Kompatibilitas fitur
 
@@ -544,11 +556,11 @@ Output terstruktur berfungsi dengan fitur-fitur berikut:
 
 * **[Pemrosesan batch](https://platform.claude.com/docs/id/build-with-claude/batch-processing):** Proses output terstruktur dalam skala besar dengan diskon 50 persen
 * **[Penghitungan token](https://platform.claude.com/docs/id/build-with-claude/token-counting):** Hitung token tanpa mengompilasi skema
-* **[Streaming](https://platform.claude.com/docs/id/build-with-claude/streaming):** Streaming output terstruktur (dalam [potongan yang lebih besar](https://platform.claude.com/docs/id/build-with-claude/structured-outputs/later-models#streaming-structured-outputs) pada model yang lebih baru dari Claude 5.5)
+* **[Streaming](https://platform.claude.com/docs/id/build-with-claude/streaming):** Terima output terstruktur dalam potongan (lihat [Streaming output terstruktur](https://platform.claude.com/docs/id/build-with-claude/structured-outputs#streaming-structured-outputs))
 
 Output JSON tidak kompatibel dengan fitur-fitur berikut:
 
-* **[Kutipan](https://platform.claude.com/docs/id/build-with-claude/citations):** Kutipan memerlukan penyisipan blok kutipan di antara teks, yang bertentangan dengan batasan skema JSON yang ketat. API mengembalikan kesalahan 400 jika kutipan diaktifkan bersama `output_config.format`. Untuk mengekstrak data terstruktur dengan kutipan untuk setiap nilai, lihat [Mendapatkan data terstruktur dengan kutipan](https://platform.claude.com/docs/id/build-with-claude/citations#get-structured-data-with-citations).
+* **[Kutipan](https://platform.claude.com/docs/id/build-with-claude/citations):** Kutipan memerlukan penyisipan blok kutipan di antara teks, yang bertentangan dengan batasan skema JSON yang ketat. API mengembalikan kesalahan 400 jika Anda mengaktifkan kutipan bersama `output_config.format`. Dengan pencarian web, permintaan berhasil, tetapi JSON tidak membawa kutipan. Untuk mengekstrak data terstruktur dengan kutipan untuk setiap nilai, lihat [Mendapatkan data terstruktur dengan kutipan](https://platform.claude.com/docs/id/build-with-claude/citations#get-structured-data-with-citations).
 * **Prefilling pesan:** Anda tidak dapat melakukan prefill respons Claude dalam permintaan yang menggunakan output JSON.
 
 ## Migrasi dari beta
@@ -607,12 +619,8 @@ Output terstruktur memenuhi syarat HIPAA, tetapi **PHI tidak boleh disertakan da
     Hasilkan respons yang siap untuk API.
   </Card>
 
-  <Card title="Menggabungkan output JSON dan penggunaan alat ketat" icon="wrench" href="https://platform.claude.com/docs/id/build-with-claude/structured-outputs/combine-with-strict-tool-use">
-    Dapatkan panggilan alat yang valid dan jawaban terstruktur dalam satu permintaan.
-  </Card>
-
   <Card title="Aturan skema output terstruktur" icon="check" href="https://platform.claude.com/docs/id/build-with-claude/structured-outputs/schema-rules">
-    Fitur JSON Schema yang didukung, urutan properti, batas kompleksitas, dan caching.
+    Fitur JSON Schema yang didukung, urutan properti, batas kompleksitas, dan kompilasi skema.
   </Card>
 
   <Card title="Helper SDK untuk output terstruktur" icon="terminal" href="https://platform.claude.com/docs/id/build-with-claude/structured-outputs/sdk-helpers">
@@ -620,7 +628,7 @@ Output terstruktur memenuhi syarat HIPAA, tetapi **PHI tidak boleh disertakan da
   </Card>
 
   <Card title="Pemecahan masalah output terstruktur" icon="wrench" href="https://platform.claude.com/docs/id/build-with-claude/structured-outputs/troubleshooting">
-    Perbaiki kesalahan skema dan output yang tidak cocok dengan skema Anda.
+    Perbaiki JSON yang terpotong, kesalahan skema, dan nilai yang tidak terduga.
   </Card>
 
   <Card title="Penggunaan alat dengan Claude" icon="wrench" href="https://platform.claude.com/docs/id/agents-and-tools/tool-use/overview">

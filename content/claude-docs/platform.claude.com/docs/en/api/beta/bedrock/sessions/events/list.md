@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/bedrock/sessions/events/list
-fetched_at: 2026-12-23T02:12:19.958008Z
-sha256: 2fd53dde567ffa7cf0e2fc0fc5e9fcf596ed8b7162362d1bd4301c2cf8c7a374
+fetched_at: 2026-12-24T02:12:15.003987Z
+sha256: 3818701a0f062acdc1471939a85c26e8a23f6afc79476ae5aefe34ffb9c9c80e
 ---
 
 ---
@@ -264,11 +264,11 @@ Lists the session's events. The result of a built-in tool call can be a `user.to
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
-
-  - `"resumption-2026-10-08"`
 
 ## Returns
 

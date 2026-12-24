@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/user_profiles/providers/google/data_controls/update
-fetched_at: 2026-12-23T02:12:19.958008Z
-sha256: bd0908199bc45864ba22ecb7538f63d6672dbae158d894419588dbbc938af8d0
+fetched_at: 2026-12-24T02:12:15.003987Z
+sha256: ea1db00672108210100a3d3661303ea90528dbfed85824de337b966424d1f618
 ---
 
 ---
@@ -144,11 +144,11 @@ Turn a control on or off, or change the key or bucket set for a region. Controls
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
-
-  - `"resumption-2026-10-08"`
 
 - `"anthropic-workspace-id": optional string`
 

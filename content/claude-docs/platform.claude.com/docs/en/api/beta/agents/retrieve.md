@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/agents/retrieve
-fetched_at: 2026-12-23T02:12:19.958008Z
-sha256: 68ebebcc1a2beac5636b295413c702de963ef347f12ee9d3bd19f887d9bee4bf
+fetched_at: 2026-12-24T02:12:15.003987Z
+sha256: af40dac7fda5dbb02fda0fb8345fc5f16178cdbe064ee926d1d197fb155a4d97
 ---
 
 ---
@@ -154,11 +154,11 @@ Get Agent
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
-
-  - `"resumption-2026-10-08"`
 
 - `"anthropic-workspace-id": optional string`
 

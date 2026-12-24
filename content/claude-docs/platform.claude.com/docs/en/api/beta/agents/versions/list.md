@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/agents/versions/list
-fetched_at: 2026-12-23T02:12:19.958008Z
-sha256: 36a03d71627eefd95ef857cc76dbcd9437c74e085e9e09b3a625b8b5a72d833f
+fetched_at: 2026-12-24T02:12:15.003987Z
+sha256: ac996d8337e53abfc0582f868a7a624abe0fabc8a4864f802f717fece40d4805
 ---
 
 ---
@@ -158,11 +158,11 @@ List Agent Versions
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
-
-  - `"resumption-2026-10-08"`
 
 - `"anthropic-workspace-id": optional string`
 

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/tunnels/list
-fetched_at: 2026-12-23T02:12:19.958008Z
-sha256: 591af78cb6f0eefa90337209ec28e4ab919099460269c4739fd19a10b7a68f2d
+fetched_at: 2026-12-24T02:12:15.003987Z
+sha256: db6f8bcf2bde25d8a8e62b261b04ed8fa45c458ae4e0d4c9dd91048b0702cdc9
 ---
 
 ---
@@ -156,11 +156,11 @@ Lists tunnels. Results are ordered by creation time, newest first; archived tunn
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
-
-  - `"resumption-2026-10-08"`
 
 - `"anthropic-workspace-id": optional string`
 
@@ -194,7 +194,7 @@ Lists tunnels. Results are ordered by creation time, newest first; archived tunn
 
   - `display_name: string or null`
 
-    Human-readable name for the tunnel (1-255 characters). Null if unset.
+    Human-readable name for the tunnel (1-255 characters). Null if unset or withheld.
 
   - `domain: string`
 

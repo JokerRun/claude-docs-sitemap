@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/claude_tag/bundles/domains/update
-fetched_at: 2026-12-23T02:12:19.958008Z
-sha256: 4aab981e75d7599739973bacb5a1081cc6277ff960dfc82fc74f433906c1b69f
+fetched_at: 2026-12-24T02:12:15.003987Z
+sha256: 87cbd886b5dc6e86a28051fa725edc6bf1971bc8d9babc9dcba846b32c0ce57a
 ---
 
 ---
@@ -148,11 +148,11 @@ Change a Bundle Domain. It keeps its identifier. A field left out is unchanged, 
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
-
-  - `"resumption-2026-10-08"`
 
 ## Body parameters
 

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/plugins/delete
-fetched_at: 2026-12-23T02:12:19.958008Z
-sha256: f659d73d7cb6cad24fcac27d5c3f632d608cfedcfa55fb2fd435b1b35259ee40
+fetched_at: 2026-12-24T02:12:15.003987Z
+sha256: 9cec8cb4501fb6be53ea11987ba1ba2f5adf2481435703680052cf4e38c14df6
 ---
 
 ---
@@ -163,11 +163,11 @@ The `anthropic-beta: ce-plugins-2026-09-01` header is accepted but not required.
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
-
-  - `"resumption-2026-10-08"`
 
 ## Returns
 

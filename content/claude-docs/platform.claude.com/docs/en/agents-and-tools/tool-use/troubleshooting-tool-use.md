@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/agents-and-tools/tool-use/troubleshooting-tool-use
-fetched_at: 2026-12-23T02:12:19.958008Z
-sha256: d90e6f7040076755e5722dd3d6c5b30c14f8fd4d639ecfcd2b17be0622389487
+fetched_at: 2026-12-24T02:12:15.003987Z
+sha256: 1726da846288687cc783c3f98425d357adbf821c99f227ebcfa62c59ee87c72e
 ---
 
 ---
@@ -64,10 +64,6 @@ A [server tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/se
 * **The previous `stop_reason` was `pause_turn`:** You added a user message. Remove it so that the request ends with the paused response as an `assistant` message.
 
 For the full steps, see [When a server tool is still waiting](https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons#when-a-server-tool-is-still-waiting) and the [`pause_turn` stop reason](https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons#pause-turn).
-
-## The response stops with `schema_enforcement_failed`
-
-This stop reason means that the output didn’t match your [strict tools](https://platform.claude.com/docs/en/agents-and-tools/tool-use/strict-tool-use#when-a-call-does-not-match) or your JSON output format. Discard the response, and don’t run its tool calls. For the next steps, see [Handling output that doesn’t match a schema](https://platform.claude.com/docs/en/build-with-claude/structured-outputs/output-that-never-matches).
 
 ## Error: thinking blocks cannot be modified
 

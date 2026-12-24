@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/user_profiles/delete
-fetched_at: 2026-12-23T02:12:19.958008Z
-sha256: 0d001395c9610ffe78833a0d5d7a3f96844e25ef5adafbf6748e063422b2ba86
+fetched_at: 2026-12-24T02:12:15.003987Z
+sha256: 9d1145110af91655db473bea4109ee3498e6107ea49774e7cd4c17e8437bab0f
 ---
 
 ---
@@ -146,11 +146,11 @@ Stop sending the profile's ID first. See the [User profiles guide](https://platf
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
-
-  - `"resumption-2026-10-08"`
 
 - `"anthropic-workspace-id": optional string`
 

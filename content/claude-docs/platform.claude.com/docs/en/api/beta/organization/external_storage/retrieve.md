@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/external_storage/retrieve
-fetched_at: 2026-12-23T02:12:19.958008Z
-sha256: e0e705cca3992419bc84e66d94ffcbae7bc8b38cd0a085a556fb4a539caa1735
+fetched_at: 2026-12-24T02:12:15.003987Z
+sha256: b8767a8f8703b59f2f9a884f0bdecfef50dabf93cd69b8d045b2788667862fbb
 ---
 
 ---
@@ -144,11 +144,11 @@ Get one External Storage in the organization.
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
-
-  - `"resumption-2026-10-08"`
 
 ## Returns
 

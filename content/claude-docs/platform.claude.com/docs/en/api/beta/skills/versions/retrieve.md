@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/skills/versions/retrieve
-fetched_at: 2026-12-23T02:12:19.958008Z
-sha256: 37ecad465bcb2e48f99934275366b2b0c74af48ba64a09ba7fee566c2ec14daa
+fetched_at: 2026-12-24T02:12:15.003987Z
+sha256: 81ca8571f780617ea894ea273c0253aa701f0cb46671f20d2f2fdbe3268504fa
 ---
 
 ---
@@ -152,11 +152,11 @@ Get Skill Version
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
-
-  - `"resumption-2026-10-08"`
 
 - `"anthropic-workspace-id": optional string`
 

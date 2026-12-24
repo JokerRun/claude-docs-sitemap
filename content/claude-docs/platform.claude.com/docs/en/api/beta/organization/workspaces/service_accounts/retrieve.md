@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/workspaces/service_accounts/retrieve
-fetched_at: 2026-12-23T02:12:19.958008Z
-sha256: 9ae2a5605ec1aa654de16e1fcfce13a3cb166b34375c4dce316ecd8f71a9f777
+fetched_at: 2026-12-24T02:12:15.003987Z
+sha256: 1b323efce973433349761610bc6e86e8b0ef8c7142a66efd458354c71107d788
 ---
 
 ---
@@ -157,11 +157,11 @@ account returns 404.
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
-
-  - `"resumption-2026-10-08"`
 
 ## Returns
 

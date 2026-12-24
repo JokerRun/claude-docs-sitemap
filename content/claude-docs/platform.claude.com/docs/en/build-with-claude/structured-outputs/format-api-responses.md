@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/build-with-claude/structured-outputs/format-api-responses
-fetched_at: 2026-12-22T02:12:03.361829Z
-sha256: 99d6e0bff994cfda821e0cac418ce8a45a0b3bd0afafd8ad4df358c11516e1ce
+fetched_at: 2026-12-24T02:12:15.003987Z
+sha256: e920c873a4c966cd93f02484bced2fd9d8ebaf8c8e3d4c24c4446a2577e026c4
 ---
 
 ---
@@ -554,10 +554,10 @@ This request asks for a response body with `status`, `data`, `errors`, and `meta
 
 <CardGroup cols={2}>
   <Card title="Structured outputs schema rules" icon="check" href="https://platform.claude.com/docs/en/build-with-claude/structured-outputs/schema-rules">
-    Supported JSON Schema features, property order, complexity limits, and caching.
+    Supported JSON Schema features, property order, complexity limits, and schema compilation.
   </Card>
 
   <Card title="Troubleshooting structured outputs" icon="wrench" href="https://platform.claude.com/docs/en/build-with-claude/structured-outputs/troubleshooting">
-    Fix schema errors and output that doesn’t match your schema.
+    Fix cut-off JSON, schema errors, and unexpected values.
   </Card>
 </CardGroup>

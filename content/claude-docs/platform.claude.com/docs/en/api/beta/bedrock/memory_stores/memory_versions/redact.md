@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/bedrock/memory_stores/memory_versions/redact
-fetched_at: 2026-12-23T02:12:19.958008Z
-sha256: 2822b383ee6bc2d2d63dde90c11386dc9e36aa3e1dc88454916951e3b14e8f9f
+fetched_at: 2026-12-24T02:12:15.003987Z
+sha256: 8a0d2c097b5456fe9a5077854d71f4a84d34173dbf9385878fcc3056d704917b
 ---
 
 ---
@@ -148,11 +148,11 @@ Redact a Memory Version
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
-
-  - `"resumption-2026-10-08"`
 
 ## Returns
 

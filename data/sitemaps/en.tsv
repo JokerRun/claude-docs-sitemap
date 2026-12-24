@@ -2,21 +2,21 @@ source	loc	lastmod
 code	https://code.claude.com/docs/en/accessibility	2026-12-22T00:26:19.620Z
 code	https://code.claude.com/docs/en/admin-setup	2026-12-22T00:24:42.777Z
 code	https://code.claude.com/docs/en/advisor	2026-12-21T19:26:09.394Z
-code	https://code.claude.com/docs/en/agent-sdk/agent-loop	2026-12-17T14:26:30.815Z
+code	https://code.claude.com/docs/en/agent-sdk/agent-loop	2026-12-23T17:56:15.693Z
 code	https://code.claude.com/docs/en/agent-sdk/claude-code-features	2026-12-17T03:04:15.925Z
 code	https://code.claude.com/docs/en/agent-sdk/configuration	2026-12-04T22:54:50.512Z
-code	https://code.claude.com/docs/en/agent-sdk/cost-tracking	2026-12-16T20:37:24.023Z
+code	https://code.claude.com/docs/en/agent-sdk/cost-tracking	2026-12-23T17:56:15.693Z
 code	https://code.claude.com/docs/en/agent-sdk/custom-tools	2026-12-16T14:39:41.954Z
 code	https://code.claude.com/docs/en/agent-sdk/examples	2026-10-21T00:18:43.036Z
 code	https://code.claude.com/docs/en/agent-sdk/file-checkpointing	2026-12-22T00:11:15.130Z
 code	https://code.claude.com/docs/en/agent-sdk/hooks	2026-12-22T00:23:48.960Z
-code	https://code.claude.com/docs/en/agent-sdk/hosting	2026-12-15T22:51:40.176Z
+code	https://code.claude.com/docs/en/agent-sdk/hosting	2026-12-23T17:56:15.693Z
 code	https://code.claude.com/docs/en/agent-sdk/mcp	2026-12-16T14:39:41.954Z
 code	https://code.claude.com/docs/en/agent-sdk/migration-guide	2026-11-12T22:56:55.476Z
 code	https://code.claude.com/docs/en/agent-sdk/modifying-system-prompts	2026-12-11T15:42:44.658Z
 code	https://code.claude.com/docs/en/agent-sdk/observability	2026-12-16T19:12:21.767Z
 code	https://code.claude.com/docs/en/agent-sdk/overview	2026-12-02T22:55:44.435Z
-code	https://code.claude.com/docs/en/agent-sdk/permissions	2026-12-19T15:53:18.093Z
+code	https://code.claude.com/docs/en/agent-sdk/permissions	2026-12-23T17:56:15.693Z
 code	https://code.claude.com/docs/en/agent-sdk/plugins	2026-11-06T00:24:12.412Z
 code	https://code.claude.com/docs/en/agent-sdk/python	2026-12-22T00:26:19.620Z
 code	https://code.claude.com/docs/en/agent-sdk/quickstart	2026-12-04T23:06:01.367Z
@@ -39,7 +39,7 @@ code	https://code.claude.com/docs/en/agent-view	2026-12-22T00:25:34.511Z
 code	https://code.claude.com/docs/en/agents	2026-12-02T00:40:57.736Z
 code	https://code.claude.com/docs/en/amazon-bedrock	2026-12-21T23:54:59.391Z
 code	https://code.claude.com/docs/en/analytics	2026-12-16T14:31:20.339Z
-code	https://code.claude.com/docs/en/approvals	2026-12-18T16:31:06.663Z
+code	https://code.claude.com/docs/en/approvals	2026-12-23T17:56:15.693Z
 code	https://code.claude.com/docs/en/approvals-classifiers	2026-12-21T15:26:30.479Z
 code	https://code.claude.com/docs/en/approvals-github-rules	2026-12-21T15:26:30.479Z
 code	https://code.claude.com/docs/en/approvals-policy	2026-12-21T15:26:30.479Z
@@ -49,30 +49,30 @@ code	https://code.claude.com/docs/en/approvals-troubleshooting	2026-12-21T15:26:
 code	https://code.claude.com/docs/en/artifacts	2026-12-21T16:39:32.506Z
 code	https://code.claude.com/docs/en/authentication	2026-12-21T15:30:39.326Z
 code	https://code.claude.com/docs/en/auto-mode-classifier-billing	2026-12-19T15:53:18.093Z
-code	https://code.claude.com/docs/en/auto-mode-config	2026-12-21T16:39:32.506Z
+code	https://code.claude.com/docs/en/auto-mode-config	2026-12-23T17:49:03.753Z
 code	https://code.claude.com/docs/en/best-practices	2026-12-21T19:26:09.394Z
-code	https://code.claude.com/docs/en/changelog	2026-12-23T00:11:22.586Z
+code	https://code.claude.com/docs/en/changelog	2026-12-23T06:09:11.955Z
 code	https://code.claude.com/docs/en/channels	2026-12-21T16:04:44.689Z
 code	https://code.claude.com/docs/en/channels-reference	2026-12-18T20:51:26.640Z
 code	https://code.claude.com/docs/en/checkpointing	2026-12-16T20:34:17.225Z
 code	https://code.claude.com/docs/en/chrome	2026-12-21T16:39:32.506Z
-code	https://code.claude.com/docs/en/claude-apps-gateway	2026-12-22T00:24:42.777Z
+code	https://code.claude.com/docs/en/claude-apps-gateway	2026-12-23T17:56:15.693Z
 code	https://code.claude.com/docs/en/claude-apps-gateway-config	2026-12-22T00:24:42.777Z
 code	https://code.claude.com/docs/en/claude-apps-gateway-deploy	2026-12-22T00:22:48.557Z
-code	https://code.claude.com/docs/en/claude-apps-gateway-on-aws	2026-12-17T19:16:05.914Z
-code	https://code.claude.com/docs/en/claude-apps-gateway-on-gcp	2026-12-17T19:15:49.885Z
+code	https://code.claude.com/docs/en/claude-apps-gateway-on-aws	2026-12-23T17:56:15.693Z
+code	https://code.claude.com/docs/en/claude-apps-gateway-on-gcp	2026-12-23T17:56:15.693Z
 code	https://code.claude.com/docs/en/claude-apps-gateway-spend-limits	2026-12-21T13:26:41.648Z
 code	https://code.claude.com/docs/en/claude-code-on-the-web	2026-12-22T00:14:03.053Z
-code	https://code.claude.com/docs/en/claude-directory	2026-12-22T00:25:34.511Z
+code	https://code.claude.com/docs/en/claude-directory	2026-12-23T17:56:15.693Z
 code	https://code.claude.com/docs/en/claude-models-on-google-cloud-anthropic-managed	2026-12-21T15:30:39.326Z
 code	https://code.claude.com/docs/en/claude-platform-on-aws	2026-12-21T19:26:09.394Z
-code	https://code.claude.com/docs/en/claude-projects	2026-12-22T00:14:03.053Z
+code	https://code.claude.com/docs/en/claude-projects	2026-12-23T17:49:03.753Z
 code	https://code.claude.com/docs/en/claude-security	2026-12-19T15:44:16.889Z
-code	https://code.claude.com/docs/en/claude-ship	2026-12-21T15:30:39.326Z
-code	https://code.claude.com/docs/en/cli-reference	2026-12-22T00:16:46.469Z
+code	https://code.claude.com/docs/en/claude-ship	2026-12-23T17:56:15.693Z
+code	https://code.claude.com/docs/en/cli-reference	2026-12-23T17:40:19.380Z
 code	https://code.claude.com/docs/en/cloud-environments	2026-12-22T00:14:03.053Z
 code	https://code.claude.com/docs/en/code-mode	2026-12-21T19:26:09.394Z
-code	https://code.claude.com/docs/en/code-review	2026-12-18T16:31:06.663Z
+code	https://code.claude.com/docs/en/code-review	2026-12-23T17:56:15.693Z
 code	https://code.claude.com/docs/en/code-review-costs	2026-12-22T17:12:48.785Z
 code	https://code.claude.com/docs/en/code-review-customize	2026-12-21T16:12:57.320Z
 code	https://code.claude.com/docs/en/code-review-local	2026-12-18T16:31:06.663Z
@@ -82,11 +82,11 @@ code	https://code.claude.com/docs/en/code-review-troubleshooting	2026-12-22T17:1
 code	https://code.claude.com/docs/en/commands	2026-12-22T00:16:46.469Z
 code	https://code.claude.com/docs/en/common-workflows	2026-12-16T14:31:20.339Z
 code	https://code.claude.com/docs/en/computer-use	2026-12-21T16:39:32.506Z
-code	https://code.claude.com/docs/en/context-window	2026-12-21T16:17:07.908Z
+code	https://code.claude.com/docs/en/context-window	2026-12-23T17:56:15.693Z
 code	https://code.claude.com/docs/en/corporate-launcher	2026-12-21T23:53:39.207Z
 code	https://code.claude.com/docs/en/costs	2026-12-18T20:57:23.041Z
 code	https://code.claude.com/docs/en/cross-session-messaging	2026-12-21T16:39:32.506Z
-code	https://code.claude.com/docs/en/data-usage	2026-12-21T15:29:19.315Z
+code	https://code.claude.com/docs/en/data-usage	2026-12-23T17:56:15.693Z
 code	https://code.claude.com/docs/en/debug-your-config	2026-12-21T16:08:13.302Z
 code	https://code.claude.com/docs/en/deep-links	2026-12-22T00:16:46.469Z
 code	https://code.claude.com/docs/en/desktop	2026-12-22T00:16:46.469Z
@@ -98,27 +98,27 @@ code	https://code.claude.com/docs/en/desktop-ssh	2026-12-22T00:12:18.713Z
 code	https://code.claude.com/docs/en/desktop-ssh-admin	2026-12-22T00:25:17.967Z
 code	https://code.claude.com/docs/en/desktop-ssh-troubleshooting	2026-12-22T00:25:17.967Z
 code	https://code.claude.com/docs/en/desktop-wsl	2026-12-22T00:12:18.713Z
-code	https://code.claude.com/docs/en/devcontainer	2026-12-18T04:02:12.525Z
+code	https://code.claude.com/docs/en/devcontainer	2026-12-23T17:56:15.693Z
 code	https://code.claude.com/docs/en/env-vars	2026-12-22T23:11:48.393Z
 code	https://code.claude.com/docs/en/errors	2026-12-22T23:12:04.664Z
 code	https://code.claude.com/docs/en/eval-builder	2026-12-16T14:31:20.339Z
 code	https://code.claude.com/docs/en/fast-mode	2026-12-21T19:26:09.394Z
 code	https://code.claude.com/docs/en/feature-availability	2026-12-22T00:16:46.469Z
-code	https://code.claude.com/docs/en/features-overview	2026-12-16T19:09:02.966Z
+code	https://code.claude.com/docs/en/features-overview	2026-12-23T17:56:15.693Z
 code	https://code.claude.com/docs/en/fullscreen	2026-12-17T03:04:15.925Z
-code	https://code.claude.com/docs/en/gateways	2026-12-17T19:14:08.077Z
-code	https://code.claude.com/docs/en/github-actions	2026-12-22T00:14:03.053Z
+code	https://code.claude.com/docs/en/gateways	2026-12-23T17:56:15.693Z
+code	https://code.claude.com/docs/en/github-actions	2026-12-23T17:49:03.753Z
 code	https://code.claude.com/docs/en/github-actions-cloud-providers	2026-12-15T19:21:50.460Z
 code	https://code.claude.com/docs/en/github-enterprise-server	2026-12-22T00:23:15.034Z
 code	https://code.claude.com/docs/en/gitlab-ci-cd	2026-12-09T16:06:55.345Z
 code	https://code.claude.com/docs/en/glossary	2026-12-20T17:53:01.833Z
 code	https://code.claude.com/docs/en/goal	2026-12-22T00:17:50.391Z
 code	https://code.claude.com/docs/en/google-vertex-ai	2026-12-21T19:26:28.439Z
-code	https://code.claude.com/docs/en/headless	2026-12-20T18:51:20.484Z
+code	https://code.claude.com/docs/en/headless	2026-12-23T17:56:35.652Z
 code	https://code.claude.com/docs/en/hipaa-setup	2026-12-21T23:53:39.207Z
-code	https://code.claude.com/docs/en/hooks	2026-12-22T23:11:48.393Z
+code	https://code.claude.com/docs/en/hooks	2026-12-23T17:56:15.693Z
 code	https://code.claude.com/docs/en/hooks-guide	2026-12-22T00:25:01.256Z
-code	https://code.claude.com/docs/en/how-claude-code-works	2026-12-21T16:21:06.708Z
+code	https://code.claude.com/docs/en/how-claude-code-works	2026-12-23T17:56:15.693Z
 code	https://code.claude.com/docs/en/interactive-mode	2026-12-22T00:04:10.515Z
 code	https://code.claude.com/docs/en/jetbrains	2026-12-10T04:58:59.037Z
 code	https://code.claude.com/docs/en/keybindings	2026-12-22T00:04:10.515Z
@@ -128,11 +128,11 @@ code	https://code.claude.com/docs/en/llm-gateway	2026-12-21T13:26:41.648Z
 code	https://code.claude.com/docs/en/llm-gateway-connect	2026-12-22T00:20:26.017Z
 code	https://code.claude.com/docs/en/llm-gateway-protocol	2026-12-22T00:03:29.866Z
 code	https://code.claude.com/docs/en/llm-gateway-rollout	2026-12-22T00:25:17.967Z
-code	https://code.claude.com/docs/en/managed-mcp	2026-12-22T00:24:42.777Z
-code	https://code.claude.com/docs/en/managed-settings	2026-12-22T23:11:48.393Z
+code	https://code.claude.com/docs/en/managed-mcp	2026-12-23T17:40:19.380Z
+code	https://code.claude.com/docs/en/managed-settings	2026-12-23T17:56:15.693Z
 code	https://code.claude.com/docs/en/mcp	2026-12-22T00:16:46.469Z
 code	https://code.claude.com/docs/en/mcp-quickstart	2026-12-21T16:08:13.302Z
-code	https://code.claude.com/docs/en/memory	2026-12-21T16:17:07.908Z
+code	https://code.claude.com/docs/en/memory	2026-12-23T17:56:15.693Z
 code	https://code.claude.com/docs/en/microsoft-foundry	2026-12-21T23:54:22.581Z
 code	https://code.claude.com/docs/en/mobile	2026-12-22T23:11:48.393Z
 code	https://code.claude.com/docs/en/model-config	2026-12-22T00:04:10.515Z
@@ -148,7 +148,7 @@ code	https://code.claude.com/docs/en/plugins/anthropic-marketplaces	2026-12-14T1
 code	https://code.claude.com/docs/en/plugins/cli-hints	2026-12-02T20:54:34.782Z
 code	https://code.claude.com/docs/en/plugins/cli-reference	2026-12-22T23:11:48.393Z
 code	https://code.claude.com/docs/en/plugins/code-intelligence	2026-12-16T14:37:00.489Z
-code	https://code.claude.com/docs/en/plugins/components	2026-12-17T14:06:04.712Z
+code	https://code.claude.com/docs/en/plugins/components	2026-12-23T17:56:15.693Z
 code	https://code.claude.com/docs/en/plugins/create	2026-12-21T15:30:39.326Z
 code	https://code.claude.com/docs/en/plugins/create-marketplace	2026-12-21T15:30:39.326Z
 code	https://code.claude.com/docs/en/plugins/dependencies	2026-12-03T06:04:50.741Z
@@ -163,27 +163,27 @@ code	https://code.claude.com/docs/en/plugins/mods/api	2026-12-16T20:36:44.131Z
 code	https://code.claude.com/docs/en/plugins/mods/create	2026-12-16T19:05:29.255Z
 code	https://code.claude.com/docs/en/plugins/mods/events	2026-12-16T22:26:22.083Z
 code	https://code.claude.com/docs/en/plugins/mods/gallery	2026-12-10T20:58:30.556Z
-code	https://code.claude.com/docs/en/plugins/mods/interface	2026-12-18T20:59:54.573Z
+code	https://code.claude.com/docs/en/plugins/mods/interface	2026-12-23T17:56:15.693Z
 code	https://code.claude.com/docs/en/plugins/mods/overview	2026-12-17T03:04:15.925Z
 code	https://code.claude.com/docs/en/plugins/mods/reference	2026-12-16T22:26:22.083Z
 code	https://code.claude.com/docs/en/plugins/mods/test	2026-12-03T17:07:20.722Z
 code	https://code.claude.com/docs/en/plugins/mods/troubleshoot	2026-12-10T05:08:51.327Z
 code	https://code.claude.com/docs/en/plugins/org	2026-12-21T16:15:22.944Z
-code	https://code.claude.com/docs/en/plugins/overview	2026-12-21T15:30:39.326Z
+code	https://code.claude.com/docs/en/plugins/overview	2026-12-23T17:56:15.693Z
 code	https://code.claude.com/docs/en/plugins/publish	2026-12-21T16:21:27.427Z
 code	https://code.claude.com/docs/en/plugins/relevance	2026-12-10T00:10:33.018Z
 code	https://code.claude.com/docs/en/plugins/security	2026-12-18T20:58:10.854Z
 code	https://code.claude.com/docs/en/plugins/troubleshooting	2026-12-22T23:11:48.393Z
-code	https://code.claude.com/docs/en/pr-steward	2026-12-18T16:31:06.663Z
-code	https://code.claude.com/docs/en/pr-steward-pull-requests	2026-12-22T17:12:48.785Z
+code	https://code.claude.com/docs/en/pr-steward	2026-12-23T17:56:15.693Z
+code	https://code.claude.com/docs/en/pr-steward-pull-requests	2026-12-23T17:56:15.693Z
 code	https://code.claude.com/docs/en/pr-steward-security	2026-12-03T06:12:22.722Z
 code	https://code.claude.com/docs/en/pr-steward-setup	2026-12-22T17:12:48.785Z
 code	https://code.claude.com/docs/en/pr-steward-troubleshooting	2026-12-18T16:31:06.663Z
-code	https://code.claude.com/docs/en/prompt-caching	2026-12-22T23:11:48.393Z
-code	https://code.claude.com/docs/en/prompt-library	2026-12-15T22:41:20.762Z
+code	https://code.claude.com/docs/en/prompt-caching	2026-12-23T17:56:15.693Z
+code	https://code.claude.com/docs/en/prompt-library	2026-12-23T17:56:15.693Z
 code	https://code.claude.com/docs/en/quickstart	2026-11-25T00:35:16.561Z
-code	https://code.claude.com/docs/en/remote-control	2026-12-22T23:11:48.393Z
-code	https://code.claude.com/docs/en/routines	2026-12-22T00:16:46.469Z
+code	https://code.claude.com/docs/en/remote-control	2026-12-23T17:49:03.753Z
+code	https://code.claude.com/docs/en/routines	2026-12-23T17:49:03.753Z
 code	https://code.claude.com/docs/en/sandbox-admin-config	2026-12-22T00:23:33.217Z
 code	https://code.claude.com/docs/en/sandbox-environments	2026-12-15T19:52:51.103Z
 code	https://code.claude.com/docs/en/sandbox-reference	2026-12-16T19:03:20.489Z
@@ -193,15 +193,15 @@ code	https://code.claude.com/docs/en/sandboxing	2026-12-14T18:47:11.055Z
 code	https://code.claude.com/docs/en/scheduled-tasks	2026-12-21T23:54:59.391Z
 code	https://code.claude.com/docs/en/security	2026-12-11T18:57:04.022Z
 code	https://code.claude.com/docs/en/security-guidance	2026-12-15T17:04:25.365Z
-code	https://code.claude.com/docs/en/self-hosted-agent-proxy	2026-12-21T15:30:39.326Z
+code	https://code.claude.com/docs/en/self-hosted-agent-proxy	2026-12-23T17:56:15.693Z
 code	https://code.claude.com/docs/en/self-hosted-agent-proxy-credentials	2026-12-21T15:30:39.326Z
-code	https://code.claude.com/docs/en/self-hosted-agent-proxy-data	2026-12-18T20:41:24.506Z
+code	https://code.claude.com/docs/en/self-hosted-agent-proxy-data	2026-12-23T17:56:15.693Z
 code	https://code.claude.com/docs/en/self-hosted-agent-proxy-deploy	2026-12-19T04:40:48.598Z
 code	https://code.claude.com/docs/en/self-hosted-agent-proxy-hooks	2026-12-18T21:04:46.384Z
 code	https://code.claude.com/docs/en/self-hosted-agent-proxy-reference	2026-12-18T21:04:46.384Z
-code	https://code.claude.com/docs/en/self-hosted-agent-proxy-setup	2026-12-19T04:40:48.598Z
+code	https://code.claude.com/docs/en/self-hosted-agent-proxy-setup	2026-12-23T17:56:15.693Z
 code	https://code.claude.com/docs/en/self-hosted-agent-proxy-troubleshooting	2026-12-19T04:40:48.598Z
-code	https://code.claude.com/docs/en/self-hosted-environments	2026-12-22T00:14:03.053Z
+code	https://code.claude.com/docs/en/self-hosted-environments	2026-12-23T17:56:15.693Z
 code	https://code.claude.com/docs/en/self-hosted-environments-configuration	2026-12-22T00:14:03.053Z
 code	https://code.claude.com/docs/en/self-hosted-environments-deploy	2026-12-22T00:14:03.053Z
 code	https://code.claude.com/docs/en/self-hosted-environments-identity	2026-12-18T19:48:38.016Z
@@ -210,12 +210,12 @@ code	https://code.claude.com/docs/en/self-hosted-environments-reference	2026-12-
 code	https://code.claude.com/docs/en/self-hosted-environments-testing	2026-11-19T22:58:28.681Z
 code	https://code.claude.com/docs/en/server-managed-settings	2026-12-22T00:24:42.777Z
 code	https://code.claude.com/docs/en/sessions	2026-12-22T23:11:48.393Z
-code	https://code.claude.com/docs/en/settings	2026-12-22T23:11:48.393Z
+code	https://code.claude.com/docs/en/settings	2026-12-23T17:56:15.693Z
 code	https://code.claude.com/docs/en/settings-example	2026-12-22T00:24:42.777Z
-code	https://code.claude.com/docs/en/settings-reference	2026-12-22T23:11:48.393Z
+code	https://code.claude.com/docs/en/settings-reference	2026-12-23T17:56:15.693Z
 code	https://code.claude.com/docs/en/setup	2026-12-22T23:27:04.326Z
 code	https://code.claude.com/docs/en/share-sessions	2026-12-16T02:03:15.502Z
-code	https://code.claude.com/docs/en/ship-command	2026-12-18T23:35:27.675Z
+code	https://code.claude.com/docs/en/ship-command	2026-12-23T17:56:15.693Z
 code	https://code.claude.com/docs/en/ship-command-troubleshooting	2026-12-18T23:35:27.675Z
 code	https://code.claude.com/docs/en/skills	2026-12-21T14:33:15.303Z
 code	https://code.claude.com/docs/en/statusline	2026-12-17T16:28:54.806Z
@@ -1202,11 +1202,9 @@ platform	https://platform.claude.com/docs/en/build-with-claude/skills-guide
 platform	https://platform.claude.com/docs/en/build-with-claude/streaming	
 platform	https://platform.claude.com/docs/en/build-with-claude/structured-outputs	
 platform	https://platform.claude.com/docs/en/build-with-claude/structured-outputs/classify-content	
-platform	https://platform.claude.com/docs/en/build-with-claude/structured-outputs/combine-with-strict-tool-use	
+platform	https://platform.claude.com/docs/en/build-with-claude/structured-outputs/earlier-models	
 platform	https://platform.claude.com/docs/en/build-with-claude/structured-outputs/extract-data	
 platform	https://platform.claude.com/docs/en/build-with-claude/structured-outputs/format-api-responses	
-platform	https://platform.claude.com/docs/en/build-with-claude/structured-outputs/later-models	
-platform	https://platform.claude.com/docs/en/build-with-claude/structured-outputs/output-that-never-matches	
 platform	https://platform.claude.com/docs/en/build-with-claude/structured-outputs/raw-json-schema	
 platform	https://platform.claude.com/docs/en/build-with-claude/structured-outputs/schema-rules	
 platform	https://platform.claude.com/docs/en/build-with-claude/structured-outputs/sdk-helpers	
@@ -1795,11 +1793,9 @@ platform	https://platform.claude.com/docs/id/build-with-claude/skills-guide
 platform	https://platform.claude.com/docs/id/build-with-claude/streaming	
 platform	https://platform.claude.com/docs/id/build-with-claude/structured-outputs	
 platform	https://platform.claude.com/docs/id/build-with-claude/structured-outputs/classify-content	
-platform	https://platform.claude.com/docs/id/build-with-claude/structured-outputs/combine-with-strict-tool-use	
+platform	https://platform.claude.com/docs/id/build-with-claude/structured-outputs/earlier-models	
 platform	https://platform.claude.com/docs/id/build-with-claude/structured-outputs/extract-data	
 platform	https://platform.claude.com/docs/id/build-with-claude/structured-outputs/format-api-responses	
-platform	https://platform.claude.com/docs/id/build-with-claude/structured-outputs/later-models	
-platform	https://platform.claude.com/docs/id/build-with-claude/structured-outputs/output-that-never-matches	
 platform	https://platform.claude.com/docs/id/build-with-claude/structured-outputs/raw-json-schema	
 platform	https://platform.claude.com/docs/id/build-with-claude/structured-outputs/schema-rules	
 platform	https://platform.claude.com/docs/id/build-with-claude/structured-outputs/sdk-helpers	

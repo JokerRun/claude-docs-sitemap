@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/structured-outputs/classify-content
-fetched_at: 2026-12-22T02:12:03.361829Z
-sha256: 8255d7bbf850c5c333f4f4d96e9b7b5054dcc62d9d98d001d2022ecf2ec69ddb
+fetched_at: 2026-12-24T02:12:15.003987Z
+sha256: d2f7a809efeba961ebd4c9bf0a109262c39b4f70d91580b687215cab2f807c44
 ---
 
 ---
@@ -371,10 +371,10 @@ Permintaan ini meminta kategori, skor kepercayaan, tag, dan sentimen dari umpan 
 
 <CardGroup cols={2}>
   <Card title="Aturan skema output terstruktur" icon="check" href="https://platform.claude.com/docs/id/build-with-claude/structured-outputs/schema-rules">
-    Fitur JSON Schema yang didukung, urutan properti, batas kompleksitas, dan caching.
+    Fitur JSON Schema yang didukung, urutan properti, batas kompleksitas, dan kompilasi skema.
   </Card>
 
   <Card title="Pemecahan masalah output terstruktur" icon="wrench" href="https://platform.claude.com/docs/id/build-with-claude/structured-outputs/troubleshooting">
-    Perbaiki kesalahan skema dan output yang tidak sesuai dengan skema Anda.
+    Perbaiki JSON yang terpotong, kesalahan skema, dan nilai yang tidak terduga.
   </Card>
 </CardGroup>

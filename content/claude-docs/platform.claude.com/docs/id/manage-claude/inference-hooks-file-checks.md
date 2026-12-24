@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/inference-hooks-file-checks
-fetched_at: 2026-12-09T02:13:11.405175Z
-sha256: ccb291eea678b6b517a399b481a762a550bd00a391fa43a02d8c26d68950642b
+fetched_at: 2026-12-24T02:12:15.003987Z
+sha256: c9538c4938054711bb829f5278de50e93915848ba361355ecf21dd3df00ffc74
 ---
 
 ---
@@ -11,7 +11,11 @@ url: https://platform.claude.com/docs/id/manage-claude/inference-hooks-file-chec
 description: Periksa file yang diunggah anggota di claude.ai dengan server keamanan AI Anda sebelum file tersebut disimpan.
 ---
 
-Pemeriksaan file mengirimkan detail file yang diunggah anggota di claude.ai ke server keamanan AI Anda. Pemeriksaan ini dilakukan sebelum file disimpan atau mencapai Claude. Permintaan tersebut, yang disebut frame file, memuat metadata dan label sensitivitas file tersebut. Permintaan ini juga memuat ID anggota dan, jika tersedia, alamat email, aplikasi yang mereka gunakan, serta ID percakapan yang dikirim oleh aplikasi.
+Pemeriksaan file mengirimkan detail file yang diunggah anggota di claude.ai ke server keamanan AI Anda. Server Anda dapat mengizinkan atau menolak unggahan tersebut sebelum file disimpan atau mencapai Claude. Permintaan tersebut, yang disebut frame file, memuat hal-hal berikut:
+
+* Metadata dan label sensitivitas file tersebut, serta kontennya hanya jika **Send file content** aktif
+* ID anggota, alamat email, dan [nama grup](https://platform.claude.com/docs/id/manage-claude/inference-hooks-endpoint#user-groups), masing-masing jika tersedia
+* Aplikasi yang digunakan anggota, dan ID percakapan jika aplikasi mengirimkannya
 
 Pemeriksaan file tersedia dalam versi beta untuk organisasi Claude Enterprise, dan beberapa organisasi, seperti yang memiliki paket Enterprise yang siap HIPAA, tidak dapat menggunakannya; lihat [Memilih apa yang diperiksa](https://platform.claude.com/docs/id/manage-claude/inference-hooks-configuration#choose-what-to-check).
 

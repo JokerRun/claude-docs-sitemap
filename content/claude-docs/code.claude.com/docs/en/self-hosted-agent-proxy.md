@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/self-hosted-agent-proxy
-fetched_at: 2026-12-22T02:12:03.361829Z
-sha256: 95a147a05bb63d2c346aeeeb8c43dd3812e6dab1030d331911340ae8929e2915
+fetched_at: 2026-12-24T02:12:15.003987Z
+sha256: 9eba1112673fc44ca89d9601defef78a816477d8213943dba56ae0528b3db3a6
 ---
 
 ---
@@ -35,7 +35,7 @@ By default, the runner [registers](https://code.claude.com/docs/en/self-hosted-a
 
 This diagram shows where each part runs, including the optional [orchestrator](https://code.claude.com/docs/en/self-hosted-environments-configuration.md#on-demand-runners) that starts on-demand runners, and what goes to Anthropic:
 
-![Diagram of a self-hosted environment with an Agent Proxy: runners and their sessions send their requests to the proxy, which checks them with Anthropic, forwards API calls to Anthropic, and forwards allowed requests to the hosts that sessions call. An optional orchestrator starts runners and polls Anthropic directly.](https://mintcdn.com/claude-code/3UF4C8bFzuw5Vn6B/images/self-hosted-agent-proxy-pieces.svg?fit=max\&auto=format\&n=3UF4C8bFzuw5Vn6B\&q=85\&s=53e747968fbd715910f74a365fdcda5c)
+![Diagram of a self-hosted environment with an Agent Proxy: runners and their sessions send their requests to the proxy, which checks them with Anthropic, forwards API calls to Anthropic, and forwards allowed requests to the hosts that sessions call. An optional orchestrator starts runners and polls Anthropic directly.](https://mintcdn.com/claude-code/YB7cfQ3GGHWloF2k/images/self-hosted-agent-proxy-pieces.svg?fit=max\&auto=format\&n=YB7cfQ3GGHWloF2k\&q=85\&s=9fdd7f88abf431cc9e306eb6ea9058b5)
 
 ### Path of a session's request through the Agent Proxy
 

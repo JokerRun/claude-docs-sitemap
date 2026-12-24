@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/telemetry_destinations/workspaces/remove
-fetched_at: 2026-12-23T02:12:19.958008Z
-sha256: b80be31e0a3c3bde4f9d0908cc11f41517e315c3f9b169a18df05fd61996ddd9
+fetched_at: 2026-12-24T02:12:15.003987Z
+sha256: 2c1f8079a89e00992405defa958ebea922599ffbb8cd9c6b1209889fbc4cc0c8
 ---
 
 ---
@@ -154,11 +154,11 @@ See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
-
-  - `"resumption-2026-10-08"`
 
 ## Returns
 

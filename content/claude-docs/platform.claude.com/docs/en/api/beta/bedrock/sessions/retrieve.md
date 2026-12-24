@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/bedrock/sessions/retrieve
-fetched_at: 2026-12-23T02:12:19.958008Z
-sha256: 8b2c61943d29b81307833f304ae891389b776b5970353d57554644fca81ed138
+fetched_at: 2026-12-24T02:12:15.003987Z
+sha256: 8a4b72c9e7c06cfb05d28a4c3be10e7b7bd7f99e45a4570dd74f5b53d95a8064
 ---
 
 ---
@@ -144,11 +144,11 @@ Get Session
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
-
-  - `"resumption-2026-10-08"`
 
 ## Returns
 

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/external_storage/activate
-fetched_at: 2026-12-23T02:12:19.958008Z
-sha256: 19008a69e6978767f6dcd73b305c5a2d0c7bde0db50ec507137345b6d069c9b1
+fetched_at: 2026-12-24T02:12:15.003987Z
+sha256: dbc5558155d3250594e7bf6805d1a1e3cbfdd8c053ec954c8847e1463c27329c
 ---
 
 ---
@@ -146,11 +146,11 @@ check.
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
-
-  - `"resumption-2026-10-08"`
 
 ## Returns
 

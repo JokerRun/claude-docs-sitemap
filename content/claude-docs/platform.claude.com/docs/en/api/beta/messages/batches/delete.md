@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/messages/batches/delete
-fetched_at: 2026-12-23T02:12:19.958008Z
-sha256: 6a01a964d13b862b2811880127d384fa9121c29cee6ea4fddb1c31e19154c568
+fetched_at: 2026-12-24T02:12:15.003987Z
+sha256: f9071aba34962b01cb49744f0c537a3f21abc8e4260a6e1cc24321c748cc3b56
 ---
 
 ---
@@ -148,11 +148,11 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
-
-  - `"resumption-2026-10-08"`
 
 - `"anthropic-workspace-id": optional string`
 

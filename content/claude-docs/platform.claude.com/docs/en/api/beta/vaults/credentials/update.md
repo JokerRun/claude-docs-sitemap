@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/vaults/credentials/update
-fetched_at: 2026-12-23T02:12:19.958008Z
-sha256: 458bc8885fa8ce946c98cf66278238d906ef7f93a151af3d2d5cc2c41de0ae08
+fetched_at: 2026-12-24T02:12:15.003987Z
+sha256: e672f5b6790fe68386a37595fa2a8e77ba39e39bb5b758f29688d3fc97c56510
 ---
 
 ---
@@ -148,11 +148,11 @@ Update a Credential
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
-
-  - `"resumption-2026-10-08"`
 
 - `"anthropic-workspace-id": optional string`
 

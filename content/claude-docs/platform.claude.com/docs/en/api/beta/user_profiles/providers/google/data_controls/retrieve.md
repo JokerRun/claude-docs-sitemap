@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/user_profiles/providers/google/data_controls/retrieve
-fetched_at: 2026-12-23T02:12:19.958008Z
-sha256: fec988fb0f2dd729f7f54ac7628496ea05db102ecd2c382249b23c34aa8a5147
+fetched_at: 2026-12-24T02:12:15.003987Z
+sha256: 58eeb408e56e43bac38358d0d372ece2ba14513fe5b4b575655f6be965682c36
 ---
 
 ---
@@ -144,11 +144,11 @@ Get the profile's encryption keys and storage buckets for Claude on Google Cloud
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
-
-  - `"resumption-2026-10-08"`
 
 - `"anthropic-workspace-id": optional string`
 

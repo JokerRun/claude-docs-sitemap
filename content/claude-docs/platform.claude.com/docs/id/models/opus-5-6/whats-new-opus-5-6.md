@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/models/opus-5-6/whats-new-opus-5-6
-fetched_at: 2026-12-23T02:12:19.958008Z
-sha256: a59a4f735f07fb4a1ca5aff7786dc65881626308bc7d54b84d29b338aad5b79b
+fetched_at: 2026-12-24T02:12:15.003987Z
+sha256: 8a481bd6dcb25863dfc5a0e8d9182dd879b30fe3971ccdb17c572920e3f5f23e
 ---
 
 ---
@@ -23,7 +23,7 @@ Perubahan berikut dapat merusak kode yang ditulis untuk Claude Opus 5.5:
 
 * [Retensi data 30 hari diwajibkan, kecuali untuk organisasi yang memenuhi syarat](https://platform.claude.com/docs/id/models/opus-5-6/whats-new-opus-5-6#data-retention)
 * [Mengedit giliran sebelumnya mengembalikan error secara default](https://platform.claude.com/docs/id/models/opus-5-6/whats-new-opus-5-6#editing-earlier-turns)
-* [Output terstruktur dapat berhenti tanpa memenuhi skema Anda](https://platform.claude.com/docs/id/models/opus-5-6/whats-new-opus-5-6#schema-checks)
+* [Output terstruktur memiliki alasan berhenti baru untuk ketidaksesuaian skema yang jarang terjadi](https://platform.claude.com/docs/id/models/opus-5-6/whats-new-opus-5-6#schema-checks)
 * [Sebagian besar kata kunci skema nonstandar mengembalikan error](https://platform.claude.com/docs/id/models/opus-5-6/whats-new-opus-5-6#schema-keywords)
 * [Penggunaan komputer di Amazon Bedrock memerlukan toolset](https://platform.claude.com/docs/id/models/opus-5-6/whats-new-opus-5-6#computer-use-toolset)
 * [Beberapa nama server MCP mengembalikan error](https://platform.claude.com/docs/id/models/opus-5-6/whats-new-opus-5-6#mcp-server-names)
@@ -46,9 +46,9 @@ Saat Anda mengirim kembali blok thinking, API memeriksa bahwa â€œsystem promptâ€
 
 Permintaan yang sama mungkin berhasil di Claude Opus 5.5, jadi [periksa apakah kode Anda mengedit giliran sebelumnya](https://platform.claude.com/docs/id/models/opus-5-6/migration-guide#keep-earlier-turns-unchanged) sebelum beralih. Jika perbaikan lain di halaman ini mengubah prompt sistem atau alat Anda, terapkan perbaikan tersebut di percakapan baru.
 
-### Output terstruktur dapat berhenti tanpa memenuhi skema Anda
+### Output terstruktur memiliki alasan berhenti baru untuk ketidaksesuaian skema yang jarang terjadi
 
-Dengan [output terstruktur](https://platform.claude.com/docs/id/build-with-claude/structured-outputs) atau [penggunaan alat ketat](https://platform.claude.com/docs/id/agents-and-tools/tool-use/strict-tool-use), Claude Opus 5.6 dapat gagal menghasilkan output yang sesuai dengan skema Anda. Respons kemudian berakhir dengan alasan berhenti `schema_enforcement_failed`. Amazon Bedrock mengembalikan error sebagai gantinya.
+Respons yang tidak sesuai dengan skema Anda dapat memiliki alasan berhenti `schema_enforcement_failed`, yang tidak dikembalikan oleh Claude Opus 5.5. Amazon Bedrock mengembalikan error sebagai gantinya. Hal ini berlaku untuk [output terstruktur](https://platform.claude.com/docs/id/build-with-claude/structured-outputs) dan [penggunaan alat ketat](https://platform.claude.com/docs/id/agents-and-tools/tool-use/strict-tool-use). Untuk mempelajari lebih lanjut, lihat [Pemecahan masalah output terstruktur](https://platform.claude.com/docs/id/build-with-claude/structured-outputs/troubleshooting#schema-enforcement-failed).
 
 Sebelum Anda mem-parsing JSON atau menjalankan panggilan alat strict, [periksa alasan berhenti dan tangani kegagalan](https://platform.claude.com/docs/id/models/opus-5-6/migration-guide#schema-checks).
 

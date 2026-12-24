@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/bedrock/agents/create
-fetched_at: 2026-12-23T02:12:19.958008Z
-sha256: 51713d310a7ee3099b0a68aee97f373c5d78bd934e26829816846c2601064ac5
+fetched_at: 2026-12-24T02:12:15.003987Z
+sha256: 3b99cefd7dbe3d58cb05152d5ae7b4c524ea6ac204d3b42a8a11cf0c92f4e5a3
 ---
 
 ---
@@ -138,11 +138,11 @@ Create Agent
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
-
-  - `"resumption-2026-10-08"`
 
 ## Body parameters
 

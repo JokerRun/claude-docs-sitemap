@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/claude_tag/bundles/domains/list
-fetched_at: 2026-12-23T02:12:19.958008Z
-sha256: 066472c97c2961923b637f85943a6fa99a5ed76bd93f30f5be2cdffbc8562fea
+fetched_at: 2026-12-24T02:12:15.003987Z
+sha256: 4b009a608416f33552630d842295996b5adfcc575498a24d6e664ec8ed0de3b9
 ---
 
 ---
@@ -156,11 +156,11 @@ List the hosts that a Bundle allows or blocks, newest first by `created_at`.
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
-
-  - `"resumption-2026-10-08"`
 
 ## Returns
 

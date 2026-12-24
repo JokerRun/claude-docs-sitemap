@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/spend_limits
-fetched_at: 2026-12-22T02:12:03.361829Z
-sha256: 94dc2d07730e09d51be4427ddd1abf651dcb83776844497ba381c0c1fc1803f4
+fetched_at: 2026-12-24T02:12:15.003987Z
+sha256: f595a8f26678bf59bd054f073540561284333dd4bbfdb738ee12f882bc0f05ec
 ---
 
 ---
@@ -147,6 +147,8 @@ Anthropic account team.
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"resumption-2026-10-08"`
 
   - `"thinking-display-titles-2026-12-01"`
 
@@ -911,6 +913,8 @@ come in a fixed order that is not creation order.
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"resumption-2026-10-08"`
 
   - `"thinking-display-titles-2026-12-01"`
 

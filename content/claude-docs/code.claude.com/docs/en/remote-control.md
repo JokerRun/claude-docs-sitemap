@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/remote-control
-fetched_at: 2026-12-23T02:12:19.958008Z
-sha256: eff03c3976ee2b8a69d28cb5974d0200a8bc8e5c2dbf7d82a302bce6a97cbd13
+fetched_at: 2026-12-24T02:12:15.003987Z
+sha256: 644da9a8bdc86123489ee121fb406e952f2c596355455f9e4fb7dc6f2c1a56f3
 ---
 
 ---
@@ -427,7 +427,7 @@ While you type in the connected terminal, Claude Code skips mobile push notifica
   * `/focus`, from v2.1.281: pass `on` or `off` as an argument, for example `/focus on`, or run it with no argument to toggle the [focus view](https://code.claude.com/docs/en/commands.md#all-commands). Both forms apply to the current session only and leave your saved selection unchanged.
   * `/plan` and `/subtask`, from v2.1.345 with [feature-flag fetching](https://code.claude.com/docs/en/env-vars.md#features-that-need-feature-flag-fetching) on: pass the task as an argument, for example `/plan fix the auth bug`.
   * [`/autofix-pr`](https://code.claude.com/docs/en/claude-code-on-the-web#auto-fix-pull-requests), from v2.1.345 with feature-flag fetching on: select **Start auto-fix** when the app asks, then give your instructions in the cloud session that starts.
-  * [`/ultrareview`](https://code.claude.com/docs/en/ultrareview) in the mobile app only, from v2.1.345 with feature-flag fetching on: select **Run ultrareview** when the app asks.
+  * [`/ultrareview`](https://code.claude.com/docs/en/ultrareview), from v2.1.345 with feature-flag fetching on: select **Run ultrareview** when Claude Code asks.
 
 ## Authorize a connector again from your shell
 

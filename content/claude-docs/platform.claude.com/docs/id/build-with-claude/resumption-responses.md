@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/resumption-responses
-fetched_at: 2026-12-23T02:12:19.958008Z
-sha256: 1a4de0e79e5a34bd05955fedc8940d46e5744008c44c671288e0255989b64146
+fetched_at: 2026-12-24T02:12:15.003987Z
+sha256: 71b0f8c5b07f7968dab320ad5109fbf690e636d81cef4e9e0809d70aa691bad6
 ---
 
 ---
@@ -75,7 +75,7 @@ Dengan Resumable Messages diaktifkan, setiap respons memiliki `stop_details`. Ke
 * **Nilai seperti `end_turn`:** Giliran berakhir. Ikuti [Menangani respons terakhir](https://platform.claude.com/docs/id/build-with-claude/resumption#handle-the-last-response).
 * **`tool_use`:** Tambahkan `content` dari respons ini ke pesan `assistant` milik giliran tersebut. Kemudian, ikuti [Alat klien](https://platform.claude.com/docs/id/build-with-claude/resumption-special-cases#client-tools), karena respons sebelumnya juga dapat memiliki pemanggilan alat.
 * **`refusal`:** Jangan jalankan pemanggilan alat dari respons tersebut. Ikuti [Penolakan dan fallback dengan Resumable Messages](https://platform.claude.com/docs/id/build-with-claude/resumption-refusals).
-* **`schema_enforcement_failed`:** Buang respons tersebut, dan jangan jalankan pemanggilan alatnya. Lihat [Menangani output yang tidak pernah cocok dengan skema](https://platform.claude.com/docs/id/build-with-claude/structured-outputs/output-that-never-matches).
+* **`schema_enforcement_failed`:** Dalam kasus langka ini, buang respons tersebut, dan jangan jalankan pemanggilan alatnya. Lihat [Pemecahan masalah output terstruktur](https://platform.claude.com/docs/id/build-with-claude/structured-outputs/troubleshooting#schema-enforcement-failed).
 * **`model_context_window_exceeded`:** Lihat [Respons tidak memiliki token](https://platform.claude.com/docs/id/build-with-claude/resumption-troubleshooting#the-response-has-no-token).
 * **`max_tokens`, `server_timeout`, atau `pause_turn`:** `stop_details.resumption` memiliki tipe lain, seperti `unavailable`. Lihat [Penghentian tanpa token](https://platform.claude.com/docs/id/build-with-claude/resumption-requests#stops-with-no-token) dan [Respons tidak memiliki token](https://platform.claude.com/docs/id/build-with-claude/resumption-troubleshooting#the-response-has-no-token).
 

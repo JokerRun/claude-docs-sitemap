@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/claude_tag/slack_channels/create
-fetched_at: 2026-12-23T02:12:19.958008Z
-sha256: 713d2a989500fdffd63f0fea40b142aeac7d473a1fee25cb85439bef0841f69a
+fetched_at: 2026-12-24T02:12:15.003987Z
+sha256: 1356b242e906892311cbfd10f0045357ef4b15c142be7b64e72b419611d81b06
 ---
 
 ---
@@ -138,11 +138,11 @@ Set a Slack channel up for Claude Tag and return it with its identifier. If the 
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
-
-  - `"resumption-2026-10-08"`
 
 ## Body parameters
 

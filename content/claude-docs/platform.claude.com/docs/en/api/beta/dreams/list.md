@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/dreams/list
-fetched_at: 2026-12-23T02:12:19.958008Z
-sha256: 666d15dbaa4edb30a1e3b276bb395af15654131d69e0b6ea77a82f87fe2086fd
+fetched_at: 2026-12-24T02:12:15.003987Z
+sha256: 7cf06f3b2524d329e060de4969075a78d094a84d2418922acd5e65dcce799747
 ---
 
 ---
@@ -206,11 +206,11 @@ See the [Dreams guide](https://platform.claude.com/docs/en/managed-agents/dreams
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
-
-  - `"resumption-2026-10-08"`
 
 - `"anthropic-workspace-id": optional string`
 

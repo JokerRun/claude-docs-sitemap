@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/managed-mcp
-fetched_at: 2026-12-22T02:12:03.361829Z
-sha256: ff927ad51ca35bfe01056280f0864f18f1d546ad7035ab77c8b66962e8c42c4a
+fetched_at: 2026-12-24T02:12:15.003987Z
+sha256: 3eee72342c72a53186a73622ba43e1949c7ba0e9fbdd7ced614445e1455100ba
 ---
 
 ---
@@ -381,7 +381,7 @@ Servers that skip the allowlist check include these groups, in addition to in-pr
 * A [Claude Tag](https://code.claude.com/docs/en/claude-tag.md) session's Slack tools: the servers it uses to read the thread and post its replies load without an allowlist entry.
 * On a self-hosted runner, the `claude-code-remote` server, which loads with [only its repository tools](https://code.claude.com/docs/en/self-hosted-environments-configuration.md#turn-off-built-in-session-tools) when no entry matches it.
 
-On v2.1.337 or later, the `claude-artifacts` server that Claude uses to publish [artifacts](https://code.claude.com/docs/en/artifacts.md) also loads without an allowlist entry. If you add that server to the denylist, Claude might still publish with the built-in [`Artifact` tool](https://code.claude.com/docs/en/tools-reference). To stop Claude from publishing artifacts, [turn them off for your organization](https://code.claude.com/docs/en/artifacts.md#enable-or-disable-artifacts).
+On v2.1.337 or later, the `claude-artifacts` server that Claude uses to publish [artifacts](https://code.claude.com/docs/en/artifacts.md) can also load without an allowlist entry. If you add that server to the denylist, Claude might still publish with the built-in [`Artifact` tool](https://code.claude.com/docs/en/tools-reference). To stop Claude from publishing artifacts, [turn them off for your organization](https://code.claude.com/docs/en/artifacts.md#enable-or-disable-artifacts).
 
 For the versions that changed which `managed-mcp.json` servers are checked, and how to keep one from loading, see [How allowlists and denylists apply to the managed set](#how-allowlists-and-denylists-apply-to-the-managed-set).
 

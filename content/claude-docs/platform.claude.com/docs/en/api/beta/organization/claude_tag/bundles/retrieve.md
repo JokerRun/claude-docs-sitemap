@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/claude_tag/bundles/retrieve
-fetched_at: 2026-12-23T02:12:19.958008Z
-sha256: a1a7d68dfc6f9c93cf4faa35bcdddcdd6a7f4fa571427ec217c40da5d7efe989
+fetched_at: 2026-12-24T02:12:15.003987Z
+sha256: 87a6b606e584943350bf264abb9d8fc5164e5ff40548ef03c9d5535fb7d8e5b8
 ---
 
 ---
@@ -144,11 +144,11 @@ Get one Bundle. What the Bundle grants is not returned. Get Bundle Plugins, Get 
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
-
-  - `"resumption-2026-10-08"`
 
 ## Returns
 

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/plugins/retrieve
-fetched_at: 2026-12-23T02:12:19.958008Z
-sha256: abe2df3f44a29383d46e9d2b37f8551085eddc67fa0a5d8cd3dc2fa259b9401a
+fetched_at: 2026-12-24T02:12:15.003987Z
+sha256: f7a80e447d274254c771d95d63dfecd16ea745842bee3ea889991deacf920cab
 ---
 
 ---
@@ -156,11 +156,11 @@ The `anthropic-beta: ce-plugins-2026-09-01` header is accepted but not required.
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
-
-  - `"resumption-2026-10-08"`
 
 ## Returns
 

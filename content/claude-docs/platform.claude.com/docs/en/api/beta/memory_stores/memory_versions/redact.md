@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/memory_stores/memory_versions/redact
-fetched_at: 2026-12-23T02:12:19.958008Z
-sha256: ee745954934c4ec56b1cf7959f759a00d666fa6ee6f3cbdd40d711bbc5603d01
+fetched_at: 2026-12-24T02:12:15.003987Z
+sha256: a8106946a27d2526f9aa7940abb90e3840bc1a6e963e8d4fc9524010b87af198
 ---
 
 ---
@@ -150,11 +150,11 @@ Redact a Memory Version
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
-
-  - `"resumption-2026-10-08"`
 
 - `"anthropic-workspace-id": optional string`
 

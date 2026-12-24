@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/models/sonnet-5-6/migration-guide
-fetched_at: 2026-12-23T02:12:19.958008Z
-sha256: 2c3fbe769536865ed4894ac9e483acd862a7b4bc3af2541bd87a73f5871fca9d
+fetched_at: 2026-12-24T02:12:15.003987Z
+sha256: cd4db574cea7322a4fe2fce4721796c86303cad7bf2f0c42104df23223156387
 ---
 
 ---
@@ -1476,13 +1476,11 @@ Ganti setiap prefill sesuai dengan tujuannya:
 
 </Where>
 
-### Output terstruktur dapat berhenti tanpa memenuhi skema Anda
+### Output terstruktur memiliki alasan berhenti baru untuk ketidaksesuaian skema yang jarang terjadi
 
-Dengan [output terstruktur](https://platform.claude.com/docs/id/build-with-claude/structured-outputs) atau [penggunaan alat ketat](https://platform.claude.com/docs/id/agents-and-tools/tool-use/strict-tool-use), Claude Sonnet 5.6 dapat [gagal memenuhi skema Anda](https://platform.claude.com/docs/id/models/sonnet-5-6/whats-new-sonnet-5-6#schema-checks). Anda kemudian mendapatkan respons 200 dengan alasan berhenti `schema_enforcement_failed`, dan output-nya hilang atau belum selesai. Amazon Bedrock justru melaporkan kegagalan tersebut sebagai error 400, atau sebagai event `error` jika Anda melakukan streaming respons.
+Respons yang tidak sesuai dengan skema Anda dapat memiliki alasan berhenti `schema_enforcement_failed`, yang tidak dikembalikan oleh model Anda saat ini. Amazon Bedrock justru mengembalikan error. Hal ini berlaku untuk [output terstruktur](https://platform.claude.com/docs/id/build-with-claude/structured-outputs) dan [penggunaan alat ketat](https://platform.claude.com/docs/id/agents-and-tools/tool-use/strict-tool-use). Untuk mempelajari lebih lanjut, lihat [Pemecahan masalah output terstruktur](https://platform.claude.com/docs/id/build-with-claude/structured-outputs/troubleshooting#schema-enforcement-failed).
 
-Buang [output yang tidak valid](https://platform.claude.com/docs/id/build-with-claude/structured-outputs/output-that-never-matches), dan coba ulang dalam jumlah terbatas. Percobaan ulang jarang membantu ketika teks sumber Anda tidak memiliki nilai yang diwajibkan skema.
-
-Untuk mengurangi kemungkinan kegagalan, perbarui permintaan Anda:
+Perbarui permintaan Anda:
 
 * **Izinkan nilai yang hilang:** Jika skema mewajibkan nilai yang tidak ada dalam teks sumber Anda, model dapat mengarangnya atau gagal memenuhi skema. Izinkan `null` untuk nilai tersebut, misalnya dengan cabang `{"type": "null"}` dalam `anyOf`. Meminta `null` dalam prompt Anda saja tidak cukup.
 * **Sisakan ruang di `max_tokens` (java, php: `maxTokens`; csharp, go: `MaxTokens`):** Respons dapat menggunakan lebih banyak token output daripada yang dikembalikannya. Sediakan sekitar dua kali output yang Anda harapkan, termasuk thinking.
@@ -1490,10 +1488,11 @@ Untuk mengurangi kemungkinan kegagalan, perbarui permintaan Anda:
 Kemudian, beralihlah ke [versi terbaru SDK Anda](https://platform.claude.com/docs/id/cli-sdks-libraries/overview#latest-versions), dan perbarui kode yang membaca respons:
 
 * **Periksa alasan berhenti terlebih dahulu:** Gunakan output JSON hanya pada `end_turn`, dan jalankan pemanggilan alat hanya pada `tool_use`.
+* **Tangani `schema_enforcement_failed`:** Buang respons tersebut, dan coba ulang dalam jumlah terbatas.
 * **Baca JSON dari blok `text` terakhir:** Blok sebelumnya dapat berisi JSON yang belum selesai.
 * **Baca nilai berdasarkan kunci:** Field mungkin tidak mengikuti urutan skema Anda.
 * **Tangkap error parsing:** Di Python dan TypeScript, `client.messages.parse()` dapat memunculkan error JSON.
-* **Coba ulang error 429 dan 529:** API dapat mengembalikannya saat [mengompilasi skema output JSON](https://platform.claude.com/docs/id/build-with-claude/structured-outputs/later-models#schema-compilation).
+* **Coba ulang error 429 dan 529:** API dapat mengembalikannya saat [mengompilasi skema output JSON](https://platform.claude.com/docs/id/build-with-claude/structured-outputs/schema-rules#schema-compilation).
 
 Jika Anda melakukan streaming, lakukan dua perubahan lagi:
 

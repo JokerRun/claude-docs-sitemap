@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/handling-stop-reasons
-fetched_at: 2026-12-23T02:12:19.958008Z
-sha256: 30ada5be4bc2dda92394dc30a668bf1b342abca9bdf36b95143ceb2f638e9d56
+fetched_at: 2026-12-24T02:12:15.003987Z
+sha256: 341470f76f5e8f8c374a7deac0d17d40591c8e94e81d0716a71256a699b5543c
 ---
 
 ---
@@ -27,7 +27,7 @@ Untuk skema respons lengkap, lihat [referensi Messages API](https://platform.cla
 | [`refusal`](https://platform.claude.com/docs/id/build-with-claude/handling-stop-reasons#refusal) | Claude menolak untuk merespons. | Baca `stop_details` dan [coba ulang pada model fallback](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback). |
 | [`model_context_window_exceeded`](https://platform.claude.com/docs/id/build-with-claude/handling-stop-reasons#model-context-window-exceeded) | Respons memenuhi jendela konteks model. | Perlakukan respons sebagai terpotong. |
 | [`server_timeout`](https://platform.claude.com/docs/id/build-with-claude/handling-stop-reasons#server-timeout) (beta) | API mengakhiri permintaan yang mengaktifkan Resumable Messages pada atau sebelum [server timeout](https://platform.claude.com/docs/id/build-with-claude/resumption-requests#server-timeout) permintaan tersebut. | Perlakukan respons sebagai terpotong. [Lanjutkan giliran](https://platform.claude.com/docs/id/build-with-claude/resumption#resume-a-turn) jika `stop_details.resumption` memiliki tipe `available`. |
-| [`schema_enforcement_failed`](https://platform.claude.com/docs/id/build-with-claude/handling-stop-reasons#schema-enforcement-failed) | Pada [model yang lebih baru dari Claude 5.5](https://platform.claude.com/docs/id/build-with-claude/structured-outputs/later-models), output tidak pernah cocok dengan skema Anda. | Buang respons tersebut, dan jangan jalankan panggilan alatnya. |
+| [`schema_enforcement_failed`](https://platform.claude.com/docs/id/build-with-claude/handling-stop-reasons#schema-enforcement-failed) | Dalam kasus yang jarang terjadi, output tidak cocok dengan skema Anda. | Buang respons tersebut, dan jangan jalankan panggilan alatnya. |
 
 Dengan Resumable Messages, yang masih dalam tahap beta, satu giliran dapat mencakup beberapa permintaan. Jika sebuah permintaan mengaktifkannya, ikuti [Resumable Messages](https://platform.claude.com/docs/id/build-with-claude/resumption) alih-alih langkah dan contoh di halaman ini untuk `max_tokens`, `tool_use`, `pause_turn`, `refusal`, dan `model_context_window_exceeded`.
 
@@ -996,7 +996,7 @@ Claude berhenti karena mencapai batas [`max_tokens`](https://platform.claude.com
 <Accordion title="Blok penggunaan alat yang tidak lengkap">
   Jika respons Claude terpotong karena mencapai batas `max_tokens`, dan respons yang terpotong tersebut berisi blok penggunaan alat yang tidak lengkap, Anda perlu mencoba ulang permintaan dengan nilai `max_tokens` yang lebih tinggi untuk mendapatkan penggunaan alat secara lengkap.
 
-  Tanpa streaming, pada model yang lebih baru dari Claude 5.5, respons menghilangkan [panggilan alat ketat](https://platform.claude.com/docs/id/agents-and-tools/tool-use/strict-tool-use) yang terpotong dan tidak cocok dengan skemanya. `content` kemudian dapat kosong atau hanya berisi pemikiran. Untuk permintaan ini, coba ulang dengan batas yang lebih tinggi setelah setiap penghentian `max_tokens`. Contoh berikut ditujukan untuk alat yang tidak ketat.
+  Dengan [alat ketat](https://platform.claude.com/docs/id/agents-and-tools/tool-use/strict-tool-use), coba ulang dengan batas yang lebih tinggi setelah setiap penghentian `max_tokens`, karena respons dapat menghilangkan panggilan yang terpotong. Contoh berikut ditujukan untuk permintaan tanpa alat ketat.
 
   <CodeGroup exclude="shell:cURL, shell:CLI">
     <CodeGroupItem language="cURL">
@@ -2363,9 +2363,7 @@ API mengakhiri permintaan pada atau sebelum [server timeout](https://platform.cl
 
 ### schema\_enforcement\_failed
 
-Output Claude tidak pernah cocok dengan skema Anda. Pada model yang lebih baru dari Claude 5.5, permintaan dengan [output terstruktur](https://platform.claude.com/docs/id/build-with-claude/structured-outputs) atau [penggunaan alat ketat](https://platform.claude.com/docs/id/agents-and-tools/tool-use/strict-tool-use) dapat mengembalikan alasan berhenti ini sebagai respons HTTP 200.
-
-`content` dapat kosong atau terpotong. Buang respons tersebut, dan jangan jalankan panggilan alatnya. Anda tetap ditagih untuk respons tersebut. Untuk langkah selanjutnya, contoh, dan permintaan yang justru mengembalikan error, lihat [Menangani output yang tidak pernah cocok dengan skema](https://platform.claude.com/docs/id/build-with-claude/structured-outputs/output-that-never-matches).
+Dalam kasus yang jarang terjadi, respons dengan [output terstruktur](https://platform.claude.com/docs/id/build-with-claude/structured-outputs) atau [penggunaan alat ketat](https://platform.claude.com/docs/id/agents-and-tools/tool-use/strict-tool-use) mungkin tidak cocok dengan skema Anda. Pada model yang lebih baru dari Claude 5.5, alasan berhenti ini dapat memberi tahu Anda kapan hal itu terjadi. Buang respons tersebut, dan jangan jalankan panggilan alatnya. Untuk mempelajari lebih lanjut, lihat [Pemecahan masalah output terstruktur](https://platform.claude.com/docs/id/build-with-claude/structured-outputs/troubleshooting#schema-enforcement-failed).
 
 ## Praktik terbaik untuk menangani alasan berhenti
 
@@ -2526,7 +2524,7 @@ Biasakan untuk memeriksa `stop_reason` dalam logika penanganan respons Anda:
   ```
 </CodeGroup>
 
-Contoh-contoh ini memperlakukan nilai lain apa pun sebagai respons lengkap. Pada model yang lebih baru dari Claude 5.5, tambahkan kasus untuk [`schema_enforcement_failed`](https://platform.claude.com/docs/id/build-with-claude/handling-stop-reasons#schema-enforcement-failed) jika Anda menggunakan output terstruktur atau alat ketat.
+Contoh-contoh ini memperlakukan nilai lain apa pun sebagai respons lengkap. Tambahkan kasus untuk [`schema_enforcement_failed`](https://platform.claude.com/docs/id/build-with-claude/handling-stop-reasons#schema-enforcement-failed) jika Anda menggunakan output terstruktur atau alat ketat.
 
 ### Tangani respons terpotong dengan baik
 
@@ -3083,7 +3081,7 @@ Penting untuk membedakan antara nilai `stop_reason` dan error yang sebenarnya:
 
 * Bagian dari body respons
 * Menunjukkan mengapa pembuatan berhenti secara normal
-* Respons berisi konten yang valid, kecuali alasan berhentinya adalah [`schema_enforcement_failed`](https://platform.claude.com/docs/id/build-with-claude/handling-stop-reasons#schema-enforcement-failed)
+* Respons berisi sebuah pesan
 
 ### Error (permintaan gagal)
 

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/build-with-claude/structured-outputs/sdk-helpers
-fetched_at: 2026-12-22T02:12:03.361829Z
-sha256: 0ca1b28875f607f8d86516c331b56844f5f87670c653101d760d67bcfa08ff0f
+fetched_at: 2026-12-24T02:12:15.003987Z
+sha256: 06d828359df96501e1c1e143bd87daac3cc8ff1c78183ab1c28748be349333db
 ---
 
 ---
@@ -325,7 +325,7 @@ message.parsed_output
 
 <CardGroup cols={2}>
   <Card title="Structured outputs schema rules" icon="check" href="https://platform.claude.com/docs/en/build-with-claude/structured-outputs/schema-rules">
-    Supported JSON Schema features, property order, complexity limits, and caching.
+    Supported JSON Schema features, property order, complexity limits, and schema compilation.
   </Card>
 
   <Card title="Using a raw JSON schema for structured outputs" icon="code-brackets" href="https://platform.claude.com/docs/en/build-with-claude/structured-outputs/raw-json-schema">

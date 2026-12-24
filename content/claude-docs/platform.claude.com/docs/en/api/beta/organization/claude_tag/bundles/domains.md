@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/claude_tag/bundles/domains
-fetched_at: 2026-12-23T02:12:19.958008Z
-sha256: 34cb5d8ca9aa481efa2b935575eb4613b1ad8959bd7fa3509bc33c591e455bc0
+fetched_at: 2026-12-24T02:12:15.003987Z
+sha256: ffa300996666ae34dc2ddf0c500c9556f6f31b2ef2cb125fb494cbd3a1f2baaf
 ---
 
 ---
@@ -157,6 +157,8 @@ List the hosts that a Bundle allows or blocks, newest first by `created_at`.
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"resumption-2026-10-08"`
 
   - `"thinking-display-titles-2026-12-01"`
 
@@ -454,6 +456,8 @@ Allow or block requests in the sessions that can use a Bundle. In an Anthropic-h
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"resumption-2026-10-08"`
 
   - `"thinking-display-titles-2026-12-01"`
 
@@ -842,6 +846,8 @@ Get one Bundle Domain.
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
@@ -1133,6 +1139,8 @@ Change a Bundle Domain. It keeps its identifier. A field left out is unchanged, 
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"resumption-2026-10-08"`
 
   - `"thinking-display-titles-2026-12-01"`
 
@@ -1526,6 +1534,8 @@ Delete a Bundle Domain. Requests that it allowed or blocked are then decided by 
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"resumption-2026-10-08"`
 
   - `"thinking-display-titles-2026-12-01"`
 

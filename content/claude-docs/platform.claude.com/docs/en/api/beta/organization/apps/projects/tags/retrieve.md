@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/apps/projects/tags/retrieve
-fetched_at: 2026-12-23T02:12:19.958008Z
-sha256: 3963c6d298db7ef7ebd28a703f486bfb0473eecc7613442afef762ddfb647a84
+fetched_at: 2026-12-24T02:12:15.003987Z
+sha256: 5984e46c4cc779adb528a322bad7f77c3181ee0339a2a826a57e91c25931b685
 ---
 
 ---
@@ -150,11 +150,11 @@ Every request must include the beta header `anthropic-beta: ce-project-tags-2026
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
-
-  - `"resumption-2026-10-08"`
 
 ## Returns
 

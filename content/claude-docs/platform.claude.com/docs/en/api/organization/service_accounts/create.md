@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/organization/service_accounts/create
-fetched_at: 2026-12-05T02:13:22.434539Z
-sha256: 332e89238a8cf9ffd37163ff040f7bd4aaa0ffc0c8fb6504802d404f1ef5ca56
+fetched_at: 2026-12-24T02:12:15.003987Z
+sha256: 6391bc39e6fe548eea5b06892069ccede22b22919f7544a0629daf4359a02fe5
 ---
 
 ---
@@ -21,9 +21,9 @@ Create a service account.
 A service account is a named workload identity that federation rules
 target. `organization_role` is `developer` (default) or `admin`. A token
 with `org:admin` scope can do only what the service account's roles allow.
-Creating an `admin`-role service account requires an interactive
-credential (a user OAuth token or a Console session) — a workload may only
-create `developer`-role service accounts.
+To create an `admin`-role service account, you may need an interactive
+credential (a user OAuth token or a Console session). See [Permissions and
+constraints](https://platform.claude.com/docs/en/manage-claude/wif-admin-api?sdk_languages=http#permissions-and-constraints).
 
 ## Headers
 

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/environments/work/update
-fetched_at: 2026-12-23T02:12:19.958008Z
-sha256: 81c77578057e26c71fc09c0c04e0e67397717fea4a2dc1d92a6dacec591a5a0c
+fetched_at: 2026-12-24T02:12:15.003987Z
+sha256: bad520146ac608c5359d26319c9f03533db1301d61b69e153f99d546fec0c800
 ---
 
 ---
@@ -146,11 +146,11 @@ This endpoint accepts a Claude API key. It rejects the environment key and the w
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
-
-  - `"resumption-2026-10-08"`
 
 - `"anthropic-workspace-id": optional string`
 

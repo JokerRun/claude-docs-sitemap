@@ -51,7 +51,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/de/agent-sdk/agent-loop</loc>
-    <lastmod>2026-12-21T23:53:16.346Z</lastmod>
+    <lastmod>2026-12-23T17:56:15.693Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/agent-sdk/agent-loop"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/agent-sdk/agent-loop"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/agent-sdk/agent-loop"/>
@@ -99,7 +99,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/de/agent-sdk/cost-tracking</loc>
-    <lastmod>2026-12-17T01:13:34.042Z</lastmod>
+    <lastmod>2026-12-23T17:56:15.693Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/agent-sdk/cost-tracking"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/agent-sdk/cost-tracking"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/agent-sdk/cost-tracking"/>
@@ -179,7 +179,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/de/agent-sdk/hosting</loc>
-    <lastmod>2026-12-21T18:47:14.179Z</lastmod>
+    <lastmod>2026-12-23T17:56:15.693Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/agent-sdk/hosting"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/agent-sdk/hosting"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/agent-sdk/hosting"/>
@@ -275,7 +275,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/de/agent-sdk/permissions</loc>
-    <lastmod>2026-12-22T23:08:59.997Z</lastmod>
+    <lastmod>2026-12-23T17:56:15.693Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/agent-sdk/permissions"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/agent-sdk/permissions"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/agent-sdk/permissions"/>
@@ -643,7 +643,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/de/approvals</loc>
-    <lastmod>2026-12-19T01:48:10.335Z</lastmod>
+    <lastmod>2026-12-23T17:56:15.693Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/approvals"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/approvals"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/approvals"/>
@@ -899,7 +899,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/de/claude-apps-gateway</loc>
-    <lastmod>2026-12-22T23:08:59.997Z</lastmod>
+    <lastmod>2026-12-23T17:56:15.693Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/claude-apps-gateway"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/claude-apps-gateway"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/claude-apps-gateway"/>
@@ -947,7 +947,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/de/claude-apps-gateway-on-aws</loc>
-    <lastmod>2026-12-17T21:06:29.837Z</lastmod>
+    <lastmod>2026-12-23T17:56:15.693Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/claude-apps-gateway-on-aws"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/claude-apps-gateway-on-aws"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/claude-apps-gateway-on-aws"/>
@@ -963,7 +963,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/de/claude-apps-gateway-on-gcp</loc>
-    <lastmod>2026-12-17T21:06:29.837Z</lastmod>
+    <lastmod>2026-12-23T17:56:15.693Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/claude-apps-gateway-on-gcp"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/claude-apps-gateway-on-gcp"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/claude-apps-gateway-on-gcp"/>
@@ -1011,7 +1011,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/de/claude-directory</loc>
-    <lastmod>2026-12-22T23:08:59.997Z</lastmod>
+    <lastmod>2026-12-23T17:56:15.693Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/claude-directory"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/claude-directory"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/claude-directory"/>
@@ -1091,7 +1091,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/de/claude-ship</loc>
-    <lastmod>2026-12-21T19:25:30.834Z</lastmod>
+    <lastmod>2026-12-23T17:56:15.693Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/claude-ship"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/claude-ship"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/claude-ship"/>
@@ -1155,7 +1155,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/de/code-review</loc>
-    <lastmod>2026-12-19T01:48:10.335Z</lastmod>
+    <lastmod>2026-12-23T17:56:15.693Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/code-review"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/code-review"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/code-review"/>
@@ -1315,7 +1315,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/de/context-window</loc>
-    <lastmod>2026-12-22T23:08:59.997Z</lastmod>
+    <lastmod>2026-12-23T17:56:15.693Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/context-window"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/context-window"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/context-window"/>
@@ -1379,7 +1379,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/de/data-usage</loc>
-    <lastmod>2026-12-22T23:08:59.997Z</lastmod>
+    <lastmod>2026-12-23T17:56:15.693Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/data-usage"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/data-usage"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/data-usage"/>
@@ -1571,7 +1571,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/de/devcontainer</loc>
-    <lastmod>2026-12-22T23:08:59.997Z</lastmod>
+    <lastmod>2026-12-23T17:56:15.693Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/devcontainer"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/devcontainer"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/devcontainer"/>
@@ -1667,7 +1667,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/de/features-overview</loc>
-    <lastmod>2026-12-21T18:47:14.179Z</lastmod>
+    <lastmod>2026-12-23T17:56:15.693Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/features-overview"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/features-overview"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/features-overview"/>
@@ -1699,7 +1699,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/de/gateways</loc>
-    <lastmod>2026-12-17T21:06:29.837Z</lastmod>
+    <lastmod>2026-12-23T17:56:15.693Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/gateways"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/gateways"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/gateways"/>
@@ -1859,7 +1859,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/de/hooks</loc>
-    <lastmod>2026-12-23T01:11:31.291Z</lastmod>
+    <lastmod>2026-12-23T17:56:15.693Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/hooks"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/hooks"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/hooks"/>
@@ -1891,7 +1891,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/de/how-claude-code-works</loc>
-    <lastmod>2026-12-22T23:08:59.997Z</lastmod>
+    <lastmod>2026-12-23T17:56:15.693Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/how-claude-code-works"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/how-claude-code-works"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/how-claude-code-works"/>
@@ -2067,7 +2067,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/de/managed-settings</loc>
-    <lastmod>2026-12-23T01:11:31.291Z</lastmod>
+    <lastmod>2026-12-23T17:56:15.693Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/managed-settings"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/managed-settings"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/managed-settings"/>
@@ -2115,7 +2115,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/de/memory</loc>
-    <lastmod>2026-12-22T23:08:59.997Z</lastmod>
+    <lastmod>2026-12-23T17:56:15.693Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/memory"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/memory"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/memory"/>
@@ -2371,7 +2371,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/de/plugins/components</loc>
-    <lastmod>2026-12-17T17:15:01.780Z</lastmod>
+    <lastmod>2026-12-23T17:56:15.693Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/plugins/components"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/plugins/components"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/plugins/components"/>
@@ -2611,7 +2611,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/de/plugins/mods/interface</loc>
-    <lastmod>2026-12-22T23:08:59.997Z</lastmod>
+    <lastmod>2026-12-23T17:56:15.693Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/plugins/mods/interface"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/plugins/mods/interface"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/plugins/mods/interface"/>
@@ -2707,7 +2707,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/de/plugins/overview</loc>
-    <lastmod>2026-12-21T18:04:09.330Z</lastmod>
+    <lastmod>2026-12-23T17:56:15.693Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/plugins/overview"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/plugins/overview"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/plugins/overview"/>
@@ -2787,7 +2787,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/de/pr-steward</loc>
-    <lastmod>2026-12-19T01:48:10.335Z</lastmod>
+    <lastmod>2026-12-23T17:56:15.693Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/pr-steward"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/pr-steward"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/pr-steward"/>
@@ -2803,7 +2803,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/de/pr-steward-pull-requests</loc>
-    <lastmod>2026-12-22T20:38:50.298Z</lastmod>
+    <lastmod>2026-12-23T17:56:15.693Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/pr-steward-pull-requests"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/pr-steward-pull-requests"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/pr-steward-pull-requests"/>
@@ -2867,7 +2867,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/de/prompt-caching</loc>
-    <lastmod>2026-12-23T01:11:31.291Z</lastmod>
+    <lastmod>2026-12-23T17:56:15.693Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/prompt-caching"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/prompt-caching"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/prompt-caching"/>
@@ -2883,7 +2883,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/de/prompt-library</loc>
-    <lastmod>2026-12-16T19:16:58.381Z</lastmod>
+    <lastmod>2026-12-23T17:56:15.693Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/prompt-library"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/prompt-library"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/prompt-library"/>
@@ -3091,7 +3091,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/de/self-hosted-agent-proxy</loc>
-    <lastmod>2026-12-21T18:04:09.330Z</lastmod>
+    <lastmod>2026-12-23T17:56:15.693Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/self-hosted-agent-proxy"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/self-hosted-agent-proxy"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/self-hosted-agent-proxy"/>
@@ -3123,7 +3123,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/de/self-hosted-agent-proxy-data</loc>
-    <lastmod>2026-12-19T15:40:25.115Z</lastmod>
+    <lastmod>2026-12-23T17:56:15.693Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/self-hosted-agent-proxy-data"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/self-hosted-agent-proxy-data"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/self-hosted-agent-proxy-data"/>
@@ -3187,7 +3187,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/de/self-hosted-agent-proxy-setup</loc>
-    <lastmod>2026-12-22T23:08:59.997Z</lastmod>
+    <lastmod>2026-12-23T17:56:15.693Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/self-hosted-agent-proxy-setup"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/self-hosted-agent-proxy-setup"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/self-hosted-agent-proxy-setup"/>
@@ -3219,7 +3219,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/de/self-hosted-environments</loc>
-    <lastmod>2026-12-22T01:57:08.602Z</lastmod>
+    <lastmod>2026-12-23T17:56:15.693Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/self-hosted-environments"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/self-hosted-environments"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/self-hosted-environments"/>
@@ -3363,7 +3363,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/de/settings</loc>
-    <lastmod>2026-12-23T01:11:31.291Z</lastmod>
+    <lastmod>2026-12-23T17:56:15.693Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/settings"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/settings"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/settings"/>
@@ -3395,7 +3395,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/de/settings-reference</loc>
-    <lastmod>2026-12-23T01:11:31.291Z</lastmod>
+    <lastmod>2026-12-23T17:56:15.693Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/settings-reference"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/settings-reference"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/settings-reference"/>
@@ -3411,7 +3411,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/de/setup</loc>
-    <lastmod>2026-12-23T01:11:31.291Z</lastmod>
+    <lastmod>2026-12-23T17:56:15.693Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/setup"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/setup"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/setup"/>
@@ -3443,7 +3443,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/de/ship-command</loc>
-    <lastmod>2026-12-22T23:08:59.997Z</lastmod>
+    <lastmod>2026-12-23T17:56:15.693Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/ship-command"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/ship-command"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/ship-command"/>
@@ -3811,7 +3811,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/en/agent-sdk/agent-loop</loc>
-    <lastmod>2026-12-17T14:26:30.815Z</lastmod>
+    <lastmod>2026-12-23T17:56:15.693Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/agent-sdk/agent-loop"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/agent-sdk/agent-loop"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/agent-sdk/agent-loop"/>
@@ -3859,7 +3859,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/en/agent-sdk/cost-tracking</loc>
-    <lastmod>2026-12-16T20:37:24.023Z</lastmod>
+    <lastmod>2026-12-23T17:56:15.693Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/agent-sdk/cost-tracking"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/agent-sdk/cost-tracking"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/agent-sdk/cost-tracking"/>
@@ -3939,7 +3939,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/en/agent-sdk/hosting</loc>
-    <lastmod>2026-12-15T22:51:40.176Z</lastmod>
+    <lastmod>2026-12-23T17:56:15.693Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/agent-sdk/hosting"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/agent-sdk/hosting"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/agent-sdk/hosting"/>
@@ -4035,7 +4035,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/en/agent-sdk/permissions</loc>
-    <lastmod>2026-12-19T15:53:18.093Z</lastmod>
+    <lastmod>2026-12-23T17:56:15.693Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/agent-sdk/permissions"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/agent-sdk/permissions"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/agent-sdk/permissions"/>
@@ -4403,7 +4403,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/en/approvals</loc>
-    <lastmod>2026-12-18T16:31:06.663Z</lastmod>
+    <lastmod>2026-12-23T17:56:15.693Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/approvals"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/approvals"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/approvals"/>
@@ -4563,7 +4563,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/en/auto-mode-config</loc>
-    <lastmod>2026-12-21T16:39:32.506Z</lastmod>
+    <lastmod>2026-12-23T17:49:03.753Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/auto-mode-config"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/auto-mode-config"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/auto-mode-config"/>
@@ -4595,7 +4595,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/en/changelog</loc>
-    <lastmod>2026-12-23T00:11:22.586Z</lastmod>
+    <lastmod>2026-12-23T06:09:11.955Z</lastmod>
   </url>
 
   <url>
@@ -4664,7 +4664,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/en/claude-apps-gateway</loc>
-    <lastmod>2026-12-22T00:24:42.777Z</lastmod>
+    <lastmod>2026-12-23T17:56:15.693Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/claude-apps-gateway"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/claude-apps-gateway"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/claude-apps-gateway"/>
@@ -4712,7 +4712,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/en/claude-apps-gateway-on-aws</loc>
-    <lastmod>2026-12-17T19:16:05.914Z</lastmod>
+    <lastmod>2026-12-23T17:56:15.693Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/claude-apps-gateway-on-aws"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/claude-apps-gateway-on-aws"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/claude-apps-gateway-on-aws"/>
@@ -4728,7 +4728,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/en/claude-apps-gateway-on-gcp</loc>
-    <lastmod>2026-12-17T19:15:49.885Z</lastmod>
+    <lastmod>2026-12-23T17:56:15.693Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/claude-apps-gateway-on-gcp"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/claude-apps-gateway-on-gcp"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/claude-apps-gateway-on-gcp"/>
@@ -4776,7 +4776,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/en/claude-directory</loc>
-    <lastmod>2026-12-22T00:25:34.511Z</lastmod>
+    <lastmod>2026-12-23T17:56:15.693Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/claude-directory"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/claude-directory"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/claude-directory"/>
@@ -4824,7 +4824,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/en/claude-projects</loc>
-    <lastmod>2026-12-22T00:14:03.053Z</lastmod>
+    <lastmod>2026-12-23T17:49:03.753Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/claude-projects"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/claude-projects"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/claude-projects"/>
@@ -4856,7 +4856,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/en/claude-ship</loc>
-    <lastmod>2026-12-21T15:30:39.326Z</lastmod>
+    <lastmod>2026-12-23T17:56:15.693Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/claude-ship"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/claude-ship"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/claude-ship"/>
@@ -4872,7 +4872,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/en/cli-reference</loc>
-    <lastmod>2026-12-22T00:16:46.469Z</lastmod>
+    <lastmod>2026-12-23T17:40:19.380Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/cli-reference"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/cli-reference"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/cli-reference"/>
@@ -4920,7 +4920,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/en/code-review</loc>
-    <lastmod>2026-12-18T16:31:06.663Z</lastmod>
+    <lastmod>2026-12-23T17:56:15.693Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/code-review"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/code-review"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/code-review"/>
@@ -5080,7 +5080,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/en/context-window</loc>
-    <lastmod>2026-12-21T16:17:07.908Z</lastmod>
+    <lastmod>2026-12-23T17:56:15.693Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/context-window"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/context-window"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/context-window"/>
@@ -5144,7 +5144,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/en/data-usage</loc>
-    <lastmod>2026-12-21T15:29:19.315Z</lastmod>
+    <lastmod>2026-12-23T17:56:15.693Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/data-usage"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/data-usage"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/data-usage"/>
@@ -5336,7 +5336,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/en/devcontainer</loc>
-    <lastmod>2026-12-18T04:02:12.525Z</lastmod>
+    <lastmod>2026-12-23T17:56:15.693Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/devcontainer"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/devcontainer"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/devcontainer"/>
@@ -5432,7 +5432,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/en/features-overview</loc>
-    <lastmod>2026-12-16T19:09:02.966Z</lastmod>
+    <lastmod>2026-12-23T17:56:15.693Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/features-overview"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/features-overview"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/features-overview"/>
@@ -5464,7 +5464,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/en/gateways</loc>
-    <lastmod>2026-12-17T19:14:08.077Z</lastmod>
+    <lastmod>2026-12-23T17:56:15.693Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/gateways"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/gateways"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/gateways"/>
@@ -5480,7 +5480,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/en/github-actions</loc>
-    <lastmod>2026-12-22T00:14:03.053Z</lastmod>
+    <lastmod>2026-12-23T17:49:03.753Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/github-actions"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/github-actions"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/github-actions"/>
@@ -5592,7 +5592,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/en/headless</loc>
-    <lastmod>2026-12-20T18:51:20.484Z</lastmod>
+    <lastmod>2026-12-23T17:56:35.652Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/headless"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/headless"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/headless"/>
@@ -5624,7 +5624,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/en/hooks</loc>
-    <lastmod>2026-12-22T23:11:48.393Z</lastmod>
+    <lastmod>2026-12-23T17:56:15.693Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/hooks"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/hooks"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/hooks"/>
@@ -5656,7 +5656,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/en/how-claude-code-works</loc>
-    <lastmod>2026-12-21T16:21:06.708Z</lastmod>
+    <lastmod>2026-12-23T17:56:15.693Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/how-claude-code-works"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/how-claude-code-works"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/how-claude-code-works"/>
@@ -5816,7 +5816,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/en/managed-mcp</loc>
-    <lastmod>2026-12-22T00:24:42.777Z</lastmod>
+    <lastmod>2026-12-23T17:40:19.380Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/managed-mcp"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/managed-mcp"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/managed-mcp"/>
@@ -5832,7 +5832,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/en/managed-settings</loc>
-    <lastmod>2026-12-22T23:11:48.393Z</lastmod>
+    <lastmod>2026-12-23T17:56:15.693Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/managed-settings"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/managed-settings"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/managed-settings"/>
@@ -5880,7 +5880,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/en/memory</loc>
-    <lastmod>2026-12-21T16:17:07.908Z</lastmod>
+    <lastmod>2026-12-23T17:56:15.693Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/memory"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/memory"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/memory"/>
@@ -6136,7 +6136,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/en/plugins/components</loc>
-    <lastmod>2026-12-17T14:06:04.712Z</lastmod>
+    <lastmod>2026-12-23T17:56:15.693Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/plugins/components"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/plugins/components"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/plugins/components"/>
@@ -6376,7 +6376,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/en/plugins/mods/interface</loc>
-    <lastmod>2026-12-18T20:59:54.573Z</lastmod>
+    <lastmod>2026-12-23T17:56:15.693Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/plugins/mods/interface"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/plugins/mods/interface"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/plugins/mods/interface"/>
@@ -6472,7 +6472,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/en/plugins/overview</loc>
-    <lastmod>2026-12-21T15:30:39.326Z</lastmod>
+    <lastmod>2026-12-23T17:56:15.693Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/plugins/overview"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/plugins/overview"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/plugins/overview"/>
@@ -6552,7 +6552,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/en/pr-steward</loc>
-    <lastmod>2026-12-18T16:31:06.663Z</lastmod>
+    <lastmod>2026-12-23T17:56:15.693Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/pr-steward"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/pr-steward"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/pr-steward"/>
@@ -6568,7 +6568,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/en/pr-steward-pull-requests</loc>
-    <lastmod>2026-12-22T17:12:48.785Z</lastmod>
+    <lastmod>2026-12-23T17:56:15.693Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/pr-steward-pull-requests"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/pr-steward-pull-requests"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/pr-steward-pull-requests"/>
@@ -6632,7 +6632,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/en/prompt-caching</loc>
-    <lastmod>2026-12-22T23:11:48.393Z</lastmod>
+    <lastmod>2026-12-23T17:56:15.693Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/prompt-caching"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/prompt-caching"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/prompt-caching"/>
@@ -6648,7 +6648,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/en/prompt-library</loc>
-    <lastmod>2026-12-15T22:41:20.762Z</lastmod>
+    <lastmod>2026-12-23T17:56:15.693Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/prompt-library"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/prompt-library"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/prompt-library"/>
@@ -6680,7 +6680,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/en/remote-control</loc>
-    <lastmod>2026-12-22T23:11:48.393Z</lastmod>
+    <lastmod>2026-12-23T17:49:03.753Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/remote-control"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/remote-control"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/remote-control"/>
@@ -6696,7 +6696,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/en/routines</loc>
-    <lastmod>2026-12-22T00:16:46.469Z</lastmod>
+    <lastmod>2026-12-23T17:49:03.753Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/routines"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/routines"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/routines"/>
@@ -6856,7 +6856,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/en/self-hosted-agent-proxy</loc>
-    <lastmod>2026-12-21T15:30:39.326Z</lastmod>
+    <lastmod>2026-12-23T17:56:15.693Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/self-hosted-agent-proxy"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/self-hosted-agent-proxy"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/self-hosted-agent-proxy"/>
@@ -6888,7 +6888,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/en/self-hosted-agent-proxy-data</loc>
-    <lastmod>2026-12-18T20:41:24.506Z</lastmod>
+    <lastmod>2026-12-23T17:56:15.693Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/self-hosted-agent-proxy-data"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/self-hosted-agent-proxy-data"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/self-hosted-agent-proxy-data"/>
@@ -6952,7 +6952,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/en/self-hosted-agent-proxy-setup</loc>
-    <lastmod>2026-12-19T04:40:48.598Z</lastmod>
+    <lastmod>2026-12-23T17:56:15.693Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/self-hosted-agent-proxy-setup"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/self-hosted-agent-proxy-setup"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/self-hosted-agent-proxy-setup"/>
@@ -6984,7 +6984,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/en/self-hosted-environments</loc>
-    <lastmod>2026-12-22T00:14:03.053Z</lastmod>
+    <lastmod>2026-12-23T17:56:15.693Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/self-hosted-environments"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/self-hosted-environments"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/self-hosted-environments"/>
@@ -7128,7 +7128,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/en/settings</loc>
-    <lastmod>2026-12-22T23:11:48.393Z</lastmod>
+    <lastmod>2026-12-23T17:56:15.693Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/settings"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/settings"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/settings"/>
@@ -7160,7 +7160,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/en/settings-reference</loc>
-    <lastmod>2026-12-22T23:11:48.393Z</lastmod>
+    <lastmod>2026-12-23T17:56:15.693Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/settings-reference"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/settings-reference"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/settings-reference"/>
@@ -7208,7 +7208,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/en/ship-command</loc>
-    <lastmod>2026-12-18T23:35:27.675Z</lastmod>
+    <lastmod>2026-12-23T17:56:15.693Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/ship-command"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/ship-command"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/ship-command"/>
@@ -7576,7 +7576,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/es/agent-sdk/agent-loop</loc>
-    <lastmod>2026-12-17T17:15:01.780Z</lastmod>
+    <lastmod>2026-12-23T17:56:15.693Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/agent-sdk/agent-loop"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/agent-sdk/agent-loop"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/agent-sdk/agent-loop"/>
@@ -7624,7 +7624,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/es/agent-sdk/cost-tracking</loc>
-    <lastmod>2026-12-21T18:47:14.179Z</lastmod>
+    <lastmod>2026-12-23T17:56:15.693Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/agent-sdk/cost-tracking"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/agent-sdk/cost-tracking"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/agent-sdk/cost-tracking"/>
@@ -7704,7 +7704,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/es/agent-sdk/hosting</loc>
-    <lastmod>2026-12-16T02:50:08.976Z</lastmod>
+    <lastmod>2026-12-23T17:56:15.693Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/agent-sdk/hosting"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/agent-sdk/hosting"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/agent-sdk/hosting"/>
@@ -7800,7 +7800,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/es/agent-sdk/permissions</loc>
-    <lastmod>2026-12-22T23:10:31.820Z</lastmod>
+    <lastmod>2026-12-23T17:56:15.693Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/agent-sdk/permissions"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/agent-sdk/permissions"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/agent-sdk/permissions"/>
@@ -8168,7 +8168,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/es/approvals</loc>
-    <lastmod>2026-12-19T01:48:10.335Z</lastmod>
+    <lastmod>2026-12-23T17:56:15.693Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/approvals"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/approvals"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/approvals"/>
@@ -8424,7 +8424,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/es/claude-apps-gateway</loc>
-    <lastmod>2026-12-22T01:57:08.602Z</lastmod>
+    <lastmod>2026-12-23T17:56:15.693Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/claude-apps-gateway"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/claude-apps-gateway"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/claude-apps-gateway"/>
@@ -8472,7 +8472,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/es/claude-apps-gateway-on-aws</loc>
-    <lastmod>2026-12-18T16:25:26.212Z</lastmod>
+    <lastmod>2026-12-23T17:56:15.693Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/claude-apps-gateway-on-aws"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/claude-apps-gateway-on-aws"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/claude-apps-gateway-on-aws"/>
@@ -8488,7 +8488,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/es/claude-apps-gateway-on-gcp</loc>
-    <lastmod>2026-12-18T16:25:26.212Z</lastmod>
+    <lastmod>2026-12-23T17:56:15.693Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/claude-apps-gateway-on-gcp"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/claude-apps-gateway-on-gcp"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/claude-apps-gateway-on-gcp"/>
@@ -8536,7 +8536,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/es/claude-directory</loc>
-    <lastmod>2026-12-22T23:10:31.820Z</lastmod>
+    <lastmod>2026-12-23T17:56:15.693Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/claude-directory"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/claude-directory"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/claude-directory"/>
@@ -8616,7 +8616,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/es/claude-ship</loc>
-    <lastmod>2026-12-21T18:47:14.179Z</lastmod>
+    <lastmod>2026-12-23T17:56:15.693Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/claude-ship"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/claude-ship"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/claude-ship"/>
@@ -8680,7 +8680,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/es/code-review</loc>
-    <lastmod>2026-12-21T18:47:14.179Z</lastmod>
+    <lastmod>2026-12-23T17:56:15.693Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/code-review"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/code-review"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/code-review"/>
@@ -8840,7 +8840,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/es/context-window</loc>
-    <lastmod>2026-12-21T19:25:30.834Z</lastmod>
+    <lastmod>2026-12-23T17:56:15.693Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/context-window"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/context-window"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/context-window"/>
@@ -8904,7 +8904,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/es/data-usage</loc>
-    <lastmod>2026-12-21T18:04:09.330Z</lastmod>
+    <lastmod>2026-12-23T17:56:15.693Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/data-usage"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/data-usage"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/data-usage"/>
@@ -9096,7 +9096,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/es/devcontainer</loc>
-    <lastmod>2026-12-18T04:36:24.765Z</lastmod>
+    <lastmod>2026-12-23T17:56:15.693Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/devcontainer"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/devcontainer"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/devcontainer"/>
@@ -9192,7 +9192,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/es/features-overview</loc>
-    <lastmod>2026-12-17T14:01:57.411Z</lastmod>
+    <lastmod>2026-12-23T17:56:15.693Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/features-overview"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/features-overview"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/features-overview"/>
@@ -9224,7 +9224,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/es/gateways</loc>
-    <lastmod>2026-12-17T21:06:29.837Z</lastmod>
+    <lastmod>2026-12-23T17:56:15.693Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/gateways"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/gateways"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/gateways"/>
@@ -9384,7 +9384,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/es/hooks</loc>
-    <lastmod>2026-12-23T01:11:31.291Z</lastmod>
+    <lastmod>2026-12-23T17:56:15.693Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/hooks"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/hooks"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/hooks"/>
@@ -9416,7 +9416,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/es/how-claude-code-works</loc>
-    <lastmod>2026-12-21T18:04:09.330Z</lastmod>
+    <lastmod>2026-12-23T17:56:15.693Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/how-claude-code-works"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/how-claude-code-works"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/how-claude-code-works"/>
@@ -9592,7 +9592,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/es/managed-settings</loc>
-    <lastmod>2026-12-23T01:11:31.291Z</lastmod>
+    <lastmod>2026-12-23T17:56:15.693Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/managed-settings"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/managed-settings"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/managed-settings"/>
@@ -9640,7 +9640,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/es/memory</loc>
-    <lastmod>2026-12-21T18:47:14.179Z</lastmod>
+    <lastmod>2026-12-23T17:56:15.693Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/memory"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/memory"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/memory"/>
@@ -9896,7 +9896,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/es/plugins/components</loc>
-    <lastmod>2026-12-21T18:47:14.179Z</lastmod>
+    <lastmod>2026-12-23T17:56:15.693Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/plugins/components"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/plugins/components"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/plugins/components"/>
@@ -10136,7 +10136,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/es/plugins/mods/interface</loc>
-    <lastmod>2026-12-19T01:48:10.335Z</lastmod>
+    <lastmod>2026-12-23T17:56:15.693Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/plugins/mods/interface"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/plugins/mods/interface"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/plugins/mods/interface"/>
@@ -10232,7 +10232,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/es/plugins/overview</loc>
-    <lastmod>2026-12-21T18:04:09.330Z</lastmod>
+    <lastmod>2026-12-23T17:56:15.693Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/plugins/overview"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/plugins/overview"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/plugins/overview"/>
@@ -10312,7 +10312,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/es/pr-steward</loc>
-    <lastmod>2026-12-19T01:48:10.335Z</lastmod>
+    <lastmod>2026-12-23T17:56:15.693Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/pr-steward"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/pr-steward"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/pr-steward"/>
@@ -10328,7 +10328,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/es/pr-steward-pull-requests</loc>
-    <lastmod>2026-12-22T20:38:50.298Z</lastmod>
+    <lastmod>2026-12-23T17:56:15.693Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/pr-steward-pull-requests"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/pr-steward-pull-requests"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/pr-steward-pull-requests"/>
@@ -10392,7 +10392,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/es/prompt-caching</loc>
-    <lastmod>2026-12-23T01:11:31.291Z</lastmod>
+    <lastmod>2026-12-23T17:56:15.693Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/prompt-caching"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/prompt-caching"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/prompt-caching"/>
@@ -10408,7 +10408,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/es/prompt-library</loc>
-    <lastmod>2026-12-16T19:16:58.381Z</lastmod>
+    <lastmod>2026-12-23T17:56:15.693Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/prompt-library"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/prompt-library"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/prompt-library"/>
@@ -10616,7 +10616,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/es/self-hosted-agent-proxy</loc>
-    <lastmod>2026-12-21T18:04:09.330Z</lastmod>
+    <lastmod>2026-12-23T17:56:15.693Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/self-hosted-agent-proxy"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/self-hosted-agent-proxy"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/self-hosted-agent-proxy"/>
@@ -10648,7 +10648,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/es/self-hosted-agent-proxy-data</loc>
-    <lastmod>2026-12-19T01:48:10.335Z</lastmod>
+    <lastmod>2026-12-23T17:56:15.693Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/self-hosted-agent-proxy-data"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/self-hosted-agent-proxy-data"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/self-hosted-agent-proxy-data"/>
@@ -10712,7 +10712,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/es/self-hosted-agent-proxy-setup</loc>
-    <lastmod>2026-12-19T15:40:25.115Z</lastmod>
+    <lastmod>2026-12-23T17:56:15.693Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/self-hosted-agent-proxy-setup"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/self-hosted-agent-proxy-setup"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/self-hosted-agent-proxy-setup"/>
@@ -10744,7 +10744,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/es/self-hosted-environments</loc>
-    <lastmod>2026-12-22T01:57:08.602Z</lastmod>
+    <lastmod>2026-12-23T17:56:15.693Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/self-hosted-environments"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/self-hosted-environments"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/self-hosted-environments"/>
@@ -10888,7 +10888,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/es/settings</loc>
-    <lastmod>2026-12-23T01:11:31.291Z</lastmod>
+    <lastmod>2026-12-23T17:56:15.693Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/settings"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/settings"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/settings"/>
@@ -10920,7 +10920,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/es/settings-reference</loc>
-    <lastmod>2026-12-23T01:11:31.291Z</lastmod>
+    <lastmod>2026-12-23T17:56:15.693Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/settings-reference"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/settings-reference"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/settings-reference"/>
@@ -10936,7 +10936,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/es/setup</loc>
-    <lastmod>2026-12-23T01:11:31.291Z</lastmod>
+    <lastmod>2026-12-23T17:56:15.693Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/setup"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/setup"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/setup"/>
@@ -10968,7 +10968,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/es/ship-command</loc>
-    <lastmod>2026-12-22T23:10:31.820Z</lastmod>
+    <lastmod>2026-12-23T17:56:15.693Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/ship-command"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/ship-command"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/ship-command"/>
@@ -11336,7 +11336,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/fr/agent-sdk/agent-loop</loc>
-    <lastmod>2026-12-22T23:10:31.820Z</lastmod>
+    <lastmod>2026-12-23T17:56:15.693Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/agent-sdk/agent-loop"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/agent-sdk/agent-loop"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/agent-sdk/agent-loop"/>
@@ -11384,7 +11384,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/fr/agent-sdk/cost-tracking</loc>
-    <lastmod>2026-12-21T18:47:14.179Z</lastmod>
+    <lastmod>2026-12-23T17:56:15.693Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/agent-sdk/cost-tracking"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/agent-sdk/cost-tracking"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/agent-sdk/cost-tracking"/>
@@ -11464,7 +11464,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/fr/agent-sdk/hosting</loc>
-    <lastmod>2026-12-16T02:50:08.976Z</lastmod>
+    <lastmod>2026-12-23T17:56:15.693Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/agent-sdk/hosting"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/agent-sdk/hosting"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/agent-sdk/hosting"/>
@@ -11560,7 +11560,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/fr/agent-sdk/permissions</loc>
-    <lastmod>2026-12-21T18:47:14.179Z</lastmod>
+    <lastmod>2026-12-23T17:56:15.693Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/agent-sdk/permissions"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/agent-sdk/permissions"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/agent-sdk/permissions"/>
@@ -11928,7 +11928,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/fr/approvals</loc>
-    <lastmod>2026-12-19T01:48:10.335Z</lastmod>
+    <lastmod>2026-12-23T17:56:15.693Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/approvals"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/approvals"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/approvals"/>
@@ -12184,7 +12184,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/fr/claude-apps-gateway</loc>
-    <lastmod>2026-12-22T23:10:31.820Z</lastmod>
+    <lastmod>2026-12-23T17:56:15.693Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/claude-apps-gateway"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/claude-apps-gateway"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/claude-apps-gateway"/>
@@ -12232,7 +12232,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/fr/claude-apps-gateway-on-aws</loc>
-    <lastmod>2026-12-17T21:06:29.837Z</lastmod>
+    <lastmod>2026-12-23T17:56:15.693Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/claude-apps-gateway-on-aws"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/claude-apps-gateway-on-aws"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/claude-apps-gateway-on-aws"/>
@@ -12248,7 +12248,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/fr/claude-apps-gateway-on-gcp</loc>
-    <lastmod>2026-12-17T21:06:29.837Z</lastmod>
+    <lastmod>2026-12-23T17:56:15.693Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/claude-apps-gateway-on-gcp"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/claude-apps-gateway-on-gcp"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/claude-apps-gateway-on-gcp"/>
@@ -12296,7 +12296,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/fr/claude-directory</loc>
-    <lastmod>2026-12-22T01:57:08.602Z</lastmod>
+    <lastmod>2026-12-23T17:56:15.693Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/claude-directory"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/claude-directory"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/claude-directory"/>
@@ -12376,7 +12376,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/fr/claude-ship</loc>
-    <lastmod>2026-12-21T23:53:16.346Z</lastmod>
+    <lastmod>2026-12-23T17:56:15.693Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/claude-ship"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/claude-ship"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/claude-ship"/>
@@ -12440,7 +12440,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/fr/code-review</loc>
-    <lastmod>2026-12-21T23:53:16.346Z</lastmod>
+    <lastmod>2026-12-23T17:56:15.693Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/code-review"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/code-review"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/code-review"/>
@@ -12600,7 +12600,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/fr/context-window</loc>
-    <lastmod>2026-12-21T18:04:09.330Z</lastmod>
+    <lastmod>2026-12-23T17:56:15.693Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/context-window"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/context-window"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/context-window"/>
@@ -12664,7 +12664,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/fr/data-usage</loc>
-    <lastmod>2026-12-21T18:47:14.179Z</lastmod>
+    <lastmod>2026-12-23T17:56:15.693Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/data-usage"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/data-usage"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/data-usage"/>
@@ -12856,7 +12856,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/fr/devcontainer</loc>
-    <lastmod>2026-12-18T04:36:24.765Z</lastmod>
+    <lastmod>2026-12-23T17:56:15.693Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/devcontainer"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/devcontainer"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/devcontainer"/>
@@ -12952,7 +12952,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/fr/features-overview</loc>
-    <lastmod>2026-12-17T01:13:34.042Z</lastmod>
+    <lastmod>2026-12-23T17:56:15.693Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/features-overview"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/features-overview"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/features-overview"/>
@@ -12984,7 +12984,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/fr/gateways</loc>
-    <lastmod>2026-12-17T21:06:29.837Z</lastmod>
+    <lastmod>2026-12-23T17:56:15.693Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/gateways"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/gateways"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/gateways"/>
@@ -13144,7 +13144,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/fr/hooks</loc>
-    <lastmod>2026-12-23T01:11:31.291Z</lastmod>
+    <lastmod>2026-12-23T17:56:16.109Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/hooks"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/hooks"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/hooks"/>
@@ -13176,7 +13176,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/fr/how-claude-code-works</loc>
-    <lastmod>2026-12-21T18:04:09.330Z</lastmod>
+    <lastmod>2026-12-23T17:56:16.109Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/how-claude-code-works"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/how-claude-code-works"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/how-claude-code-works"/>
@@ -13352,7 +13352,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/fr/managed-settings</loc>
-    <lastmod>2026-12-23T01:11:31.291Z</lastmod>
+    <lastmod>2026-12-23T17:56:16.109Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/managed-settings"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/managed-settings"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/managed-settings"/>
@@ -13400,7 +13400,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/fr/memory</loc>
-    <lastmod>2026-12-21T19:25:30.834Z</lastmod>
+    <lastmod>2026-12-23T17:56:16.109Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/memory"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/memory"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/memory"/>
@@ -13656,7 +13656,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/fr/plugins/components</loc>
-    <lastmod>2026-12-21T18:47:14.179Z</lastmod>
+    <lastmod>2026-12-23T17:56:16.109Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/plugins/components"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/plugins/components"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/plugins/components"/>
@@ -13896,7 +13896,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/fr/plugins/mods/interface</loc>
-    <lastmod>2026-12-19T01:48:10.335Z</lastmod>
+    <lastmod>2026-12-23T17:56:16.109Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/plugins/mods/interface"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/plugins/mods/interface"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/plugins/mods/interface"/>
@@ -13992,7 +13992,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/fr/plugins/overview</loc>
-    <lastmod>2026-12-21T18:04:09.239Z</lastmod>
+    <lastmod>2026-12-23T17:56:16.109Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/plugins/overview"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/plugins/overview"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/plugins/overview"/>
@@ -14072,7 +14072,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/fr/pr-steward</loc>
-    <lastmod>2026-12-19T01:48:10.335Z</lastmod>
+    <lastmod>2026-12-23T17:56:16.109Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/pr-steward"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/pr-steward"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/pr-steward"/>
@@ -14088,7 +14088,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/fr/pr-steward-pull-requests</loc>
-    <lastmod>2026-12-22T20:38:50.298Z</lastmod>
+    <lastmod>2026-12-23T17:56:16.109Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/pr-steward-pull-requests"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/pr-steward-pull-requests"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/pr-steward-pull-requests"/>
@@ -14152,7 +14152,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/fr/prompt-caching</loc>
-    <lastmod>2026-12-23T01:11:31.291Z</lastmod>
+    <lastmod>2026-12-23T17:56:16.109Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/prompt-caching"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/prompt-caching"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/prompt-caching"/>
@@ -14168,7 +14168,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/fr/prompt-library</loc>
-    <lastmod>2026-12-16T19:16:58.381Z</lastmod>
+    <lastmod>2026-12-23T17:56:16.109Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/prompt-library"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/prompt-library"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/prompt-library"/>
@@ -14376,7 +14376,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/fr/self-hosted-agent-proxy</loc>
-    <lastmod>2026-12-21T18:04:09.239Z</lastmod>
+    <lastmod>2026-12-23T17:56:16.109Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/self-hosted-agent-proxy"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/self-hosted-agent-proxy"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/self-hosted-agent-proxy"/>
@@ -14408,7 +14408,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/fr/self-hosted-agent-proxy-data</loc>
-    <lastmod>2026-12-19T15:40:25.115Z</lastmod>
+    <lastmod>2026-12-23T17:56:16.109Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/self-hosted-agent-proxy-data"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/self-hosted-agent-proxy-data"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/self-hosted-agent-proxy-data"/>
@@ -14472,7 +14472,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/fr/self-hosted-agent-proxy-setup</loc>
-    <lastmod>2026-12-19T15:40:25.115Z</lastmod>
+    <lastmod>2026-12-23T17:56:16.109Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/self-hosted-agent-proxy-setup"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/self-hosted-agent-proxy-setup"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/self-hosted-agent-proxy-setup"/>
@@ -14504,7 +14504,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/fr/self-hosted-environments</loc>
-    <lastmod>2026-12-22T01:57:08.602Z</lastmod>
+    <lastmod>2026-12-23T17:56:16.109Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/self-hosted-environments"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/self-hosted-environments"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/self-hosted-environments"/>
@@ -14648,7 +14648,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/fr/settings</loc>
-    <lastmod>2026-12-23T01:11:31.291Z</lastmod>
+    <lastmod>2026-12-23T17:56:16.109Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/settings"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/settings"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/settings"/>
@@ -14680,7 +14680,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/fr/settings-reference</loc>
-    <lastmod>2026-12-23T01:11:31.291Z</lastmod>
+    <lastmod>2026-12-23T17:56:16.109Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/settings-reference"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/settings-reference"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/settings-reference"/>
@@ -14696,7 +14696,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/fr/setup</loc>
-    <lastmod>2026-12-23T01:11:31.291Z</lastmod>
+    <lastmod>2026-12-23T17:56:16.109Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/setup"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/setup"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/setup"/>
@@ -14728,7 +14728,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/fr/ship-command</loc>
-    <lastmod>2026-12-19T01:48:10.335Z</lastmod>
+    <lastmod>2026-12-23T17:56:16.109Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/ship-command"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/ship-command"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/ship-command"/>
@@ -15096,7 +15096,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/id/agent-sdk/agent-loop</loc>
-    <lastmod>2026-12-17T17:15:01.780Z</lastmod>
+    <lastmod>2026-12-23T17:56:16.109Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/agent-sdk/agent-loop"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/agent-sdk/agent-loop"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/agent-sdk/agent-loop"/>
@@ -15144,7 +15144,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/id/agent-sdk/cost-tracking</loc>
-    <lastmod>2026-12-21T18:47:14.179Z</lastmod>
+    <lastmod>2026-12-23T17:56:16.109Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/agent-sdk/cost-tracking"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/agent-sdk/cost-tracking"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/agent-sdk/cost-tracking"/>
@@ -15224,7 +15224,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/id/agent-sdk/hosting</loc>
-    <lastmod>2026-12-21T18:47:14.179Z</lastmod>
+    <lastmod>2026-12-23T17:56:16.109Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/agent-sdk/hosting"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/agent-sdk/hosting"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/agent-sdk/hosting"/>
@@ -15320,7 +15320,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/id/agent-sdk/permissions</loc>
-    <lastmod>2026-12-21T18:47:14.179Z</lastmod>
+    <lastmod>2026-12-23T17:56:16.109Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/agent-sdk/permissions"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/agent-sdk/permissions"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/agent-sdk/permissions"/>
@@ -15688,7 +15688,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/id/approvals</loc>
-    <lastmod>2026-12-19T01:48:10.335Z</lastmod>
+    <lastmod>2026-12-23T17:56:16.109Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/approvals"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/approvals"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/approvals"/>
@@ -15944,7 +15944,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/id/claude-apps-gateway</loc>
-    <lastmod>2026-12-22T01:57:08.602Z</lastmod>
+    <lastmod>2026-12-23T17:56:16.109Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/claude-apps-gateway"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/claude-apps-gateway"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/claude-apps-gateway"/>
@@ -15992,7 +15992,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/id/claude-apps-gateway-on-aws</loc>
-    <lastmod>2026-12-21T18:47:14.179Z</lastmod>
+    <lastmod>2026-12-23T17:56:16.109Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/claude-apps-gateway-on-aws"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/claude-apps-gateway-on-aws"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/claude-apps-gateway-on-aws"/>
@@ -16008,7 +16008,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/id/claude-apps-gateway-on-gcp</loc>
-    <lastmod>2026-12-21T18:47:14.179Z</lastmod>
+    <lastmod>2026-12-23T17:56:16.109Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/claude-apps-gateway-on-gcp"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/claude-apps-gateway-on-gcp"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/claude-apps-gateway-on-gcp"/>
@@ -16056,7 +16056,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/id/claude-directory</loc>
-    <lastmod>2026-12-22T23:10:31.820Z</lastmod>
+    <lastmod>2026-12-23T17:56:16.109Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/claude-directory"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/claude-directory"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/claude-directory"/>
@@ -16136,7 +16136,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/id/claude-ship</loc>
-    <lastmod>2026-12-21T18:04:09.239Z</lastmod>
+    <lastmod>2026-12-23T17:56:16.109Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/claude-ship"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/claude-ship"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/claude-ship"/>
@@ -16200,7 +16200,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/id/code-review</loc>
-    <lastmod>2026-12-19T01:48:10.335Z</lastmod>
+    <lastmod>2026-12-23T17:56:16.109Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/code-review"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/code-review"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/code-review"/>
@@ -16360,7 +16360,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/id/context-window</loc>
-    <lastmod>2026-12-21T18:04:09.239Z</lastmod>
+    <lastmod>2026-12-23T17:56:16.109Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/context-window"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/context-window"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/context-window"/>
@@ -16424,7 +16424,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/id/data-usage</loc>
-    <lastmod>2026-12-21T18:04:09.239Z</lastmod>
+    <lastmod>2026-12-23T17:56:16.109Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/data-usage"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/data-usage"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/data-usage"/>
@@ -16616,7 +16616,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/id/devcontainer</loc>
-    <lastmod>2026-12-18T04:36:24.765Z</lastmod>
+    <lastmod>2026-12-23T17:56:16.109Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/devcontainer"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/devcontainer"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/devcontainer"/>
@@ -16712,7 +16712,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/id/features-overview</loc>
-    <lastmod>2026-12-21T18:47:14.179Z</lastmod>
+    <lastmod>2026-12-23T17:56:16.109Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/features-overview"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/features-overview"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/features-overview"/>
@@ -16744,7 +16744,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/id/gateways</loc>
-    <lastmod>2026-12-17T21:06:29.837Z</lastmod>
+    <lastmod>2026-12-23T17:56:16.109Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/gateways"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/gateways"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/gateways"/>
@@ -16904,7 +16904,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/id/hooks</loc>
-    <lastmod>2026-12-23T01:11:31.291Z</lastmod>
+    <lastmod>2026-12-23T17:56:16.109Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/hooks"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/hooks"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/hooks"/>
@@ -16936,7 +16936,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/id/how-claude-code-works</loc>
-    <lastmod>2026-12-21T18:04:09.239Z</lastmod>
+    <lastmod>2026-12-23T17:56:16.109Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/how-claude-code-works"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/how-claude-code-works"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/how-claude-code-works"/>
@@ -17112,7 +17112,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/id/managed-settings</loc>
-    <lastmod>2026-12-23T01:11:31.291Z</lastmod>
+    <lastmod>2026-12-23T17:56:16.109Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/managed-settings"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/managed-settings"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/managed-settings"/>
@@ -17160,7 +17160,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/id/memory</loc>
-    <lastmod>2026-12-21T18:04:09.239Z</lastmod>
+    <lastmod>2026-12-23T17:56:16.109Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/memory"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/memory"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/memory"/>
@@ -17416,7 +17416,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/id/plugins/components</loc>
-    <lastmod>2026-12-17T17:15:01.780Z</lastmod>
+    <lastmod>2026-12-23T17:56:16.109Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/plugins/components"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/plugins/components"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/plugins/components"/>
@@ -17656,7 +17656,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/id/plugins/mods/interface</loc>
-    <lastmod>2026-12-19T01:48:10.335Z</lastmod>
+    <lastmod>2026-12-23T17:56:16.109Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/plugins/mods/interface"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/plugins/mods/interface"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/plugins/mods/interface"/>
@@ -17752,7 +17752,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/id/plugins/overview</loc>
-    <lastmod>2026-12-21T18:47:14.179Z</lastmod>
+    <lastmod>2026-12-23T17:56:16.109Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/plugins/overview"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/plugins/overview"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/plugins/overview"/>
@@ -17832,7 +17832,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/id/pr-steward</loc>
-    <lastmod>2026-12-19T01:48:10.335Z</lastmod>
+    <lastmod>2026-12-23T17:56:16.109Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/pr-steward"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/pr-steward"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/pr-steward"/>
@@ -17848,7 +17848,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/id/pr-steward-pull-requests</loc>
-    <lastmod>2026-12-22T20:38:50.298Z</lastmod>
+    <lastmod>2026-12-23T17:56:16.109Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/pr-steward-pull-requests"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/pr-steward-pull-requests"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/pr-steward-pull-requests"/>
@@ -17912,7 +17912,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/id/prompt-caching</loc>
-    <lastmod>2026-12-23T01:11:31.291Z</lastmod>
+    <lastmod>2026-12-23T17:56:16.109Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/prompt-caching"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/prompt-caching"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/prompt-caching"/>
@@ -17928,7 +17928,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/id/prompt-library</loc>
-    <lastmod>2026-12-16T19:16:58.381Z</lastmod>
+    <lastmod>2026-12-23T17:56:16.109Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/prompt-library"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/prompt-library"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/prompt-library"/>
@@ -18136,7 +18136,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/id/self-hosted-agent-proxy</loc>
-    <lastmod>2026-12-21T18:04:09.239Z</lastmod>
+    <lastmod>2026-12-23T17:56:16.109Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/self-hosted-agent-proxy"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/self-hosted-agent-proxy"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/self-hosted-agent-proxy"/>
@@ -18168,7 +18168,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/id/self-hosted-agent-proxy-data</loc>
-    <lastmod>2026-12-21T18:47:14.179Z</lastmod>
+    <lastmod>2026-12-23T17:56:16.109Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/self-hosted-agent-proxy-data"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/self-hosted-agent-proxy-data"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/self-hosted-agent-proxy-data"/>
@@ -18232,7 +18232,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/id/self-hosted-agent-proxy-setup</loc>
-    <lastmod>2026-12-21T18:47:14.179Z</lastmod>
+    <lastmod>2026-12-23T17:56:16.109Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/self-hosted-agent-proxy-setup"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/self-hosted-agent-proxy-setup"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/self-hosted-agent-proxy-setup"/>
@@ -18264,7 +18264,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/id/self-hosted-environments</loc>
-    <lastmod>2026-12-22T01:57:08.602Z</lastmod>
+    <lastmod>2026-12-23T17:56:16.109Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/self-hosted-environments"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/self-hosted-environments"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/self-hosted-environments"/>
@@ -18408,7 +18408,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/id/settings</loc>
-    <lastmod>2026-12-23T01:11:31.291Z</lastmod>
+    <lastmod>2026-12-23T17:56:16.109Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/settings"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/settings"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/settings"/>
@@ -18440,7 +18440,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/id/settings-reference</loc>
-    <lastmod>2026-12-23T01:11:31.291Z</lastmod>
+    <lastmod>2026-12-23T17:56:16.109Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/settings-reference"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/settings-reference"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/settings-reference"/>
@@ -18456,7 +18456,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/id/setup</loc>
-    <lastmod>2026-12-23T01:11:31.291Z</lastmod>
+    <lastmod>2026-12-23T17:56:16.109Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/setup"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/setup"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/setup"/>
@@ -18488,7 +18488,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/id/ship-command</loc>
-    <lastmod>2026-12-19T01:48:10.335Z</lastmod>
+    <lastmod>2026-12-23T17:56:16.109Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/ship-command"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/ship-command"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/ship-command"/>
@@ -18856,7 +18856,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/it/agent-sdk/agent-loop</loc>
-    <lastmod>2026-12-22T23:10:31.820Z</lastmod>
+    <lastmod>2026-12-23T17:56:16.109Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/agent-sdk/agent-loop"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/agent-sdk/agent-loop"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/agent-sdk/agent-loop"/>
@@ -18904,7 +18904,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/it/agent-sdk/cost-tracking</loc>
-    <lastmod>2026-12-17T01:13:35.882Z</lastmod>
+    <lastmod>2026-12-23T17:56:16.109Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/agent-sdk/cost-tracking"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/agent-sdk/cost-tracking"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/agent-sdk/cost-tracking"/>
@@ -18984,7 +18984,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/it/agent-sdk/hosting</loc>
-    <lastmod>2026-12-16T19:16:58.381Z</lastmod>
+    <lastmod>2026-12-23T17:56:16.109Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/agent-sdk/hosting"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/agent-sdk/hosting"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/agent-sdk/hosting"/>
@@ -19080,7 +19080,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/it/agent-sdk/permissions</loc>
-    <lastmod>2026-12-21T18:47:14.179Z</lastmod>
+    <lastmod>2026-12-23T17:56:16.109Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/agent-sdk/permissions"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/agent-sdk/permissions"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/agent-sdk/permissions"/>
@@ -19448,7 +19448,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/it/approvals</loc>
-    <lastmod>2026-12-19T01:48:10.335Z</lastmod>
+    <lastmod>2026-12-23T17:56:16.109Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/approvals"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/approvals"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/approvals"/>
@@ -19704,7 +19704,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/it/claude-apps-gateway</loc>
-    <lastmod>2026-12-22T01:57:08.602Z</lastmod>
+    <lastmod>2026-12-23T17:56:16.109Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/claude-apps-gateway"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/claude-apps-gateway"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/claude-apps-gateway"/>
@@ -19752,7 +19752,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/it/claude-apps-gateway-on-aws</loc>
-    <lastmod>2026-12-18T16:25:26.212Z</lastmod>
+    <lastmod>2026-12-23T17:56:16.109Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/claude-apps-gateway-on-aws"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/claude-apps-gateway-on-aws"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/claude-apps-gateway-on-aws"/>
@@ -19768,7 +19768,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/it/claude-apps-gateway-on-gcp</loc>
-    <lastmod>2026-12-18T16:25:26.212Z</lastmod>
+    <lastmod>2026-12-23T17:56:16.109Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/claude-apps-gateway-on-gcp"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/claude-apps-gateway-on-gcp"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/claude-apps-gateway-on-gcp"/>
@@ -19816,7 +19816,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/it/claude-directory</loc>
-    <lastmod>2026-12-22T01:57:08.602Z</lastmod>
+    <lastmod>2026-12-23T17:56:16.109Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/claude-directory"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/claude-directory"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/claude-directory"/>
@@ -19896,7 +19896,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/it/claude-ship</loc>
-    <lastmod>2026-12-21T19:25:30.834Z</lastmod>
+    <lastmod>2026-12-23T17:56:16.109Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/claude-ship"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/claude-ship"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/claude-ship"/>
@@ -19960,7 +19960,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/it/code-review</loc>
-    <lastmod>2026-12-19T01:48:10.335Z</lastmod>
+    <lastmod>2026-12-23T17:56:16.109Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/code-review"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/code-review"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/code-review"/>
@@ -20120,7 +20120,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/it/context-window</loc>
-    <lastmod>2026-12-21T18:04:09.239Z</lastmod>
+    <lastmod>2026-12-23T17:56:16.109Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/context-window"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/context-window"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/context-window"/>
@@ -20184,7 +20184,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/it/data-usage</loc>
-    <lastmod>2026-12-21T18:04:09.239Z</lastmod>
+    <lastmod>2026-12-23T17:56:16.109Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/data-usage"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/data-usage"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/data-usage"/>
@@ -20376,7 +20376,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/it/devcontainer</loc>
-    <lastmod>2026-12-18T04:36:24.765Z</lastmod>
+    <lastmod>2026-12-23T17:56:16.109Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/devcontainer"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/devcontainer"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/devcontainer"/>
@@ -20472,7 +20472,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/it/features-overview</loc>
-    <lastmod>2026-12-17T14:01:57.411Z</lastmod>
+    <lastmod>2026-12-23T17:56:16.109Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/features-overview"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/features-overview"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/features-overview"/>
@@ -20504,7 +20504,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/it/gateways</loc>
-    <lastmod>2026-12-21T18:47:14.179Z</lastmod>
+    <lastmod>2026-12-23T17:56:16.109Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/gateways"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/gateways"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/gateways"/>
@@ -20664,7 +20664,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/it/hooks</loc>
-    <lastmod>2026-12-23T01:11:31.291Z</lastmod>
+    <lastmod>2026-12-23T17:56:16.109Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/hooks"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/hooks"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/hooks"/>
@@ -20696,7 +20696,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/it/how-claude-code-works</loc>
-    <lastmod>2026-12-21T18:04:09.239Z</lastmod>
+    <lastmod>2026-12-23T17:56:16.109Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/how-claude-code-works"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/how-claude-code-works"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/how-claude-code-works"/>
@@ -20872,7 +20872,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/it/managed-settings</loc>
-    <lastmod>2026-12-23T01:11:31.291Z</lastmod>
+    <lastmod>2026-12-23T17:56:16.109Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/managed-settings"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/managed-settings"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/managed-settings"/>
@@ -20920,7 +20920,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/it/memory</loc>
-    <lastmod>2026-12-21T18:04:09.239Z</lastmod>
+    <lastmod>2026-12-23T17:56:16.109Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/memory"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/memory"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/memory"/>
@@ -21176,7 +21176,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/it/plugins/components</loc>
-    <lastmod>2026-12-17T17:15:01.780Z</lastmod>
+    <lastmod>2026-12-23T17:56:16.109Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/plugins/components"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/plugins/components"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/plugins/components"/>
@@ -21416,7 +21416,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/it/plugins/mods/interface</loc>
-    <lastmod>2026-12-19T15:40:25.115Z</lastmod>
+    <lastmod>2026-12-23T17:56:16.109Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/plugins/mods/interface"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/plugins/mods/interface"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/plugins/mods/interface"/>
@@ -21512,7 +21512,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/it/plugins/overview</loc>
-    <lastmod>2026-12-21T18:04:09.239Z</lastmod>
+    <lastmod>2026-12-23T17:56:16.109Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/plugins/overview"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/plugins/overview"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/plugins/overview"/>
@@ -21592,7 +21592,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/it/pr-steward</loc>
-    <lastmod>2026-12-21T19:24:22.001Z</lastmod>
+    <lastmod>2026-12-23T17:56:16.109Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/pr-steward"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/pr-steward"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/pr-steward"/>
@@ -21608,7 +21608,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/it/pr-steward-pull-requests</loc>
-    <lastmod>2026-12-22T20:38:50.298Z</lastmod>
+    <lastmod>2026-12-23T17:56:16.109Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/pr-steward-pull-requests"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/pr-steward-pull-requests"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/pr-steward-pull-requests"/>
@@ -21672,7 +21672,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/it/prompt-caching</loc>
-    <lastmod>2026-12-23T01:11:31.291Z</lastmod>
+    <lastmod>2026-12-23T17:56:16.109Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/prompt-caching"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/prompt-caching"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/prompt-caching"/>
@@ -21688,7 +21688,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/it/prompt-library</loc>
-    <lastmod>2026-12-16T19:16:58.381Z</lastmod>
+    <lastmod>2026-12-23T17:56:16.109Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/prompt-library"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/prompt-library"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/prompt-library"/>
@@ -21896,7 +21896,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/it/self-hosted-agent-proxy</loc>
-    <lastmod>2026-12-21T18:04:09.239Z</lastmod>
+    <lastmod>2026-12-23T17:56:16.109Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/self-hosted-agent-proxy"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/self-hosted-agent-proxy"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/self-hosted-agent-proxy"/>
@@ -21928,7 +21928,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/it/self-hosted-agent-proxy-data</loc>
-    <lastmod>2026-12-19T01:48:10.335Z</lastmod>
+    <lastmod>2026-12-23T17:56:16.109Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/self-hosted-agent-proxy-data"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/self-hosted-agent-proxy-data"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/self-hosted-agent-proxy-data"/>
@@ -21992,7 +21992,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/it/self-hosted-agent-proxy-setup</loc>
-    <lastmod>2026-12-19T15:40:25.115Z</lastmod>
+    <lastmod>2026-12-23T17:56:16.109Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/self-hosted-agent-proxy-setup"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/self-hosted-agent-proxy-setup"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/self-hosted-agent-proxy-setup"/>
@@ -22024,7 +22024,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/it/self-hosted-environments</loc>
-    <lastmod>2026-12-22T01:57:08.602Z</lastmod>
+    <lastmod>2026-12-23T17:56:16.109Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/self-hosted-environments"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/self-hosted-environments"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/self-hosted-environments"/>
@@ -22168,7 +22168,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/it/settings</loc>
-    <lastmod>2026-12-23T01:11:31.291Z</lastmod>
+    <lastmod>2026-12-23T17:56:16.109Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/settings"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/settings"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/settings"/>
@@ -22200,7 +22200,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/it/settings-reference</loc>
-    <lastmod>2026-12-23T01:11:31.291Z</lastmod>
+    <lastmod>2026-12-23T17:56:16.109Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/settings-reference"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/settings-reference"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/settings-reference"/>
@@ -22216,7 +22216,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/it/setup</loc>
-    <lastmod>2026-12-23T01:11:31.291Z</lastmod>
+    <lastmod>2026-12-23T17:56:16.109Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/setup"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/setup"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/setup"/>
@@ -22248,7 +22248,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/it/ship-command</loc>
-    <lastmod>2026-12-19T01:48:10.335Z</lastmod>
+    <lastmod>2026-12-23T17:56:16.109Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/ship-command"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/ship-command"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/ship-command"/>
@@ -22583,7 +22583,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/ja/agent-sdk/agent-loop</loc>
-    <lastmod>2026-12-17T17:15:01.780Z</lastmod>
+    <lastmod>2026-12-23T17:56:16.109Z</lastmod>
   </url>
 
   <url>
@@ -22598,7 +22598,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/ja/agent-sdk/cost-tracking</loc>
-    <lastmod>2026-12-17T01:13:35.882Z</lastmod>
+    <lastmod>2026-12-23T17:56:16.109Z</lastmod>
   </url>
 
   <url>
@@ -22623,7 +22623,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/ja/agent-sdk/hosting</loc>
-    <lastmod>2026-12-16T02:50:08.976Z</lastmod>
+    <lastmod>2026-12-23T17:56:16.109Z</lastmod>
   </url>
 
   <url>
@@ -22653,7 +22653,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/ja/agent-sdk/permissions</loc>
-    <lastmod>2026-12-21T18:47:14.179Z</lastmod>
+    <lastmod>2026-12-23T17:56:16.109Z</lastmod>
   </url>
 
   <url>
@@ -22768,7 +22768,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/ja/approvals</loc>
-    <lastmod>2026-12-19T01:48:10.335Z</lastmod>
+    <lastmod>2026-12-23T17:56:16.109Z</lastmod>
   </url>
 
   <url>
@@ -22848,7 +22848,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/ja/claude-apps-gateway</loc>
-    <lastmod>2026-12-22T01:57:08.602Z</lastmod>
+    <lastmod>2026-12-23T17:56:16.109Z</lastmod>
   </url>
 
   <url>
@@ -22863,12 +22863,12 @@
 
   <url>
     <loc>https://code.claude.com/docs/ja/claude-apps-gateway-on-aws</loc>
-    <lastmod>2026-12-17T21:06:29.837Z</lastmod>
+    <lastmod>2026-12-23T17:56:16.109Z</lastmod>
   </url>
 
   <url>
     <loc>https://code.claude.com/docs/ja/claude-apps-gateway-on-gcp</loc>
-    <lastmod>2026-12-17T21:06:29.837Z</lastmod>
+    <lastmod>2026-12-23T17:56:16.109Z</lastmod>
   </url>
 
   <url>
@@ -22883,7 +22883,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/ja/claude-directory</loc>
-    <lastmod>2026-12-22T01:57:08.602Z</lastmod>
+    <lastmod>2026-12-23T17:56:16.109Z</lastmod>
   </url>
 
   <url>
@@ -22908,7 +22908,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/ja/claude-ship</loc>
-    <lastmod>2026-12-21T18:04:09.239Z</lastmod>
+    <lastmod>2026-12-23T17:56:16.109Z</lastmod>
   </url>
 
   <url>
@@ -22928,7 +22928,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/ja/code-review</loc>
-    <lastmod>2026-12-21T18:47:14.179Z</lastmod>
+    <lastmod>2026-12-23T17:56:16.109Z</lastmod>
   </url>
 
   <url>
@@ -22978,7 +22978,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/ja/context-window</loc>
-    <lastmod>2026-12-21T18:04:09.239Z</lastmod>
+    <lastmod>2026-12-23T17:56:16.109Z</lastmod>
   </url>
 
   <url>
@@ -22998,7 +22998,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/ja/data-usage</loc>
-    <lastmod>2026-12-21T18:04:09.239Z</lastmod>
+    <lastmod>2026-12-23T17:56:16.109Z</lastmod>
   </url>
 
   <url>
@@ -23058,7 +23058,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/ja/devcontainer</loc>
-    <lastmod>2026-12-18T04:36:24.765Z</lastmod>
+    <lastmod>2026-12-23T17:56:16.109Z</lastmod>
   </url>
 
   <url>
@@ -23088,7 +23088,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/ja/features-overview</loc>
-    <lastmod>2026-12-17T01:13:35.882Z</lastmod>
+    <lastmod>2026-12-23T17:56:16.109Z</lastmod>
   </url>
 
   <url>
@@ -23098,7 +23098,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/ja/gateways</loc>
-    <lastmod>2026-12-17T21:06:29.837Z</lastmod>
+    <lastmod>2026-12-23T17:56:16.109Z</lastmod>
   </url>
 
   <url>
@@ -23148,7 +23148,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/ja/hooks</loc>
-    <lastmod>2026-12-23T01:11:31.291Z</lastmod>
+    <lastmod>2026-12-23T17:56:16.109Z</lastmod>
   </url>
 
   <url>
@@ -23158,7 +23158,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/ja/how-claude-code-works</loc>
-    <lastmod>2026-12-21T18:04:09.239Z</lastmod>
+    <lastmod>2026-12-23T17:56:16.109Z</lastmod>
   </url>
 
   <url>
@@ -23213,7 +23213,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/ja/managed-settings</loc>
-    <lastmod>2026-12-23T01:11:31.291Z</lastmod>
+    <lastmod>2026-12-23T17:56:16.109Z</lastmod>
   </url>
 
   <url>
@@ -23228,7 +23228,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/ja/memory</loc>
-    <lastmod>2026-12-21T18:04:09.239Z</lastmod>
+    <lastmod>2026-12-23T17:56:16.109Z</lastmod>
   </url>
 
   <url>
@@ -23308,7 +23308,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/ja/plugins/components</loc>
-    <lastmod>2026-12-17T17:15:01.780Z</lastmod>
+    <lastmod>2026-12-23T17:56:16.109Z</lastmod>
   </url>
 
   <url>
@@ -23383,7 +23383,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/ja/plugins/mods/interface</loc>
-    <lastmod>2026-12-19T01:48:10.335Z</lastmod>
+    <lastmod>2026-12-23T17:56:16.109Z</lastmod>
   </url>
 
   <url>
@@ -23413,7 +23413,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/ja/plugins/overview</loc>
-    <lastmod>2026-12-21T18:04:09.239Z</lastmod>
+    <lastmod>2026-12-23T17:56:16.109Z</lastmod>
   </url>
 
   <url>
@@ -23438,12 +23438,12 @@
 
   <url>
     <loc>https://code.claude.com/docs/ja/pr-steward</loc>
-    <lastmod>2026-12-19T01:48:10.335Z</lastmod>
+    <lastmod>2026-12-23T17:56:16.109Z</lastmod>
   </url>
 
   <url>
     <loc>https://code.claude.com/docs/ja/pr-steward-pull-requests</loc>
-    <lastmod>2026-12-22T20:38:50.298Z</lastmod>
+    <lastmod>2026-12-23T17:56:16.109Z</lastmod>
   </url>
 
   <url>
@@ -23463,12 +23463,12 @@
 
   <url>
     <loc>https://code.claude.com/docs/ja/prompt-caching</loc>
-    <lastmod>2026-12-23T01:11:31.291Z</lastmod>
+    <lastmod>2026-12-23T17:56:16.109Z</lastmod>
   </url>
 
   <url>
     <loc>https://code.claude.com/docs/ja/prompt-library</loc>
-    <lastmod>2026-12-16T19:16:58.381Z</lastmod>
+    <lastmod>2026-12-23T17:56:16.109Z</lastmod>
   </url>
 
   <url>
@@ -23533,7 +23533,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/ja/self-hosted-agent-proxy</loc>
-    <lastmod>2026-12-21T18:04:09.239Z</lastmod>
+    <lastmod>2026-12-23T17:56:16.109Z</lastmod>
   </url>
 
   <url>
@@ -23543,7 +23543,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/ja/self-hosted-agent-proxy-data</loc>
-    <lastmod>2026-12-19T01:48:10.335Z</lastmod>
+    <lastmod>2026-12-23T17:56:16.109Z</lastmod>
   </url>
 
   <url>
@@ -23563,7 +23563,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/ja/self-hosted-agent-proxy-setup</loc>
-    <lastmod>2026-12-21T18:47:14.179Z</lastmod>
+    <lastmod>2026-12-23T17:56:16.109Z</lastmod>
   </url>
 
   <url>
@@ -23573,7 +23573,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/ja/self-hosted-environments</loc>
-    <lastmod>2026-12-22T01:57:08.602Z</lastmod>
+    <lastmod>2026-12-23T17:56:16.109Z</lastmod>
   </url>
 
   <url>
@@ -23618,7 +23618,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/ja/settings</loc>
-    <lastmod>2026-12-23T01:11:31.291Z</lastmod>
+    <lastmod>2026-12-23T17:56:16.109Z</lastmod>
   </url>
 
   <url>
@@ -23628,12 +23628,12 @@
 
   <url>
     <loc>https://code.claude.com/docs/ja/settings-reference</loc>
-    <lastmod>2026-12-23T01:11:31.291Z</lastmod>
+    <lastmod>2026-12-23T17:56:16.109Z</lastmod>
   </url>
 
   <url>
     <loc>https://code.claude.com/docs/ja/setup</loc>
-    <lastmod>2026-12-23T01:11:31.291Z</lastmod>
+    <lastmod>2026-12-23T17:56:16.109Z</lastmod>
   </url>
 
   <url>
@@ -23643,7 +23643,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/ja/ship-command</loc>
-    <lastmod>2026-12-19T01:48:10.335Z</lastmod>
+    <lastmod>2026-12-23T17:56:16.109Z</lastmod>
   </url>
 
   <url>
@@ -23791,7 +23791,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/ko/agent-sdk/agent-loop</loc>
-    <lastmod>2026-12-17T17:15:01.780Z</lastmod>
+    <lastmod>2026-12-23T17:56:16.109Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/agent-sdk/agent-loop"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/agent-sdk/agent-loop"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/agent-sdk/agent-loop"/>
@@ -23839,7 +23839,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/ko/agent-sdk/cost-tracking</loc>
-    <lastmod>2026-12-17T01:13:35.882Z</lastmod>
+    <lastmod>2026-12-23T17:56:16.109Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/agent-sdk/cost-tracking"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/agent-sdk/cost-tracking"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/agent-sdk/cost-tracking"/>
@@ -23919,7 +23919,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/ko/agent-sdk/hosting</loc>
-    <lastmod>2026-12-16T02:50:08.976Z</lastmod>
+    <lastmod>2026-12-23T17:56:16.109Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/agent-sdk/hosting"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/agent-sdk/hosting"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/agent-sdk/hosting"/>
@@ -24015,7 +24015,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/ko/agent-sdk/permissions</loc>
-    <lastmod>2026-12-21T18:47:14.179Z</lastmod>
+    <lastmod>2026-12-23T17:56:16.109Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/agent-sdk/permissions"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/agent-sdk/permissions"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/agent-sdk/permissions"/>
@@ -24383,7 +24383,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/ko/approvals</loc>
-    <lastmod>2026-12-19T01:48:10.335Z</lastmod>
+    <lastmod>2026-12-23T17:56:13.828Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/approvals"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/approvals"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/approvals"/>
@@ -24639,7 +24639,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/ko/claude-apps-gateway</loc>
-    <lastmod>2026-12-22T01:57:08.602Z</lastmod>
+    <lastmod>2026-12-23T17:56:13.828Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/claude-apps-gateway"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/claude-apps-gateway"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/claude-apps-gateway"/>
@@ -24687,7 +24687,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/ko/claude-apps-gateway-on-aws</loc>
-    <lastmod>2026-12-17T21:06:29.837Z</lastmod>
+    <lastmod>2026-12-23T17:56:13.828Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/claude-apps-gateway-on-aws"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/claude-apps-gateway-on-aws"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/claude-apps-gateway-on-aws"/>
@@ -24703,7 +24703,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/ko/claude-apps-gateway-on-gcp</loc>
-    <lastmod>2026-12-17T21:06:29.837Z</lastmod>
+    <lastmod>2026-12-23T17:56:13.828Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/claude-apps-gateway-on-gcp"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/claude-apps-gateway-on-gcp"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/claude-apps-gateway-on-gcp"/>
@@ -24751,7 +24751,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/ko/claude-directory</loc>
-    <lastmod>2026-12-22T01:57:08.602Z</lastmod>
+    <lastmod>2026-12-23T17:56:13.828Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/claude-directory"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/claude-directory"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/claude-directory"/>
@@ -24831,7 +24831,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/ko/claude-ship</loc>
-    <lastmod>2026-12-21T18:04:05.369Z</lastmod>
+    <lastmod>2026-12-23T17:56:13.828Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/claude-ship"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/claude-ship"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/claude-ship"/>
@@ -24895,7 +24895,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/ko/code-review</loc>
-    <lastmod>2026-12-19T01:48:10.335Z</lastmod>
+    <lastmod>2026-12-23T17:56:13.828Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/code-review"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/code-review"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/code-review"/>
@@ -25055,7 +25055,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/ko/context-window</loc>
-    <lastmod>2026-12-21T18:04:05.369Z</lastmod>
+    <lastmod>2026-12-23T17:56:13.828Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/context-window"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/context-window"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/context-window"/>
@@ -25119,7 +25119,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/ko/data-usage</loc>
-    <lastmod>2026-12-21T18:04:05.369Z</lastmod>
+    <lastmod>2026-12-23T17:56:13.828Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/data-usage"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/data-usage"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/data-usage"/>
@@ -25311,7 +25311,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/ko/devcontainer</loc>
-    <lastmod>2026-12-18T04:36:24.765Z</lastmod>
+    <lastmod>2026-12-23T17:56:13.828Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/devcontainer"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/devcontainer"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/devcontainer"/>
@@ -25407,7 +25407,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/ko/features-overview</loc>
-    <lastmod>2026-12-17T01:13:35.882Z</lastmod>
+    <lastmod>2026-12-23T17:56:13.828Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/features-overview"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/features-overview"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/features-overview"/>
@@ -25439,7 +25439,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/ko/gateways</loc>
-    <lastmod>2026-12-17T21:06:29.837Z</lastmod>
+    <lastmod>2026-12-23T17:56:13.828Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/gateways"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/gateways"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/gateways"/>
@@ -25599,7 +25599,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/ko/hooks</loc>
-    <lastmod>2026-12-23T01:11:31.291Z</lastmod>
+    <lastmod>2026-12-23T17:56:13.828Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/hooks"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/hooks"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/hooks"/>
@@ -25631,7 +25631,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/ko/how-claude-code-works</loc>
-    <lastmod>2026-12-21T18:04:05.369Z</lastmod>
+    <lastmod>2026-12-23T17:56:13.828Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/how-claude-code-works"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/how-claude-code-works"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/how-claude-code-works"/>
@@ -25807,7 +25807,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/ko/managed-settings</loc>
-    <lastmod>2026-12-23T01:11:31.291Z</lastmod>
+    <lastmod>2026-12-23T17:56:13.828Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/managed-settings"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/managed-settings"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/managed-settings"/>
@@ -25855,7 +25855,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/ko/memory</loc>
-    <lastmod>2026-12-21T18:04:05.369Z</lastmod>
+    <lastmod>2026-12-23T17:56:13.828Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/memory"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/memory"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/memory"/>
@@ -26111,7 +26111,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/ko/plugins/components</loc>
-    <lastmod>2026-12-17T17:15:01.780Z</lastmod>
+    <lastmod>2026-12-23T17:56:13.828Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/plugins/components"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/plugins/components"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/plugins/components"/>
@@ -26351,7 +26351,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/ko/plugins/mods/interface</loc>
-    <lastmod>2026-12-19T01:48:10.335Z</lastmod>
+    <lastmod>2026-12-23T17:56:13.828Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/plugins/mods/interface"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/plugins/mods/interface"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/plugins/mods/interface"/>
@@ -26447,7 +26447,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/ko/plugins/overview</loc>
-    <lastmod>2026-12-21T18:04:05.369Z</lastmod>
+    <lastmod>2026-12-23T17:56:13.828Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/plugins/overview"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/plugins/overview"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/plugins/overview"/>
@@ -26527,7 +26527,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/ko/pr-steward</loc>
-    <lastmod>2026-12-19T01:48:10.335Z</lastmod>
+    <lastmod>2026-12-23T17:56:13.828Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/pr-steward"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/pr-steward"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/pr-steward"/>
@@ -26543,7 +26543,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/ko/pr-steward-pull-requests</loc>
-    <lastmod>2026-12-22T20:38:50.298Z</lastmod>
+    <lastmod>2026-12-23T17:56:13.828Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/pr-steward-pull-requests"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/pr-steward-pull-requests"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/pr-steward-pull-requests"/>
@@ -26607,7 +26607,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/ko/prompt-caching</loc>
-    <lastmod>2026-12-23T01:11:31.291Z</lastmod>
+    <lastmod>2026-12-23T17:56:13.828Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/prompt-caching"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/prompt-caching"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/prompt-caching"/>
@@ -26623,7 +26623,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/ko/prompt-library</loc>
-    <lastmod>2026-12-16T19:16:58.381Z</lastmod>
+    <lastmod>2026-12-23T17:56:13.828Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/prompt-library"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/prompt-library"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/prompt-library"/>
@@ -26831,7 +26831,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/ko/self-hosted-agent-proxy</loc>
-    <lastmod>2026-12-21T19:25:30.834Z</lastmod>
+    <lastmod>2026-12-23T17:56:13.828Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/self-hosted-agent-proxy"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/self-hosted-agent-proxy"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/self-hosted-agent-proxy"/>
@@ -26863,7 +26863,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/ko/self-hosted-agent-proxy-data</loc>
-    <lastmod>2026-12-19T01:48:10.335Z</lastmod>
+    <lastmod>2026-12-23T17:56:13.828Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/self-hosted-agent-proxy-data"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/self-hosted-agent-proxy-data"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/self-hosted-agent-proxy-data"/>
@@ -26927,7 +26927,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/ko/self-hosted-agent-proxy-setup</loc>
-    <lastmod>2026-12-19T15:40:25.115Z</lastmod>
+    <lastmod>2026-12-23T17:56:13.828Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/self-hosted-agent-proxy-setup"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/self-hosted-agent-proxy-setup"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/self-hosted-agent-proxy-setup"/>
@@ -26959,7 +26959,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/ko/self-hosted-environments</loc>
-    <lastmod>2026-12-22T01:57:08.602Z</lastmod>
+    <lastmod>2026-12-23T17:56:13.828Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/self-hosted-environments"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/self-hosted-environments"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/self-hosted-environments"/>
@@ -27103,7 +27103,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/ko/settings</loc>
-    <lastmod>2026-12-23T01:11:31.291Z</lastmod>
+    <lastmod>2026-12-23T17:56:13.828Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/settings"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/settings"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/settings"/>
@@ -27135,7 +27135,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/ko/settings-reference</loc>
-    <lastmod>2026-12-23T01:11:31.291Z</lastmod>
+    <lastmod>2026-12-23T17:56:13.828Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/settings-reference"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/settings-reference"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/settings-reference"/>
@@ -27151,7 +27151,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/ko/setup</loc>
-    <lastmod>2026-12-23T01:11:31.291Z</lastmod>
+    <lastmod>2026-12-23T17:56:13.828Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/setup"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/setup"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/setup"/>
@@ -27183,7 +27183,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/ko/ship-command</loc>
-    <lastmod>2026-12-19T01:48:10.335Z</lastmod>
+    <lastmod>2026-12-23T17:56:13.828Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/ship-command"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/ship-command"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/ship-command"/>
@@ -27518,7 +27518,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/pt/agent-sdk/agent-loop</loc>
-    <lastmod>2026-12-22T23:10:31.820Z</lastmod>
+    <lastmod>2026-12-23T17:56:14.110Z</lastmod>
   </url>
 
   <url>
@@ -27533,7 +27533,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/pt/agent-sdk/cost-tracking</loc>
-    <lastmod>2026-12-17T01:13:35.998Z</lastmod>
+    <lastmod>2026-12-23T17:56:14.110Z</lastmod>
   </url>
 
   <url>
@@ -27558,7 +27558,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/pt/agent-sdk/hosting</loc>
-    <lastmod>2026-12-16T02:50:08.976Z</lastmod>
+    <lastmod>2026-12-23T17:56:14.110Z</lastmod>
   </url>
 
   <url>
@@ -27588,7 +27588,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/pt/agent-sdk/permissions</loc>
-    <lastmod>2026-12-22T23:10:31.820Z</lastmod>
+    <lastmod>2026-12-23T17:56:14.110Z</lastmod>
   </url>
 
   <url>
@@ -27703,7 +27703,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/pt/approvals</loc>
-    <lastmod>2026-12-19T01:48:10.335Z</lastmod>
+    <lastmod>2026-12-23T17:56:14.110Z</lastmod>
   </url>
 
   <url>
@@ -27783,7 +27783,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/pt/claude-apps-gateway</loc>
-    <lastmod>2026-12-22T23:10:31.820Z</lastmod>
+    <lastmod>2026-12-23T17:56:14.110Z</lastmod>
   </url>
 
   <url>
@@ -27798,12 +27798,12 @@
 
   <url>
     <loc>https://code.claude.com/docs/pt/claude-apps-gateway-on-aws</loc>
-    <lastmod>2026-12-17T21:06:29.837Z</lastmod>
+    <lastmod>2026-12-23T17:56:14.110Z</lastmod>
   </url>
 
   <url>
     <loc>https://code.claude.com/docs/pt/claude-apps-gateway-on-gcp</loc>
-    <lastmod>2026-12-18T16:25:26.212Z</lastmod>
+    <lastmod>2026-12-23T17:56:14.110Z</lastmod>
   </url>
 
   <url>
@@ -27818,7 +27818,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/pt/claude-directory</loc>
-    <lastmod>2026-12-22T23:10:31.820Z</lastmod>
+    <lastmod>2026-12-23T17:56:14.110Z</lastmod>
   </url>
 
   <url>
@@ -27843,7 +27843,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/pt/claude-ship</loc>
-    <lastmod>2026-12-21T18:04:11.080Z</lastmod>
+    <lastmod>2026-12-23T17:56:14.110Z</lastmod>
   </url>
 
   <url>
@@ -27863,7 +27863,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/pt/code-review</loc>
-    <lastmod>2026-12-19T01:48:10.335Z</lastmod>
+    <lastmod>2026-12-23T17:56:14.110Z</lastmod>
   </url>
 
   <url>
@@ -27913,7 +27913,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/pt/context-window</loc>
-    <lastmod>2026-12-22T23:10:31.820Z</lastmod>
+    <lastmod>2026-12-23T17:56:14.110Z</lastmod>
   </url>
 
   <url>
@@ -27933,7 +27933,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/pt/data-usage</loc>
-    <lastmod>2026-12-21T18:04:11.080Z</lastmod>
+    <lastmod>2026-12-23T17:56:14.110Z</lastmod>
   </url>
 
   <url>
@@ -27993,7 +27993,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/pt/devcontainer</loc>
-    <lastmod>2026-12-18T04:36:24.765Z</lastmod>
+    <lastmod>2026-12-23T17:56:14.110Z</lastmod>
   </url>
 
   <url>
@@ -28023,7 +28023,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/pt/features-overview</loc>
-    <lastmod>2026-12-17T01:13:35.998Z</lastmod>
+    <lastmod>2026-12-23T17:56:14.110Z</lastmod>
   </url>
 
   <url>
@@ -28033,7 +28033,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/pt/gateways</loc>
-    <lastmod>2026-12-17T21:06:29.837Z</lastmod>
+    <lastmod>2026-12-23T17:56:14.110Z</lastmod>
   </url>
 
   <url>
@@ -28083,7 +28083,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/pt/hooks</loc>
-    <lastmod>2026-12-23T01:11:31.291Z</lastmod>
+    <lastmod>2026-12-23T17:56:14.110Z</lastmod>
   </url>
 
   <url>
@@ -28093,7 +28093,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/pt/how-claude-code-works</loc>
-    <lastmod>2026-12-21T18:04:11.080Z</lastmod>
+    <lastmod>2026-12-23T17:56:14.110Z</lastmod>
   </url>
 
   <url>
@@ -28148,7 +28148,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/pt/managed-settings</loc>
-    <lastmod>2026-12-23T01:11:31.291Z</lastmod>
+    <lastmod>2026-12-23T17:56:14.110Z</lastmod>
   </url>
 
   <url>
@@ -28163,7 +28163,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/pt/memory</loc>
-    <lastmod>2026-12-21T18:04:11.080Z</lastmod>
+    <lastmod>2026-12-23T17:56:14.110Z</lastmod>
   </url>
 
   <url>
@@ -28243,7 +28243,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/pt/plugins/components</loc>
-    <lastmod>2026-12-22T23:10:31.820Z</lastmod>
+    <lastmod>2026-12-23T17:56:14.110Z</lastmod>
   </url>
 
   <url>
@@ -28318,7 +28318,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/pt/plugins/mods/interface</loc>
-    <lastmod>2026-12-19T01:48:10.335Z</lastmod>
+    <lastmod>2026-12-23T17:56:14.110Z</lastmod>
   </url>
 
   <url>
@@ -28348,7 +28348,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/pt/plugins/overview</loc>
-    <lastmod>2026-12-22T23:10:31.820Z</lastmod>
+    <lastmod>2026-12-23T17:56:14.110Z</lastmod>
   </url>
 
   <url>
@@ -28373,12 +28373,12 @@
 
   <url>
     <loc>https://code.claude.com/docs/pt/pr-steward</loc>
-    <lastmod>2026-12-19T01:48:10.335Z</lastmod>
+    <lastmod>2026-12-23T17:56:14.110Z</lastmod>
   </url>
 
   <url>
     <loc>https://code.claude.com/docs/pt/pr-steward-pull-requests</loc>
-    <lastmod>2026-12-22T20:38:50.298Z</lastmod>
+    <lastmod>2026-12-23T17:56:14.110Z</lastmod>
   </url>
 
   <url>
@@ -28398,12 +28398,12 @@
 
   <url>
     <loc>https://code.claude.com/docs/pt/prompt-caching</loc>
-    <lastmod>2026-12-23T01:11:31.291Z</lastmod>
+    <lastmod>2026-12-23T17:56:14.110Z</lastmod>
   </url>
 
   <url>
     <loc>https://code.claude.com/docs/pt/prompt-library</loc>
-    <lastmod>2026-12-22T23:10:31.820Z</lastmod>
+    <lastmod>2026-12-23T17:56:14.110Z</lastmod>
   </url>
 
   <url>
@@ -28468,7 +28468,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/pt/self-hosted-agent-proxy</loc>
-    <lastmod>2026-12-21T18:04:11.080Z</lastmod>
+    <lastmod>2026-12-23T17:56:14.110Z</lastmod>
   </url>
 
   <url>
@@ -28478,7 +28478,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/pt/self-hosted-agent-proxy-data</loc>
-    <lastmod>2026-12-19T01:48:10.335Z</lastmod>
+    <lastmod>2026-12-23T17:56:14.110Z</lastmod>
   </url>
 
   <url>
@@ -28498,7 +28498,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/pt/self-hosted-agent-proxy-setup</loc>
-    <lastmod>2026-12-21T18:47:14.179Z</lastmod>
+    <lastmod>2026-12-23T17:56:14.110Z</lastmod>
   </url>
 
   <url>
@@ -28508,7 +28508,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/pt/self-hosted-environments</loc>
-    <lastmod>2026-12-22T01:57:08.602Z</lastmod>
+    <lastmod>2026-12-23T17:56:14.110Z</lastmod>
   </url>
 
   <url>
@@ -28553,7 +28553,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/pt/settings</loc>
-    <lastmod>2026-12-23T01:11:31.291Z</lastmod>
+    <lastmod>2026-12-23T17:56:14.110Z</lastmod>
   </url>
 
   <url>
@@ -28563,12 +28563,12 @@
 
   <url>
     <loc>https://code.claude.com/docs/pt/settings-reference</loc>
-    <lastmod>2026-12-23T01:11:31.291Z</lastmod>
+    <lastmod>2026-12-23T17:56:14.110Z</lastmod>
   </url>
 
   <url>
     <loc>https://code.claude.com/docs/pt/setup</loc>
-    <lastmod>2026-12-23T01:11:31.291Z</lastmod>
+    <lastmod>2026-12-23T17:56:14.110Z</lastmod>
   </url>
 
   <url>
@@ -28578,7 +28578,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/pt/ship-command</loc>
-    <lastmod>2026-12-22T23:10:31.820Z</lastmod>
+    <lastmod>2026-12-23T17:56:14.110Z</lastmod>
   </url>
 
   <url>
@@ -28726,7 +28726,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/ru/agent-sdk/agent-loop</loc>
-    <lastmod>2026-12-21T19:25:30.834Z</lastmod>
+    <lastmod>2026-12-23T17:56:14.110Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/agent-sdk/agent-loop"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/agent-sdk/agent-loop"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/agent-sdk/agent-loop"/>
@@ -28774,7 +28774,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/ru/agent-sdk/cost-tracking</loc>
-    <lastmod>2026-12-21T18:47:14.179Z</lastmod>
+    <lastmod>2026-12-23T17:56:14.110Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/agent-sdk/cost-tracking"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/agent-sdk/cost-tracking"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/agent-sdk/cost-tracking"/>
@@ -28854,7 +28854,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/ru/agent-sdk/hosting</loc>
-    <lastmod>2026-12-21T18:47:14.179Z</lastmod>
+    <lastmod>2026-12-23T17:56:14.110Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/agent-sdk/hosting"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/agent-sdk/hosting"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/agent-sdk/hosting"/>
@@ -28950,7 +28950,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/ru/agent-sdk/permissions</loc>
-    <lastmod>2026-12-22T23:10:31.820Z</lastmod>
+    <lastmod>2026-12-23T17:56:14.110Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/agent-sdk/permissions"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/agent-sdk/permissions"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/agent-sdk/permissions"/>
@@ -29318,7 +29318,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/ru/approvals</loc>
-    <lastmod>2026-12-19T01:48:10.335Z</lastmod>
+    <lastmod>2026-12-23T17:56:14.110Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/approvals"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/approvals"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/approvals"/>
@@ -29574,7 +29574,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/ru/claude-apps-gateway</loc>
-    <lastmod>2026-12-22T01:57:08.602Z</lastmod>
+    <lastmod>2026-12-23T17:56:14.110Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/claude-apps-gateway"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/claude-apps-gateway"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/claude-apps-gateway"/>
@@ -29622,7 +29622,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/ru/claude-apps-gateway-on-aws</loc>
-    <lastmod>2026-12-21T23:52:27.521Z</lastmod>
+    <lastmod>2026-12-23T17:56:14.110Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/claude-apps-gateway-on-aws"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/claude-apps-gateway-on-aws"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/claude-apps-gateway-on-aws"/>
@@ -29638,7 +29638,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/ru/claude-apps-gateway-on-gcp</loc>
-    <lastmod>2026-12-21T23:52:27.521Z</lastmod>
+    <lastmod>2026-12-23T17:56:14.110Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/claude-apps-gateway-on-gcp"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/claude-apps-gateway-on-gcp"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/claude-apps-gateway-on-gcp"/>
@@ -29686,7 +29686,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/ru/claude-directory</loc>
-    <lastmod>2026-12-22T01:57:08.602Z</lastmod>
+    <lastmod>2026-12-23T17:56:14.110Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/claude-directory"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/claude-directory"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/claude-directory"/>
@@ -29766,7 +29766,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/ru/claude-ship</loc>
-    <lastmod>2026-12-21T18:47:14.179Z</lastmod>
+    <lastmod>2026-12-23T17:56:14.110Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/claude-ship"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/claude-ship"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/claude-ship"/>
@@ -29830,7 +29830,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/ru/code-review</loc>
-    <lastmod>2026-12-21T18:47:14.179Z</lastmod>
+    <lastmod>2026-12-23T17:56:14.110Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/code-review"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/code-review"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/code-review"/>
@@ -29990,7 +29990,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/ru/context-window</loc>
-    <lastmod>2026-12-21T23:52:27.521Z</lastmod>
+    <lastmod>2026-12-23T17:56:14.110Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/context-window"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/context-window"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/context-window"/>
@@ -30054,7 +30054,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/ru/data-usage</loc>
-    <lastmod>2026-12-22T23:10:31.820Z</lastmod>
+    <lastmod>2026-12-23T17:56:14.110Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/data-usage"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/data-usage"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/data-usage"/>
@@ -30246,7 +30246,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/ru/devcontainer</loc>
-    <lastmod>2026-12-22T23:10:31.820Z</lastmod>
+    <lastmod>2026-12-23T17:56:14.110Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/devcontainer"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/devcontainer"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/devcontainer"/>
@@ -30342,7 +30342,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/ru/features-overview</loc>
-    <lastmod>2026-12-17T01:13:35.998Z</lastmod>
+    <lastmod>2026-12-23T17:56:14.110Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/features-overview"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/features-overview"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/features-overview"/>
@@ -30374,7 +30374,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/ru/gateways</loc>
-    <lastmod>2026-12-22T23:10:31.820Z</lastmod>
+    <lastmod>2026-12-23T17:56:14.110Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/gateways"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/gateways"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/gateways"/>
@@ -30534,7 +30534,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/ru/hooks</loc>
-    <lastmod>2026-12-23T01:11:31.291Z</lastmod>
+    <lastmod>2026-12-23T17:56:14.110Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/hooks"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/hooks"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/hooks"/>
@@ -30566,7 +30566,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/ru/how-claude-code-works</loc>
-    <lastmod>2026-12-21T18:47:14.179Z</lastmod>
+    <lastmod>2026-12-23T17:56:14.110Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/how-claude-code-works"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/how-claude-code-works"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/how-claude-code-works"/>
@@ -30742,7 +30742,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/ru/managed-settings</loc>
-    <lastmod>2026-12-23T01:11:31.291Z</lastmod>
+    <lastmod>2026-12-23T17:56:14.110Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/managed-settings"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/managed-settings"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/managed-settings"/>
@@ -30790,7 +30790,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/ru/memory</loc>
-    <lastmod>2026-12-21T18:47:14.179Z</lastmod>
+    <lastmod>2026-12-23T17:56:14.110Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/memory"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/memory"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/memory"/>
@@ -31046,7 +31046,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/ru/plugins/components</loc>
-    <lastmod>2026-12-21T18:47:14.179Z</lastmod>
+    <lastmod>2026-12-23T17:56:14.110Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/plugins/components"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/plugins/components"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/plugins/components"/>
@@ -31286,7 +31286,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/ru/plugins/mods/interface</loc>
-    <lastmod>2026-12-19T01:48:10.335Z</lastmod>
+    <lastmod>2026-12-23T17:56:14.110Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/plugins/mods/interface"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/plugins/mods/interface"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/plugins/mods/interface"/>
@@ -31382,7 +31382,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/ru/plugins/overview</loc>
-    <lastmod>2026-12-21T23:52:27.521Z</lastmod>
+    <lastmod>2026-12-23T17:56:14.110Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/plugins/overview"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/plugins/overview"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/plugins/overview"/>
@@ -31462,7 +31462,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/ru/pr-steward</loc>
-    <lastmod>2026-12-19T01:48:10.335Z</lastmod>
+    <lastmod>2026-12-23T17:56:14.110Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/pr-steward"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/pr-steward"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/pr-steward"/>
@@ -31478,7 +31478,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/ru/pr-steward-pull-requests</loc>
-    <lastmod>2026-12-22T20:38:50.298Z</lastmod>
+    <lastmod>2026-12-23T17:56:14.110Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/pr-steward-pull-requests"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/pr-steward-pull-requests"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/pr-steward-pull-requests"/>
@@ -31542,7 +31542,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/ru/prompt-caching</loc>
-    <lastmod>2026-12-23T01:11:31.291Z</lastmod>
+    <lastmod>2026-12-23T17:56:14.110Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/prompt-caching"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/prompt-caching"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/prompt-caching"/>
@@ -31558,7 +31558,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/ru/prompt-library</loc>
-    <lastmod>2026-12-16T19:16:58.381Z</lastmod>
+    <lastmod>2026-12-23T17:56:14.110Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/prompt-library"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/prompt-library"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/prompt-library"/>
@@ -31766,7 +31766,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/ru/self-hosted-agent-proxy</loc>
-    <lastmod>2026-12-21T18:04:11.080Z</lastmod>
+    <lastmod>2026-12-23T17:56:14.110Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/self-hosted-agent-proxy"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/self-hosted-agent-proxy"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/self-hosted-agent-proxy"/>
@@ -31798,7 +31798,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/ru/self-hosted-agent-proxy-data</loc>
-    <lastmod>2026-12-21T18:47:14.179Z</lastmod>
+    <lastmod>2026-12-23T17:56:14.110Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/self-hosted-agent-proxy-data"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/self-hosted-agent-proxy-data"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/self-hosted-agent-proxy-data"/>
@@ -31862,7 +31862,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/ru/self-hosted-agent-proxy-setup</loc>
-    <lastmod>2026-12-21T18:47:14.179Z</lastmod>
+    <lastmod>2026-12-23T17:56:14.110Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/self-hosted-agent-proxy-setup"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/self-hosted-agent-proxy-setup"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/self-hosted-agent-proxy-setup"/>
@@ -31894,7 +31894,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/ru/self-hosted-environments</loc>
-    <lastmod>2026-12-22T01:57:08.602Z</lastmod>
+    <lastmod>2026-12-23T17:56:14.110Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/self-hosted-environments"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/self-hosted-environments"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/self-hosted-environments"/>
@@ -32038,7 +32038,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/ru/settings</loc>
-    <lastmod>2026-12-23T01:11:31.291Z</lastmod>
+    <lastmod>2026-12-23T17:56:14.110Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/settings"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/settings"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/settings"/>
@@ -32070,7 +32070,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/ru/settings-reference</loc>
-    <lastmod>2026-12-23T01:11:31.291Z</lastmod>
+    <lastmod>2026-12-23T17:56:14.110Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/settings-reference"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/settings-reference"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/settings-reference"/>
@@ -32086,7 +32086,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/ru/setup</loc>
-    <lastmod>2026-12-23T01:11:31.291Z</lastmod>
+    <lastmod>2026-12-23T17:56:14.110Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/setup"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/setup"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/setup"/>
@@ -32118,7 +32118,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/ru/ship-command</loc>
-    <lastmod>2026-12-19T01:48:10.335Z</lastmod>
+    <lastmod>2026-12-23T17:56:14.110Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/ship-command"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/ship-command"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/ship-command"/>
@@ -32486,7 +32486,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/zh-CN/agent-sdk/agent-loop</loc>
-    <lastmod>2026-12-17T17:15:01.780Z</lastmod>
+    <lastmod>2026-12-23T17:56:14.110Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/agent-sdk/agent-loop"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/agent-sdk/agent-loop"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/agent-sdk/agent-loop"/>
@@ -32534,7 +32534,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/zh-CN/agent-sdk/cost-tracking</loc>
-    <lastmod>2026-12-17T01:13:35.998Z</lastmod>
+    <lastmod>2026-12-23T17:56:14.110Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/agent-sdk/cost-tracking"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/agent-sdk/cost-tracking"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/agent-sdk/cost-tracking"/>
@@ -32614,7 +32614,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/zh-CN/agent-sdk/hosting</loc>
-    <lastmod>2026-12-16T19:16:58.381Z</lastmod>
+    <lastmod>2026-12-23T17:56:14.110Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/agent-sdk/hosting"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/agent-sdk/hosting"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/agent-sdk/hosting"/>
@@ -32710,7 +32710,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/zh-CN/agent-sdk/permissions</loc>
-    <lastmod>2026-12-21T18:47:14.179Z</lastmod>
+    <lastmod>2026-12-23T17:56:14.110Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/agent-sdk/permissions"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/agent-sdk/permissions"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/agent-sdk/permissions"/>
@@ -33078,7 +33078,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/zh-CN/approvals</loc>
-    <lastmod>2026-12-19T01:48:10.335Z</lastmod>
+    <lastmod>2026-12-23T17:56:14.110Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/approvals"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/approvals"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/approvals"/>
@@ -33334,7 +33334,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/zh-CN/claude-apps-gateway</loc>
-    <lastmod>2026-12-22T01:57:08.602Z</lastmod>
+    <lastmod>2026-12-23T17:56:14.110Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/claude-apps-gateway"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/claude-apps-gateway"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/claude-apps-gateway"/>
@@ -33382,7 +33382,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/zh-CN/claude-apps-gateway-on-aws</loc>
-    <lastmod>2026-12-17T21:06:29.837Z</lastmod>
+    <lastmod>2026-12-23T17:56:14.110Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/claude-apps-gateway-on-aws"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/claude-apps-gateway-on-aws"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/claude-apps-gateway-on-aws"/>
@@ -33398,7 +33398,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/zh-CN/claude-apps-gateway-on-gcp</loc>
-    <lastmod>2026-12-17T21:06:29.837Z</lastmod>
+    <lastmod>2026-12-23T17:56:14.110Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/claude-apps-gateway-on-gcp"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/claude-apps-gateway-on-gcp"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/claude-apps-gateway-on-gcp"/>
@@ -33446,7 +33446,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/zh-CN/claude-directory</loc>
-    <lastmod>2026-12-22T01:57:08.602Z</lastmod>
+    <lastmod>2026-12-23T17:56:14.110Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/claude-directory"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/claude-directory"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/claude-directory"/>
@@ -33526,7 +33526,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/zh-CN/claude-ship</loc>
-    <lastmod>2026-12-21T18:04:11.080Z</lastmod>
+    <lastmod>2026-12-23T17:56:14.110Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/claude-ship"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/claude-ship"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/claude-ship"/>
@@ -33590,7 +33590,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/zh-CN/code-review</loc>
-    <lastmod>2026-12-19T01:48:10.335Z</lastmod>
+    <lastmod>2026-12-23T17:56:14.110Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/code-review"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/code-review"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/code-review"/>
@@ -33750,7 +33750,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/zh-CN/context-window</loc>
-    <lastmod>2026-12-21T18:04:11.080Z</lastmod>
+    <lastmod>2026-12-23T17:56:14.110Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/context-window"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/context-window"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/context-window"/>
@@ -33814,7 +33814,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/zh-CN/data-usage</loc>
-    <lastmod>2026-12-21T18:04:11.080Z</lastmod>
+    <lastmod>2026-12-23T17:56:14.110Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/data-usage"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/data-usage"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/data-usage"/>
@@ -34006,7 +34006,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/zh-CN/devcontainer</loc>
-    <lastmod>2026-12-18T04:36:24.765Z</lastmod>
+    <lastmod>2026-12-23T17:56:14.110Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/devcontainer"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/devcontainer"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/devcontainer"/>
@@ -34102,7 +34102,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/zh-CN/features-overview</loc>
-    <lastmod>2026-12-17T01:13:35.998Z</lastmod>
+    <lastmod>2026-12-23T17:56:14.110Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/features-overview"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/features-overview"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/features-overview"/>
@@ -34134,7 +34134,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/zh-CN/gateways</loc>
-    <lastmod>2026-12-17T21:06:29.837Z</lastmod>
+    <lastmod>2026-12-23T17:56:14.110Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/gateways"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/gateways"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/gateways"/>
@@ -34294,7 +34294,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/zh-CN/hooks</loc>
-    <lastmod>2026-12-23T01:11:31.291Z</lastmod>
+    <lastmod>2026-12-23T17:56:14.110Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/hooks"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/hooks"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/hooks"/>
@@ -34326,7 +34326,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/zh-CN/how-claude-code-works</loc>
-    <lastmod>2026-12-21T18:04:11.080Z</lastmod>
+    <lastmod>2026-12-23T17:56:14.110Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/how-claude-code-works"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/how-claude-code-works"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/how-claude-code-works"/>
@@ -34502,7 +34502,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/zh-CN/managed-settings</loc>
-    <lastmod>2026-12-23T01:11:31.291Z</lastmod>
+    <lastmod>2026-12-23T17:56:14.110Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/managed-settings"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/managed-settings"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/managed-settings"/>
@@ -34550,7 +34550,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/zh-CN/memory</loc>
-    <lastmod>2026-12-21T19:25:30.834Z</lastmod>
+    <lastmod>2026-12-23T17:56:14.110Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/memory"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/memory"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/memory"/>
@@ -34806,7 +34806,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/zh-CN/plugins/components</loc>
-    <lastmod>2026-12-21T18:47:14.179Z</lastmod>
+    <lastmod>2026-12-23T17:56:14.110Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/plugins/components"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/plugins/components"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/plugins/components"/>
@@ -35046,7 +35046,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/zh-CN/plugins/mods/interface</loc>
-    <lastmod>2026-12-19T01:48:10.335Z</lastmod>
+    <lastmod>2026-12-23T17:56:14.110Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/plugins/mods/interface"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/plugins/mods/interface"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/plugins/mods/interface"/>
@@ -35142,7 +35142,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/zh-CN/plugins/overview</loc>
-    <lastmod>2026-12-21T18:04:11.080Z</lastmod>
+    <lastmod>2026-12-23T17:56:14.110Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/plugins/overview"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/plugins/overview"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/plugins/overview"/>
@@ -35222,7 +35222,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/zh-CN/pr-steward</loc>
-    <lastmod>2026-12-19T01:48:10.335Z</lastmod>
+    <lastmod>2026-12-23T17:56:14.110Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/pr-steward"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/pr-steward"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/pr-steward"/>
@@ -35238,7 +35238,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/zh-CN/pr-steward-pull-requests</loc>
-    <lastmod>2026-12-22T20:38:50.298Z</lastmod>
+    <lastmod>2026-12-23T17:56:14.110Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/pr-steward-pull-requests"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/pr-steward-pull-requests"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/pr-steward-pull-requests"/>
@@ -35302,7 +35302,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/zh-CN/prompt-caching</loc>
-    <lastmod>2026-12-23T01:11:31.291Z</lastmod>
+    <lastmod>2026-12-23T17:56:14.110Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/prompt-caching"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/prompt-caching"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/prompt-caching"/>
@@ -35318,7 +35318,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/zh-CN/prompt-library</loc>
-    <lastmod>2026-12-16T19:16:58.381Z</lastmod>
+    <lastmod>2026-12-23T17:56:14.110Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/prompt-library"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/prompt-library"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/prompt-library"/>
@@ -35526,7 +35526,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/zh-CN/self-hosted-agent-proxy</loc>
-    <lastmod>2026-12-21T18:04:11.080Z</lastmod>
+    <lastmod>2026-12-23T17:56:14.110Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/self-hosted-agent-proxy"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/self-hosted-agent-proxy"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/self-hosted-agent-proxy"/>
@@ -35558,7 +35558,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/zh-CN/self-hosted-agent-proxy-data</loc>
-    <lastmod>2026-12-19T15:40:25.115Z</lastmod>
+    <lastmod>2026-12-23T17:56:14.110Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/self-hosted-agent-proxy-data"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/self-hosted-agent-proxy-data"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/self-hosted-agent-proxy-data"/>
@@ -35622,7 +35622,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/zh-CN/self-hosted-agent-proxy-setup</loc>
-    <lastmod>2026-12-19T15:40:25.115Z</lastmod>
+    <lastmod>2026-12-23T17:56:14.110Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/self-hosted-agent-proxy-setup"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/self-hosted-agent-proxy-setup"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/self-hosted-agent-proxy-setup"/>
@@ -35654,7 +35654,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/zh-CN/self-hosted-environments</loc>
-    <lastmod>2026-12-22T01:57:08.602Z</lastmod>
+    <lastmod>2026-12-23T17:56:14.110Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/self-hosted-environments"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/self-hosted-environments"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/self-hosted-environments"/>
@@ -35798,7 +35798,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/zh-CN/settings</loc>
-    <lastmod>2026-12-23T01:11:31.291Z</lastmod>
+    <lastmod>2026-12-23T17:56:14.110Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/settings"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/settings"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/settings"/>
@@ -35830,7 +35830,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/zh-CN/settings-reference</loc>
-    <lastmod>2026-12-23T01:11:31.291Z</lastmod>
+    <lastmod>2026-12-23T17:56:14.110Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/settings-reference"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/settings-reference"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/settings-reference"/>
@@ -35846,7 +35846,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/zh-CN/setup</loc>
-    <lastmod>2026-12-23T01:11:31.291Z</lastmod>
+    <lastmod>2026-12-23T17:56:14.110Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/setup"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/setup"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/setup"/>
@@ -35878,7 +35878,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/zh-CN/ship-command</loc>
-    <lastmod>2026-12-19T01:48:10.335Z</lastmod>
+    <lastmod>2026-12-23T17:56:14.110Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/ship-command"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/ship-command"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/ship-command"/>
@@ -36246,7 +36246,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/zh-TW/agent-sdk/agent-loop</loc>
-    <lastmod>2026-12-21T18:47:14.179Z</lastmod>
+    <lastmod>2026-12-23T17:56:14.110Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/agent-sdk/agent-loop"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/agent-sdk/agent-loop"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/agent-sdk/agent-loop"/>
@@ -36294,7 +36294,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/zh-TW/agent-sdk/cost-tracking</loc>
-    <lastmod>2026-12-22T23:10:31.820Z</lastmod>
+    <lastmod>2026-12-23T17:56:14.110Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/agent-sdk/cost-tracking"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/agent-sdk/cost-tracking"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/agent-sdk/cost-tracking"/>
@@ -36374,7 +36374,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/zh-TW/agent-sdk/hosting</loc>
-    <lastmod>2026-12-22T23:10:31.820Z</lastmod>
+    <lastmod>2026-12-23T17:56:14.110Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/agent-sdk/hosting"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/agent-sdk/hosting"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/agent-sdk/hosting"/>
@@ -36470,7 +36470,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/zh-TW/agent-sdk/permissions</loc>
-    <lastmod>2026-12-19T16:50:00.323Z</lastmod>
+    <lastmod>2026-12-23T17:56:14.110Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/agent-sdk/permissions"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/agent-sdk/permissions"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/agent-sdk/permissions"/>
@@ -36838,7 +36838,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/zh-TW/approvals</loc>
-    <lastmod>2026-12-19T01:48:10.335Z</lastmod>
+    <lastmod>2026-12-23T17:56:14.110Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/approvals"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/approvals"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/approvals"/>
@@ -37094,7 +37094,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/zh-TW/claude-apps-gateway</loc>
-    <lastmod>2026-12-22T01:57:08.602Z</lastmod>
+    <lastmod>2026-12-23T17:56:14.110Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/claude-apps-gateway"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/claude-apps-gateway"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/claude-apps-gateway"/>
@@ -37142,7 +37142,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/zh-TW/claude-apps-gateway-on-aws</loc>
-    <lastmod>2026-12-21T18:47:14.179Z</lastmod>
+    <lastmod>2026-12-23T17:56:14.110Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/claude-apps-gateway-on-aws"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/claude-apps-gateway-on-aws"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/claude-apps-gateway-on-aws"/>
@@ -37158,7 +37158,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/zh-TW/claude-apps-gateway-on-gcp</loc>
-    <lastmod>2026-12-21T18:47:14.179Z</lastmod>
+    <lastmod>2026-12-23T17:56:14.110Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/claude-apps-gateway-on-gcp"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/claude-apps-gateway-on-gcp"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/claude-apps-gateway-on-gcp"/>
@@ -37206,7 +37206,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/zh-TW/claude-directory</loc>
-    <lastmod>2026-12-22T23:10:31.820Z</lastmod>
+    <lastmod>2026-12-23T17:56:14.110Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/claude-directory"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/claude-directory"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/claude-directory"/>
@@ -37286,7 +37286,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/zh-TW/claude-ship</loc>
-    <lastmod>2026-12-21T18:04:11.080Z</lastmod>
+    <lastmod>2026-12-23T17:56:14.110Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/claude-ship"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/claude-ship"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/claude-ship"/>
@@ -37350,7 +37350,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/zh-TW/code-review</loc>
-    <lastmod>2026-12-21T18:47:14.179Z</lastmod>
+    <lastmod>2026-12-23T17:56:14.110Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/code-review"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/code-review"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/code-review"/>
@@ -37510,7 +37510,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/zh-TW/context-window</loc>
-    <lastmod>2026-12-21T19:24:22.001Z</lastmod>
+    <lastmod>2026-12-23T17:56:14.110Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/context-window"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/context-window"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/context-window"/>
@@ -37574,7 +37574,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/zh-TW/data-usage</loc>
-    <lastmod>2026-12-22T23:10:31.820Z</lastmod>
+    <lastmod>2026-12-23T17:56:14.110Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/data-usage"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/data-usage"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/data-usage"/>
@@ -37766,7 +37766,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/zh-TW/devcontainer</loc>
-    <lastmod>2026-12-21T18:47:14.179Z</lastmod>
+    <lastmod>2026-12-23T17:56:14.110Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/devcontainer"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/devcontainer"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/devcontainer"/>
@@ -37862,7 +37862,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/zh-TW/features-overview</loc>
-    <lastmod>2026-12-21T19:24:22.001Z</lastmod>
+    <lastmod>2026-12-23T17:56:14.110Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/features-overview"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/features-overview"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/features-overview"/>
@@ -37894,7 +37894,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/zh-TW/gateways</loc>
-    <lastmod>2026-12-21T18:47:14.179Z</lastmod>
+    <lastmod>2026-12-23T17:56:14.110Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/gateways"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/gateways"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/gateways"/>
@@ -38054,7 +38054,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/zh-TW/hooks</loc>
-    <lastmod>2026-12-23T01:11:31.291Z</lastmod>
+    <lastmod>2026-12-23T17:56:14.110Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/hooks"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/hooks"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/hooks"/>
@@ -38086,7 +38086,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/zh-TW/how-claude-code-works</loc>
-    <lastmod>2026-12-21T19:24:22.001Z</lastmod>
+    <lastmod>2026-12-23T17:56:14.110Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/how-claude-code-works"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/how-claude-code-works"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/how-claude-code-works"/>
@@ -38262,7 +38262,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/zh-TW/managed-settings</loc>
-    <lastmod>2026-12-23T01:11:31.291Z</lastmod>
+    <lastmod>2026-12-23T17:56:14.110Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/managed-settings"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/managed-settings"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/managed-settings"/>
@@ -38310,7 +38310,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/zh-TW/memory</loc>
-    <lastmod>2026-12-21T19:25:30.834Z</lastmod>
+    <lastmod>2026-12-23T17:56:14.110Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/memory"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/memory"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/memory"/>
@@ -38566,7 +38566,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/zh-TW/plugins/components</loc>
-    <lastmod>2026-12-21T19:25:30.834Z</lastmod>
+    <lastmod>2026-12-23T17:56:14.110Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/plugins/components"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/plugins/components"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/plugins/components"/>
@@ -38806,7 +38806,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/zh-TW/plugins/mods/interface</loc>
-    <lastmod>2026-12-19T01:48:10.335Z</lastmod>
+    <lastmod>2026-12-23T17:56:14.110Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/plugins/mods/interface"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/plugins/mods/interface"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/plugins/mods/interface"/>
@@ -38902,7 +38902,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/zh-TW/plugins/overview</loc>
-    <lastmod>2026-12-21T18:04:11.080Z</lastmod>
+    <lastmod>2026-12-23T17:56:14.110Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/plugins/overview"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/plugins/overview"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/plugins/overview"/>
@@ -38982,7 +38982,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/zh-TW/pr-steward</loc>
-    <lastmod>2026-12-19T01:48:10.335Z</lastmod>
+    <lastmod>2026-12-23T17:56:15.693Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/pr-steward"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/pr-steward"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/pr-steward"/>
@@ -38998,7 +38998,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/zh-TW/pr-steward-pull-requests</loc>
-    <lastmod>2026-12-22T20:38:50.298Z</lastmod>
+    <lastmod>2026-12-23T17:56:14.110Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/pr-steward-pull-requests"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/pr-steward-pull-requests"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/pr-steward-pull-requests"/>
@@ -39062,7 +39062,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/zh-TW/prompt-caching</loc>
-    <lastmod>2026-12-23T01:11:31.291Z</lastmod>
+    <lastmod>2026-12-23T17:56:15.693Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/prompt-caching"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/prompt-caching"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/prompt-caching"/>
@@ -39078,7 +39078,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/zh-TW/prompt-library</loc>
-    <lastmod>2026-12-16T02:50:08.976Z</lastmod>
+    <lastmod>2026-12-23T17:56:15.693Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/prompt-library"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/prompt-library"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/prompt-library"/>
@@ -39286,7 +39286,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/zh-TW/self-hosted-agent-proxy</loc>
-    <lastmod>2026-12-21T18:04:09.330Z</lastmod>
+    <lastmod>2026-12-23T17:56:15.693Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/self-hosted-agent-proxy"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/self-hosted-agent-proxy"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/self-hosted-agent-proxy"/>
@@ -39318,7 +39318,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/zh-TW/self-hosted-agent-proxy-data</loc>
-    <lastmod>2026-12-19T15:40:25.115Z</lastmod>
+    <lastmod>2026-12-23T17:56:15.693Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/self-hosted-agent-proxy-data"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/self-hosted-agent-proxy-data"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/self-hosted-agent-proxy-data"/>
@@ -39382,7 +39382,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/zh-TW/self-hosted-agent-proxy-setup</loc>
-    <lastmod>2026-12-21T18:47:14.179Z</lastmod>
+    <lastmod>2026-12-23T17:56:15.693Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/self-hosted-agent-proxy-setup"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/self-hosted-agent-proxy-setup"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/self-hosted-agent-proxy-setup"/>
@@ -39414,7 +39414,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/zh-TW/self-hosted-environments</loc>
-    <lastmod>2026-12-22T01:57:08.602Z</lastmod>
+    <lastmod>2026-12-23T17:56:15.693Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/self-hosted-environments"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/self-hosted-environments"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/self-hosted-environments"/>
@@ -39558,7 +39558,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/zh-TW/settings</loc>
-    <lastmod>2026-12-23T01:11:31.291Z</lastmod>
+    <lastmod>2026-12-23T17:56:15.693Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/settings"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/settings"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/settings"/>
@@ -39590,7 +39590,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/zh-TW/settings-reference</loc>
-    <lastmod>2026-12-23T01:11:31.291Z</lastmod>
+    <lastmod>2026-12-23T17:56:15.693Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/settings-reference"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/settings-reference"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/settings-reference"/>
@@ -39606,7 +39606,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/zh-TW/setup</loc>
-    <lastmod>2026-12-23T01:11:31.291Z</lastmod>
+    <lastmod>2026-12-23T17:56:15.693Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/setup"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/setup"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/setup"/>
@@ -39638,7 +39638,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/zh-TW/ship-command</loc>
-    <lastmod>2026-12-19T01:48:10.335Z</lastmod>
+    <lastmod>2026-12-23T17:56:15.693Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://code.claude.com/docs/en/ship-command"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://code.claude.com/docs/fr/ship-command"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://code.claude.com/docs/de/ship-command"/>

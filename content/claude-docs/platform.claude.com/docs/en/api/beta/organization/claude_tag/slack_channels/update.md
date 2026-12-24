@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/claude_tag/slack_channels/update
-fetched_at: 2026-12-23T02:12:19.958008Z
-sha256: d7efb0df51e0956e6da792788a82d0467136a3ca224baae2618c8f6c95395414
+fetched_at: 2026-12-24T02:12:15.003987Z
+sha256: b269df598457b6a39ad84e4e0e1a69beab88ada69a684d867bf8c171e892cb1a
 ---
 
 ---
@@ -144,11 +144,11 @@ Change the settings a Slack channel stores. The update is partial: a setting lef
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
-
-  - `"resumption-2026-10-08"`
 
 ## Body parameters
 

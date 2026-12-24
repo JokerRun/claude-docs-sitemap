@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/tunnels/retrieve
-fetched_at: 2026-12-23T02:12:19.958008Z
-sha256: 62045871266cedb9b450f564f6f6a2730287ed76c87dda84a8ec063b156a0e9b
+fetched_at: 2026-12-24T02:12:15.003987Z
+sha256: 25ddcee58a3f4ae3a0f57ef92cde1d25709027e2c3b6b2e093dd31847ebcb453
 ---
 
 ---
@@ -146,11 +146,11 @@ Fetches a tunnel by ID.
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
-
-  - `"resumption-2026-10-08"`
 
 - `"anthropic-workspace-id": optional string`
 
@@ -184,7 +184,7 @@ Fetches a tunnel by ID.
 
   - `display_name: string or null`
 
-    Human-readable name for the tunnel (1-255 characters). Null if unset.
+    Human-readable name for the tunnel (1-255 characters). Null if unset or withheld.
 
   - `domain: string`
 

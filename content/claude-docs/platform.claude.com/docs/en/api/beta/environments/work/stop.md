@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/environments/work/stop
-fetched_at: 2026-12-23T02:12:19.958008Z
-sha256: bdf50a96906a40936645ee7a7928d1d11457a5614cf6fcee649e4431dd695629
+fetched_at: 2026-12-24T02:12:15.003987Z
+sha256: 5ab7eb158b1a751c3ffb53c9d2cd7d17729ec90b378e6f777600cb19af2513e6
 ---
 
 ---
@@ -144,11 +144,11 @@ Stop a work item, initiating graceful or forced shutdown.
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
-
-  - `"resumption-2026-10-08"`
 
 - `"anthropic-workspace-id": optional string`
 

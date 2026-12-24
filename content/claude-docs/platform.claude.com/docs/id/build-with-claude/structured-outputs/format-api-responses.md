@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/structured-outputs/format-api-responses
-fetched_at: 2026-12-22T02:12:03.361829Z
-sha256: 1e677987ceb72e787e83140e2fb81cf49e3329203719b3d8812a39fe4acc1360
+fetched_at: 2026-12-24T02:12:15.003987Z
+sha256: fc277261983bbefcfed5da7edaffb86fed3c5a5fef390f65a8f7a408340e852a
 ---
 
 ---
@@ -554,10 +554,10 @@ Permintaan ini meminta badan respons dengan bidang `status`, `data`, `errors`, d
 
 <CardGroup cols={2}>
   <Card title="Aturan skema output terstruktur" icon="check" href="https://platform.claude.com/docs/id/build-with-claude/structured-outputs/schema-rules">
-    Fitur JSON Schema yang didukung, urutan properti, batas kompleksitas, dan caching.
+    Fitur JSON Schema yang didukung, urutan properti, batas kompleksitas, dan kompilasi skema.
   </Card>
 
   <Card title="Pemecahan masalah output terstruktur" icon="wrench" href="https://platform.claude.com/docs/id/build-with-claude/structured-outputs/troubleshooting">
-    Perbaiki kesalahan skema dan output yang tidak sesuai dengan skema Anda.
+    Perbaiki JSON yang terpotong, kesalahan skema, dan nilai yang tidak terduga.
   </Card>
 </CardGroup>

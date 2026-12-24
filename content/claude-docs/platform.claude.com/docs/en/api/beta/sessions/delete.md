@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/sessions/delete
-fetched_at: 2026-12-23T02:12:19.958008Z
-sha256: eadb2a8a0a40105eee03b8a1278968e294c459f34ed13b390842b3fc7f6b666d
+fetched_at: 2026-12-24T02:12:15.003987Z
+sha256: 49abd2e2aa521a0e1a555ad31380fd0393ee7e0cdf269a59a157593bfb774120
 ---
 
 ---
@@ -144,11 +144,11 @@ Delete Session
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
-
-  - `"resumption-2026-10-08"`
 
 - `"anthropic-workspace-id": optional string`
 

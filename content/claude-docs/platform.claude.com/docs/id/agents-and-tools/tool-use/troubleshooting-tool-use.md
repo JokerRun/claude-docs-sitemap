@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/agents-and-tools/tool-use/troubleshooting-tool-use
-fetched_at: 2026-12-23T02:12:19.958008Z
-sha256: cf4700ad91fea1504b0c24429b5d6164876bc160ed38564302725a43c87b51b4
+fetched_at: 2026-12-24T02:12:15.003987Z
+sha256: 0048a7429066c36ce31706f10e5208a6a490674676cc0e57998227282944bc96
 ---
 
 ---
@@ -64,10 +64,6 @@ Sebuah [alat server](https://platform.claude.com/docs/id/agents-and-tools/tool-u
 * **`stop_reason` sebelumnya adalah `pause_turn`:** Anda menambahkan pesan pengguna. Hapus pesan tersebut agar permintaan diakhiri dengan respons yang dijeda sebagai pesan `assistant`.
 
 Untuk langkah lengkapnya, lihat [Ketika alat server masih menunggu](https://platform.claude.com/docs/id/build-with-claude/handling-stop-reasons#when-a-server-tool-is-still-waiting) dan [alasan berhenti `pause_turn`](https://platform.claude.com/docs/id/build-with-claude/handling-stop-reasons#pause-turn).
-
-## Respons berhenti dengan `schema_enforcement_failed`
-
-Hanya [model yang lebih baru dari Claude 5.5](https://platform.claude.com/docs/id/build-with-claude/structured-outputs/later-models) yang mengembalikan alasan berhenti ini. Artinya, output tidak cocok dengan [alat ketat](https://platform.claude.com/docs/id/agents-and-tools/tool-use/strict-tool-use#when-a-call-does-not-match) Anda atau format output JSON Anda. Buang respons tersebut, dan jangan jalankan pemanggilan alatnya. Untuk langkah selanjutnya, lihat [Menangani output yang tidak pernah cocok dengan skema](https://platform.claude.com/docs/id/build-with-claude/structured-outputs/output-that-never-matches).
 
 ## Kesalahan: blok thinking tidak dapat dimodifikasi
 

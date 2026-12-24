@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/sessions/threads/events
-fetched_at: 2026-12-23T02:12:19.958008Z
-sha256: fb516dd2a02f7c65070f2957f2e41c05e54034a20784d40dfb521b52b0f8a9d5
+fetched_at: 2026-12-24T02:12:15.003987Z
+sha256: af000426d88916e31694e9c9ae45fc0a3b8774d9c690afa9cde77df848b5c6bf
 ---
 
 ---
@@ -155,6 +155,8 @@ List Session Thread Events
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"resumption-2026-10-08"`
 
   - `"thinking-display-titles-2026-12-01"`
 
@@ -3567,6 +3569,8 @@ Stream Session Thread Events
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"resumption-2026-10-08"`
 
   - `"thinking-display-titles-2026-12-01"`
 

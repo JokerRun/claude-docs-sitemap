@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/telemetry_destinations/workspaces/list
-fetched_at: 2026-12-23T02:12:19.958008Z
-sha256: c81187ee9f98593ad09eea480a830e5fc0a31c50efaa7f698c1fc714b9edbb25
+fetched_at: 2026-12-24T02:12:15.003987Z
+sha256: 6517a3df3c94337a96fe0ce74a15e6863531ada463260a35a84025fcaca4ec92
 ---
 
 ---
@@ -160,11 +160,11 @@ See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
-
-  - `"resumption-2026-10-08"`
 
 ## Returns
 

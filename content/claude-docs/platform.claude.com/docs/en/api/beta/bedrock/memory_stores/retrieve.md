@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/bedrock/memory_stores/retrieve
-fetched_at: 2026-12-23T02:12:19.958008Z
-sha256: 54baf2f3bfc69b5c17fe14af943c4cb1a422a049618cde799b7ec182d90ae926
+fetched_at: 2026-12-24T02:12:15.003987Z
+sha256: 90057a81cb5af00ef2d7261a8b5b344ce965f7cb72be3de2d24f3156b21dbd40
 ---
 
 ---
@@ -144,11 +144,11 @@ Retrieve a Memory Store
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
-
-  - `"resumption-2026-10-08"`
 
 ## Returns
 

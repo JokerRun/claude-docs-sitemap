@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/mcp_tunnels/tunnel_certificates/archive
-fetched_at: 2026-12-23T02:12:19.958008Z
-sha256: c815d4c60d39c60aef9de8060ecfd18b8a4fb0e0eeaf17f498d647549e18f6f1
+fetched_at: 2026-12-24T02:12:15.003987Z
+sha256: 1f5c9cbd745ee734e30567905c3533f5fe48f6941873de8157d8a6153813347b
 ---
 
 ---
@@ -156,11 +156,11 @@ certificate is added.
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
-
-  - `"resumption-2026-10-08"`
 
 ## Returns
 

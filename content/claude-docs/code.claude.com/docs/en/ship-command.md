@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/ship-command
-fetched_at: 2026-12-19T02:10:55.234426Z
-sha256: 2a7231bd57da3fdc26e1c119de6ca3f8c47d116e120df8e1bca944572f96ba6c
+fetched_at: 2026-12-24T02:12:15.003987Z
+sha256: a68a7013fa3a0d6174f8dcf995f8f248ce252bf9c6af7d0287bf0ebb25b9d49e
 ---
 
 ---
@@ -27,7 +27,7 @@ agent:
 
 After you type `/ship`, your change goes through these steps:
 
-![Diagram of what happens after you type /ship. In your session, Claude Code opens a pull request and reviews it with /code-review. Then the watch starts: Claude pushes fixes to your branch and responds to checks, comments, and conflicts. When the pull request is ready, you merge it.](https://mintcdn.com/claude-code/sMH7RDpTvyWlAkrg/images/ship-flow.svg?fit=max\&auto=format\&n=sMH7RDpTvyWlAkrg\&q=85\&s=ccfa7e5848711d691b8cdf65ac22b26e)
+![Diagram of what happens after you type /ship. In your session, Claude Code opens a pull request and reviews it with /code-review. Then the watch starts: Claude pushes fixes to your branch and responds to checks, comments, and conflicts. When the pull request is ready, you merge it.](https://mintcdn.com/claude-code/YB7cfQ3GGHWloF2k/images/ship-flow.svg?fit=max\&auto=format\&n=YB7cfQ3GGHWloF2k\&q=85\&s=821ce37cf6a0fe5206f2e6714c6a866c)
 
 1. **Pull request**: `/ship` can [commit your work, push your branch, and open the pull request](#what-%2Fship-commits-and-pushes) as you
 2. **Review**: Claude reviews your change with [`/code-review`](https://code.claude.com/docs/en/code-review-local)

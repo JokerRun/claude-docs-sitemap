@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/user_profiles/eligibility_lists/download
-fetched_at: 2026-12-23T02:12:19.958008Z
-sha256: 8a7474d2cc8d21df9b12237d28fa1a74a76bbd243de0c1cd711031d8be8dc87f
+fetched_at: 2026-12-24T02:12:15.003987Z
+sha256: 917de85d02a8f6586538076183a8086502a83027a7039f6a53e348f19bb7db48
 ---
 
 ---
@@ -144,11 +144,11 @@ Download the file of one version of an eligibility list. Compare the copy's leng
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
-
-  - `"resumption-2026-10-08"`
 
 - `"anthropic-workspace-id": optional string`
 

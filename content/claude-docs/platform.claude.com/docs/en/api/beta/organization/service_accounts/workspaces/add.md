@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/service_accounts/workspaces/add
-fetched_at: 2026-12-23T02:12:19.958008Z
-sha256: 7dd0005b5fa2fad8a91764cc238c7fcbd007c1cc787dde548281df26d921cff0
+fetched_at: 2026-12-24T02:12:15.003987Z
+sha256: df80208346e92cc780a68665e56daed6312d921665f0bd7f1af26ccb3af95a83
 ---
 
 ---
@@ -153,11 +153,11 @@ rejected.
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
-
-  - `"resumption-2026-10-08"`
 
 ## Body parameters
 

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/structured-outputs/extract-data
-fetched_at: 2026-12-22T02:12:03.361829Z
-sha256: f85975e0d1e1512c97a62bb0dd212e354118cebcd64f53fd38094735a2b60353
+fetched_at: 2026-12-24T02:12:15.003987Z
+sha256: 2fba72972d46d6ff884cb453a03d6a37f70e2416eca2780f9b3b7d746a5b017d
 ---
 
 ---
@@ -541,10 +541,10 @@ Permintaan ini mengekstrak nomor faktur, tanggal, nama pelanggan, item baris, da
 
 <CardGroup cols={2}>
   <Card title="Aturan skema output terstruktur" icon="check" href="https://platform.claude.com/docs/id/build-with-claude/structured-outputs/schema-rules">
-    Fitur JSON Schema yang didukung, urutan properti, batas kompleksitas, dan caching.
+    Fitur JSON Schema yang didukung, urutan properti, batas kompleksitas, dan kompilasi skema.
   </Card>
 
   <Card title="Pemecahan masalah output terstruktur" icon="wrench" href="https://platform.claude.com/docs/id/build-with-claude/structured-outputs/troubleshooting">
-    Perbaiki kesalahan skema dan output yang tidak sesuai dengan skema Anda.
+    Perbaiki JSON yang terpotong, kesalahan skema, dan nilai yang tidak terduga.
   </Card>
 </CardGroup>

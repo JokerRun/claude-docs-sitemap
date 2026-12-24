@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/memory_stores/list
-fetched_at: 2026-12-23T02:12:19.958008Z
-sha256: 58d4ebea375fc7834a52e3357a20c0cdaf097b68a08c1b82cf2fab36c8998564
+fetched_at: 2026-12-24T02:12:15.003987Z
+sha256: ecd95b312e71e96358bd4bea9b5c9c98560691fec8b32ceb456a9a0056b6ceb6
 ---
 
 ---
@@ -168,11 +168,11 @@ List Memory Stores
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
-
-  - `"resumption-2026-10-08"`
 
 - `"anthropic-workspace-id": optional string`
 

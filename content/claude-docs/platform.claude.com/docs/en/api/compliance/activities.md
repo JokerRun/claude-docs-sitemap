@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/compliance/activities
-fetched_at: 2026-12-23T02:12:19.958008Z
-sha256: 026870b64eb64c96378390186b0e3a19a3eea1c408df27b93006a1b4a9d862f2
+fetched_at: 2026-12-24T02:12:15.003987Z
+sha256: 63bfea9d93183e2cdf1ce11ea29aca3faccd67728c2b451570e7097c4528e036
 ---
 
 ---
@@ -10729,7 +10729,7 @@ so keep paging until `has_more` is `false`.
 
       The artifact's identifier.
 
-    - `comment_action: "activate_thread" or "asked_resolve" or "create_thread" or 11 more`
+    - `comment_action: "activate_thread" or "asked_resolve" or "create_thread" or 12 more`
 
       The action recorded: for example a new comment thread, a reply to an existing thread, a thread resolved, reopened, or deleted, a thread's Claude activation granted or revoked, a comment's text rewritten by its author, an existing comment sent to Claude or withdrawn from Claude, or a thread resolved by a Claude session.
 
@@ -10740,6 +10740,8 @@ so keep paging until `has_more` is `false`.
       - `"create_thread"`
 
       - `"deactivate_thread"`
+
+      - `"delete_comment"`
 
       - `"delete_thread"`
 
@@ -22537,6 +22539,10 @@ so keep paging until `has_more` is `false`.
 
       Organization UUID where the activity occurred. Null when the activity is not tied to an organization (for example, login and logout events or calls to the Compliance API).
 
+    - `runner_pool_id: optional string or null`
+
+      The self-hosted runner pool the session was created on, e.g. "ccpool_01HX...". Null when the session was not created on a self-hosted runner pool, when its pool is not known, and on events recorded before this field was introduced.
+
   - `CcrSessionDeleted object`
 
     A Claude Code session was deleted.
@@ -22772,6 +22778,10 @@ so keep paging until `has_more` is `false`.
     - `organization_uuid: optional string or null`
 
       Organization UUID where the activity occurred. Null when the activity is not tied to an organization (for example, login and logout events or calls to the Compliance API).
+
+    - `runner_pool_id: optional string or null`
+
+      The self-hosted runner pool the session was on when it was deleted, e.g. "ccpool_01HX...". Null when the session was not on a self-hosted runner pool, when its pool is not known, and on events recorded before this field was introduced.
 
   - `CcrSessionFeedbackSubmitted object`
 
@@ -23732,6 +23742,10 @@ so keep paging until `has_more` is `false`.
     - `organization_uuid: optional string or null`
 
       Organization UUID where the activity occurred. Null when the activity is not tied to an organization (for example, login and logout events or calls to the Compliance API).
+
+    - `runner_pool_id: optional string or null`
+
+      The self-hosted runner pool the session was on when it was updated, e.g. "ccpool_01HX...". Null when the session was not on a self-hosted runner pool, when its pool is not known, and on events recorded before this field was introduced.
 
     - `updated_fields: optional array of string`
 
@@ -87345,7 +87359,7 @@ so keep paging until `has_more` is `false`.
 
     - `action: "ended" or "guest_trust_removed" or "guest_trusted" or 5 more`
 
-      What changed: `joined`, `join_failed`, `ended`, `paused`, `resumed`, `guest_trusted` or `guest_trust_removed`. `paused` and `resumed` record the request, which may not take effect.
+      What changed: `joined`, `join_failed`, `ended`, `paused`, `resumed`, `guest_trusted` or `guest_trust_removed`. `paused` and `resumed` record the request, which may not take effect; the actor of `paused` is the system when someone in the meeting asked the assistant itself to pause.
 
       - `"ended"`
 
@@ -122169,7 +122183,7 @@ so keep paging until `has_more` is `false`.
 
         - `user_agent: optional string or null`
 
-    - `updates: array of Name or Capabilities or RedactContent or 181 more`
+    - `updates: array of Name or Capabilities or RedactContent or 182 more`
 
       - `Name object`
 
@@ -125417,6 +125431,22 @@ so keep paging until `has_more` is `false`.
           - `"only_transcribes"`
 
           - `"unspecified"`
+
+      - `ClaudeInXcodeEnabled object`
+
+        The setting that lets members use Claude in Xcode was changed for the organization.
+
+        - `type: optional "claude_in_xcode_enabled"`
+
+          default: claude_in_xcode_enabled
+
+        - `current_value: optional boolean or null`
+
+          Setting value immediately after this change
+
+        - `previous_value: optional boolean or null`
+
+          Setting value immediately before this change. Null means the setting had not been set for the organization, so the default applied.
 
     - `id: optional string`
 
@@ -169038,7 +169068,7 @@ so keep paging until `has_more` is `false`.
 
     - `basis: optional string or null`
 
-      Why the role was granted automatically rather than by someone sharing the resource. For example, "meeting_invitee" is a person invited to a meeting, where the project holds that meeting's Claude Meetings notes, and "desktop_project_move" is the owner of a local project that Claude Desktop moved to their Claude account as a private project. Absent otherwise, for example on a direct share or for the owner of a newly created project. Automatic grants recorded before this field existed (September 2026), and moves recorded before this value existed (November 2026), also omit it.
+      Why the role was granted automatically rather than by someone sharing the resource. For example, "meeting_invitee" is a person invited to a meeting, where the project holds that meeting's Claude Meetings notes, "meeting_owner" is the member for whom such a project was created, "meeting_sender" is the member whose request or Auto-join setting created such a project for someone else, and "desktop_project_move" is the owner of a local project that Claude Desktop moved to their Claude account as a private project. Absent otherwise, for example on a direct share or for the owner of any other new project. Automatic grants recorded before this field existed (September 2026), and moves recorded before this value existed (November 2026), also omit it.
 
     - `created_at: optional string`
 
@@ -190713,7 +190743,7 @@ curl https://api.anthropic.com/v1/compliance/activities \
 
       The artifact's identifier.
 
-    - `comment_action: "activate_thread" or "asked_resolve" or "create_thread" or 11 more`
+    - `comment_action: "activate_thread" or "asked_resolve" or "create_thread" or 12 more`
 
       The action recorded: for example a new comment thread, a reply to an existing thread, a thread resolved, reopened, or deleted, a thread's Claude activation granted or revoked, a comment's text rewritten by its author, an existing comment sent to Claude or withdrawn from Claude, or a thread resolved by a Claude session.
 
@@ -190724,6 +190754,8 @@ curl https://api.anthropic.com/v1/compliance/activities \
       - `"create_thread"`
 
       - `"deactivate_thread"`
+
+      - `"delete_comment"`
 
       - `"delete_thread"`
 
@@ -202521,6 +202553,10 @@ curl https://api.anthropic.com/v1/compliance/activities \
 
       Organization UUID where the activity occurred. Null when the activity is not tied to an organization (for example, login and logout events or calls to the Compliance API).
 
+    - `runner_pool_id: optional string or null`
+
+      The self-hosted runner pool the session was created on, e.g. "ccpool_01HX...". Null when the session was not created on a self-hosted runner pool, when its pool is not known, and on events recorded before this field was introduced.
+
   - `CcrSessionDeleted object`
 
     A Claude Code session was deleted.
@@ -202756,6 +202792,10 @@ curl https://api.anthropic.com/v1/compliance/activities \
     - `organization_uuid: optional string or null`
 
       Organization UUID where the activity occurred. Null when the activity is not tied to an organization (for example, login and logout events or calls to the Compliance API).
+
+    - `runner_pool_id: optional string or null`
+
+      The self-hosted runner pool the session was on when it was deleted, e.g. "ccpool_01HX...". Null when the session was not on a self-hosted runner pool, when its pool is not known, and on events recorded before this field was introduced.
 
   - `CcrSessionFeedbackSubmitted object`
 
@@ -203716,6 +203756,10 @@ curl https://api.anthropic.com/v1/compliance/activities \
     - `organization_uuid: optional string or null`
 
       Organization UUID where the activity occurred. Null when the activity is not tied to an organization (for example, login and logout events or calls to the Compliance API).
+
+    - `runner_pool_id: optional string or null`
+
+      The self-hosted runner pool the session was on when it was updated, e.g. "ccpool_01HX...". Null when the session was not on a self-hosted runner pool, when its pool is not known, and on events recorded before this field was introduced.
 
     - `updated_fields: optional array of string`
 
@@ -267329,7 +267373,7 @@ curl https://api.anthropic.com/v1/compliance/activities \
 
     - `action: "ended" or "guest_trust_removed" or "guest_trusted" or 5 more`
 
-      What changed: `joined`, `join_failed`, `ended`, `paused`, `resumed`, `guest_trusted` or `guest_trust_removed`. `paused` and `resumed` record the request, which may not take effect.
+      What changed: `joined`, `join_failed`, `ended`, `paused`, `resumed`, `guest_trusted` or `guest_trust_removed`. `paused` and `resumed` record the request, which may not take effect; the actor of `paused` is the system when someone in the meeting asked the assistant itself to pause.
 
       - `"ended"`
 
@@ -302153,7 +302197,7 @@ curl https://api.anthropic.com/v1/compliance/activities \
 
         - `user_agent: optional string or null`
 
-    - `updates: array of Name or Capabilities or RedactContent or 181 more`
+    - `updates: array of Name or Capabilities or RedactContent or 182 more`
 
       - `Name object`
 
@@ -305401,6 +305445,22 @@ curl https://api.anthropic.com/v1/compliance/activities \
           - `"only_transcribes"`
 
           - `"unspecified"`
+
+      - `ClaudeInXcodeEnabled object`
+
+        The setting that lets members use Claude in Xcode was changed for the organization.
+
+        - `type: optional "claude_in_xcode_enabled"`
+
+          default: claude_in_xcode_enabled
+
+        - `current_value: optional boolean or null`
+
+          Setting value immediately after this change
+
+        - `previous_value: optional boolean or null`
+
+          Setting value immediately before this change. Null means the setting had not been set for the organization, so the default applied.
 
     - `id: optional string`
 
@@ -349022,7 +349082,7 @@ curl https://api.anthropic.com/v1/compliance/activities \
 
     - `basis: optional string or null`
 
-      Why the role was granted automatically rather than by someone sharing the resource. For example, "meeting_invitee" is a person invited to a meeting, where the project holds that meeting's Claude Meetings notes, and "desktop_project_move" is the owner of a local project that Claude Desktop moved to their Claude account as a private project. Absent otherwise, for example on a direct share or for the owner of a newly created project. Automatic grants recorded before this field existed (September 2026), and moves recorded before this value existed (November 2026), also omit it.
+      Why the role was granted automatically rather than by someone sharing the resource. For example, "meeting_invitee" is a person invited to a meeting, where the project holds that meeting's Claude Meetings notes, "meeting_owner" is the member for whom such a project was created, "meeting_sender" is the member whose request or Auto-join setting created such a project for someone else, and "desktop_project_move" is the owner of a local project that Claude Desktop moved to their Claude account as a private project. Absent otherwise, for example on a direct share or for the owner of any other new project. Automatic grants recorded before this field existed (September 2026), and moves recorded before this value existed (November 2026), also omit it.
 
     - `created_at: optional string`
 

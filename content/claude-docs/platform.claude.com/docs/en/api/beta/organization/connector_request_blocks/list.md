@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/connector_request_blocks/list
-fetched_at: 2026-12-23T02:12:19.958008Z
-sha256: cc0f4c2e3aafe7bbafb477372eea8aa3538a3d7fd22500428549df751edfa3d5
+fetched_at: 2026-12-24T02:12:15.003987Z
+sha256: a8f8303255f8f5bd78d83a8ea77e14efa6ecd29d4f5596fc5a142516dbd1eae3
 ---
 
 ---
@@ -161,11 +161,11 @@ Every request must include the beta header `anthropic-beta: ce-connectors-2026-0
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
-
-  - `"resumption-2026-10-08"`
 
 ## Returns
 

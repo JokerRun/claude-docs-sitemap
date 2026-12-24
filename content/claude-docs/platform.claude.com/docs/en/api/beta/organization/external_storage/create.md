@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/external_storage/create
-fetched_at: 2026-12-23T02:12:19.958008Z
-sha256: 4038186fe3b2173e74fb998083458b6f675dca78131ff324be33b07ccc8034f6
+fetched_at: 2026-12-24T02:12:15.003987Z
+sha256: 46d1d4dfac5a8cf267179ed681ccafe0a64a55efa8e0fc4ef81efc85cc21cce1
 ---
 
 ---
@@ -139,11 +139,11 @@ as `pending_configuration` and verified when activated.
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
-
-  - `"resumption-2026-10-08"`
 
 ## Body parameters
 
@@ -349,6 +349,10 @@ as `pending_configuration` and verified when activated.
 Any method can also return the general [HTTP errors](https://platform.claude.com/docs/en/api/errors?sdk_languages=http).
 
 Each code below is the value of `error.details.error_code` in the response body.
+
+- `access_transparency_required` (HTTP status 400)
+
+  The request needs Access Transparency, which is off, and can't turn it on. The error's `message` says what to do next.
 
 - `grant_required` (HTTP status 400)
 

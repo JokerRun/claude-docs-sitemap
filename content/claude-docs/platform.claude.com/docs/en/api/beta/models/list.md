@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/models/list
-fetched_at: 2026-12-23T02:12:19.958008Z
-sha256: 1b6d4e6839bd163f51f129166ea7ef895525d66a0523785ffa6fc920ff795369
+fetched_at: 2026-12-24T02:12:15.003987Z
+sha256: 33b3a8ed24669b483c160053090e6cf47c95aef8ea396665c9bec50a2c6b72ae
 ---
 
 ---
@@ -170,11 +170,11 @@ The Models API response can be used to determine which models are available for 
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
-
-  - `"resumption-2026-10-08"`
 
 - `"anthropic-workspace-id": optional string`
 

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/models/sonnet-5-6/whats-new-sonnet-5-6
-fetched_at: 2026-12-23T02:12:19.958008Z
-sha256: 57f3db775ab070f05e821a0526146a911b20e50652927b891829dfa06fb5a881
+fetched_at: 2026-12-24T02:12:15.003987Z
+sha256: 102661edff5b11828495783a92ab4c1e24e30e86c900ff77de6ac6d02559dd71
 ---
 
 ---
@@ -24,7 +24,7 @@ These changes can break code written for Claude Sonnet 5.5:
 * [Thinking can’t be disabled](https://platform.claude.com/docs/en/models/sonnet-5-6/whats-new-sonnet-5-6#thinking-cant-be-disabled)
 * [Responses can start with thinking blocks](https://platform.claude.com/docs/en/models/sonnet-5-6/whats-new-sonnet-5-6#responses-can-start-with-thinking-blocks)
 * [Editing earlier turns returns an error by default](https://platform.claude.com/docs/en/models/sonnet-5-6/whats-new-sonnet-5-6#editing-earlier-turns)
-* [Structured outputs have a new stop reason](https://platform.claude.com/docs/en/models/sonnet-5-6/whats-new-sonnet-5-6#schema-checks)
+* [Structured outputs have a new stop reason for rare schema mismatches](https://platform.claude.com/docs/en/models/sonnet-5-6/whats-new-sonnet-5-6#schema-checks)
 * [Most nonstandard schema keywords return an error](https://platform.claude.com/docs/en/models/sonnet-5-6/whats-new-sonnet-5-6#schema-keywords)
 * [Computer use requires the toolset](https://platform.claude.com/docs/en/models/sonnet-5-6/whats-new-sonnet-5-6#computer-use-toolset)
 * [The advisor tool accepts fewer advisors](https://platform.claude.com/docs/en/models/sonnet-5-6/whats-new-sonnet-5-6#advisor-tool)
@@ -57,9 +57,9 @@ When you send a thinking block back, the API checks that the system prompt, tool
 
 The same request might succeed on Claude Sonnet 5.5, so [check whether your code edits earlier turns](https://platform.claude.com/docs/en/models/sonnet-5-6/migration-guide#keep-earlier-turns-unchanged) before you switch. If another fix on this page changes your tools, apply it in new conversations.
 
-### Structured outputs have a new stop reason
+### Structured outputs have a new stop reason for rare schema mismatches
 
-With [structured outputs](https://platform.claude.com/docs/en/build-with-claude/structured-outputs) or [strict tool use](https://platform.claude.com/docs/en/agents-and-tools/tool-use/strict-tool-use), Claude Sonnet 5.6 can return the `schema_enforcement_failed` stop reason in rare cases. It means that the output didn’t match your schema. Amazon Bedrock returns an error instead.
+A response that doesn’t match your schema can have the stop reason `schema_enforcement_failed`, which Claude Sonnet 5.5 doesn’t return. Amazon Bedrock returns an error instead. This applies to [structured outputs](https://platform.claude.com/docs/en/build-with-claude/structured-outputs) and [strict tool use](https://platform.claude.com/docs/en/agents-and-tools/tool-use/strict-tool-use). To learn more, see [Troubleshooting structured outputs](https://platform.claude.com/docs/en/build-with-claude/structured-outputs/troubleshooting#schema-enforcement-failed).
 
 Before you parse JSON or run a strict tool call, [check the stop reason and handle failures](https://platform.claude.com/docs/en/models/sonnet-5-6/migration-guide#schema-checks).
 

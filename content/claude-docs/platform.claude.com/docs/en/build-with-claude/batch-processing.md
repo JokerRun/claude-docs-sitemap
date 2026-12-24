@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/build-with-claude/batch-processing
-fetched_at: 2026-12-23T02:12:19.958008Z
-sha256: 07219aebd17bc1e2423a42e5ff9b037d614642f55c2fec72eac1ab30517ea9f3
+fetched_at: 2026-12-24T02:12:15.003987Z
+sha256: 68712ea1fec27bf7078d75efb0dde4498def89e4a0ba7d222d4c4dd2c9b535a5
 ---
 
 ---
@@ -802,7 +802,7 @@ Once batch processing has ended, each Messages request in the batch has a result
 | `canceled` | User canceled the batch before this request could be sent to the model. You aren’t billed for these requests. |
 | `expired` | Batch reached its 24-hour expiration before this request could be sent to the model. You aren’t billed for these requests. |
 
-A request that stops with [`schema_enforcement_failed`](https://platform.claude.com/docs/en/build-with-claude/structured-outputs/output-that-never-matches) has the result type `succeeded`. Check the stop reason before you use a result. You’re billed for the request. You can send it again, but it can fail the same way.
+If you use [structured outputs](https://platform.claude.com/docs/en/build-with-claude/structured-outputs), check the stop reason before you use a `succeeded` result. In rare cases, the result might not match your schema. On models later than Claude 5.5, a stop reason can tell you when. To learn more, see [Troubleshooting structured outputs](https://platform.claude.com/docs/en/build-with-claude/structured-outputs/troubleshooting#schema-enforcement-failed).
 
 The batch’s `request_counts` object counts the requests still processing and the requests with each result type.
 

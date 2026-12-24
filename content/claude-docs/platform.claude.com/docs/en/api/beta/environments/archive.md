@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/environments/archive
-fetched_at: 2026-12-23T02:12:19.958008Z
-sha256: 0fde9517f15aa41d01788003e2ae29e84c95eab9d0aa2a058e8a96e410205222
+fetched_at: 2026-12-24T02:12:15.003987Z
+sha256: 738bb44ca0d6b342f7f61975c35499a78433a21fe2679bd599d609024f0da013
 ---
 
 ---
@@ -142,11 +142,11 @@ Archive an environment by ID. Archived environments cannot be used to create new
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
-
-  - `"resumption-2026-10-08"`
 
 - `"anthropic-workspace-id": optional string`
 

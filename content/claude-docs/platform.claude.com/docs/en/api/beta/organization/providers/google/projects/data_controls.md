@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/providers/google/projects/data_controls
-fetched_at: 2026-12-22T02:12:03.361829Z
-sha256: b48f782e7cc3664b10c81a52cb0f624a9038ec437bb4521eb9ef4d12626601df
+fetched_at: 2026-12-24T02:12:15.003987Z
+sha256: 6d8712409b39e6a924d2987d75c44e0acd9222adec5c4a295cae62c20856e58e
 ---
 
 ---
@@ -147,6 +147,8 @@ Your organization must have proved that it owns the project.
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"resumption-2026-10-08"`
 
   - `"thinking-display-titles-2026-12-01"`
 
@@ -745,6 +747,8 @@ Your organization must have proved that it owns the project. Only one organizati
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"resumption-2026-10-08"`
 
   - `"thinking-display-titles-2026-12-01"`
 

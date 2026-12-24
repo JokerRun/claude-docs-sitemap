@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/claude_tag/bundles/credentials
-fetched_at: 2026-12-23T02:12:19.958008Z
-sha256: 7dec8f2715c63cb9dc5bebdde64971d39a1b51fcb86be59b2ba71e0a1b9791e0
+fetched_at: 2026-12-24T02:12:15.003987Z
+sha256: c5045baee6cc832094a214836145bab6634b2c0c3f4ee05b6f2d3a5c5d4c57e0
 ---
 
 ---
@@ -157,6 +157,8 @@ List the credentials a Bundle holds, newest first by `created_at`. No secret is 
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"resumption-2026-10-08"`
 
   - `"thinking-display-titles-2026-12-01"`
 
@@ -526,6 +528,8 @@ Add a credential to a Bundle. Sessions that use the Bundle can then reach the cr
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"resumption-2026-10-08"`
 
   - `"thinking-display-titles-2026-12-01"`
 
@@ -1055,6 +1059,8 @@ Get one credential of a Bundle. No secret is returned.
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
@@ -1418,6 +1424,8 @@ Change a credential of a Bundle. It keeps its identifier. If any field is refuse
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"resumption-2026-10-08"`
 
   - `"thinking-display-titles-2026-12-01"`
 
@@ -1942,6 +1950,8 @@ Delete a credential and the access to hosts that it gave. Claude Tag stops sendi
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"resumption-2026-10-08"`
 
   - `"thinking-display-titles-2026-12-01"`
 

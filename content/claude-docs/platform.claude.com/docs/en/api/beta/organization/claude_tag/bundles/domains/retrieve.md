@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/claude_tag/bundles/domains/retrieve
-fetched_at: 2026-12-23T02:12:19.958008Z
-sha256: f98d1b5ab2ed2d574241e368f98f15f1300ac44e3171dfd260b92c8dd8e6f834
+fetched_at: 2026-12-24T02:12:15.003987Z
+sha256: 467f7a665387fc37087499576426fa113b17efcbb295be8dabafb55bec405a42
 ---
 
 ---
@@ -148,11 +148,11 @@ Get one Bundle Domain.
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
-
-  - `"resumption-2026-10-08"`
 
 ## Returns
 

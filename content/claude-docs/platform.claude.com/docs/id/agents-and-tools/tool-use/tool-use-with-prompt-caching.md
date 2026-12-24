@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/agents-and-tools/tool-use/tool-use-with-prompt-caching
-fetched_at: 2026-12-23T02:12:19.958008Z
-sha256: 2ae49e4648bf70efb56db494b8879205fcb617b5e908e4f5e9a61c25404d8818
+fetched_at: 2026-12-24T02:12:15.003987Z
+sha256: f5fd5bb6f8b0078b9709c696475fac1c8827affa8d6aae1a5881661d45a3543f
 ---
 
 ---
@@ -57,9 +57,7 @@ Alat yang ditangguhkan (deferred) tidak disertakan dalam prefiks prompt sistem. 
 
 Anda dapat memulai percakapan dengan sekumpulan kecil alat yang selalu dimuat (di-cache), membiarkan model menemukan alat tambahan sesuai kebutuhan, dan mempertahankan cache hit yang sama di setiap giliran.
 
-`defer_loading` juga bekerja secara independen dari konstruksi grammar untuk [mode strict](https://platform.claude.com/docs/id/agents-and-tools/tool-use/strict-tool-use). Grammar dibangun dari daftar lengkap alat terlepas dari alat mana yang ditangguhkan, sehingga caching prompt dan caching grammar keduanya tetap terjaga ketika alat dimuat secara dinamis.
-
-Apa yang dikatakan bagian ini tentang grammar menggambarkan Claude 5.5 dan model-model sebelumnya. Untuk model-model yang lebih baru, lihat [Ketika pemanggilan tidak sesuai](https://platform.claude.com/docs/id/agents-and-tools/tool-use/strict-tool-use#when-a-call-does-not-match) di Penggunaan alat ketat.
+Pada [Claude 5.5 dan model-model sebelumnya](https://platform.claude.com/docs/id/build-with-claude/structured-outputs/earlier-models#grammar-compilation-and-caching), `defer_loading` juga bekerja secara independen dari konstruksi grammar untuk [mode strict](https://platform.claude.com/docs/id/agents-and-tools/tool-use/strict-tool-use). Grammar dibangun dari daftar lengkap alat terlepas dari alat mana yang ditangguhkan, sehingga caching grammar juga tetap terjaga ketika alat dimuat secara dinamis.
 
 ## Apa yang membatalkan cache Anda
 

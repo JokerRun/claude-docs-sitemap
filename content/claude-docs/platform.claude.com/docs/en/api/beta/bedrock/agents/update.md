@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/bedrock/agents/update
-fetched_at: 2026-12-23T02:12:19.958008Z
-sha256: a1b1404c3d3054479af1e7f55f79e596ed4ebe598ddee28b079790add56450c8
+fetched_at: 2026-12-24T02:12:15.003987Z
+sha256: dbb4aa376c64f60383375f4b0a43dc0d594d94d6fe6eb14b14b1f6c1a23399b7
 ---
 
 ---
@@ -144,11 +144,11 @@ Update Agent
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
-
-  - `"resumption-2026-10-08"`
 
 ## Body parameters
 

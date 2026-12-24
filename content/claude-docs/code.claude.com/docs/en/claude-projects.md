@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/claude-projects
-fetched_at: 2026-12-22T02:12:03.361829Z
-sha256: 3d1b101acf4a6d540086470fa369c1fd9663b2c007ed91b86ae7e5d17d2b5bfc
+fetched_at: 2026-12-24T02:12:15.003987Z
+sha256: 46b0384eeda04b8246cdb80bc5d3dcca7780d321ef1ac785d138080f8c4ded96
 ---
 
 ---
@@ -151,7 +151,7 @@ If you see the **Continue in project** option for a session you started yourself
 A session on your own machine gets the same sidebar menu at claude.ai/code once you connect it through [Remote Control](https://code.claude.com/docs/en/remote-control.md#start-a-remote-control-session). From a project, Claude can't read the transcript of a session that connected while the [**Require trusted devices**](https://code.claude.com/docs/en/remote-control.md#trusted-devices) setting was on for your account. If that setting is off:
 
 1. If the session isn't connected yet, run `/remote-control` in it. If it connected while that setting was on, disconnect it and connect it again first.
-2. In a browser, find the session's row in the sidebar at [claude.ai/code](https://claude.ai/code), open its menu, and pick from the **Continue in project** submenu.
+2. In a browser, find the session's row in the sidebar at [claude.ai/code](https://claude.ai/code), open its menu, and pick from the **Move > Continue in project** submenu.
 
 #### Bring a session's work into a project yourself
 

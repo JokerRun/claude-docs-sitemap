@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/deployments/run
-fetched_at: 2026-12-23T02:12:19.958008Z
-sha256: 8805acc66332f368f8dbbc59ef6474964ffd2972a06afc735dbfd11f833685ba
+fetched_at: 2026-12-24T02:12:15.003987Z
+sha256: 0b0670957a787f34ab5fe7fedf573279b63c7e79197361e46ead8b1afc1048c3
 ---
 
 ---
@@ -144,11 +144,11 @@ Run Deployment Now
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
-
-  - `"resumption-2026-10-08"`
 
 - `"anthropic-workspace-id": optional string`
 

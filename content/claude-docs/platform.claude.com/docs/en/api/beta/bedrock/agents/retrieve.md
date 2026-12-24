@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/bedrock/agents/retrieve
-fetched_at: 2026-12-23T02:12:19.958008Z
-sha256: 069abdec2736c4a9ab8d0345e0ca4cc6ca33ad019e6d338dc4bbae970631bd69
+fetched_at: 2026-12-24T02:12:15.003987Z
+sha256: 1c4b4943db5420854e6ffa04a855936008c9ed80b0c98e05663d38d06353ff6c
 ---
 
 ---
@@ -152,11 +152,11 @@ Get Agent
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
-
-  - `"resumption-2026-10-08"`
 
 ## Returns
 

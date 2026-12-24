@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/tunnels/certificates/retrieve
-fetched_at: 2026-12-23T02:12:19.958008Z
-sha256: d0ad5e956231dbcab8ab4c28baec4a8b7cf99a62d623f41032aeda31a9325337
+fetched_at: 2026-12-24T02:12:15.003987Z
+sha256: b1725a484baee913721e4e44d29da733b72c865b7a2f4ea4aa47b0d21e624530
 ---
 
 ---
@@ -150,11 +150,11 @@ Fetches a tunnel certificate by ID.
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
-
-  - `"resumption-2026-10-08"`
 
 - `"anthropic-workspace-id": optional string`
 
