@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/changelog
-fetched_at: 2026-12-24T02:12:15.003987Z
-sha256: 3b74fcc23f95e0eec4e4601345366dd34cd1f35570ec4163223060bb43ef0a33
+fetched_at: 2026-12-25T02:12:23.857902Z
+sha256: c924e7dbcf209f76afb65c0f2cc897cf94aa529990abea13cdd6ca878aaf2a54
 ---
 
 ---
@@ -24,6 +24,12 @@ agent:
 This page is generated from the [CHANGELOG.md on GitHub](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md). Longer releases are grouped by type of change, with long lists of improvements and bug fixes collapsed.
 
 Run `claude --version` to check your installed version.
+
+**2.1.358**
+
+December 24, 2026
+
+* Windows: Improved auto mode to check an `rm` in Git Bash whose target isn't written out, such as `cd out && rm -rf *`, instead of asking or refusing
 
 **2.1.357**
 

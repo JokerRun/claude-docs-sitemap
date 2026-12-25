@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/desktop-ios-simulator
-fetched_at: 2026-12-22T02:12:03.361829Z
-sha256: 7f935b279051e91613a7028be6293f0749f3642f901ab24c0a863dc6f935f84a
+fetched_at: 2026-12-25T02:12:23.857902Z
+sha256: 0bdcb1e6e9dcacd612d22667d80d519c6a38fba30d0e052506b555e490f77627
 ---
 
 ---
@@ -154,6 +154,8 @@ Devices you boot outside Claude Code Desktop, such as in Apple's Simulator app o
 ## Grant Claude access to a device
 
 Claude asks for your consent before it controls a device, while building or launching the app or opening a URL on it follows your session's permission mode. To remove Claude's access entirely, [turn off simulator access](#turn-off-simulator-access).
+
+When you give Claude access to a device, Claude can receive screenshots of it and app debugging data, such as the text of the elements on its screen.
 
 ### Allow a device the first time
 

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/managed-agents/self-hosted/differences
-fetched_at: 2026-12-22T02:12:03.361829Z
-sha256: 57296eb1ad388751331c914c7d6d6a69fb66731a3d064d2afea143a9fa91d644
+fetched_at: 2026-12-25T02:12:23.857902Z
+sha256: 5fffebd4b5727e053a8a9bdaf1b682e73bf81fede5ec6f045fc1492cdc1b658e
 ---
 
 ---
@@ -70,9 +70,10 @@ Periksa kode yang mengirim event dan memantau sesi terhadap perbedaan-perbedaan 
 
 ### Pesan dan hasil alat
 
-Gambar, dokumen, dan hasil alat yang panjang memiliki batasan berikut:
+Gambar, dokumen, dan hasil alat yang panjang berfungsi secara berbeda dengan cara-cara berikut:
 
 * **Gambar dan dokumen yang dikirim melalui URL mungkin tidak dimuat:** Sumber `url` dalam pesan pengguna dimuat jika server Anda memanggil Claude API tanpa gateway model. Jika tidak, model hanya mendapatkan URL-nya. Gunakan sumber `base64` atau, untuk dokumen, sumber `text`.
+* **Pengaturan web dan MCP di server Anda tidak mencakup gambar dan dokumen yang dikirim melalui URL:** Claude API dapat memuatnya dari situs mana pun, bahkan saat alat web nonaktif. URL dapat membawa data ke situs yang disebutkannya. Periksa URL dalam pesan dari sumber yang tidak tepercaya sebelum Anda mengirimkannya ke sesi. Admin organisasi juga dapat [menonaktifkan gambar dan PDF melalui URL](https://platform.claude.com/docs/id/build-with-claude/vision#turn-off-images-and-pdfs-by-url) di Claude Console. Lakukan ini di organisasi tempat kunci API pengembang server Anda berada. Pengaturan ini berlaku untuk setiap aplikasi di organisasi tersebut.
 * **Worker tidak dapat mengembalikan gambar atau dokumen melalui URL:** Server Anda mengembalikan error `400` untuk hasil alat dari worker yang memiliki sumber `url`.
 * **Teks panjang dalam hasil alat kustom dipotong tanpa peringatan:** Kembalikan hanya apa yang dibutuhkan agen.
 * **Dokumen dan hasil pencarian yang besar dapat mengakhiri sesi:** Jaga agar ukurannya cukup kecil untuk muat dalam “context window” (jendela konteks) model.

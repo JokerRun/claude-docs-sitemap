@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/compliance/apps/code/artifacts
-fetched_at: 2026-12-15T02:16:10.680746Z
-sha256: 1c1e6475f244d238f837d7bf2539dd0dd0e19f11422fa81b8bd335d2f92562a7
+fetched_at: 2026-12-25T02:12:23.857902Z
+sha256: c187fbd7521826c33a69b2334741356c73425ec39780e96ebfcd10ec04ec9749
 ---
 
 ---
@@ -16,8 +16,7 @@ url: https://platform.claude.com/docs/en/api/compliance/apps/code/artifacts
 
 **GET** `/v1/compliance/apps/code/artifacts`
 
-List Claude Code Artifacts owned by organizations under the parent
-organization.
+List Artifacts owned by organizations under the parent organization.
 
 Results are sorted by Artifact identifier. Pages may be short or empty
 while `next_page` is still set — continue until `next_page` is absent.
@@ -26,8 +25,12 @@ published during an export may land before the cursor and be omitted, so
 for a point-in-time-complete export re-enumerate after publishing
 quiesces.
 
-Artifacts owned by a since-deleted child organization are not
-returned.
+Artifacts that have been permanently deleted or removed by data
+retention are not returned, and neither are Artifacts owned by a
+since-deleted child organization. Artifacts listed in a chat message's
+`artifacts` field are a separate resource and are not returned here;
+download those with
+`GET /v1/compliance/apps/artifacts/{artifact_version_id}/content`.
 
 ### Query parameters
 
@@ -101,7 +104,7 @@ returned.
 
   - `artifact_type: "claude_dashboards" or "claude_design" or "claude_design_systems" or 6 more`
 
-    Which kind of Artifact this is: `code` for a site published from Claude Code, or the built-in Artifact type it was made from — `claude_docs` (Claude Docs), `claude_slides` (Slides), `claude_design` (Design), `claude_design_systems` (a design system), `claude_motion` (Motion), `claude_dashboards` (Dashboards) or `claude_sheets` (Claude Sheets). `other` is an Artifact made from a built-in type this list does not name yet.
+    Which kind of Artifact this is: `code` for a page or site that was not made from an Artifact type, whichever Claude product it came from (for example Claude Code, chat or Cowork), or the built-in Artifact type it was made from — `claude_docs` (Claude Docs), `claude_slides` (Slides), `claude_design` (Design), `claude_design_systems` (a design system), `claude_motion` (Motion), `claude_dashboards` (Dashboards) or `claude_sheets` (Claude Sheets). `other` is an Artifact made from a built-in type this list does not name yet.
 
     - `"claude_dashboards"`
 
@@ -446,9 +449,10 @@ curl https://api.anthropic.com/v1/compliance/apps/code/artifacts/$ARTIFACT_ID \
 
 - `ArtifactListResponse object`
 
-  An Artifact: a site published from Claude Code, or a document made
-  from one of Anthropic's built-in Artifact types (Claude Docs, Slides,
-  Design, …). `artifact_type` says which.
+  An Artifact: a page or site from a Claude product such as Claude Code,
+  chat or Cowork, or a document made from one of Anthropic's built-in
+  Artifact types (Claude Docs, Slides, Design, …). `artifact_type` says
+  which.
 
   - `id: string`
 
@@ -456,7 +460,7 @@ curl https://api.anthropic.com/v1/compliance/apps/code/artifacts/$ARTIFACT_ID \
 
   - `artifact_type: "claude_dashboards" or "claude_design" or "claude_design_systems" or 6 more`
 
-    Which kind of Artifact this is: `code` for a site published from Claude Code, or the built-in Artifact type it was made from — `claude_docs` (Claude Docs), `claude_slides` (Slides), `claude_design` (Design), `claude_design_systems` (a design system), `claude_motion` (Motion), `claude_dashboards` (Dashboards) or `claude_sheets` (Claude Sheets). `other` is an Artifact made from a built-in type this list does not name yet.
+    Which kind of Artifact this is: `code` for a page or site that was not made from an Artifact type, whichever Claude product it came from (for example Claude Code, chat or Cowork), or the built-in Artifact type it was made from — `claude_docs` (Claude Docs), `claude_slides` (Slides), `claude_design` (Design), `claude_design_systems` (a design system), `claude_motion` (Motion), `claude_dashboards` (Dashboards) or `claude_sheets` (Claude Sheets). `other` is an Artifact made from a built-in type this list does not name yet.
 
     - `"claude_dashboards"`
 

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/inference-hooks
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: af545891cfa7fd36f2c111e148b29cffd9e6276684b3c3c6a5f05f97b2c0d5ef
+fetched_at: 2026-12-25T02:12:23.857902Z
+sha256: 5f5ec018ab80998756671a1438b09fb25cf1d990fc604c7acc4fe1f49ea6ff69
 ---
 
 ---
@@ -19,7 +19,7 @@ Inference hooks memungkinkan organisasi Claude Enterprise merutekan prompt yang 
 
 Karena hook berjalan di server Anthropic, setelah permintaan meninggalkan klien dan sebelum model berjalan, hook ini berlaku secara seragam untuk setiap permintaan yang diatur, di semua produk Claude di organisasi Anda, tanpa perlu menginstal atau menerapkan apa pun di perangkat pengguna. [Pemeriksaan file](https://platform.claude.com/docs/id/manage-claude/inference-hooks-file-checks), yang masih dalam beta, juga berjalan di server Anthropic, tetapi hanya mencakup sebagian unggahan di claude.ai.
 
-Ada tiga event hook. `prompt` dipicu sekali untuk setiap permintaan inferensi yang diatur, sebelum inferensi dimulai. `tool_call` dipicu ketika respons Claude berisi panggilan alat, sebelum salah satunya berjalan, di organisasi yang mengaktifkan **Validate tool calls (validasi panggilan alat)**. Keduanya memerlukan **Check prompts and tool calls**, yang aktif secara default; lihat [Memilih apa yang diperiksa](https://platform.claude.com/docs/id/manage-claude/inference-hooks-configuration#choose-what-to-check). `file` dipicu untuk file yang dicakup oleh pemeriksaan file, sebelum file disimpan, di organisasi yang mengaktifkan **Check files**.
+Ada tiga event hook. `prompt` dipicu sekali untuk setiap permintaan inferensi yang diatur, sebelum inferensi dimulai. `tool_call` dipicu ketika respons Claude berisi panggilan alat, sebelum salah satunya berjalan, di organisasi yang mengaktifkan **Validate tool calls**. Keduanya memerlukan **Check prompts and tool calls**, yang aktif secara default; lihat [Memilih apa yang diperiksa](https://platform.claude.com/docs/id/manage-claude/inference-hooks-configuration#choose-what-to-check). `file` dipicu untuk file yang dicakup oleh pemeriksaan file, sebelum file disimpan, di organisasi yang mengaktifkan **Check files**.
 
 ***
 

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/inference-hooks-configuration
-fetched_at: 2026-12-11T02:15:53.901275Z
-sha256: acf174e57a638fa2d5687f14281872a9d7518c99f1e193cec4472af35139b60c
+fetched_at: 2026-12-25T02:12:23.857902Z
+sha256: fc5143eef5fba214ff3daa1bacc9033c503b8931915ad255db25230ef2ff1304
 ---
 
 ---
@@ -242,7 +242,7 @@ Setiap pemicuan juga dicatat di [Activity Feed](https://platform.claude.com/docs
 
 Untuk memulihkan, perbaiki server, lalu aktifkan kembali **Terapkan keputusan** untuk mengatur ulang pemutus sirkuit.
 
-Breaker juga dapat di-reset dengan sendirinya. Mulai 3 menit setelah pemicuan, Anthropic memeriksa apakah server Anda telah pulih. Paling banyak sekitar sekali per menit, Anthropic mengirimkan permintaan uji ke server Anda di latar belakang. Tidak ada permintaan pengguna yang terlibat. Jika server Anda merespons dengan verdict yang valid, izinkan atau tolak, breaker di-reset dan penegakan dilanjutkan. Jika tidak, breaker tetap terpicu dan pemeriksaan berlanjut. Permintaan tersebut berupa prompt, sehingga server yang hanya menangani file juga harus menjawabnya; lihat langkah **Aktifkan pemeriksaan file (beta)** di [Menyiapkan Inference hooks](https://platform.claude.com/docs/id/manage-claude/inference-hooks-configuration#set-up-inference-hooks).
+Breaker juga dapat di-reset dengan sendirinya. Mulai 3 menit setelah pemicuan, Anthropic memeriksa apakah server Anda telah pulih. Paling banyak sekitar sekali per menit, Anthropic mengirimkan permintaan uji ke server Anda di latar belakang. Tidak ada permintaan pengguna yang terlibat. Jika server Anda merespons dengan putusan yang valid, izinkan atau tolak, breaker di-reset dan penegakan dilanjutkan. Jika tidak, breaker tetap terpicu dan pemeriksaan berlanjut. Permintaan tersebut berupa prompt, sehingga server yang hanya menangani file juga harus menjawabnya; lihat langkah **Aktifkan pemeriksaan file (beta)** di [Menyiapkan Inference hooks](https://platform.claude.com/docs/id/manage-claude/inference-hooks-configuration#set-up-inference-hooks).
 
 Pemulihan otomatis hanya berjalan selama pengaturan Inference hooks Anda tidak berubah sejak pemicuan. Jika Anda mengubah pengaturan Inference hooks apa pun setelah pemicuan, termasuk merotasi signing secret, pemeriksaan berhenti dan breaker tidak lagi di-reset dengan sendirinya; aktifkan kembali **Terapkan keputusan** ketika server Anda sudah diperbaiki. Pemulihan otomatis hanya berlaku untuk pemicuan: jika Anda sendiri mematikan **Terapkan keputusan**, penegakan tetap mati hingga Anda mengaktifkannya kembali.
 
@@ -250,7 +250,7 @@ Pemulihan otomatis hanya berjalan selama pengaturan Inference hooks Anda tidak b
 
 Klik **Rotasi secret** di bawah **Penandatanganan permintaan** untuk mengganti signing secret Anda. Jika organisasi Anda belum memiliki rahasia, tombol yang sama bertuliskan **Buat kunci rahasia** dan akan membuat rahasia pertama. Rotasi berlaku seketika: rahasia baru dibuat dan ditampilkan satu kali saja, rahasia lama tidak dapat diambil kembali, dan tidak ada permintaan yang pernah ditandatangani dengan kedua rahasia sekaligus, sehingga tidak ada periode tumpang tindih yang dapat diandalkan.
 
-Permintaan yang ditandatangani dengan rahasia sebelumnya masih dapat tiba sesaat setelah rotasi. [Memverifikasi tanda tangan](https://platform.claude.com/docs/id/manage-claude/inference-hooks-endpoint#verify-the-signature) menjelaskan cara server keamanan AI Anda menangani peralihan ini.
+Permintaan yang ditandatangani dengan rahasia sebelumnya masih dapat tiba sesaat setelah rotasi; [Memverifikasi tanda tangan](https://platform.claude.com/docs/id/manage-claude/inference-hooks-endpoint#verify-the-signature) menjelaskan bagaimana server keamanan AI Anda sebaiknya menangani peralihan ini.
 
 ## Jejak audit
 
@@ -261,7 +261,7 @@ Aktivitas Inference hooks dicatat di [Activity Feed](https://platform.claude.com
 Ada dua tingkat penonaktifan:
 
 * **Terapkan keputusan** dimatikan, pada halaman pengaturan Inference hooks: dalam waktu sekitar satu menit, semua pemeriksaan berhenti dan tidak ada lagi yang dikirim ke server keamanan AI Anda; permintaan yang sudah berjalan diselesaikan dengan pengaturan lama. Halaman pengaturan tetap tersedia, jadi gunakan ini untuk menjeda penegakan selagi Anda mengerjakan server keamanan AI Anda.
-* **Izinkan untuk organisasi Anda** dinonaktifkan, di pengaturan **Data dan privasi**: semua pemeriksaan berhenti, dan pengaturan Inference hooks tidak tersedia hingga Anda mengaktifkannya kembali. Konfigurasi endpoint, header kustom, dan signing secret Anda tetap tersimpan. Mengaktifkannya kembali akan memaksa **Terapkan keputusan** dalam keadaan nonaktif dan menghapus status pemutus sirkuit yang terpicu, jadi aktifkan kembali penegakan saat Anda siap.
+* **Izinkan untuk organisasi Anda** dinonaktifkan, di pengaturan **Data dan privasi**: semua pemeriksaan berhenti, dan pengaturan Inference hooks tidak tersedia hingga Anda mengaktifkannya kembali. Konfigurasi endpoint, header kustom, dan signing secret Anda tetap tersimpan dalam kedua kasus; mengaktifkannya kembali akan memaksa **Terapkan keputusan** dalam keadaan nonaktif dan menghapus status pemutus sirkuit yang terpicu, jadi aktifkan kembali penegakan saat Anda siap.
 
 ## Langkah selanjutnya
 

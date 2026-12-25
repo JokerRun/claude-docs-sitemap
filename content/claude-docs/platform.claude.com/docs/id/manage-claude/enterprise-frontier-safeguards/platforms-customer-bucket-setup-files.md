@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/platforms-customer-bucket-setup-files
-fetched_at: 2026-12-18T02:11:50.851957Z
-sha256: bac54b34bc3d171d5f849da460b652095c541621ab270812622de28d8bcf2421
+fetched_at: 2026-12-25T02:12:23.857902Z
+sha256: fdbc2eccb3f04119e6361c12d6bd3f5e7ea7558b5ce13b66774c4e2a70a36ef1
 ---
 
 ---
@@ -1265,119 +1265,119 @@ Salinan template CloudFormation dan file Terraform tujuh peran ini hanya untuk d
   <Tab title="File Terraform">
     <File filename="customer-bucket-setup.tf">
       ```hcl
-      # A copy for reading, from Anthropic's documentation. Don't deploy it: o-xxxxxxxxxx stands in for Anthropic's AWS organization ID. Use the file that the Claude Console gives you.
-      # Anthropic storage setup (Terraform): one bucket for retained data, transcripts
-      # and review files.
-      # Documentation:
+      # Salinan untuk dibaca, dari dokumentasi Anthropic. Jangan di-deploy: o-xxxxxxxxxx menggantikan ID organisasi AWS Anthropic. Gunakan file yang diberikan Claude Console kepada Anda.
+      # Penyiapan penyimpanan Anthropic (Terraform): satu bucket untuk data yang disimpan, transkrip
+      # dan file peninjauan.
+      # Dokumentasi:
       # https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/external-storage
       #
-      # The commands below are for bash or zsh. In PowerShell, first run
-      # $env:AWS_REGION = "us-east-1", with your region in place of us-east-1, leave
-      # AWS_REGION=... off each terraform command, and make each backslash a backtick.
+      # Perintah di bawah ini untuk bash atau zsh. Di PowerShell, jalankan dulu
+      # $env:AWS_REGION = "us-east-1", dengan region Anda menggantikan us-east-1, hapus
+      # AWS_REGION=... dari setiap perintah terraform, dan ubah setiap backslash menjadi backtick.
       #
-      # Apply it with Terraform 1.5 or later and AWS provider 5.x or 6.x, with
-      # credentials for the AWS account that will own the bucket, from a directory
-      # that holds only this file, one directory for each bucket. Apply the file as it
-      # is. The bucket and key are created in the region that AWS_REGION sets. This
-      # command sets us-east-1, which Anthropic recommends; if the Console's command
-      # names another region, use that one:
+      # Terapkan dengan Terraform 1.5 atau lebih baru dan provider AWS 5.x atau 6.x, dengan
+      # kredensial untuk akun AWS yang akan memiliki bucket, dari direktori
+      # yang hanya berisi file ini, satu direktori untuk setiap bucket. Terapkan file apa
+      # adanya. Bucket dan kunci dibuat di region yang ditetapkan AWS_REGION. Perintah
+      # ini menetapkan us-east-1, yang direkomendasikan Anthropic; jika perintah Console
+      # menyebut region lain, gunakan region tersebut:
       #   terraform init
       #   AWS_REGION=us-east-1 terraform apply -var "bucket_name=<bucket name>" \
       #     -var "organization_id=<organization id>" -var "region=us-east-1"
-      # Apply it in the AWS region shown in the Console's command. A bucket in any
-      # region but the one entered in the Console fails "Test setup". The apply stops
-      # without creating anything if your region is in AWS GovCloud (US), China or
-      # another separate part of AWS, or if the bucket name is already taken, in your
-      # AWS account or anyone else's.
-      # Read every plan before you apply it.
-      # When the apply finishes, press "Test setup" in the Console.
+      # Terapkan di region AWS yang ditunjukkan dalam perintah Console. Bucket di region mana pun
+      # selain yang dimasukkan di Console akan gagal pada "Test setup". Apply berhenti
+      # tanpa membuat apa pun jika region Anda berada di AWS GovCloud (US), China, atau
+      # bagian AWS terpisah lainnya, atau jika nama bucket sudah dipakai, di akun
+      # AWS Anda atau milik orang lain.
+      # Baca setiap plan sebelum Anda menerapkannya.
+      # Setelah apply selesai, tekan "Test setup" di Console.
       #
-      # If another company gave you the organization id, add
-      # -var "user_profile_id=<your user profile ID, which that company has>" every
-      # time, unless your copy has that value written in. A later apply with neither
-      # stops before it changes anything.
-      # Before you apply, give that company your AWS account's ID, the bucket's name
-      # and the AWS region. Afterwards, tell it that you have applied: it, not you,
-      # presses "Test setup". Where this file speaks of the Console or sends you to
-      # Anthropic, turn to that company.
-      # If you apply this for one of your own customers, pass that customer's
-      # user_profile_id in the same way.
+      # Jika perusahaan lain memberi Anda ID organisasi, tambahkan
+      # -var "user_profile_id=<ID profil pengguna Anda, yang dimiliki perusahaan itu>" setiap
+      # kali, kecuali salinan Anda sudah berisi nilai tersebut. Apply berikutnya tanpa keduanya
+      # berhenti sebelum mengubah apa pun.
+      # Sebelum menerapkan, berikan kepada perusahaan itu ID akun AWS Anda, nama bucket
+      # dan region AWS. Setelahnya, beri tahu bahwa Anda telah menerapkan: perusahaan itu, bukan Anda,
+      # yang menekan "Test setup". Jika file ini menyebut Console atau mengarahkan Anda ke
+      # Anthropic, hubungi perusahaan itu.
+      # Jika Anda menerapkan ini untuk salah satu pelanggan Anda sendiri, teruskan user_profile_id
+      # pelanggan tersebut dengan cara yang sama.
       #
-      # "Test setup", and later checks, read the bucket's configuration, try the
-      # roles (some tries are meant to be refused), and write, read and delete one
-      # small test object under verify/ or safeguards-data/verify/.
-      # The check for transcripts writes and deletes one under transcripts/test-setup/.
+      # "Test setup", dan pemeriksaan berikutnya, membaca konfigurasi bucket, mencoba
+      # peran (sebagian percobaan memang dimaksudkan untuk ditolak), serta menulis, membaca, dan menghapus satu
+      # objek uji kecil di bawah verify/ atau safeguards-data/verify/.
+      # Pemeriksaan transkrip menulis dan menghapus satu objek di bawah transcripts/test-setup/.
       #
-      # transcripts_expiry_days and review_expiry_days have defaults. To set the
-      # second, see its description and add -var "review_expiry_days=<days>".
-      # When you apply again, use the same region and the same values. Only
-      # review_expiry_days may change, and transcripts_expiry_days if Anthropic gives
-      # you another number. The role names hold 20 characters made from
-      # organization_id, user_profile_id and bucket_name. If either id changes, the
-      # apply stops and says why. Forcing the change replaces the roles: once "Test
-      # setup" has passed, Anthropic can then no longer reach your bucket.
-      # Do not apply this file in a directory where you applied an older file. If the
-      # role names in your Terraform outputs lack those 20 characters, as
-      # anthropic-efs-ingest does, the apply would delete those roles and cut off
-      # Anthropic's access to that bucket. Leave those roles as they are and contact
+      # transcripts_expiry_days dan review_expiry_days memiliki nilai default. Untuk menetapkan
+      # yang kedua, lihat deskripsinya dan tambahkan -var "review_expiry_days=<days>".
+      # Saat menerapkan lagi, gunakan region yang sama dan nilai yang sama. Hanya
+      # review_expiry_days yang boleh berubah, dan transcripts_expiry_days jika Anthropic memberi
+      # Anda angka lain. Nama peran memuat 20 karakter yang dibentuk dari
+      # organization_id, user_profile_id, dan bucket_name. Jika salah satu id berubah,
+      # apply berhenti dan menjelaskan alasannya. Memaksakan perubahan akan mengganti peran: setelah "Test
+      # setup" lolos, penggantian itu membuat Anthropic tidak dapat lagi menjangkau bucket Anda.
+      # Jangan terapkan file ini di direktori tempat Anda menerapkan file lama. Jika
+      # nama peran dalam output Terraform Anda tidak memiliki 20 karakter tersebut, seperti
+      # anthropic-efs-ingest, apply akan menghapus peran tersebut dan memutus
+      # akses Anthropic ke bucket itu. Biarkan peran tersebut apa adanya dan hubungi
       # Anthropic.
-      # Do not edit the bucket configuration, the bucket policy, the key's policy, the
-      # roles or their policies after applying, except to set review_expiry_days.
+      # Jangan ubah konfigurasi bucket, kebijakan bucket, kebijakan kunci,
+      # peran, atau kebijakannya setelah menerapkan, kecuali untuk menetapkan review_expiry_days.
       #
-      # To let your own users read transcripts and review files, allow them, in their
-      # own IAM policies, s3:GetObject under transcripts/ and the review folders,
-      # s3:ListBucket limited to those folders by an s3:prefix condition, and
-      # kms:Decrypt on the key. The key also encrypts the files of retained data, so
-      # give them no S3 grant on other folders. Nothing this file creates needs to
-      # change for that. To read a file's earlier versions, they also need
-      # s3:GetObjectVersion and s3:ListBucketVersions, with the same limits. To write
-      # responses, they also need s3:PutObject on review-responses/* and
-      # kms:GenerateDataKey and kms:Decrypt on the key. Write responses under
-      # review-responses/ with the bucket's default encryption: Anthropic cannot read
-      # one under another KMS key.
+      # Agar pengguna Anda sendiri dapat membaca transkrip dan file peninjauan, izinkan, dalam
+      # kebijakan IAM mereka sendiri, s3:GetObject di bawah transcripts/ dan folder peninjauan,
+      # s3:ListBucket yang dibatasi ke folder tersebut dengan kondisi s3:prefix, dan
+      # kms:Decrypt pada kunci. Kunci juga mengenkripsi file data yang disimpan, jadi
+      # jangan beri mereka izin S3 pada folder lain. Tidak ada yang dibuat file ini yang perlu
+      # diubah untuk itu. Untuk membaca versi lama suatu file, mereka juga memerlukan
+      # s3:GetObjectVersion dan s3:ListBucketVersions, dengan batasan yang sama. Untuk menulis
+      # respons, mereka juga memerlukan s3:PutObject pada review-responses/* serta
+      # kms:GenerateDataKey dan kms:Decrypt pada kunci. Tulis respons di bawah
+      # review-responses/ dengan enkripsi default bucket: Anthropic tidak dapat membaca
+      # respons yang dienkripsi dengan kunci KMS lain.
       #
-      # Anyone in this AWS account who can create IAM roles, or has wide S3 and KMS
-      # rights, can read transcripts, review files and file metadata, delete files and
-      # cut off Anthropic's access. Weigh that before you share the account.
+      # Siapa pun di akun AWS ini yang dapat membuat peran IAM, atau memiliki hak S3 dan KMS
+      # yang luas, dapat membaca transkrip, file peninjauan, dan metadata file, menghapus file, dan
+      # memutus akses Anthropic. Pertimbangkan hal itu sebelum Anda membagikan akun.
       #
-      # To record each delete that a role makes, turn on CloudTrail data events for
-      # this bucket: an event names the role and its source identity. Lifecycle
-      # expiry is not in those events.
+      # Untuk mencatat setiap penghapusan yang dilakukan peran, aktifkan data event CloudTrail untuk
+      # bucket ini: setiap event menyebut peran dan source identity-nya. Kedaluwarsa
+      # siklus hidup tidak tercatat dalam event tersebut.
       #
-      # The bucket policy refuses every IAM role whose name starts with
-      # anthropic-efs-, except roles in this AWS account with no path whose names
-      # start with anthropic-efs-, those 20 characters and a hyphen. If a role of
-      # yours needs the bucket, such as the role that runs Terraform, keep
-      # anthropic-efs- out of its name and path.
+      # Kebijakan bucket menolak setiap peran IAM yang namanya diawali
+      # anthropic-efs-, kecuali peran di akun AWS ini yang tidak memiliki path dan yang namanya
+      # diawali anthropic-efs-, 20 karakter tersebut, dan tanda hubung. Jika peran
+      # Anda memerlukan bucket, misalnya peran yang menjalankan Terraform, jangan gunakan
+      # anthropic-efs- pada nama dan path-nya.
       #
-      # The key, the bucket, its settings and its policy are marked
-      # prevent_destroy: Terraform refuses any plan that deletes or replaces them,
-      # terraform destroy included, as long as their blocks are in this file. If
-      # you delete one of those blocks, the next apply destroys what it describes.
-      # To stop managing them with Terraform but keep them, first run terraform
-      # state rm on each of them.
+      # Kunci, bucket, pengaturannya, dan kebijakannya ditandai
+      # prevent_destroy: Terraform menolak plan apa pun yang menghapus atau menggantinya,
+      # termasuk terraform destroy, selama blok-bloknya ada di file ini. Jika
+      # Anda menghapus salah satu blok tersebut, apply berikutnya akan menghancurkan apa yang dideskripsikannya.
+      # Untuk berhenti mengelolanya dengan Terraform tetapi tetap mempertahankannya, jalankan dulu terraform
+      # state rm pada masing-masing sumber daya tersebut.
       #
-      # To end Anthropic's access to this bucket, first read "Stop using your bucket"
-      # in the documentation, then remove only the seven roles and their policies.
-      # The bucket, its lifecycle rules and the key stay, so transcripts and review
-      # files still expire. Retained data stays until you delete it. Use the same
-      # values and the region you applied in (change us-east-1 here if you applied
-      # elsewhere):
+      # Untuk mengakhiri akses Anthropic ke bucket ini, baca dulu "Berhenti menggunakan bucket Anda"
+      # di dokumentasi, lalu hapus hanya ketujuh peran dan kebijakannya.
+      # Bucket, aturan siklus hidupnya, dan kunci tetap ada, sehingga transkrip dan file peninjauan
+      # tetap kedaluwarsa. Data yang disimpan tetap ada hingga Anda menghapusnya. Gunakan nilai
+      # yang sama dan region tempat Anda menerapkan (ubah us-east-1 di sini jika Anda menerapkan
+      # di tempat lain):
       #   AWS_REGION=us-east-1 terraform destroy "-target=aws_iam_role.anthropic" \
       #     "-target=aws_iam_role.transcripts_and_review" \
       #     -var "bucket_name=<bucket name>" -var "organization_id=<organization id>" \
       #     -var "region=us-east-1"
-      # If you applied with user_profile_id, pass it here too.
-      # Terraform's warnings about -target are expected here.
-      # A later terraform apply with the same values creates them again.
+      # Jika Anda menerapkan dengan user_profile_id, teruskan juga di sini.
+      # Peringatan Terraform tentang -target memang diperkirakan di sini.
+      # terraform apply berikutnya dengan nilai yang sama akan membuatnya lagi.
       #
-      # The role descriptions below name the folders at the top of the bucket; each
-      # grant and rule for retained data holds under safeguards-data/ too.
-      # Transcripts are under transcripts/. Review files are under review-cases/,
-      # review-responses/, review-summaries/ and review-notices/.
+      # Deskripsi peran di bawah menyebut folder di tingkat teratas bucket; setiap
+      # izin dan aturan untuk data yang disimpan juga berlaku di bawah safeguards-data/.
+      # Transkrip ada di bawah transcripts/. File peninjauan ada di bawah review-cases/,
+      # review-responses/, review-summaries/, dan review-notices/.
       #
-      # Every setup has all seven roles, used or not, so that a later choice of what
-      # to keep in this bucket needs no update to the setup.
+      # Setiap penyiapan memiliki ketujuh peran, digunakan atau tidak, sehingga pilihan berikutnya tentang apa
+      # yang disimpan di bucket ini tidak memerlukan pembaruan penyiapan.
 
       terraform {
         required_version = ">= 1.5.0"
@@ -1385,7 +1385,7 @@ Salinan template CloudFormation dan file Terraform tujuh peran ini hanya untuk d
           aws = {
             source = "hashicorp/aws"
 
-            # Test any provider version outside this range first.
+            # Uji dulu versi provider apa pun di luar rentang ini.
             version = ">= 5.0, <= 6.75.0"
           }
         }
@@ -1468,7 +1468,7 @@ Salinan template CloudFormation dan file Terraform tujuh peran ini hanya untuk d
 
         bucket_arn  = "arn:${local.partition}:s3:::${var.bucket_name}"
         external_id = var.user_profile_id == "" ? "anthropic-efs:${var.organization_id}" : "anthropic-efs:${var.organization_id}:${var.user_profile_id}"
-        # Makes the role names this bucket's own. Do not change this line.
+        # Menjadikan nama peran milik bucket ini sendiri. Jangan ubah baris ini.
         role_digest = substr(sha256("${local.external_id}/${var.bucket_name}"), 0, 20)
 
         anthropic_root  = "arn:aws:iam::${local.anthropic_account_id}:root"
@@ -1512,11 +1512,11 @@ Salinan template CloudFormation dan file Terraform tujuh peran ini hanya untuk d
             removal_identity  = "anthropic-efs-transcripts-removal"
             removal_callers   = ["${local.anthropic_role}/anthropic-storage-broker-transcripts"]
           }
-          # One role writes cases and reads your responses. Anthropic names each
-          # session's job in its source identity, which CloudTrail records. Only the
-          # identity anthropic-efs-review-removal can delete, and its only S3 actions
-          # are to list versions and delete. Each of the other two identities holds
-          # all the role's other grants.
+          # Satu peran menulis kasus dan membaca respons Anda. Anthropic menyebut pekerjaan setiap
+          # sesi dalam source identity-nya, yang dicatat CloudTrail. Hanya
+          # identity anthropic-efs-review-removal yang dapat menghapus, dan satu-satunya tindakan S3-nya
+          # adalah mencantumkan versi dan menghapus. Masing-masing dari dua identity lainnya memegang
+          # semua izin lain dari peran tersebut.
           "review" = {
             description       = "Anthropic writes, reads and lists review cases, writes summaries and notices, and reads and lists your responses through this role. A session with source identity anthropic-efs-review-removal can only list and permanently delete review cases, summaries and notices. This role cannot read a transcript, or write, change or delete your responses."
             source_identities = ["anthropic-efs-review-cases", "anthropic-efs-review-responses", "anthropic-efs-review-removal"]
@@ -1542,7 +1542,7 @@ Salinan template CloudFormation dan file Terraform tujuh peran ini hanya untuk d
         ]
       }
 
-      # The KMS key that encrypts the bucket.
+      # Kunci KMS yang mengenkripsi bucket.
       resource "aws_kms_key" "retention" {
         depends_on = [aws_s3_bucket.retention]
 
@@ -1582,7 +1582,7 @@ Salinan template CloudFormation dan file Terraform tujuh peran ini hanya untuk d
         }
       }
 
-      # The bucket.
+      # Bucket.
       resource "aws_s3_bucket" "retention" {
         bucket              = var.bucket_name
         force_destroy       = false
@@ -1603,7 +1603,7 @@ Salinan template CloudFormation dan file Terraform tujuh peran ini hanya untuk d
         }
       }
 
-      # The bucket's object ownership.
+      # Kepemilikan objek bucket.
       resource "aws_s3_bucket_ownership_controls" "retention" {
         bucket = aws_s3_bucket.retention.id
         rule {
@@ -1615,7 +1615,7 @@ Salinan template CloudFormation dan file Terraform tujuh peran ini hanya untuk d
         }
       }
 
-      # The bucket's block on public access.
+      # Pemblokiran akses publik bucket.
       resource "aws_s3_bucket_public_access_block" "retention" {
         bucket                  = aws_s3_bucket.retention.id
         block_public_acls       = true
@@ -1630,7 +1630,7 @@ Salinan template CloudFormation dan file Terraform tujuh peran ini hanya untuk d
         }
       }
 
-      # The bucket's versioning.
+      # Pembuatan versi bucket.
       resource "aws_s3_bucket_versioning" "retention" {
         bucket = aws_s3_bucket.retention.id
         versioning_configuration {
@@ -1644,7 +1644,7 @@ Salinan template CloudFormation dan file Terraform tujuh peran ini hanya untuk d
         }
       }
 
-      # The bucket's default encryption.
+      # Enkripsi default bucket.
       resource "aws_s3_bucket_server_side_encryption_configuration" "retention" {
         bucket = aws_s3_bucket.retention.id
         rule {
@@ -1662,8 +1662,8 @@ Salinan template CloudFormation dan file Terraform tujuh peran ini hanya untuk d
         }
       }
 
-      # The bucket's lifecycle rules. Keep them as written: a bucket that lacks one of
-      # the required rules, or adds an expiry rule, fails "Test setup" or a later check.
+      # Aturan siklus hidup bucket. Pertahankan seperti yang tertulis: bucket yang tidak memiliki salah satu
+      # aturan wajib, atau menambahkan aturan kedaluwarsa, gagal pada "Test setup" atau pemeriksaan berikutnya.
       resource "aws_s3_bucket_lifecycle_configuration" "retention" {
         bucket = aws_s3_bucket.retention.id
 
@@ -1806,7 +1806,7 @@ Salinan template CloudFormation dan file Terraform tujuh peran ini hanya untuk d
         }
       }
 
-      # S3 Inventory of slab/.
+      # S3 Inventory untuk slab/.
       resource "aws_s3_bucket_inventory" "slab" {
         bucket                   = aws_s3_bucket.retention.id
         name                     = "anthropic-slab"
@@ -1835,7 +1835,7 @@ Salinan template CloudFormation dan file Terraform tujuh peran ini hanya untuk d
         }
       }
 
-      # S3 Inventory of media/.
+      # S3 Inventory untuk media/.
       resource "aws_s3_bucket_inventory" "media" {
         bucket                   = aws_s3_bucket.retention.id
         name                     = "anthropic-media"
@@ -1864,7 +1864,7 @@ Salinan template CloudFormation dan file Terraform tujuh peran ini hanya untuk d
         }
       }
 
-      # S3 Inventory of safeguards-data/slab/.
+      # S3 Inventory untuk safeguards-data/slab/.
       resource "aws_s3_bucket_inventory" "safeguards_slab" {
         bucket                   = aws_s3_bucket.retention.id
         name                     = "anthropic-safeguards-slab"
@@ -1893,7 +1893,7 @@ Salinan template CloudFormation dan file Terraform tujuh peran ini hanya untuk d
         }
       }
 
-      # S3 Inventory of safeguards-data/media/.
+      # S3 Inventory untuk safeguards-data/media/.
       resource "aws_s3_bucket_inventory" "safeguards_media" {
         bucket                   = aws_s3_bucket.retention.id
         name                     = "anthropic-safeguards-media"
@@ -1922,8 +1922,8 @@ Salinan template CloudFormation dan file Terraform tujuh peran ini hanya untuk d
         }
       }
 
-      # Creates nothing in AWS. It keeps the first apply's ids in the Terraform state,
-      # for the check at the end of the bucket policy.
+      # Tidak membuat apa pun di AWS. Menyimpan id dari apply pertama di state Terraform,
+      # untuk pemeriksaan di akhir kebijakan bucket.
       resource "terraform_data" "first_external_id" {
         depends_on = [aws_s3_bucket.retention]
 
@@ -1933,10 +1933,10 @@ Salinan template CloudFormation dan file Terraform tujuh peran ini hanya untuk d
         }
       }
 
-      # The bucket policy. While NobodyHardDeletesSlabVersions stands, no request can
-      # permanently delete a version under slab/ or safeguards-data/slab/; the
-      # lifecycle rules still remove versions. To empty the bucket, remove that
-      # statement first.
+      # Kebijakan bucket. Selama NobodyHardDeletesSlabVersions ada, tidak ada permintaan yang dapat
+      # menghapus permanen versi di bawah slab/ atau safeguards-data/slab/;
+      # aturan siklus hidup tetap menghapus versi. Untuk mengosongkan bucket, hapus
+      # pernyataan tersebut terlebih dahulu.
       resource "aws_s3_bucket_policy" "retention" {
         bucket = aws_s3_bucket.retention.id
         policy = jsonencode({
@@ -1949,8 +1949,8 @@ Salinan template CloudFormation dan file Terraform tujuh peran ini hanya untuk d
               Action    = "s3:DeleteObjectVersion"
               Resource  = ["${local.bucket_arn}/slab/*", "${local.bucket_arn}/safeguards-data/slab/*"]
             },
-            # The next two statements refuse IAM roles named anthropic-efs-*, except roles
-            # in this AWS account with no path that fit the pattern under ArnNotLike.
+            # Dua pernyataan berikut menolak peran IAM bernama anthropic-efs-*, kecuali peran
+            # di akun AWS ini yang tidak memiliki path dan cocok dengan pola di bawah ArnNotLike.
             {
               Sid       = "OnlyThisStacksAnthropicRoles"
               Effect    = "Deny"
@@ -2011,7 +2011,7 @@ Salinan template CloudFormation dan file Terraform tujuh peran ini hanya untuk d
         }
       }
 
-      # The five roles for retained data.
+      # Lima peran untuk data yang disimpan.
       resource "aws_iam_role" "anthropic" {
         for_each   = local.roles
         depends_on = [aws_s3_bucket_policy.retention]
@@ -2056,7 +2056,7 @@ Salinan template CloudFormation dan file Terraform tujuh peran ini hanya untuk d
         })
       }
 
-      # The policy of the role for writing.
+      # Kebijakan peran untuk penulisan.
       resource "aws_iam_role_policy" "ingest" {
         name = "anthropic-ingest"
         role = aws_iam_role.anthropic["ingest"].id
@@ -2080,7 +2080,7 @@ Salinan template CloudFormation dan file Terraform tujuh peran ini hanya untuk d
         })
       }
 
-      # The policy of the role for reading.
+      # Kebijakan peran untuk pembacaan.
       resource "aws_iam_role_policy" "read" {
         name = "anthropic-read"
         role = aws_iam_role.anthropic["read"].id
@@ -2118,7 +2118,7 @@ Salinan template CloudFormation dan file Terraform tujuh peran ini hanya untuk d
         })
       }
 
-      # The policy of the role for maintenance.
+      # Kebijakan peran untuk pemeliharaan.
       resource "aws_iam_role_policy" "maintenance" {
         name = "anthropic-maintenance"
         role = aws_iam_role.anthropic["maintenance"].id
@@ -2164,8 +2164,8 @@ Salinan template CloudFormation dan file Terraform tujuh peran ini hanya untuk d
               Action   = local.bucket_configuration_reads
               Resource = local.bucket_arn
             },
-            # When this file was written, Anthropic did not make this call. It is
-            # granted so that a later use needs no update.
+            # Saat file ini ditulis, Anthropic tidak melakukan panggilan ini. Izin ini
+            # diberikan agar penggunaan berikutnya tidak memerlukan pembaruan.
             {
               Sid      = "ListUnfinishedMultipartUploads"
               Effect   = "Allow"
@@ -2183,7 +2183,7 @@ Salinan template CloudFormation dan file Terraform tujuh peran ini hanya untuk d
         })
       }
 
-      # The policy of the role for erasing media.
+      # Kebijakan peran untuk menghapus media.
       resource "aws_iam_role_policy" "media_erasure" {
         name = "anthropic-media-erasure"
         role = aws_iam_role.anthropic["media-erasure"].id
@@ -2207,7 +2207,7 @@ Salinan template CloudFormation dan file Terraform tujuh peran ini hanya untuk d
         })
       }
 
-      # The policy of the role for "Test setup" and later checks.
+      # Kebijakan peran untuk "Test setup" dan pemeriksaan berikutnya.
       resource "aws_iam_role_policy" "verify" {
         name = "anthropic-verify"
         role = aws_iam_role.anthropic["verify"].id
@@ -2233,8 +2233,8 @@ Salinan template CloudFormation dan file Terraform tujuh peran ini hanya untuk d
               Resource  = local.bucket_arn
               Condition = { StringLike = { "s3:prefix" = ["verify/*", "safeguards-data/verify/*"] } }
             },
-            # When this file was written, Anthropic did not make this call. It is
-            # granted so that a later use needs no update.
+            # Saat file ini ditulis, Anthropic tidak melakukan panggilan ini. Izin ini
+            # diberikan agar penggunaan berikutnya tidak memerlukan pembaruan.
             {
               Sid    = "ReadInventoryManifests"
               Effect = "Allow"
@@ -2246,8 +2246,8 @@ Salinan template CloudFormation dan file Terraform tujuh peran ini hanya untuk d
                 "${local.bucket_arn}/safeguards-data/inventory/*/manifest.checksum",
               ]
             },
-            # When this file was written, Anthropic did not make this call. It is
-            # granted so that a later use needs no update.
+            # Saat file ini ditulis, Anthropic tidak melakukan panggilan ini. Izin ini
+            # diberikan agar penggunaan berikutnya tidak memerlukan pembaruan.
             {
               Sid       = "ListInventoryReports"
               Effect    = "Allow"
@@ -2261,16 +2261,16 @@ Salinan template CloudFormation dan file Terraform tujuh peran ini hanya untuk d
               Action   = local.bucket_configuration_reads
               Resource = local.bucket_arn
             },
-            # When this file was written, Anthropic did not make this call. It is
-            # granted so that a later use needs no update.
+            # Saat file ini ditulis, Anthropic tidak melakukan panggilan ini. Izin ini
+            # diberikan agar penggunaan berikutnya tidak memerlukan pembaruan.
             {
               Sid      = "ReadBucketTags"
               Effect   = "Allow"
               Action   = "s3:GetBucketTagging"
               Resource = local.bucket_arn
             },
-            # When this file was written, Anthropic did not make this call. It is
-            # granted so that a later use needs no update.
+            # Saat file ini ditulis, Anthropic tidak melakukan panggilan ini. Izin ini
+            # diberikan agar penggunaan berikutnya tidak memerlukan pembaruan.
             {
               Sid      = "ReadIntelligentTieringConfiguration"
               Effect   = "Allow"
@@ -2284,8 +2284,8 @@ Salinan template CloudFormation dan file Terraform tujuh peran ini hanya untuk d
               Resource  = aws_kms_key.retention.arn
               Condition = { StringEquals = { "kms:ViaService" = local.s3_via_service } }
             },
-            # When this file was written, Anthropic did not make this call. It is
-            # granted so that a later use needs no update.
+            # Saat file ini ditulis, Anthropic tidak melakukan panggilan ini. Izin ini
+            # diberikan agar penggunaan berikutnya tidak memerlukan pembaruan.
             {
               Sid      = "DescribeBucketKey"
               Effect   = "Allow"
@@ -2296,7 +2296,7 @@ Salinan template CloudFormation dan file Terraform tujuh peran ini hanya untuk d
         })
       }
 
-      # The transcripts and review roles. A destroy of the other five removes them too.
+      # Peran transkrip dan peninjauan. Destroy pada lima peran lainnya juga menghapusnya.
       resource "aws_iam_role" "transcripts_and_review" {
         for_each   = local.transcripts_and_review_roles
         depends_on = [aws_s3_bucket_policy.retention, aws_iam_role.anthropic]
@@ -2361,9 +2361,9 @@ Salinan template CloudFormation dan file Terraform tujuh peran ini hanya untuk d
         })
       }
 
-      # The policy of the role for transcripts. A write must ask for SSE-KMS, name this
-      # bucket's key by its full ARN and carry If-None-Match, so S3 refuses a write
-      # onto a name that is taken.
+      # Kebijakan peran untuk transkrip. Penulisan harus meminta SSE-KMS, menyebut kunci
+      # bucket ini dengan ARN lengkapnya, dan menyertakan If-None-Match, sehingga S3 menolak penulisan
+      # ke nama yang sudah dipakai.
       resource "aws_iam_role_policy" "transcripts" {
         name = "anthropic-efs-transcripts-${var.bucket_name}"
         role = aws_iam_role.transcripts_and_review["transcripts"].id
@@ -2443,7 +2443,7 @@ Salinan template CloudFormation dan file Terraform tujuh peran ini hanya untuk d
         })
       }
 
-      # The policy of the role for review files.
+      # Kebijakan peran untuk file peninjauan.
       resource "aws_iam_role_policy" "review" {
         name = "anthropic-efs-review-${var.bucket_name}"
         role = aws_iam_role.transcripts_and_review["review"].id

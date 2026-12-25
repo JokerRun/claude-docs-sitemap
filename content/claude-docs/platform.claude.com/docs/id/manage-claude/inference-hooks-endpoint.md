@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/inference-hooks-endpoint
-fetched_at: 2026-12-24T02:12:15.003987Z
-sha256: a122eb363a975b01bcbd6c1099740498725eed8b05e8a427eb744775f721b523
+fetched_at: 2026-12-25T02:12:23.857902Z
+sha256: eb7b25bc6b07c0e5be6667ee0434ffe58525f41524e77a14866133c4d88a1854
 ---
 
 ---
@@ -21,7 +21,7 @@ Untuk mengaktifkan Inference hooks dan mengarahkannya ke endpoint Anda, lihat [M
 
 ## Mendapatkan putusan pertama secara bolak-balik
 
-Integrasi terkecil yang berfungsi adalah server yang membaca setiap permintaan dan mengizinkannya. Jalankan salah satu server berikut dan ekspos pada URL `https://` publik. Misalnya, tempatkan di belakang reverse proxy yang melakukan terminasi TLS pada host yang Anda kendalikan, bukan layanan reverse-tunnel (lihat [Menerima permintaan](https://platform.claude.com/docs/id/manage-claude/inference-hooks-endpoint#receive-a-request)). Kemudian minta administrator Anda untuk [menetapkannya sebagai endpoint dan menguji koneksi](https://platform.claude.com/docs/id/manage-claude/inference-hooks-configuration). Hasil **Uji koneksi** melaporkan verdict allow yang dikembalikan server Anda.
+Integrasi terkecil yang berfungsi adalah server yang membaca setiap permintaan dan mengizinkannya. Jalankan salah satu server berikut dan ekspos pada URL `https://` publik. Misalnya, tempatkan di belakang reverse proxy yang melakukan terminasi TLS pada host yang Anda kendalikan, bukan layanan reverse-tunnel (lihat [Menerima permintaan](https://platform.claude.com/docs/id/manage-claude/inference-hooks-endpoint#receive-a-request)). Kemudian minta administrator Anda untuk [menetapkannya sebagai endpoint dan menguji koneksi](https://platform.claude.com/docs/id/manage-claude/inference-hooks-configuration). Hasil **Uji koneksi** melaporkan putusan allow yang dikembalikan server Anda.
 
 <CodeGroup exclude="shell">
   ```python Python
@@ -182,7 +182,7 @@ Setiap permintaan membawa header tetap berikut, bersama dengan [header permintaa
 | `User-Agent` | `anthropic-dlp/1` |
 | `Accept-Encoding` | `identity` |
 
-Ada tiga event hook, yang dibedakan oleh field `type` tingkat atas. Frame prompt dikirim sekali untuk setiap permintaan inferensi yang diatur, sebelum inferensi dimulai. Frame panggilan alat dikirim ketika respons model berisi panggilan alat, sebelum salah satunya dijalankan, di organisasi yang mengaktifkan **Validate tool calls (validasi panggilan alat)**. [Frame file](https://platform.claude.com/docs/id/manage-claude/inference-hooks-endpoint#the-file-frame) dikirim untuk file yang dicakup oleh pemeriksaan file, sebelum file disimpan, di organisasi yang mengaktifkan **Check files (periksa file)**. Dalam setiap kasus, Anthropic menunggu hingga server keamanan AI Anda merespons atau timeout verdict berakhir. Sebuah organisasi dapat menerima sebagian frame tetapi tidak yang lain, jadi jangan berasumsi bahwa Anda menerima setiap jenis frame.
+Ada tiga event hook, yang dibedakan oleh field `type` tingkat atas. Frame prompt dikirim sekali untuk setiap permintaan inferensi yang diatur, sebelum inferensi dimulai. Frame panggilan alat dikirim ketika respons model berisi panggilan alat, sebelum salah satunya dijalankan, di organisasi yang mengaktifkan **Validate tool calls**. [Frame file](https://platform.claude.com/docs/id/manage-claude/inference-hooks-endpoint#the-file-frame) dikirim untuk file yang dicakup oleh pemeriksaan file, sebelum file disimpan, di organisasi yang mengaktifkan **Check files**. Dalam setiap kasus, Anthropic menunggu hingga server keamanan AI Anda merespons atau batas waktu putusan berakhir. Sebuah organisasi dapat menerima sebagian frame tetapi tidak yang lain, jadi jangan berasumsi bahwa Anda menerima setiap jenis frame.
 
 ## Frame prompt
 
@@ -268,11 +268,11 @@ Blok dengan `type` yang tidak Anda kenali adalah tambahan yang kompatibel ke dep
 
 ### Isi transkrip
 
-Transkrip adalah percakapan hingga panggilan model saat ini. Isinya meliputi teks pesan, panggilan alat beserta hasilnya, teks lampiran yang diekstrak, dan giliran sebelumnya. Transkrip tidak pernah menyertakan “system prompt” (prompt sistem), definisi alat, penalaran tersembunyi Claude, atau byte file mentah. Hanya [frame file](https://platform.claude.com/docs/id/manage-claude/inference-hooks-endpoint#the-file-frame) yang dapat berisi byte sebuah file. Jika Claude hanya mendapatkan path file sebuah lampiran, transkrip hanya berisi teks yang dikembalikan alat dari file tersebut.
+Transkrip adalah percakapan hingga panggilan model saat ini: teks pesan, panggilan alat beserta hasilnya, teks lampiran yang diekstrak, dan giliran sebelumnya. Transkrip tidak pernah menyertakan “system prompt” (prompt sistem), definisi alat, penalaran tersembunyi Claude, atau byte file mentah. Hanya [frame file](https://platform.claude.com/docs/id/manage-claude/inference-hooks-endpoint#the-file-frame) yang dapat berisi byte sebuah file. Jika Claude hanya mendapatkan path file sebuah lampiran, transkrip hanya berisi teks yang dikembalikan alat dari file tersebut.
 
 Teks dokumen dapat tiba dalam blok `attachment`, `text`, atau `tool_result`, jadi periksa ketiganya. Untuk konten yang tidak dikirim, lihat [Keterbatasan Inference hooks saat ini](https://platform.claude.com/docs/id/manage-claude/inference-hooks#current-limitations).
 
-Giliran yang seluruh bloknya dikecualikan akan dihilangkan sepenuhnya. Karena itu, jangan berasumsi bahwa giliran user dan assistant selalu bergantian secara ketat.
+Giliran yang seluruh bloknya dikecualikan akan dihilangkan sepenuhnya, jadi jangan berasumsi bahwa giliran user dan assistant selalu bergantian secara ketat.
 
 Dengan [alat asinkron](https://platform.claude.com/docs/id/agents-and-tools/tool-use/async-tools), sebuah aplikasi dapat langsung menjawab panggilan alat dan mengirimkan output alat setelah percakapan melanjutkan dari panggilan tersebut. Masing-masing tiba sebagai blok `tool_result`, sehingga beberapa blok dapat memiliki `tool_use_id` yang sama. API dapat menambahkan teks singkat untuk Claude ke transkrip (lihat [Teks yang ditambahkan API](https://platform.claude.com/docs/id/agents-and-tools/tool-use/make-tool-calls-async#text-that-the-api-adds)). Contohnya adalah header dalam hasil dan prefiks pada setiap baris output yang terlambat. Aturan yang bergantung pada awal baris atau yang mencakup beberapa baris dapat melewatkan output tersebut. Lakukan pencocokan di dalam satu baris jika memungkinkan.
 
@@ -529,7 +529,7 @@ Kebalikannya tidak berlaku. Apa pun selain HTTP 200 dengan putusan yang dapat di
 * Jangan menandakan deny dengan status error. Respons non-200 adalah kegagalan, bukan deny.
 * Nilai `action` apa pun selain `allow` atau `deny` diperlakukan sebagai kegagalan webhook.
 
-Anthropic membaca maksimal 64 KiB dari body respons, dan body harus tidak terkompresi. Redirect tidak diikuti, dan cookie diabaikan. Field yang tidak dikenal dalam body verdict diabaikan, sehingga Anda dapat mengembalikan objek yang lebih kaya bersama field yang didokumentasikan di sini.
+Anthropic membaca maksimal 64 KiB dari body respons, dan body harus tidak terkompresi. Redirect tidak diikuti, dan cookie diabaikan. Field yang tidak dikenal dalam body putusan diabaikan, sehingga Anda dapat mengembalikan objek yang lebih kaya bersama field yang didokumentasikan di sini.
 
 Frame panggilan alat menggunakan body putusan yang sama, dan setiap aturan di bagian ini berlaku untuknya tanpa perubahan. `allow` membiarkan panggilan alat berjalan dan respons berlanjut; `deny` menghentikan semuanya dan mengakhiri respons dengan error yang sama seperti prompt yang ditolak, termasuk `deny_reason` Anda. Teks yang sudah dikirim sebelum panggilan alat pertama tidak ditarik kembali.
 
