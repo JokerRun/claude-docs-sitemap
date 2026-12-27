@@ -89,7 +89,7 @@ code	https://code.claude.com/docs/en/cross-session-messaging	2026-12-21T16:39:32
 code	https://code.claude.com/docs/en/data-usage	2026-12-23T17:56:15.693Z
 code	https://code.claude.com/docs/en/debug-your-config	2026-12-21T16:08:13.302Z
 code	https://code.claude.com/docs/en/deep-links	2026-12-22T00:16:46.469Z
-code	https://code.claude.com/docs/en/desktop	2026-12-22T00:16:46.469Z
+code	https://code.claude.com/docs/en/desktop	2026-12-26T03:21:40.450Z
 code	https://code.claude.com/docs/en/desktop-ios-simulator	2026-12-24T05:43:19.634Z
 code	https://code.claude.com/docs/en/desktop-linux	2026-12-10T19:41:27.243Z
 code	https://code.claude.com/docs/en/desktop-quickstart	2026-12-16T20:34:17.225Z
@@ -128,9 +128,9 @@ code	https://code.claude.com/docs/en/llm-gateway	2026-12-21T13:26:41.648Z
 code	https://code.claude.com/docs/en/llm-gateway-connect	2026-12-22T00:20:26.017Z
 code	https://code.claude.com/docs/en/llm-gateway-protocol	2026-12-22T00:03:29.866Z
 code	https://code.claude.com/docs/en/llm-gateway-rollout	2026-12-22T00:25:17.967Z
-code	https://code.claude.com/docs/en/managed-mcp	2026-12-23T17:40:19.380Z
-code	https://code.claude.com/docs/en/managed-settings	2026-12-23T17:56:15.693Z
-code	https://code.claude.com/docs/en/mcp	2026-12-22T00:16:46.469Z
+code	https://code.claude.com/docs/en/managed-mcp	2026-12-26T03:22:09.686Z
+code	https://code.claude.com/docs/en/managed-settings	2026-12-26T03:22:09.686Z
+code	https://code.claude.com/docs/en/mcp	2026-12-26T03:22:09.686Z
 code	https://code.claude.com/docs/en/mcp-quickstart	2026-12-21T16:08:13.302Z
 code	https://code.claude.com/docs/en/memory	2026-12-23T17:56:15.693Z
 code	https://code.claude.com/docs/en/microsoft-foundry	2026-12-21T23:54:22.581Z
@@ -141,7 +141,7 @@ code	https://code.claude.com/docs/en/network-config	2026-12-17T16:30:44.182Z
 code	https://code.claude.com/docs/en/output-styles	2026-12-09T22:27:09.327Z
 code	https://code.claude.com/docs/en/overview	2026-12-22T23:27:04.326Z
 code	https://code.claude.com/docs/en/permission-modes	2026-12-22T15:59:37.585Z
-code	https://code.claude.com/docs/en/permissions	2026-12-22T23:12:04.664Z
+code	https://code.claude.com/docs/en/permissions	2026-12-26T03:22:09.686Z
 code	https://code.claude.com/docs/en/platforms	2026-12-21T16:21:06.708Z
 code	https://code.claude.com/docs/en/plugin-evals	2026-12-21T16:17:07.908Z
 code	https://code.claude.com/docs/en/plugins/anthropic-marketplaces	2026-12-14T19:21:02.719Z
@@ -154,7 +154,7 @@ code	https://code.claude.com/docs/en/plugins/create-marketplace	2026-12-21T15:30
 code	https://code.claude.com/docs/en/plugins/dependencies	2026-12-03T06:04:50.741Z
 code	https://code.claude.com/docs/en/plugins/host-marketplace	2026-12-21T15:30:39.326Z
 code	https://code.claude.com/docs/en/plugins/install	2026-12-17T03:04:15.925Z
-code	https://code.claude.com/docs/en/plugins/loading	2026-12-22T00:11:15.130Z
+code	https://code.claude.com/docs/en/plugins/loading	2026-12-26T03:21:40.450Z
 code	https://code.claude.com/docs/en/plugins/manifest-reference	2026-12-21T16:21:27.427Z
 code	https://code.claude.com/docs/en/plugins/marketplace-reference	2026-12-17T03:04:15.925Z
 code	https://code.claude.com/docs/en/plugins/measure	2026-12-21T15:30:39.326Z
@@ -208,7 +208,7 @@ code	https://code.claude.com/docs/en/self-hosted-environments-identity	2026-12-1
 code	https://code.claude.com/docs/en/self-hosted-environments-quickstart	2026-12-17T05:20:49.024Z
 code	https://code.claude.com/docs/en/self-hosted-environments-reference	2026-12-20T18:44:42.001Z
 code	https://code.claude.com/docs/en/self-hosted-environments-testing	2026-11-19T22:58:28.681Z
-code	https://code.claude.com/docs/en/server-managed-settings	2026-12-22T00:24:42.777Z
+code	https://code.claude.com/docs/en/server-managed-settings	2026-12-26T03:22:09.686Z
 code	https://code.claude.com/docs/en/sessions	2026-12-22T23:11:48.393Z
 code	https://code.claude.com/docs/en/settings	2026-12-23T17:56:15.693Z
 code	https://code.claude.com/docs/en/settings-example	2026-12-22T00:24:42.777Z
@@ -233,7 +233,7 @@ code	https://code.claude.com/docs/en/vs-code-settings	2026-12-22T00:23:33.217Z
 code	https://code.claude.com/docs/en/vs-code-troubleshooting	2026-12-11T14:04:47.642Z
 code	https://code.claude.com/docs/en/web-quickstart	2026-12-21T16:12:57.320Z
 code	https://code.claude.com/docs/en/workflows	2026-12-21T16:15:52.560Z
-code	https://code.claude.com/docs/en/worktrees	2026-12-21T16:39:32.506Z
+code	https://code.claude.com/docs/en/worktrees	2026-12-26T03:21:40.450Z
 code	https://code.claude.com/docs/en/zero-data-retention	2026-12-21T19:26:28.439Z
 platform	https://platform.claude.com/agent-quickstart	
 platform	https://platform.claude.com/agents	

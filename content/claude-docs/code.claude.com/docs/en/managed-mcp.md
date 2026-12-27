@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/managed-mcp
-fetched_at: 2026-12-24T02:12:15.003987Z
-sha256: 3eee72342c72a53186a73622ba43e1949c7ba0e9fbdd7ced614445e1455100ba
+fetched_at: 2026-12-27T02:12:21.848966Z
+sha256: 12bab2256bbc713e223d36f5c12f16b114c9dbfee8ad567fc2ea84411ffd1cf5
 ---
 
 ---
@@ -294,7 +294,7 @@ A `serverName` entry matches the user-assigned label exactly, with no wildcards.
 
 > [!WARNING]
 >
-> A `serverName` entry, in either list, is not a security control. The name is the label a user assigns when running `claude mcp add` or editing a config file, not the underlying server, so a user can call any server `github`. For claude.ai connectors the name is the display name returned by claude.ai, which can change. To enforce which servers actually run, add `serverCommand` or `serverUrl` entries.
+> A `serverName` entry, in either list, is not a security control. A user can name any server `github`. For claude.ai connectors, the entry matches the display name, which can change. To limit which servers can run, use `serverCommand` and `serverUrl` entries in a [managed allowlist](#restrict-the-allowlist-to-managed-settings-only).
 
 The `serverName` validation differs between the two lists:
 
@@ -311,6 +311,10 @@ A `serverCommand` entry holds the command and its arguments as one array, as in 
   * `["npx", "@modelcontextprotocol/server-filesystem", "."]`, which drops `-y`
   * `["npx", "-y", "@modelcontextprotocol/server-filesystem", ".", "--flag"]`, which adds an argument
 * **The `env` block isn't compared.** `["node", "server.js"]` matches a server that runs that command with any `env` values. Some environment variables change what `node` loads at startup. To set the `env` values yourself, define the server in [`managed-mcp.json`](#exclusive-control-with-managed-mcp-json).
+
+A `serverCommand` entry in `deniedMcpServers` blocks only the exact command it lists, so the same server still loads with a different command. To limit which servers can run, add each local server you allow to `allowedMcpServers` by command and each remote one by URL, then [restrict the allowlist to managed settings](#restrict-the-allowlist-to-managed-settings-only).
+
+Some servers [skip the allowlist check](#servers-that-skip-the-allowlist-check). The allowlist also doesn't filter claude.ai connectors in the desktop app's local and SSH sessions. In cloud sessions, a connector can have a different URL that your `serverUrl` entry doesn't match. See [How connectors reach Claude Code](https://code.claude.com/docs/en/mcp.md#how-connectors-reach-claude-code).
 
 #### How `serverUrl` entries match
 

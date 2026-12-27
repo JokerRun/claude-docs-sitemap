@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/managed-settings
-fetched_at: 2026-12-24T02:12:15.003987Z
-sha256: 0f5071a2583c52044306e9afd567340e4d9642396fe08106455844e01fd386db
+fetched_at: 2026-12-27T02:12:21.848966Z
+sha256: 4e1e48c6dc4d241f7b54c10c29d2862f569c3eb7638ab3b5fe0cdf1c6e5733ec
 ---
 
 ---
@@ -47,6 +47,8 @@ This file adds two [`Read` deny rules](https://code.claude.com/docs/en/permissio
   "allowManagedPermissionRulesOnly": true
 }
 ```
+
+With `Read` rules alone, programs such as [scripts](https://code.claude.com/docs/en/permissions.md#what-read-and-edit-rules-cover) and [MCP servers](https://code.claude.com/docs/en/permissions.md#limit-file-access-through-mcp-servers) can still open the denied files. To limit which MCP servers your developers can run, [set a managed MCP allowlist](https://code.claude.com/docs/en/managed-mcp.md#restrict-the-allowlist-to-managed-settings-only).
 
 For a fuller example that shows the shape of more managed keys, including the login method, models, MCP servers, and marketplaces, see [An organization's managed settings](https://code.claude.com/docs/en/settings-example.md#an-organizations-managed-settings).
 

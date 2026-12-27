@@ -271,7 +271,7 @@
   lastmod: '2026-12-22T00:16:46.469Z'
 - source: code
   loc: https://code.claude.com/docs/en/desktop
-  lastmod: '2026-12-22T00:16:46.469Z'
+  lastmod: '2026-12-26T03:21:40.450Z'
 - source: code
   loc: https://code.claude.com/docs/en/desktop-ios-simulator
   lastmod: '2026-12-24T05:43:19.634Z'
@@ -388,13 +388,13 @@
   lastmod: '2026-12-22T00:25:17.967Z'
 - source: code
   loc: https://code.claude.com/docs/en/managed-mcp
-  lastmod: '2026-12-23T17:40:19.380Z'
+  lastmod: '2026-12-26T03:22:09.686Z'
 - source: code
   loc: https://code.claude.com/docs/en/managed-settings
-  lastmod: '2026-12-23T17:56:15.693Z'
+  lastmod: '2026-12-26T03:22:09.686Z'
 - source: code
   loc: https://code.claude.com/docs/en/mcp
-  lastmod: '2026-12-22T00:16:46.469Z'
+  lastmod: '2026-12-26T03:22:09.686Z'
 - source: code
   loc: https://code.claude.com/docs/en/mcp-quickstart
   lastmod: '2026-12-21T16:08:13.302Z'
@@ -427,7 +427,7 @@
   lastmod: '2026-12-22T15:59:37.585Z'
 - source: code
   loc: https://code.claude.com/docs/en/permissions
-  lastmod: '2026-12-22T23:12:04.664Z'
+  lastmod: '2026-12-26T03:22:09.686Z'
 - source: code
   loc: https://code.claude.com/docs/en/platforms
   lastmod: '2026-12-21T16:21:06.708Z'
@@ -466,7 +466,7 @@
   lastmod: '2026-12-17T03:04:15.925Z'
 - source: code
   loc: https://code.claude.com/docs/en/plugins/loading
-  lastmod: '2026-12-22T00:11:15.130Z'
+  lastmod: '2026-12-26T03:21:40.450Z'
 - source: code
   loc: https://code.claude.com/docs/en/plugins/manifest-reference
   lastmod: '2026-12-21T16:21:27.427Z'
@@ -628,7 +628,7 @@
   lastmod: '2026-11-19T22:58:28.681Z'
 - source: code
   loc: https://code.claude.com/docs/en/server-managed-settings
-  lastmod: '2026-12-22T00:24:42.777Z'
+  lastmod: '2026-12-26T03:22:09.686Z'
 - source: code
   loc: https://code.claude.com/docs/en/sessions
   lastmod: '2026-12-22T23:11:48.393Z'
@@ -703,7 +703,7 @@
   lastmod: '2026-12-21T16:15:52.560Z'
 - source: code
   loc: https://code.claude.com/docs/en/worktrees
-  lastmod: '2026-12-21T16:39:32.506Z'
+  lastmod: '2026-12-26T03:21:40.450Z'
 - source: code
   loc: https://code.claude.com/docs/en/zero-data-retention
   lastmod: '2026-12-21T19:26:28.439Z'

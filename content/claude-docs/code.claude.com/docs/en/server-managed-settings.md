@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/server-managed-settings
-fetched_at: 2026-12-22T02:12:03.361829Z
-sha256: 179cc586df8e085af4ae87e80bf71f5c1b942d70edace78b3ef2a9fc6213e254
+fetched_at: 2026-12-27T02:12:21.848966Z
+sha256: f72d748d9453f8321c33418c9e3bacb53fe4a2929e96139e0fa09ac3cacaf52d
 ---
 
 ---
@@ -77,7 +77,10 @@ This example enforces a permission deny list, turns off `bypassPermissions` mode
 }
 ```
 
-The first deny rule matches `curl` [as Claude writes it](https://code.claude.com/docs/en/permissions.md#bash-rule-limits) and misses `sh -c 'curl …'`. For network enforcement that doesn't depend on the command text, add a [sandbox block with `allowManagedDomainsOnly`](https://code.claude.com/docs/en/sandbox-admin-config).
+These deny rules have limits:
+
+* **`Bash(curl *)`**: matches `curl` [as Claude writes it](https://code.claude.com/docs/en/permissions.md#bash-rule-limits) and misses `sh -c 'curl …'`. For network enforcement that doesn't depend on the command text, add a [sandbox block with `allowManagedDomainsOnly`](https://code.claude.com/docs/en/sandbox-admin-config).
+* **`Read` rules**: with these rules alone, programs such as [scripts](https://code.claude.com/docs/en/permissions.md#what-read-and-edit-rules-cover) and [MCP servers](https://code.claude.com/docs/en/permissions.md#limit-file-access-through-mcp-servers) can still open the denied files. To limit which MCP servers your developers can run, [set a managed MCP allowlist](https://code.claude.com/docs/en/managed-mcp.md#restrict-the-allowlist-to-managed-settings-only).
 
 Hooks use the same format as in `settings.json`.
 

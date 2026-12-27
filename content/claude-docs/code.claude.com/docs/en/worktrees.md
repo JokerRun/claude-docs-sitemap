@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/worktrees
-fetched_at: 2026-12-22T02:12:03.361829Z
-sha256: 3bef217d7ea8afea89b620e9a1596145e6e65c1dc355fe113db0b6e5b653e1d3
+fetched_at: 2026-12-27T02:12:21.848966Z
+sha256: 0282e01c119ea80e78dcf582d0bff8f3be387e587dc0e72d1b577588986d43bc
 ---
 
 ---
@@ -293,7 +293,14 @@ A worktree gets its own files and branch, but it shares the following with the m
 
 All of these apply whether you create the worktree with `--worktree` or with `git worktree add`.
 
-In a worktree session you start from the [desktop app](https://code.claude.com/docs/en/desktop.md#run-a-session-in-its-own-worktree), Claude Code reads project configuration such as settings, hooks, skills, agents, commands, and [`.mcp.json`](https://code.claude.com/docs/en/mcp#project-scope) servers from the main checkout's root. Hook commands run in that root, and `${CLAUDE_PROJECT_DIR}` points at it. To reach the files Claude is working on, read the worktree's path from the hook's [`cwd` input field](https://code.claude.com/docs/en/hooks#common-input-fields). `CLAUDE.md` files and `.claude/rules/` still load from the worktree.
+### Worktree sessions from the desktop app
+
+In a worktree session you start from the [desktop app](https://code.claude.com/docs/en/desktop.md#run-a-session-in-its-own-worktree), Claude Code uses both the main checkout and the worktree:
+
+* **The main checkout's root**: Claude Code reads project configuration such as settings, hooks, skills, agents, commands, and [`.mcp.json`](https://code.claude.com/docs/en/mcp#project-scope) servers from this folder. Hook commands run in it, and `${CLAUDE_PROJECT_DIR}` points at it. See [where MCP servers start](https://code.claude.com/docs/en/desktop.md#where-mcp-servers-start-in-a-worktree-session).
+* **The worktree**: `CLAUDE.md` files and `.claude/rules/` still load from this folder. In a hook, read the worktree's path from the [`cwd` input field](https://code.claude.com/docs/en/hooks#common-input-fields) to reach the files that Claude is working on.
+
+Some of these sessions read project configuration and run hook commands in the worktree instead, such as an SSH session opened on a subfolder of the repository. `${CLAUDE_PROJECT_DIR}` then points at the worktree.
 
 ## Manage worktrees manually
 
