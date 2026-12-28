@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/hooks-guide
-fetched_at: 2026-12-22T02:12:03.361829Z
-sha256: 5bfb719d9888387e0eac9440ccc94a733c8f4fbf3cab34a5845cad9502383340
+fetched_at: 2026-12-28T02:13:36.438040Z
+sha256: 4c404cf0170f13da2d215b243629fd546ab5ecab0ef186b9967768b71d34fef7
 ---
 
 ---
@@ -380,7 +380,7 @@ This example appends each `ConfigChange` event to an audit log. Add this to `~/.
 
 The matcher filters by configuration type: `user_settings`, `project_settings`, `local_settings`, `policy_settings`, or `skills`. For the input schema and the changes that skip the hook, see the [ConfigChange reference](https://code.claude.com/docs/en/hooks.md#configchange).
 
-To confirm the hook records changes, edit a settings file in another editor while a session is running, then open `~/claude-config-audit.log`: the hook appends one JSON line per change with the timestamp, source, and file path.
+To confirm the hook records changes, edit a settings file in another editor while a session is running, then open `~/claude-config-audit.log`. The hook appends a JSON line with the timestamp, source, and file path.
 
 ### Reload environment when directory or files change
 

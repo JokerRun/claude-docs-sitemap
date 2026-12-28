@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/cloud-environments
-fetched_at: 2026-12-22T02:12:03.361829Z
-sha256: edc00f16c27421c77eb06c0be8bae03d575f2a09ddb6404fbd7809287797837a
+fetched_at: 2026-12-28T02:13:36.438040Z
+sha256: 0e42ec98a41cda4fc22bf53d01a5e83dd9c9604bd3b9d7ad1064596381adbeed
 ---
 
 ---
@@ -130,7 +130,7 @@ Anyone who uses the environment can read the values. In an Anthropic-hosted envi
 
 ### Add network secrets
 
-A network secret is an API key or token you store on a cloud environment so Claude can call that API. The key is stored outside the session's VM, and Anthropic's agent proxy adds it to requests for the hosts you list, after each request leaves the VM.
+A network secret is an API key or token you store on a cloud environment so Claude can call that API. The key is stored outside the session's VM, and Anthropic's agent proxy adds it to requests for the hosts you list, after each request leaves the VM. Sessions can use the key, and read it if the API repeats it in a response, so save a narrowly scoped key.
 
 Network secrets are available on Pro, Max, Ultra, Team, and Enterprise plans. To check whether you can add one yourself, see [Requirements](#requirements).
 

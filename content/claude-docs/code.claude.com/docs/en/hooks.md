@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/hooks
-fetched_at: 2026-12-24T02:12:15.003987Z
-sha256: d62d210c5d2585ec60a6c1a45f31ddf42a647f67ae46096cbcf06ec16a900a8c
+fetched_at: 2026-12-28T02:13:36.438040Z
+sha256: 4237df4569ca986ad5c37198f91979f31dcbeda5681e5538cb293a6afec8f744
 ---
 
 ---
@@ -3420,6 +3420,8 @@ In addition to the [common input fields](#common-input-fields), ConfigChange hoo
   "file_path": "/Users/.../my-project/.claude/settings.json"
 }
 ```
+
+When several skill, command, or agent files change together, such as when you switch Git branches, your hook can run once for all of them. The `file_path` field then names one of the files or the folder that contains them.
 
 #### ConfigChange decision control
 

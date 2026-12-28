@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/agent-sdk/user-input
-fetched_at: 2026-12-22T02:12:03.361829Z
-sha256: 81f9d5beb37d173540c02702ea826d3cb2743f5ea469d1ace7014db4124d3673
+fetched_at: 2026-12-28T02:13:36.438040Z
+sha256: af1916c00db04c3c6119c51b4919d9ede103657abc91f80b99c76878eb499c6e
 ---
 
 ---
@@ -90,7 +90,7 @@ The `input` object contains tool-specific parameters. Common examples:
 | `Edit` | `file_path`, `old_string`, `new_string` |
 | `Read` | `file_path`, `offset`, `limit` |
 
-See the SDK reference for complete input schemas: [Python](https://code.claude.com/docs/en/agent-sdk/python.md#tool-input%2Foutput-types) | [TypeScript](https://code.claude.com/docs/en/agent-sdk/typescript.md#tool-input-types).
+See the SDK reference for input schemas: [Python](https://code.claude.com/docs/en/agent-sdk/python.md#tool-input%2Foutput-types) | [TypeScript](https://code.claude.com/docs/en/agent-sdk/typescript.md#tool-input-types).
 
 You can display this information to the user so they can decide whether to allow or reject the action, then return the appropriate response.
 

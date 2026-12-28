@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/routines
-fetched_at: 2026-12-24T02:12:15.003987Z
-sha256: b8f980c5aae7e30c6e120b9b15023c271b5e55dc7596076d7868b51ff3d6465b
+fetched_at: 2026-12-28T02:13:36.438040Z
+sha256: fa92ac47043765ade069fa875ca5b51476898bdb33717c580b1be843c06fdeac
 ---
 
 ---
@@ -65,7 +65,7 @@ Each example pairs a trigger type with the kind of work scheduled tasks are suit
 
 ## Create a scheduled task
 
-Create a scheduled task from the web at [claude.ai/code/routines](https://claude.ai/code/routines), from the Desktop app, or from the CLI. All three surfaces write to the same cloud account, so a scheduled task you create in one shows up in the others immediately. In the Desktop app's **Code** tab, click **Scheduled** in the sidebar or in the sidebar's **More** menu, then **New task** or **New**, and continue with [Create from the web](#create-from-the-web).
+Create a scheduled task [from the web or the Desktop app](#create-from-the-web), or [from the CLI](#create-from-the-cli). A task you create in one place shows up in all three.
 
 Scheduled tasks run autonomously as full Claude Code cloud sessions. The session runs shell commands, uses [skills](https://code.claude.com/docs/en/skills.md), and calls any connectors you include. Those skills include the ones committed to the cloned repository. For a task in a project, check [which threads load them](https://code.claude.com/docs/en/claude-projects.md#what-threads-pick-up-from-your-repositories). You don't choose a permission mode when you create the task: see [Permission prompts during a run](#permission-prompts-during-a-run) for when a run stops to wait for you.
 
@@ -83,7 +83,7 @@ Scheduled tasks belong to your individual claude.ai account. They are not shared
 
 **1. Open the creation dialog**
 
-Go to [claude.ai/code/routines](https://claude.ai/code/routines), or click **Scheduled** in the sidebar of the Desktop app's **Code** tab or in the sidebar's **More** menu.
+In a browser, go to [claude.ai/code/routines](https://claude.ai/code/routines). In the Desktop app's **Code** tab, click **Scheduled** in the sidebar, its **More** menu, or the tabs in **Your library**.
 
 Click **New task** or **New** to open the **New scheduled task** dialog. Check for these screens before you continue:
 
