@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/checkpointing
-fetched_at: 2026-12-17T02:12:45.298633Z
-sha256: cb304f522cce1402a2c49e15e803095d01db0d93c98fda17d1a716ffc1b2ec97
+fetched_at: 2026-12-29T02:19:26.015953Z
+sha256: b5ec84262cf60bbb8682eaec4794e3a04dc61a1e2808a722225d471cc03f8353
 ---
 
 ---
@@ -59,9 +59,15 @@ After restoring the conversation or choosing Summarize from here, the original p
 
 Choosing Summarize up to here leaves you at the end of the conversation with the input empty. With either summarize option, a **Summarized conversation** marker appears in the conversation where the compressed messages were.
 
+#### Delete rewound messages
+
+The messages you rewound past stay in the session's [transcript](https://code.claude.com/docs/en/sessions.md#where-transcripts-are-stored) until the [retention sweep](https://code.claude.com/docs/en/claude-directory.md#cleaned-up-automatically) deletes it, and your prompts stay in your [prompt history](https://code.claude.com/docs/en/claude-directory.md#kept-until-you-delete-them).
+
+To delete a project's transcripts, prompt history, and related state, run [`claude purge`](https://code.claude.com/docs/en/claude-directory#clear-local-data) in your shell. Images and [large text](https://code.claude.com/docs/en/terminal-config.md#paste-large-content) you pasted remain after you purge, until the retention sweep deletes them by age. To delete them sooner, delete `~/.claude/paste-cache/` and each session's `images/` folder under [Claude Code's temp directory](https://code.claude.com/docs/en/claude-directory.md#session-scratchpad-directory).
+
 #### Rewound messages can return if you exit before your next prompt
 
-To remove the returned messages again, run `/rewind` in the session and select the same prompt, then **Restore conversation**. Before you exit, send Claude a prompt, because Claude Code saves the rewound conversation together with that prompt. Files you restored stay as the rewind left them.
+To remove rewound messages that came back, run `/rewind` in the session, select the prompt you rewound to, then select the **Restore conversation** option. Before you exit, send Claude a prompt. Files you restored stay as the rewind left them.
 
 #### Rewind past a cleared conversation
 

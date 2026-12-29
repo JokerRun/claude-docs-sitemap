@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/remote-control
-fetched_at: 2026-12-25T02:12:23.857902Z
-sha256: 94c130bf641aefdb86e8bbce341f754c5ceefb293a675406bd931678749ffc4e
+fetched_at: 2026-12-29T02:19:26.015953Z
+sha256: 165c9d1f012339ae029aa82bcb2d88b81aefea7c62911338ee2cd0e2f4e391e8
 ---
 
 ---
@@ -288,7 +288,7 @@ The saved mode comes from a choice you made in your own terminal. If `claude rem
 
 Your local Claude Code session makes outbound HTTPS requests only and never opens inbound ports on your machine. When you start Remote Control, it registers with the Anthropic API and polls for work. When you connect from another device, the server routes messages between the web or mobile client and your local session over a streaming connection.
 
-All traffic travels through the Anthropic API over TLS, the same transport security as any Claude Code session. The connection uses multiple short-lived credentials, each scoped to a single purpose and expiring independently.
+Messages on that connection travel through the Anthropic API over TLS, the same transport security as any Claude Code session. The connection uses multiple short-lived credentials, each scoped to a single purpose and expiring independently.
 
 While Remote Control is connected, the session transcript, including your messages, Claude's responses, and tool activity, is stored on Anthropic servers. The stored transcript keeps the conversation in sync across your devices and lets the session reconnect after a network drop. Execution and filesystem access stay on your machine, and stored transcripts are retained under the [Data usage](https://code.claude.com/docs/en/data-usage.md) policy.
 

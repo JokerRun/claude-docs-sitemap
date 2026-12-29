@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/code-review-troubleshooting
-fetched_at: 2026-12-23T02:12:19.958008Z
-sha256: e3191eddedf0293b5b3c0ec5e5404c4673ee5ac3a736232ad00b1fd5384ec50e
+fetched_at: 2026-12-29T02:19:26.015953Z
+sha256: a2a4246bfee9aa3b417e5f0f8ba649e4eb03927d905d999a63c41008cb02c884
 ---
 
 ---
@@ -64,6 +64,7 @@ When your organization's budget can't cover a review, Code Review skips the revi
 The comment's wording tells you why the review was skipped:
 
 * **"has reached its monthly code review spending cap"**: the [monthly spend limit for Code Review](https://code.claude.com/docs/en/code-review-costs.md#limit-your-spend) was reached. Reviews resume at the start of the next billing period. To get them sooner, ask an Owner to raise the limit.
+* **"monthly spend limit for this repository is used up"**: the [repository's monthly spend limit](https://code.claude.com/docs/en/code-review-costs.md#set-a-monthly-spend-limit-for-a-repository) has too little left for another review. Ask an Owner to raise it, or wait for spend to reset on the first of the month (UTC).
 * **"has no extra usage available to pay for this review"**: your organization's [usage credits](https://support.claude.com/en/articles/12429409-extra-usage-for-paid-claude-plans) balance is empty, or its overall monthly spend limit was reached. Ask an Owner to [add usage credits or raise that limit](https://code.claude.com/docs/en/code-review-costs.md#limit-your-spend).
 * **"is too low to start another review"**: what's left of the budget or balance is less than the expected cost of one review. Ask an Owner to [raise the limit or add usage credits](https://code.claude.com/docs/en/code-review-costs.md#limit-your-spend).
 

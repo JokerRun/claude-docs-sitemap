@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/troubleshooting
-fetched_at: 2026-12-23T02:12:19.958008Z
-sha256: 32104d13e973ebfb4716571630f690d832e46d310b2d19d466904c6805344fc9
+fetched_at: 2026-12-29T02:19:26.015953Z
+sha256: 6fa91a3f479dd0fd1e4183b8e2972ec15e72a572897a434c0df95310bcb099df
 ---
 
 ---
@@ -93,7 +93,7 @@ To recover:
 4. Run `/autocompact` at the Claude Code prompt. If you see `auto (400k tokens)`, run `/autocompact 1M` to [raise the auto-compact window to 1M](https://code.claude.com/docs/en/model-config.md#compaction-near-400k-on-a-1m-model), then resend your prompt
 5. Run `/clear` if the earlier conversation is no longer needed
 
-If the error comes back after a `/clear`, run [`/context`](https://code.claude.com/docs/en/debug-your-config) and compare the `Messages` row with the rows above it:
+If the error comes back after a `/clear`, run [`/context`](https://code.claude.com/docs/en/debug-your-config#see-what-loaded-into-context) and compare the `Messages` row with the rows above it:
 
 * **`Messages` is the largest row**: a file or tool output in the new conversation is refilling the window, so work through steps 1 to 3 again
 * **The other rows together are larger**: what loads at session start leaves too little room to work in, so [trim what loads at startup](https://code.claude.com/docs/en/errors.md#prompt-is-too-long)
@@ -186,7 +186,7 @@ Install your platform's `ripgrep` package and tell Claude Code to use it instead
 > winget install BurntSushi.ripgrep.MSVC
 > ```
 
-Then set `USE_BUILTIN_RIPGREP` to `0`, either in your shell [environment](https://code.claude.com/docs/en/env-vars.md) or in the `env` block of your [`settings.json`](https://code.claude.com/docs/en/settings-reference#all-settings):
+Then set `USE_BUILTIN_RIPGREP` to `0`, either in your shell [environment](https://code.claude.com/docs/en/env-vars.md#set-variables-in-your-shell) or in the `env` block of your [`settings.json`](https://code.claude.com/docs/en/settings-reference#env):
 
 ```json theme={null}
 {

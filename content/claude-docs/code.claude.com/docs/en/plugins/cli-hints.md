@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/plugins/cli-hints
-fetched_at: 2026-12-11T02:15:53.901275Z
-sha256: 7755e17542f40d763f3a290d62d9f198eff663410c8548abafe82845d9903aa0
+fetched_at: 2026-12-29T02:19:26.015953Z
+sha256: 2753a9afdcc9ab3cdcd86911c2aede0696c8f16320b41dcfb1a466bb3b3bd97a
 ---
 
 ---
@@ -129,7 +129,7 @@ When the checks in [Check when the prompt appears](#check-when-the-prompt-appear
 
 The dialog names the first word of the shell command Claude ran, so users can spot a mismatch. Each answer has one effect:
 
-* **Yes, install**: installs the plugin at [user scope](https://code.claude.com/docs/en/plugins/install.md)
+* **Yes, install**: installs the plugin at [user scope](https://code.claude.com/docs/en/plugins/install.md#choose-an-install-scope)
 * **No, and don't show plugin installation hints again**: turns off future hint prompts for that user
 * **No answer for 30 seconds**: counts as **No**
 

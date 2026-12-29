@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/agent-teams
-fetched_at: 2026-12-22T02:12:03.361829Z
-sha256: caa0047d10a5a49611ed11df3842c863ec8fd6fe92fa17d2adb61f06d32d02e6
+fetched_at: 2026-12-29T02:19:26.015953Z
+sha256: efc422b0055fb3b3353549f6da055ab956ecbcd52307faf17bc67065497627a4
 ---
 
 ---
@@ -216,7 +216,7 @@ Each teammate is a full, independent Claude Code session. You can message any te
 While you're viewing an in-process teammate, plain text and [skills](https://code.claude.com/docs/en/skills.md) go to that teammate, and built-in commands go to the lead's session, with these safeguards:
 
 * `/compact`, `/clear`, and `/rewind` act on the lead's conversation, so Claude Code asks you to confirm before running one of them from this view.
-* `/model` and `/fast` set the lead's model and fast mode, not the teammate's, so they don't run from this view. A notice tells you why.
+* `/model` and `/fast` set the lead's model and [fast mode](https://code.claude.com/docs/en/fast-mode.md#toggle-fast-mode-while-claude-is-working), so they don't run from this view.
 
 ### Assign and claim tasks
 

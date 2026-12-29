@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/managed-agents/self-hosted/upgrade
-fetched_at: 2026-12-23T02:12:19.958008Z
-sha256: 383962df9d50f52d03d82d80669170bceb660984dacd169a394503e00bdfcc49
+fetched_at: 2026-12-29T02:19:26.015953Z
+sha256: 6ef49b2723f542cb4e3d6e2bd1ac56b3f96184c28024a086091f58c3e9c9d659
 ---
 
 ---
@@ -156,7 +156,7 @@ Jika Anda menjalankan 0.18.0 atau rilis yang lebih baru, langsung ke [Menghentik
   Di Kubernetes, 0.17.0 dan sebelumnya dapat menghapus file yang masih dibutuhkan sebuah sesi jika `dispatcher.retentionDays` lebih dari `0`. Sebelum Anda meningkatkan, atur ke `0` dan terapkan perubahan tersebut ke rilis lama, melalui Argo CD atau alat serupa jika Anda menggunakannya.
 </Warning>
 
-Jika Anda telah menjeda agen di Kubernetes, pertahankan `dispatcher.retentionDays` pada `0` sampai sesi-sesi agen tersebut berjalan lagi.
+Jika Anda telah menjeda agen di Kubernetes, pertahankan `dispatcher.retentionDays` pada `0` sampai sesi-sesi agen tersebut telah dijalankan lagi.
 
 Rilis setelah 0.17.0 mengubah apa yang dapat dilakukan agen dan klien Anda:
 

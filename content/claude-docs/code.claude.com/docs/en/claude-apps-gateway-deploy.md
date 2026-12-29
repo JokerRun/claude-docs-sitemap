@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/claude-apps-gateway-deploy
-fetched_at: 2026-12-22T02:12:03.361829Z
-sha256: a8c9e851e70e372a52b741bff3bdfc0d6eb69f463b81de61aec4a9082bbea5bf
+fetched_at: 2026-12-29T02:19:26.015953Z
+sha256: 52ed56aacdc60880dd201684f2c8c15e788b9dfaed6f628de0b24177dbdba4a5
 ---
 
 ---
@@ -423,7 +423,7 @@ The gateway sits inside your network perimeter, but individual developer laptops
 
 Two threats are out of scope because they are your infrastructure to secure:
 
-* **A compromised gateway host**: the host has the upstream credential and distributes [managed settings](https://code.claude.com/docs/en/claude-apps-gateway-config.md#managed) to every connected developer, so control over the gateway's configuration is comparable to control over your MDM. The CLI's [approval dialog](https://code.claude.com/docs/en/server-managed-settings.md#approval-memory) for shell-capable settings limits silent changes but doesn't replace host security.
+* **A compromised gateway host**: the host has the upstream credential and distributes [managed settings](https://code.claude.com/docs/en/claude-apps-gateway-config.md#managed) to every connected developer, so control over the gateway's configuration is comparable to control over your MDM. The CLI's [approval dialog](https://code.claude.com/docs/en/server-managed-settings.md#security-approval-dialogs) for shell-capable settings limits silent changes but doesn't replace host security.
 * **A malicious OIDC provider**: the provider signs the id\_tokens the gateway trusts, so it can assert any identity.
 
 #### SSRF guard

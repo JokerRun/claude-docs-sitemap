@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/code-mode
-fetched_at: 2026-12-22T02:12:03.361829Z
-sha256: 9545a26f96a9fe1ae4e5c8342704a1838b213d26ca1d3d86041e589e4704c94c
+fetched_at: 2026-12-29T02:19:26.015953Z
+sha256: 68e697884be60602c040d0d30e7ff9778c0fa937a794412cdc020ade54329401
 ---
 
 ---
@@ -289,7 +289,7 @@ For background code, start your session in auto or `bypassPermissions` mode. If 
 
 ### Stop code in progress
 
-To stop code while Claude is responding or waiting for the code, press `Esc`. To stop background code after Claude finishes responding, run [`/tasks`](https://code.claude.com/docs/en/commands) in the session, select the running task, and press `x`.
+To stop code while Claude is responding or waiting for the code, press `Esc`. To stop background code after Claude finishes responding, run [`/tasks`](https://code.claude.com/docs/en/commands#all-commands) in the session, select the running task, and press `x`.
 
 After you stop the code, check `/tasks` for [subagents](https://code.claude.com/docs/en/sub-agents.md), [shell commands](https://code.claude.com/docs/en/interactive-mode.md#background-bash-commands), and [MCP calls](https://code.claude.com/docs/en/mcp.md#automatic-backgrounding-of-long-tool-calls) that the code started and that are still running. To stop one, select it and press `x`.
 

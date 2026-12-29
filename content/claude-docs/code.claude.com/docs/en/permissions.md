@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/permissions
-fetched_at: 2026-12-27T02:12:21.848966Z
-sha256: afe72b0b3de31b4a1c280de81ca751928a5b71040539f891e12b99fd29ce5c3c
+fetched_at: 2026-12-29T02:19:26.015953Z
+sha256: b7b9c9948bfa01fe4ebbd6262d33702f0e6f6835311ba49206c7416773acda3e
 ---
 
 ---
@@ -424,7 +424,7 @@ A `Read` deny rule also blocks the [Edit and Write tools](https://code.claude.co
 > * A command that reads files without naming them, such as `grep -r pattern .` run from the directory that holds the file
 > * A subprocess that reads or writes files indirectly, like a Python or Node script that opens files itself
 >
-> To add operating system limits on sandboxed shell commands, [enable the sandbox](https://code.claude.com/docs/en/sandboxing.md) and [turn off the unsandboxed retry](https://code.claude.com/docs/en/sandbox-setup.md#turn-off-the-retry-with-strict-sandbox-mode).
+> To add operating system limits on sandboxed shell commands, [enable the sandbox](https://code.claude.com/docs/en/sandbox-setup.md#get-started) and [turn off the unsandboxed retry](https://code.claude.com/docs/en/sandbox-setup.md#turn-off-the-retry-with-strict-sandbox-mode).
 
 #### Limit file access through MCP servers
 

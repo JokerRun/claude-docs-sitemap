@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/debug-your-config
-fetched_at: 2026-12-22T02:12:03.361829Z
-sha256: 86019fc54fe5257633dd78efa9509aca0028a13c649bd440c51e9c320a16bb3b
+fetched_at: 2026-12-29T02:19:26.015953Z
+sha256: 9546200455d9f25f43e46b753d836443019724c9906429fba4371d37accb9959
 ---
 
 ---
@@ -70,7 +70,7 @@ Run `/mcp` to see your servers and their connection status. A server can be defi
 * A server that fails to start shows as failed in `/mcp`. Relative file paths in `command` or `args` are a frequent cause, since they resolve against the directory you launched Claude Code from rather than the location of `.mcp.json`.
 * A server that shows as connected but lists zero tools has started successfully but isn't returning a tool list. Select **Reconnect** from `/mcp`. If the count stays at zero, run `claude --debug=mcp` and read the server's stderr in the debug log at `~/.claude/debug/<session-id>.txt`.
 
-For configuration locations and scope rules, see [MCP](https://code.claude.com/docs/en/mcp.md).
+For configuration locations and scope rules, see [MCP](https://code.claude.com/docs/en/mcp.md#mcp-installation-scopes).
 
 ## Check hooks
 

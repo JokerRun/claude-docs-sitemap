@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/hooks-guide
-fetched_at: 2026-12-28T02:13:36.438040Z
-sha256: 4c404cf0170f13da2d215b243629fd546ab5ecab0ef186b9967768b71d34fef7
+fetched_at: 2026-12-29T02:19:26.015953Z
+sha256: 1116ad08513cd9361ca1f28d047d9963ef1aeaebc23cc38dde314d7f6587f86e
 ---
 
 ---
@@ -794,7 +794,7 @@ The tabs below show a few more matchers on different event types.
 
 #### Filter by tool name and arguments with the `if` field
 
-The `if` field uses [permission rule syntax](https://code.claude.com/docs/en/permissions.md) to filter hooks by tool name and arguments together.
+The `if` field uses [permission rule syntax](https://code.claude.com/docs/en/permissions.md#permission-rule-syntax) to filter hooks by tool name and arguments together.
 
 Add a pattern in parentheses, such as `Bash(git *)`, after these tool names:
 

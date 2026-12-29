@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/feature-availability
-fetched_at: 2026-12-22T02:12:03.361829Z
-sha256: faa3ef4ed594896d319089cc6eb091cfa333cdec2cf2faf77fea873ebff9da40
+fetched_at: 2026-12-29T02:19:26.015953Z
+sha256: ccc1be9fb49c36d85918f32fe6f8055a553c4771977e6ca912f1c74890bc8177
 ---
 
 ---
@@ -364,7 +364,7 @@ In Enterprise organizations with the [HIPAA configuration](https://code.claude.c
 | :- | :- | :- | :- | :- | :- |
 | [Cloud sessions](https://code.claude.com/docs/en/claude-code-on-the-web.md) | ✓ | ✓ | ✓ | ✓ | ✓ <sup>[6](#fn6)</sup> |
 | [Cloud scheduled tasks](https://code.claude.com/docs/en/routines.md) | ✓ | ✓ | ✓ | ✓ | ✓ |
-| [`/big-bets`](https://code.claude.com/docs/en/claude-code-on-the-web#big-bets) | ✗ | ✓ | ✓ | [Premium seats](https://support.claude.com/en/articles/9266767-what-is-the-team-plan) | Owner-enabled <sup>[6](#fn6)</sup> |
+| [`/big-bets`](https://code.claude.com/docs/en/claude-code-on-the-web#big-bets) | ✗ | ✓ | ✓ | [Premium seats](https://support.claude.com/en/articles/9266767-what-is-the-team-plan) | ✗ |
 | [Remote Control](https://code.claude.com/docs/en/remote-control.md) | ✓ | ✓ | ✓ | Owner-enabled | Owner-enabled |
 | Voice calls in [Desktop, claude.ai/code](https://code.claude.com/docs/en/desktop.md#talk-to-claude-in-a-voice-call), and [mobile cloud sessions](https://code.claude.com/docs/en/mobile.md#start-and-monitor-cloud-sessions) | ✓ | ✓ | ✓ | ✓ | ✗ |
 | [Channels](https://code.claude.com/docs/en/channels.md) | ✓ | ✓ | ✓ | Admin-enabled | Admin-enabled |

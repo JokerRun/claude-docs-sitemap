@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/claude-ship
-fetched_at: 2026-12-24T02:12:15.003987Z
-sha256: 2e25cac76eee16c89a7550f51680d9aa65837b32afab43fa02636d3b56ef502d
+fetched_at: 2026-12-29T02:19:26.015953Z
+sha256: 18549cd8f48905ccd3c671ef0938e577da5c299361540f11c06965b21e371ec3
 ---
 
 ---
@@ -61,7 +61,7 @@ Steward is designed not to approve or merge pull requests. Use branch protection
 
 > [!WARNING]
 >
-> If you use GitHub auto-merge or a merge queue with a policy that doesn't require a person's approval, a change can merge without anyone acting. See [Merges without human review](https://code.claude.com/docs/en/approvals-github-rules.md#merges-without-human-review).
+> If you use GitHub auto-merge or a merge queue with a policy that doesn't require a person's approval, a change can merge without anyone acting. See [Auto-merge and merge queues](https://code.claude.com/docs/en/approvals-github-rules.md#auto-merge-and-merge-queues).
 
 ## Set up Claude Ship
 

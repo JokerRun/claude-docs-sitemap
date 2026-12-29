@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/artifacts
-fetched_at: 2026-12-22T02:12:03.361829Z
-sha256: b6fabcea5d34b9bbf5cf294dae4294ddc1e8bc36eecbf18d7bd0ff96d9648018
+fetched_at: 2026-12-29T02:19:26.015953Z
+sha256: f1809e28a4777639072c76f138bcab54ff33dd31fa99514edbcafab105a2c678
 ---
 
 ---
@@ -481,7 +481,7 @@ To turn artifacts off for your own sessions regardless of your organization's se
 
 | Where | What to do |
 | :- | :- |
-| [`/config`](https://code.claude.com/docs/en/commands) | Turn the **Artifacts** row off, which writes [`"enableArtifact": false`](https://code.claude.com/docs/en/settings-reference#enableartifact) to your user settings |
+| [`/config`](https://code.claude.com/docs/en/commands#all-commands) | Turn the **Artifacts** row off, which writes [`"enableArtifact": false`](https://code.claude.com/docs/en/settings-reference#enableartifact) to your user settings |
 | [Settings file](https://code.claude.com/docs/en/settings.md) | Set `"enableArtifact": false`. The deprecated `"disableArtifact": true` also turns artifacts off |
 | [Environment variable](https://code.claude.com/docs/en/env-vars.md) | Set `CLAUDE_CODE_DISABLE_ARTIFACT=1` |
 | [Permission rule](https://code.claude.com/docs/en/permissions.md) | Add `Artifact` to `permissions.deny` |

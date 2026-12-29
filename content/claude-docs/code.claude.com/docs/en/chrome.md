@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/chrome
-fetched_at: 2026-12-22T02:12:03.361829Z
-sha256: 1f7fe5a50f5332fee577f7eaf30a097e5f0e9a55b1fc7bb8e09d38942397a4b5
+fetched_at: 2026-12-29T02:19:26.015953Z
+sha256: 46472834ec24be65accd3220f7e7f7133c526341912c70c9a67199f2f1231596
 ---
 
 ---
@@ -335,7 +335,7 @@ Before v2.1.290, "Reconnect extension" didn't restart a failed connection, so if
 
 If you belong to more than one claude.ai organization, the extension must be signed in to the same organization as Claude Code. If the two differ, Claude's browser tools return "Browser extension is not connected", even when both use the same claude.ai account.
 
-To see which organization Claude Code is signed in to, run [`/status`](https://code.claude.com/docs/en/commands) at the Claude Code prompt and read the `Organization` row.
+To see which organization Claude Code is signed in to, run [`/status`](https://code.claude.com/docs/en/commands#all-commands) at the Claude Code prompt and read the `Organization` row.
 
 > [!WARNING]
 >

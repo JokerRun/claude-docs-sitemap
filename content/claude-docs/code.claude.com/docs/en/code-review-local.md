@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/code-review-local
-fetched_at: 2026-12-19T02:10:55.234426Z
-sha256: f0b7ba84618db7aaabfa0531a1a75afef86c511e3ddf4499ed2cfe6c1311dc96
+fetched_at: 2026-12-29T02:19:26.015953Z
+sha256: 20a30d05db00e53f5a40c5abc9ff98eb4639c8a816b3fdd3b72925f7b88a3643
 ---
 
 ---
@@ -196,7 +196,7 @@ To find out which of your repository's past bugs `/code-review` catches, or to t
 
 * **Replace the command**: write a project or personal skill named `code-review` to replace `/code-review`. See [Resolve skills that share a name](https://code.claude.com/docs/en/skills.md#resolve-skills-that-share-a-name).
 * **Build your own reviewer**: write a reviewer [subagent](https://code.claude.com/docs/en/sub-agents.md) or a review [skill](https://code.claude.com/docs/en/skills.md)
-* **Use a neighboring command**: [`/simplify`](https://code.claude.com/docs/en/commands) reviews for cleanup only and applies its fixes, and [`/verify`](https://code.claude.com/docs/en/commands) runs your app to confirm a change works
+* **Use a neighboring command**: [`/simplify`](https://code.claude.com/docs/en/commands#all-commands) reviews for cleanup only and applies its fixes, and [`/verify`](https://code.claude.com/docs/en/skills#run-and-verify-your-app) runs your app to confirm a change works
 
 ## Related resources
 

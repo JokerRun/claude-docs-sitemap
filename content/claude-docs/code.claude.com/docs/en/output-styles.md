@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/output-styles
-fetched_at: 2026-12-11T02:15:53.901275Z
-sha256: 4bbebc2133dfb7fa3bdabbb917ccfa61d23b9ca0d157ab259690b00c785e1c80
+fetched_at: 2026-12-29T02:19:26.015953Z
+sha256: a535a6b93c5f39fa1dc60496c8a6e1000b66b339665f40ae72c29726f0752010
 ---
 
 ---
@@ -168,7 +168,7 @@ Use `flowchart TD` for control flow and `sequenceDiagram` for request paths. Kee
 
 Run `/output-style <style>` in the terminal, or run `/config` and select your style under **Output style**. Claude uses the new style starting with your next message. In the terminal, Claude Code reads style files when it starts, so if you create or edit one during a running session, restart Claude Code to pick up the change.
 
-[Plugins](https://code.claude.com/docs/en/plugins/manifest-reference.md) can also ship output styles in an `output-styles/` directory.
+[Plugins](https://code.claude.com/docs/en/plugins/components.md#themes-and-output-styles) can also ship output styles in an `output-styles/` directory.
 
 ### Frontmatter reference
 

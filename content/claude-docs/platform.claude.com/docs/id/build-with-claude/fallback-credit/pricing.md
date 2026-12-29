@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/fallback-credit/pricing
-fetched_at: 2026-12-23T02:12:19.958008Z
-sha256: d404adb5a7dc81face64c63dc810a096fba49857327789f6130cec3b26ee6fd1
+fetched_at: 2026-12-29T02:19:26.015953Z
+sha256: 0c068022e9cf586d8e454f938c8640a0d4cb18f1fde31f436047debf6cfe8460
 ---
 
 ---
@@ -52,7 +52,7 @@ Kredit memindahkan token di antara dua field `usage` pada percobaan ulang. `cach
 * Kredit menilai cache dengan harga tulis 5 menit.
 * Respons parsial yang Anda kirim kembali ditagih sebagai input biasa.
 * Kredit tidak mengembalikan biaya penolakan atau alat server yang dijalankan sebelumnya. [Harga penolakan dan fallback](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback/pricing) menjelaskan penolakan mana yang ditagih.
-* Percobaan ulang yang ditolak tidak ditagih. Percobaan ulang yang dilayani dengan harga normal tidak akan pernah dikreditkan di kemudian hari.
+* Percobaan ulang yang ditolak oleh API dengan error tidak ditagih. Percobaan ulang yang dilayani dengan harga normal tidak akan pernah dikreditkan di kemudian hari.
 
 ## Contoh perhitungan
 

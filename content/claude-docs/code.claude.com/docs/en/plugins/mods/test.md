@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/plugins/mods/test
-fetched_at: 2026-12-11T02:15:53.901275Z
-sha256: 5910babc32203ce853de991d81bcf40186e29269a942b02ed091223b0170f66a
+fetched_at: 2026-12-29T02:19:26.015953Z
+sha256: 2e29c52bfc67451bb4e80bd5aadd48bf4f8b3f44e90e47435d9eca626dd98286
 ---
 
 ---
@@ -384,7 +384,7 @@ The test passes when your `classic.SessionStart` hook has copied the stored `7` 
 
 ## Test a policy mod
 
-A mod your organization lists in [`prependPlugins`](https://code.claude.com/docs/en/plugins/mods/admin) can refuse another mod before it loads. To test one, set your mod's tier and give the test a second mod for yours to allow or refuse:
+A mod your organization lists in [`prependPlugins`](https://code.claude.com/docs/en/plugins/mods/admin#install-your-organizations-mods) can refuse another mod before it loads. To test one, set your mod's tier and give the test a second mod for yours to allow or refuse:
 
 * **`tier`**: call it once at the top of the test file, as in `tier('prepend')`, to load your mod as `prepend`, `append`, or `builtin`, its place in the [order mods run in](https://code.claude.com/docs/en/plugins/mods/events.md#the-order-mods-run-in). Without it, your mod loads as `user`.
 * **`plugins`**: pass `test` an options object ahead of the test body. Its `plugins` array holds mods you write inline, each with a `name` and a `register` function. To load one somewhere other than `user`, add `tier` to it.

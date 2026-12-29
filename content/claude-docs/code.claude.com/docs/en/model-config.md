@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/model-config
-fetched_at: 2026-12-22T02:12:03.361829Z
-sha256: 98edd75bbee36199df565ef3368bd9ff7a6fff6c1e658252e2d61026a74ee6c3
+fetched_at: 2026-12-29T02:19:26.015953Z
+sha256: 06cfd22aca201e4fc700dc32caab7b03f6bac8ccbc5e7a000e3eb8fed3c0edff
 ---
 
 ---
@@ -325,7 +325,7 @@ When `availableModels` is set, the allowlist applies to these model selections:
 * **Subagent and teammate models**: the `model` field in [subagent](https://code.claude.com/docs/en/sub-agents.md#choose-a-model) frontmatter, the Agent tool's `model` parameter, [agent team](https://code.claude.com/docs/en/agent-teams.md#specify-teammates-and-models) teammate models, `CLAUDE_CODE_SUBAGENT_MODEL`, and, on v2.1.197 and earlier, the model picker in the `/agents` wizard&#x20;
 * **Skill and command models**: the `model` frontmatter in [skills and commands](https://code.claude.com/docs/en/skills.md). To stop a skill or command from running on a [Default model](#default-model-behavior) that your list excludes, also set [`enforceAvailableModels`](#enforce-the-allowlist-for-the-default-model)
 * **Advisor model**: the configured [`advisorModel`](https://code.claude.com/docs/en/advisor) setting and the `--advisor` flag
-* **Background agent model**: the model selected in the [dispatch picker](https://code.claude.com/docs/en/agent-view.md)
+* **Background agent model**: the model selected in the [dispatch picker](https://code.claude.com/docs/en/agent-view.md#set-the-model-effort-and-fast-mode)
 
 On the Anthropic API and [Claude Platform on AWS](https://code.claude.com/docs/en/claude-platform-on-aws.md), a model family alias, `opus`, `sonnet`, `haiku`, or `fable`, resolves to its usual model when the allowlist permits that model. When the allowlist blocks that model, Claude Code substitutes the newest version of the family that the allowlist permits and shows a notice naming both the requested and substituted models. With `["sonnet", "claude-opus-4-6"]`, for example, both `/model opus` and `--model opus` select Claude Opus 4.6, the newest permitted Opus. Before v2.1.205, an alias whose newest released version was outside the list was rejected or replaced like any other blocked selection, even when the list permitted an older version.
 

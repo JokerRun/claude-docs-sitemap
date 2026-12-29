@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/sandbox-reference
-fetched_at: 2026-12-17T02:12:45.298633Z
-sha256: dac4c6dbb4e94759967bd602c6345bb10bd4c743c133f0871bd1c4c9659827bc
+fetched_at: 2026-12-29T02:19:26.015953Z
+sha256: 08344f91d0cff4d5864bc01bb98b5fc5c8da50a55b0fda3168f3e4fabc0db16e
 ---
 
 ---
@@ -119,7 +119,7 @@ Programs configured in Claude Code can run with the same access you have on your
 
 * Command [hooks](https://code.claude.com/docs/en/hooks.md)
 * Local [MCP servers](https://code.claude.com/docs/en/mcp.md)
-* [Plugin](https://code.claude.com/docs/en/plugins/security.md) LSP servers and monitors
+* [Plugin](https://code.claude.com/docs/en/plugins/security.md#understand-what-a-plugin-can-do) LSP servers and monitors
 * [Mods](https://code.claude.com/docs/en/plugins/mods/overview.md#what-a-mod-can-reach)
 * Your [status line](https://code.claude.com/docs/en/statusline.md) command and [`apiKeyHelper`](https://code.claude.com/docs/en/settings-reference#apikeyhelper) script
 

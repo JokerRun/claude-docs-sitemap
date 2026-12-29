@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/github-actions-cloud-providers
-fetched_at: 2026-12-16T02:11:42.247658Z
-sha256: aa7eb27a16c87683bc4a3b70347bdb997cf59b6da229d2e47d53fdaede1dbfb4
+fetched_at: 2026-12-29T02:19:26.015953Z
+sha256: ddda1e9525f8704dc1b81957b0dfc1bcf2cb636106e9089db2a2af3f5ae305a9
 ---
 
 ---
@@ -300,7 +300,7 @@ If you chose a different GitHub identity in the first step, adjust the example:
 >
 > > [!TIP]
 > >
-> > Use a model ID that matches a Claude deployment in your Foundry resource. See [Claude Code on Microsoft Foundry](https://code.claude.com/docs/en/microsoft-foundry.md) for model configuration and version pinning.
+> > Use a model ID that matches a Claude deployment in your Foundry resource. See [Claude Code on Microsoft Foundry](https://code.claude.com/docs/en/microsoft-foundry.md#4-pin-model-versions) for model configuration and version pinning.
 
 With any provider, you can bound run length and cost by adding `--max-turns` to `claude_args`. See [Manage costs](https://code.claude.com/docs/en/github-actions.md#manage-costs).
 

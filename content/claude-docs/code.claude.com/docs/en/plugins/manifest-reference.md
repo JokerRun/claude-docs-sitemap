@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/plugins/manifest-reference
-fetched_at: 2026-12-22T02:12:03.361829Z
-sha256: 498164f808f09889350f9ee80147357c6a21a23d74be58c252045aadce7e0dd2
+fetched_at: 2026-12-29T02:19:26.015953Z
+sha256: 810522eed10918082f33ca524fbce618fc5940e7260e3b7675858d6cdabfcd2f
 ---
 
 ---
@@ -38,7 +38,7 @@ Start at the section that matches what you're looking up:
 * A `userConfig` option or a `channels` entry: the [User configuration](#user-configuration) and [Channels](#channels) schemas
 * `${CLAUDE_PLUGIN_ROOT}` or another variable a plugin can reference: [Environment variables](#environment-variables)
 * Where each component's files go: [Standard layout](#standard-layout)
-* A message from the `claude plugin validate` command: [Troubleshoot plugins](https://code.claude.com/docs/en/plugins/troubleshooting.md)
+* A message from the `claude plugin validate` command: [Troubleshoot plugins](https://code.claude.com/docs/en/plugins/troubleshooting.md#claude-plugin-validate-reports-errors)
 
 ## Manifest file
 

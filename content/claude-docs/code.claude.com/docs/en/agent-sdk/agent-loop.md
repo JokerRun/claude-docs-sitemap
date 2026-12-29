@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/agent-sdk/agent-loop
-fetched_at: 2026-12-24T02:12:15.003987Z
-sha256: d0224dc430bcae72fa1e94823b36eb1944208a32237ba417bd18e91fcdf892a7
+fetched_at: 2026-12-29T02:19:26.015953Z
+sha256: a1e9f27f363543e326c4027d92a84ea2ad8b23a7e60e276826ad26ccd8048a6d
 ---
 
 ---
@@ -192,7 +192,7 @@ Claude determines which tools to call based on the task, but you control whether
 * **`disallowed_tools` / `disallowedTools`** blocks listed tools, regardless of other settings. See [Permissions](https://code.claude.com/docs/en/agent-sdk/permissions.md) for the order that rules are checked before a tool runs.
 * **`permission_mode` / `permissionMode`** controls how much human oversight you want. The SDK evaluates the active mode together with your allow and deny rules in a fixed order, described in [How permissions are evaluated](https://code.claude.com/docs/en/agent-sdk/permissions.md#how-permissions-are-evaluated). See [Permission mode](#permission-mode) for available modes.
 
-You can also scope individual tools with rules like `"Bash(npm test)"` to auto-approve specific commands. See [Permissions](https://code.claude.com/docs/en/agent-sdk/permissions.md) for the full rule syntax.
+You can also scope individual tools with rules like `"Bash(npm test)"` to auto-approve specific commands. For other rule patterns, see [Permission rule syntax](https://code.claude.com/docs/en/permissions.md#permission-rule-syntax).
 
 When a tool is denied, Claude receives a rejection message as the tool result and typically attempts a different approach or reports that it couldn't proceed.
 

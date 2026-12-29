@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/plugins/measure
-fetched_at: 2026-12-22T02:12:03.361829Z
-sha256: cf317b8e3b12c558065ff4a08c5f1cecdde3c074ce01dc1b6031686c00de64bc
+fetched_at: 2026-12-29T02:19:26.015953Z
+sha256: 65b7802845d3c53e4a4b9375513c51da99bd85aa0e1a54086d2056b4ac2b9664
 ---
 
 ---
@@ -88,7 +88,7 @@ The always-on figure counts each component's name plus its `description` and `wh
 * Shorten skill and agent descriptions.
 * Split a large plugin so users install only the components they need.
 
-A skill's description is also what Claude matches a request against, so a shorter one can stop the skill triggering. After you trim descriptions, check triggering with a [`tool_used: Skill` grader](https://code.claude.com/docs/en/plugin-evals#create-your-first-eval-suite) in your eval suite.
+A skill's description is also what Claude matches a request against, so a shorter one can stop the skill triggering. After you trim descriptions, check triggering with a [`tool_used: Skill` grader](https://code.claude.com/docs/en/plugin-evals#write-a-case-manually) in your eval suite.
 
 For what each component type contributes, see [plugin components](https://code.claude.com/docs/en/plugins/components.md).
 

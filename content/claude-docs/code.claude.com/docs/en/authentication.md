@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/authentication
-fetched_at: 2026-12-22T02:12:03.361829Z
-sha256: b82605d6313ebe6067663ddf3700ca29a08a027ac30c46be09d377cddf261e31
+fetched_at: 2026-12-29T02:19:26.015953Z
+sha256: 50e5a226339d97518ad0d91ca8455d8fb8fa517ced4c74bbab7578320c9d7f22
 ---
 
 ---
@@ -185,7 +185,7 @@ With only `forceLoginMethod` set to `"console"`, developers can retry a failed s
 
 ### Cloud provider authentication
 
-To set up a team on [Amazon Bedrock](https://code.claude.com/docs/en/amazon-bedrock.md), [Google Cloud's Agent Platform](https://code.claude.com/docs/en/google-vertex-ai.md), or [Microsoft Foundry](https://code.claude.com/docs/en/microsoft-foundry.md), follow that provider's setup page. Then give your users the [environment variables](https://code.claude.com/docs/en/settings.md) and instructions for generating cloud credentials, and have them [install Claude Code](https://code.claude.com/docs/en/setup.md#install-claude-code).
+To set up a team on [Amazon Bedrock](https://code.claude.com/docs/en/amazon-bedrock.md), [Google Cloud's Agent Platform](https://code.claude.com/docs/en/google-vertex-ai.md), or [Microsoft Foundry](https://code.claude.com/docs/en/microsoft-foundry.md), follow that provider's setup page. Then give your users the [environment variables](https://code.claude.com/docs/en/env-vars.md#variables) and instructions for generating cloud credentials, and have them [install Claude Code](https://code.claude.com/docs/en/setup.md#install-claude-code).
 
 ### Restrict login to your organization
 

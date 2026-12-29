@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/github-enterprise-server
-fetched_at: 2026-12-22T02:12:03.361829Z
-sha256: aed8894419f1482e118ed24013f57f00214cf65ee6f96507a0be52c4551a5d56
+fetched_at: 2026-12-29T02:19:26.015953Z
+sha256: c089f06268b3e6dd54e3e1239ae4d05cc91ed9e307d71bc45403e46e5355ef1c
 ---
 
 ---
@@ -268,5 +268,5 @@ These pages cover the features referenced throughout this guide in more depth:
 * [Code Review](https://code.claude.com/docs/en/code-review.md): automated PR reviews
 * [Plugin marketplaces](https://code.claude.com/docs/en/plugins/host-marketplace.md): build and distribute plugin catalogs
 * [Analytics](https://code.claude.com/docs/en/analytics.md): track Claude Code usage across your organization
-* [Managed settings](https://code.claude.com/docs/en/settings.md): organization-wide policy configuration
+* [Managed settings](https://code.claude.com/docs/en/managed-settings.md): organization-wide policy configuration
 * [Network configuration](https://code.claude.com/docs/en/network-config.md): firewall and IP allowlist requirements

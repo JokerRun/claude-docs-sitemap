@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/agent-sdk/overview
-fetched_at: 2026-12-11T02:15:53.901275Z
-sha256: 1fd7bc3f6393f38bd64ed4a655c47cc70f01b88284e16beadb104885fe541083
+fetched_at: 2026-12-29T02:19:26.015953Z
+sha256: 20045893d255f46b203035183801feed9ac42d749c0ab4f67197797391e77ab6
 ---
 
 ---
@@ -48,7 +48,7 @@ These Claude Code capabilities are available in the SDK:
 | MCP | Connect external tools and data sources via the Model Context Protocol | [MCP](https://code.claude.com/docs/en/agent-sdk/mcp.md) |
 | Permissions | Control which tools run automatically, which need approval | [Permissions](https://code.claude.com/docs/en/agent-sdk/permissions.md) |
 | Sessions | Maintain context across exchanges, resume or fork later | [Sessions](https://code.claude.com/docs/en/agent-sdk/sessions.md) |
-| Skills, commands, and memory | Load automatically from your project's `.claude/` and from `~/.claude/`, same as Claude Code | [Skills](https://code.claude.com/docs/en/agent-sdk/skills.md), [Commands](https://code.claude.com/docs/en/agent-sdk/skills.md#commands-in-agent-sdk-sessions), [Memory](https://code.claude.com/docs/en/agent-sdk/modifying-system-prompts.md), [Configuration loading](https://code.claude.com/docs/en/agent-sdk/claude-code-features.md) |
+| Skills, commands, and memory | Load automatically from your project's `.claude/` and from `~/.claude/`, same as Claude Code | [Skills](https://code.claude.com/docs/en/agent-sdk/skills.md), [Commands](https://code.claude.com/docs/en/agent-sdk/skills.md#commands-in-agent-sdk-sessions), [Memory](https://code.claude.com/docs/en/agent-sdk/modifying-system-prompts.md#claude-md-files-for-project-level-instructions), [Configuration loading](https://code.claude.com/docs/en/agent-sdk/claude-code-features.md) |
 | Plugins | Package skills, agents, hooks, and MCP servers, and load them by local path | [Plugins](https://code.claude.com/docs/en/agent-sdk/plugins.md) |
 
 ## Get started

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/managed-agents/self-hosted/stop-a-sandbox
-fetched_at: 2026-12-18T02:11:50.851957Z
-sha256: ae9773dfad19c6a5daaadd546e27c8ec960abe26c9e8d05b3a3c437e76f5413c
+fetched_at: 2026-12-29T02:19:26.015953Z
+sha256: 0bf139b2c0b168b167681b7f2a32727d21f6b687f7ed27d5f69b892878014014
 ---
 
 ---
@@ -204,7 +204,7 @@ Pertama, [jeda agen milik sesi tersebut](https://platform.claude.com/docs/id/man
   </Step>
 
   <Step title="Cabut dan ganti kredensial">
-    Cabut dan ganti setiap kredensial yang dapat dibaca oleh sandbox, seperti kunci environment dari worker yang melakukan polling untuk pekerjaan. Kode yang memiliki kunci API server dapat melanjutkan agen. Restart akan menghapus server yang tidak memiliki database. Namun, aliran event yang dibuka oleh kunci atau token worker yang bocor dapat tetap terbuka hingga Anda me-restart server. Aliran yang dibuka oleh token single sign-on berakhir satu menit setelah token tersebut kedaluwarsa.
+    Cabut dan ganti setiap kredensial yang dapat dibaca oleh sandbox, seperti kunci environment dari worker yang melakukan polling untuk pekerjaan. Kode yang memiliki kunci API server dapat melanjutkan agen. Restart akan menghapus server yang tidak memiliki database. Namun, aliran event yang dibuka oleh kunci yang bocor atau token worker yang bocor dapat tetap terbuka hingga Anda me-restart server. Aliran yang dibuka oleh token single sign-on berakhir satu menit setelah token tersebut kedaluwarsa.
   </Step>
 </Steps>
 

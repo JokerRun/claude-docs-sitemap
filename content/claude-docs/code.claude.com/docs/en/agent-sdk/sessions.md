@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/agent-sdk/sessions
-fetched_at: 2026-12-11T02:15:53.901275Z
-sha256: 22b6f7de4f6d67d04006248e16f9a5fd7f9e1ba83a40c36d0c2b3222fd799a4a
+fetched_at: 2026-12-29T02:19:26.015953Z
+sha256: 94417a486e05dc6a6ed8cd7d252fc6eec857db98e09e961bdcfeecfdb998345f
 ---
 
 ---
@@ -33,7 +33,9 @@ This guide covers how to pick the right approach for your app, the SDK interface
 
 ## Choose an approach
 
-How much session handling you need depends on your application's shape. Session management comes into play when you send multiple prompts that should share context. Within a single `query()` call, the agent already takes as many turns as it needs, and permission prompts and `AskUserQuestion` are [handled in-loop](https://code.claude.com/docs/en/agent-sdk/user-input.md) (they don't end the call).
+You manage sessions when you send multiple prompts that should share context.
+
+This table shows what to use for each kind of app:
 
 | What you're building | What to use |
 | :- | :- |
@@ -41,8 +43,8 @@ How much session handling you need depends on your application's shape. Session 
 | Multi-turn chat in one process | [`ClaudeSDKClient` (Python) or `continue: true` (TypeScript)](#automatic-session-management). The SDK tracks the session for you with no ID handling. |
 | Pick up where you left off after a process restart | `continue_conversation=True` (Python) / `continue: true` (TypeScript). Resumes the most recent session in the directory, no ID needed. |
 | Resume a specific past session (not the most recent) | Capture the session ID and pass it to `resume`. |
-| Try an alternative approach without losing the original | Fork the session. |
-| Stateless task, don't want anything written to disk | Set [`persistSession: false`](https://code.claude.com/docs/en/agent-sdk/typescript#options) (TypeScript only). The session exists only in memory for the duration of the call. In Python, set [`CLAUDE_CODE_SKIP_PROMPT_HISTORY`](https://code.claude.com/docs/en/env-vars) in the `env` option to suppress transcript writes instead. |
+| Try an alternative approach without losing the original | [Fork the session](#fork-to-explore-alternatives). |
+| Task with no local transcript | To skip the transcript, set the [`persistSession`](https://code.claude.com/docs/en/agent-sdk/typescript#options) option to `false` in TypeScript, or set the [`CLAUDE_CODE_SKIP_PROMPT_HISTORY`](https://code.claude.com/docs/en/env-vars) variable to `1` in the `env` option in Python. You then can't resume the session, and some session files are [still saved to disk](https://code.claude.com/docs/en/claude-directory.md#plaintext-storage). |
 
 ### Continue, resume, and fork
 

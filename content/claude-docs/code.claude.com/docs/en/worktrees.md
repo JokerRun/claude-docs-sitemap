@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/worktrees
-fetched_at: 2026-12-27T02:12:21.848966Z
-sha256: 0282e01c119ea80e78dcf582d0bff8f3be387e587dc0e72d1b577588986d43bc
+fetched_at: 2026-12-29T02:19:26.015953Z
+sha256: 7f7fc04b823af0f0e282aa061d0633b5fe0a0fe9551b58bbf5d97e947eb9fb06
 ---
 
 ---
@@ -122,7 +122,7 @@ To resume a worktree session in the VS Code extension, [reopen the conversation]
 
 ### Transcript location
 
-When Claude enters or exits a worktree that Claude Code created with git, the transcript follows. Claude Code records the session under the session's new working directory, the same way [`/cd`](https://code.claude.com/docs/en/commands) does, so `/desktop` and `--resume` find it there. Exiting moves it back the same way.
+When Claude enters or exits a worktree that Claude Code created with git, the transcript follows. Claude Code records the session under the session's new working directory, the same way [`/cd`](https://code.claude.com/docs/en/permissions#move-the-session-to-another-directory) does, so `/desktop` and `--resume` find it there. Exiting moves it back the same way.
 
 ## How Claude Code enforces isolation
 
@@ -198,7 +198,7 @@ Claude Code's defaults for creating worktrees cover most sessions: it creates th
 
 ### Choose the base branch
 
-New worktrees branch from the repository's default branch. Set `worktree.baseRef` in [settings](https://code.claude.com/docs/en/settings-reference.md#worktree) to branch from your local `HEAD` instead. The setting accepts two values:
+New worktrees branch from the repository's default branch. Set `worktree.baseRef` in [settings](https://code.claude.com/docs/en/settings-reference.md#worktree-baseref) to branch from your local `HEAD` instead. The setting accepts two values:
 
 * `"fresh"` (default): branch from the repository's default branch on the remote, usually `main`, so the worktree starts from a clean tree matching the remote.
 * `"head"`: branch from your current local `HEAD`, so the worktree carries your unpushed commits. Inside a worktree, `"head"` resolves to that worktree's `HEAD`.

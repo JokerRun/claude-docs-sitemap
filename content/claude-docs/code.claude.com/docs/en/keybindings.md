@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/keybindings
-fetched_at: 2026-12-22T02:12:03.361829Z
-sha256: 32b8571e20fcdc9fc4fbcdfa1abe06261a37ab8ab9f0c575002fcfff9d75b6ce
+fetched_at: 2026-12-29T02:19:26.015953Z
+sha256: eb02936758ebcdb2f9da79dbd93fc167e54ace20662a5230aa360ac3c88bab3b
 ---
 
 ---
@@ -105,7 +105,7 @@ Actions available in the `Global` context:
 | `app:interrupt` | Ctrl+C | Cancel current operation |
 | `app:exit` | Ctrl+D | Exit Claude Code. Press twice within 800ms to confirm |
 | `app:redraw` | (unbound) | Force terminal redraw |
-| `app:toggleTodos` | Ctrl+T | Toggle visibility of Claude's to-do checklist. This is not the [`/tasks`](https://code.claude.com/docs/en/commands) background-task view |
+| `app:toggleTodos` | Ctrl+T | Toggle visibility of Claude's to-do checklist. This is not the [`/tasks`](https://code.claude.com/docs/en/commands#all-commands) background-task view |
 | `app:toggleTranscript` | Ctrl+O | Toggle verbose transcript |
 | `app:openArtifact` | Ctrl+] | Reopen the session's most recent [artifact](https://code.claude.com/docs/en/artifacts.md#create-an-artifact) |
 

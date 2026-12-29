@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/agent-sdk/configuration
-fetched_at: 2026-12-28T02:13:36.438040Z
-sha256: d27c9d6d5c0b262f83824dfa9ab64e672a42200e85b96f5c9322cfb70d8c84e9
+fetched_at: 2026-12-29T02:19:26.015953Z
+sha256: 6e4cdcdc7377cf7c8cb6fc723e4b1a02be4524bda89cb20f54b108ae9973cb06
 ---
 
 ---
@@ -162,9 +162,9 @@ Set `cwd` to choose where the session runs. The default is your process's workin
 
 Claude Code reads the working directory to determine:
 
-* **Project settings and hooks**: which project's [settings and hooks load](https://code.claude.com/docs/en/agent-sdk/claude-code-features.md)
+* **Project settings and hooks**: which project's [settings and hooks load](https://code.claude.com/docs/en/agent-sdk/claude-code-features.md#control-filesystem-settings-with-settingsources)
 * **Skills**: where [session skills are discovered](https://code.claude.com/docs/en/agent-sdk/skills.md)
-* **Session storage**: which project a [stored session belongs to](https://code.claude.com/docs/en/agent-sdk/session-storage.md)
+* **Session storage**: which project a [stored session belongs to](https://code.claude.com/docs/en/agent-sdk/session-storage.md#the-sessionstore-interface)
 
 To let tools reach files outside the working directory, add paths with `additionalDirectories` (TypeScript) or `add_dirs` (Python). For the scope of that grant, see [Additional directories grant file access, not configuration](https://code.claude.com/docs/en/permissions.md#additional-directories-grant-file-access-not-configuration).
 

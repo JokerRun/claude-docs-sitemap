@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/agent-sdk/typescript-v2-preview
-fetched_at: 2026-12-11T02:15:53.901275Z
-sha256: 4325b24b3547b65c9f6a9ed7778da19430a467081edf9332fde38b7ddd01b007
+fetched_at: 2026-12-29T02:19:26.015953Z
+sha256: 5bcd55bf8f8614ae9bd21052039722da662a52d43722e8383b1fc7aedc18943f
 ---
 
 ---
@@ -25,7 +25,7 @@ agent:
 >
 > The V2 session API is no longer supported. TypeScript Agent SDK 0.3.142 removes `unstable_v2_createSession`, `unstable_v2_resumeSession`, `unstable_v2_prompt`, and the `SDKSession` and `SDKSessionOptions` types.
 >
-> To migrate, use the [`query()` API](https://code.claude.com/docs/en/agent-sdk/typescript) and the [session options](https://code.claude.com/docs/en/agent-sdk/sessions.md) it accepts. Pass an `AsyncIterable<SDKUserMessage>` for multi-turn conversations, or `options.resume` to continue a saved session. This page is kept for reference if you maintain code on Agent SDK 0.2.x or earlier.
+> To migrate, use the [`query()` API](https://code.claude.com/docs/en/agent-sdk/typescript#query) and the [session options](https://code.claude.com/docs/en/agent-sdk/sessions.md) it accepts. Pass an `AsyncIterable<SDKUserMessage>` for multi-turn conversations, or `options.resume` to continue a saved session. This page is kept for reference if you maintain code on Agent SDK 0.2.x or earlier.
 
 V2 was an experimental session API that removed the need for async generators and yield coordination. Instead of managing generator state across turns, each turn was a separate `send()`/`stream()` cycle. The API surface reduced to creating a session, sending a message, and streaming the response:
 

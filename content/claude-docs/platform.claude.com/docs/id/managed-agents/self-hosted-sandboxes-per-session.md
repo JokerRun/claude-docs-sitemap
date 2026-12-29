@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/managed-agents/self-hosted-sandboxes-per-session
-fetched_at: 2026-12-23T02:12:19.958008Z
-sha256: da9c7988324ae75bf1e47f30f4f5ba244a106939d345eaa8a613a8211f114052
+fetched_at: 2026-12-29T02:19:26.015953Z
+sha256: bd547f53527a7700b319a8ceddd023be2229c676b33dacf56da0ec30335ee205
 ---
 
 ---
@@ -127,9 +127,13 @@ Untuk memberikan lebih banyak alat kepada agen Anda, seperti Python atau Git, bu
 
 Secara default, network policy chart memungkinkan sandbox menjangkau internet IPv4 publik. Policy ini memblokir rentang alamat privat, server metadata cloud, dan alamat dalam `egress.clusterCIDRs`. Agen yang terkena prompt injection dapat mengirimkan apa yang dibacanya ke alamat mana pun yang dapat dijangkau sandbox-nya. [Network egress](https://github.com/anthropics/anthropic-cli/blob/main/sandboxes/kubernetes/README.md#network-egress) dalam panduan instalasi berisi detailnya.
 
-* **GKE dengan Dataplane V2:** Atur `egress.mode` ke `fqdnGke` untuk membatasi koneksi ke port 443 pada host dalam `egress.fqdnGke.hosts`. Pertahankan `api.anthropic.com` dalam daftar tersebut, dan tambahkan setiap host yang dibutuhkan oleh perintah agen Anda. Tidak seperti default, mode ini tidak memiliki daftar rentang yang diblokir. Mode ini mengizinkan alamat apa pun yang di-resolve dari nama host yang tercantum, jadi cantumkan hanya host yang DNS-nya Anda percayai. Sandbox masih dapat mengirimkan data keluar di dalam lookup DNS.
+* **GKE dengan Dataplane V2:** Atur `egress.mode` ke `fqdnGke` untuk membatasi koneksi ke port 443 pada host dalam `egress.fqdnGke.hosts`. Pertahankan `api.anthropic.com` dalam daftar tersebut kecuali sandbox memanggil API melalui proxy, dan tambahkan setiap host yang dibutuhkan oleh perintah agen Anda. Tidak seperti default, mode ini tidak memiliki daftar rentang yang diblokir. Mode ini mengizinkan alamat apa pun yang di-resolve dari nama host yang tercantum, jadi cantumkan hanya host yang DNS-nya Anda percayai. Sandbox masih dapat mengirimkan data keluar di dalam lookup DNS.
 * **Cluster lain dan GKE tanpa Dataplane V2:** Default adalah satu-satunya mode.
 * **Setiap cluster:** Network policy tidak mencakup port yang didengarkan oleh node milik cluster itu sendiri. Lihat [Node isolation you own](https://github.com/anthropics/anthropic-cli/blob/main/sandboxes/kubernetes/README.md#node-isolation-you-own) dalam panduan instalasi.
+
+Sandbox juga dapat mengirimkan data keluar melalui `api.anthropic.com`. Kode di sandbox dapat memanggil API dengan kunci API pengembang miliknya sendiri. Kode tersebut kemudian dapat menggunakan fitur yang menghubungi server lain, seperti [konektor MCP](https://platform.claude.com/docs/id/agents-and-tools/mcp-connector). Chart membatasi host mana yang dapat dijangkau sandbox, bukan apa yang dikirimkannya ke host tersebut, sehingga chart tidak mencegah hal ini.
+
+Untuk mencegahnya, tempatkan proxy di luar setiap sandbox yang hanya meneruskan panggilan sesi tersebut ke API. Blokir setiap rute lain ke API. Untuk contoh yang menggunakan skrip spawn, lihat [contoh sandbox NVIDIA OpenShell](https://github.com/anthropics/claude-quickstarts/tree/main/managed-agents/self-hosted-sandboxes/openshell).
 
 ## Meluncurkan sandbox dengan skrip spawn
 
