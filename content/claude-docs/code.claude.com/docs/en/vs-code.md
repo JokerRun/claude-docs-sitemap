@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/vs-code
-fetched_at: 2026-12-11T02:15:53.901275Z
-sha256: e10cac656ac7292452849f98753d3004e833c13a5b9e265e1022e7674511e704
+fetched_at: 2026-12-30T02:12:16.735158Z
+sha256: 571f24d3ba2d5125799e646419e2568cdc8bd1fc7e7f32e478c7049f20fe52b1
 ---
 
 ---
@@ -179,7 +179,7 @@ Ask Claude to fix any typos in the open file. By default on v2.1.283 or later, c
 
 This screenshot shows a conversation in the chat panel, beside an open file:
 
-![VS Code editor with the chat panel open on the right side, showing a conversation with Claude](https://mintcdn.com/claude-code/ixJJjRL6jU0loJl0/images/vs-code-extension-interface.jpg?fit=max\&auto=format\&n=ixJJjRL6jU0loJl0\&q=85\&s=2177da3ae90f8b9c30b54771df93968f)
+![VS Code editor with the chat panel open on the right side, showing a conversation with Claude](https://mintcdn.com/claude-code/hNjiHY9k1nEaBylM/images/vs-code-extension-interface.jpg?fit=max\&auto=format\&n=hNjiHY9k1nEaBylM\&q=85\&s=e9b6a7518c4c29f0bb86a233cc358ca8)
 
 > [!NOTE]
 >

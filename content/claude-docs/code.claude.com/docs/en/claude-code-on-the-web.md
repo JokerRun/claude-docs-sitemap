@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/claude-code-on-the-web
-fetched_at: 2026-12-29T02:19:26.015953Z
-sha256: 300a8fa6818e6f712696ba0eaf83b9c1ebc7cd93270bc376eac651a3ffb28edb
+fetched_at: 2026-12-30T02:12:16.735158Z
+sha256: 23ab3bb2d415442c31425667d5218f7ab18e41febfa63ea5da5f1291511b7c51
 ---
 
 ---
@@ -542,6 +542,15 @@ While the [**Allow self-hosted environments** setting](https://code.claude.com/d
 * Run `/login` locally to refresh your credentials, then reconnect
 * Confirm you are signed in to the same account that owns the session
 * If you see `Remote Control may not be available for this organization`, an Owner has not enabled cloud sessions for your organization
+
+### `Sign in again to load this session` in a cloud session
+
+A cloud session can ask you to sign in again after you [connect your computer](#connect-a-session-to-your-computer) to it, even if the **Require trusted devices** setting is off.
+
+To stop the sign-in prompts, move your work to a new cloud session:
+
+1. If the session [can push to a repository](#limitations), sign in and ask Claude to commit and push your work.
+2. Start a new cloud session [from the pushed branch](https://code.claude.com/docs/en/web-quickstart.md#start-a-task) without connecting your computer.
 
 ### Errors when sending to a cloud session
 

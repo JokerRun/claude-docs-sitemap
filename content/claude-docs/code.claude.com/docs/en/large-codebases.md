@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/large-codebases
-fetched_at: 2026-12-29T02:19:26.015953Z
-sha256: 4a7259ba755a5f65e8c9a9d9b9615586f840e94f25b4490916cd0f32c9b4c7a2
+fetched_at: 2026-12-30T02:12:16.735158Z
+sha256: 579b96d4f0aebc87885d773931ff98bd251afd3c94e4515b929ed868d805d4aa
 ---
 
 ---
@@ -207,10 +207,7 @@ The official marketplace has plugins for TypeScript, Python, Go, Rust, and other
 /plugin install typescript-lsp@claude-plugins-official
 ```
 
-If the install fails, match the message Claude Code reports:
-
-* `Marketplace "claude-plugins-official" not found`: add the marketplace with `/plugin marketplace add anthropics/claude-plugins-official`, then retry the install.
-* `Plugin "<name>" not found in marketplace "claude-plugins-official"`: your local copy of the marketplace catalog may be out of date. Refresh it with `/plugin marketplace update claude-plugins-official`, then retry the install. If the retry prints the same message, see [Plugin not found in marketplace](https://code.claude.com/docs/en/plugins/troubleshooting.md#plugin-not-found-in-marketplace).
+To fix an install error, search for its message in [Troubleshoot plugins](https://code.claude.com/docs/en/plugins/troubleshooting.md).
 
 To turn a plugin on for everyone in the repository, add it to the [`enabledPlugins` project setting](https://code.claude.com/docs/en/settings-reference#enabledplugins). Each person still [installs it](https://code.claude.com/docs/en/plugins/loading.md#enabled-in-project-settings-but-not-installed).
 

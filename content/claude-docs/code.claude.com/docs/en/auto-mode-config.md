@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/auto-mode-config
-fetched_at: 2026-12-24T02:12:15.003987Z
-sha256: 50b72b3191eec658e396da54019e47ee9bf75bbe0f604694a34152ba93cf3d12
+fetched_at: 2026-12-30T02:12:16.735158Z
+sha256: f8ad68f2d93184bfeb5df12001126e8347f69c66c58a676bf9fd1573ab161630
 ---
 
 ---
@@ -292,7 +292,7 @@ In auto mode, Claude can read deny rules from your settings so that it can avoid
 
 ## Edit rules from `/permissions`
 
-To view and edit classifier rules and `environment` entries without opening a settings file, run [`/permissions`](https://code.claude.com/docs/en/permissions#manage-permissions) in the CLI and select the **Auto mode** tab. The tab requires Claude Code v2.1.246 or later, and it appears only when [auto mode is available](https://code.claude.com/docs/en/permission-modes.md#eliminate-prompts-with-auto-mode) to your session.
+To view and edit classifier rules and `environment` entries without opening a settings file, run [`/permissions`](https://code.claude.com/docs/en/permissions#manage-permissions) in the CLI and select the **Auto mode** tab. The tab appears only when [auto mode is available](https://code.claude.com/docs/en/permission-modes.md#eliminate-prompts-with-auto-mode) to your session.
 
 Claude Code shows entries from [managed settings](https://code.claude.com/docs/en/server-managed-settings.md) or the `--settings` flag as read-only, and saves every change you make on the tab to `~/.claude/settings.json`.
 

@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/voice-dictation
-fetched_at: 2026-12-11T02:15:53.901275Z
-sha256: f8ab9676fc3524a3524ef883c8ae253fa137f97796a87e9783f961798b67a2e8
+fetched_at: 2026-12-30T02:12:16.735158Z
+sha256: a91029f6aa5f64c176d3ccb12e102c7aaa6345ec68cbb341ac7f9605e83fb697
 ---
 
 ---
@@ -225,7 +225,7 @@ Common issues when voice dictation does not activate or record:
 * **`Dictation error: Couldn’t connect to the speech service` or `Dictation error: WebSocket error:` behind a proxy**: check for a certificate error such as `unable to get local issuer certificate`. For where to look and the fix, see [Dictation or the Cloud tab fails behind a TLS-inspecting proxy](https://code.claude.com/docs/en/vs-code-troubleshooting.md#dictation-or-the-web-tab-fails-behind-a-tls-inspecting-proxy).
 * **`Voice stream error: WebSocket upgrade rejected with HTTP <status>`**: a server refused your connection with the HTTP status shown, so this isn't a network outage. A status in the 400 range usually means a stale sign-in, or a proxy or bot-protection service answering in place of the transcription service. Run `/login` to refresh your sign-in, and check for a VPN or proxy on your network path if the status persists. If you're still recording when the rejection arrives, Claude Code retries a status outside the 400 range once before showing this message; it doesn't retry a status in the 400 range. In v2.1.229 through v2.1.231, native builds didn't show this message: Claude Code kept recording, the hold-mode footer still showed `listening…`, and it reported `Voice connection failed` after you stopped recording.
 * **`No speech detected`**: audio reached the transcription service but no words were recognized. Speak closer to the microphone, reduce background noise, and confirm your [dictation language](#change-the-dictation-language) matches the language you are speaking.
-* **`text kept · enter to send` or `dictation stopped` in the terminal's footer**: your tap-mode recording stopped without a second tap. Words still in the prompt haven't been sent. Press `Enter` to send them, or [add to them](#resume-a-recording-that-stopped-by-itself). Before v2.1.332, recordings stopped after 15 seconds with no recognized words or after two minutes, and Claude Code then sent a transcript of three or more words.
+* **`text kept · enter to send` or `dictation stopped` in the terminal's footer**: words still in the prompt haven't been sent. Press `Enter` to send them. To add more words in tap mode, see [how to resume a recording](#resume-a-recording-that-stopped-by-itself). Before v2.1.332, tap-mode recordings stopped after 15 seconds with no recognized words or after two minutes, and Claude Code then sent a transcript of three or more words.
 * **`Dictation stopped: no speech recognized for 60 seconds`, `Dictation stopped at its 10-minute limit`, or `Dictation stopped: this panel was hidden`**: the VS Code extension stopped your recording. Words already recognized stay in the prompt box and aren't sent. To add more, click the microphone button again. The limits are shorter while the panel is hidden:
 
   * **Visible panel**: with a working connection and microphone, the recording ends after 60 seconds with no recognized words, or 10 minutes after it starts. If you were speaking during those 60 seconds, try the fixes for `No speech detected`.

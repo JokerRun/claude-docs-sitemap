@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/network-config
-fetched_at: 2026-12-18T02:11:50.851957Z
-sha256: d109b6ae5da106d2f77f86724f5dd1b586c99bd7486c2c13dfbc9de929d578f6
+fetched_at: 2026-12-30T02:12:16.735158Z
+sha256: 6c29b3e05ad27ceb4efac9cd2f91eee279f1f1a627f8505a1e4653f6a6b30a6e
 ---
 
 ---
@@ -32,6 +32,8 @@ Set these environment variables before you launch Claude Code. Variables exporte
 When you [sign in to a remote MCP server](https://code.claude.com/docs/en/mcp.md#authenticate-with-remote-mcp-servers), Claude Code applies your [proxy](#proxy-configuration), [CA](#custom-ca-certificates), and [client certificate](#mtls-authentication) variables to the sign-in requests it sends. For [`claude mcp login`](https://code.claude.com/docs/en/mcp#authenticate-from-the-command-line), set the variables in your shell, `~/.claude/settings.json`, or a [managed settings file](https://code.claude.com/docs/en/managed-settings.md#deploy-a-managed-settings-file), not in project or local settings.
 
 ## Proxy configuration
+
+To check that your proxy or gateway works with Anthropic's TLS certificates, see [Test for P-384 support](https://platform.claude.com/docs/en/api/errors#test-for-p-384-support).
 
 ### Environment variables
 

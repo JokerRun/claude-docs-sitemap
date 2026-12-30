@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/llm-gateway-protocol
-fetched_at: 2026-12-29T02:19:26.015953Z
-sha256: 31dabb4533974e5dfaad31daad834610d1aa06c576df706a469b6b6d17be04ab
+fetched_at: 2026-12-30T02:12:16.735158Z
+sha256: 07217c7c6a5e8e41795e5ad209584147f6d5d77cfa1f751cf04791d66f8988da
 ---
 
 ---
@@ -420,7 +420,7 @@ Discovery applies only to the Anthropic Messages format. It doesn't run when:
 * Any `CLAUDE_CODE_USE_*` provider variable is set, even if `ANTHROPIC_BASE_URL` is also set
 * `ANTHROPIC_BASE_URL` is unset or points at `api.anthropic.com`
 
-Discovery still runs when [nonessential traffic is turned off](https://code.claude.com/docs/en/llm-gateway-connect.md#turn-off-traffic-outside-the-gateway-path), because the request goes only to your gateway. Before v2.1.257, discovery didn't run while nonessential traffic was turned off.
+Discovery still runs when [nonessential traffic is turned off](https://code.claude.com/docs/en/llm-gateway-connect.md#turn-off-traffic-outside-the-gateway-path), because the request goes only to your gateway.
 
 ### Request and response
 

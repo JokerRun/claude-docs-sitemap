@@ -58,7 +58,7 @@
   lastmod: '2026-11-06T00:24:12.412Z'
 - source: code
   loc: https://code.claude.com/docs/en/agent-sdk/python
-  lastmod: '2026-12-27T18:45:12.551Z'
+  lastmod: '2026-12-29T05:01:17.447Z'
 - source: code
   loc: https://code.claude.com/docs/en/agent-sdk/quickstart
   lastmod: '2026-12-04T23:06:01.367Z'
@@ -103,19 +103,19 @@
   lastmod: '2026-12-28T15:56:28.643Z'
 - source: code
   loc: https://code.claude.com/docs/en/agent-sdk/user-input
-  lastmod: '2026-12-27T18:45:12.551Z'
+  lastmod: '2026-12-29T05:01:17.447Z'
 - source: code
   loc: https://code.claude.com/docs/en/agent-teams
   lastmod: '2026-12-28T03:24:09.295Z'
 - source: code
   loc: https://code.claude.com/docs/en/agent-view
-  lastmod: '2026-12-22T00:25:34.511Z'
+  lastmod: '2026-12-29T05:42:49.980Z'
 - source: code
   loc: https://code.claude.com/docs/en/agents
   lastmod: '2026-12-02T00:40:57.736Z'
 - source: code
   loc: https://code.claude.com/docs/en/amazon-bedrock
-  lastmod: '2026-12-21T23:54:59.391Z'
+  lastmod: '2026-12-29T05:06:27.721Z'
 - source: code
   loc: https://code.claude.com/docs/en/analytics
   lastmod: '2026-12-16T14:31:20.339Z'
@@ -124,13 +124,13 @@
   lastmod: '2026-12-23T17:56:15.693Z'
 - source: code
   loc: https://code.claude.com/docs/en/approvals-classifiers
-  lastmod: '2026-12-21T15:26:30.479Z'
+  lastmod: '2026-12-29T05:16:10.851Z'
 - source: code
   loc: https://code.claude.com/docs/en/approvals-github-rules
   lastmod: '2026-12-21T15:26:30.479Z'
 - source: code
   loc: https://code.claude.com/docs/en/approvals-policy
-  lastmod: '2026-12-21T15:26:30.479Z'
+  lastmod: '2026-12-29T04:32:37.308Z'
 - source: code
   loc: https://code.claude.com/docs/en/approvals-pull-requests
   lastmod: '2026-12-21T15:30:39.326Z'
@@ -151,7 +151,7 @@
   lastmod: '2026-12-19T15:53:18.093Z'
 - source: code
   loc: https://code.claude.com/docs/en/auto-mode-config
-  lastmod: '2026-12-23T17:49:03.753Z'
+  lastmod: '2026-12-29T05:06:27.721Z'
 - source: code
   loc: https://code.claude.com/docs/en/best-practices
   lastmod: '2026-12-28T15:56:28.643Z'
@@ -160,7 +160,7 @@
   lastmod: '2026-12-24T06:08:47.930Z'
 - source: code
   loc: https://code.claude.com/docs/en/channels
-  lastmod: '2026-12-21T16:04:44.689Z'
+  lastmod: '2026-12-29T04:06:57.938Z'
 - source: code
   loc: https://code.claude.com/docs/en/channels-reference
   lastmod: '2026-12-28T15:53:19.772Z'
@@ -190,10 +190,10 @@
   lastmod: '2026-12-21T13:26:41.648Z'
 - source: code
   loc: https://code.claude.com/docs/en/claude-code-on-the-web
-  lastmod: '2026-12-28T17:56:52.941Z'
+  lastmod: '2026-12-29T05:16:42.900Z'
 - source: code
   loc: https://code.claude.com/docs/en/claude-directory
-  lastmod: '2026-12-28T15:53:19.772Z'
+  lastmod: '2026-12-29T04:10:05.332Z'
 - source: code
   loc: https://code.claude.com/docs/en/claude-models-on-google-cloud-anthropic-managed
   lastmod: '2026-12-21T15:30:39.326Z'
@@ -205,7 +205,7 @@
   lastmod: '2026-12-28T15:56:28.643Z'
 - source: code
   loc: https://code.claude.com/docs/en/claude-security
-  lastmod: '2026-12-19T15:44:16.889Z'
+  lastmod: '2026-12-29T04:06:57.938Z'
 - source: code
   loc: https://code.claude.com/docs/en/claude-ship
   lastmod: '2026-12-28T15:53:19.772Z'
@@ -214,7 +214,7 @@
   lastmod: '2026-12-28T15:53:19.772Z'
 - source: code
   loc: https://code.claude.com/docs/en/cloud-environments
-  lastmod: '2026-12-27T18:17:33.052Z'
+  lastmod: '2026-12-29T05:27:31.194Z'
 - source: code
   loc: https://code.claude.com/docs/en/code-mode
   lastmod: '2026-12-28T15:56:28.643Z'
@@ -274,7 +274,7 @@
   lastmod: '2026-12-27T18:19:41.852Z'
 - source: code
   loc: https://code.claude.com/docs/en/desktop-ios-simulator
-  lastmod: '2026-12-24T05:43:19.634Z'
+  lastmod: '2026-12-29T15:43:16.350Z'
 - source: code
   loc: https://code.claude.com/docs/en/desktop-linux
   lastmod: '2026-12-10T19:41:27.243Z'
@@ -361,7 +361,7 @@
   lastmod: '2026-12-23T17:56:15.693Z'
 - source: code
   loc: https://code.claude.com/docs/en/interactive-mode
-  lastmod: '2026-12-28T15:56:28.643Z'
+  lastmod: '2026-12-29T04:53:14.108Z'
 - source: code
   loc: https://code.claude.com/docs/en/jetbrains
   lastmod: '2026-12-10T04:58:59.037Z'
@@ -370,7 +370,7 @@
   lastmod: '2026-12-28T15:56:28.643Z'
 - source: code
   loc: https://code.claude.com/docs/en/large-codebases
-  lastmod: '2026-12-28T15:53:19.772Z'
+  lastmod: '2026-12-29T04:06:57.938Z'
 - source: code
   loc: https://code.claude.com/docs/en/legal-and-compliance
   lastmod: '2026-12-14T20:11:00.269Z'
@@ -379,10 +379,10 @@
   lastmod: '2026-12-21T13:26:41.648Z'
 - source: code
   loc: https://code.claude.com/docs/en/llm-gateway-connect
-  lastmod: '2026-12-22T00:20:26.017Z'
+  lastmod: '2026-12-29T05:06:27.721Z'
 - source: code
   loc: https://code.claude.com/docs/en/llm-gateway-protocol
-  lastmod: '2026-12-28T15:56:28.643Z'
+  lastmod: '2026-12-29T05:06:27.721Z'
 - source: code
   loc: https://code.claude.com/docs/en/llm-gateway-rollout
   lastmod: '2026-12-22T00:25:17.967Z'
@@ -394,7 +394,7 @@
   lastmod: '2026-12-27T18:19:41.852Z'
 - source: code
   loc: https://code.claude.com/docs/en/mcp
-  lastmod: '2026-12-28T15:53:19.772Z'
+  lastmod: '2026-12-29T04:06:57.938Z'
 - source: code
   loc: https://code.claude.com/docs/en/mcp-quickstart
   lastmod: '2026-12-28T15:53:19.772Z'
@@ -412,10 +412,10 @@
   lastmod: '2026-12-28T15:56:28.643Z'
 - source: code
   loc: https://code.claude.com/docs/en/monitoring-usage
-  lastmod: '2026-12-28T15:56:28.643Z'
+  lastmod: '2026-12-29T05:06:27.721Z'
 - source: code
   loc: https://code.claude.com/docs/en/network-config
-  lastmod: '2026-12-17T16:30:44.182Z'
+  lastmod: '2026-12-29T04:34:07.455Z'
 - source: code
   loc: https://code.claude.com/docs/en/output-styles
   lastmod: '2026-12-28T15:53:19.772Z'
@@ -427,7 +427,7 @@
   lastmod: '2026-12-27T18:47:41.273Z'
 - source: code
   loc: https://code.claude.com/docs/en/permissions
-  lastmod: '2026-12-28T15:53:19.772Z'
+  lastmod: '2026-12-29T05:42:49.980Z'
 - source: code
   loc: https://code.claude.com/docs/en/platforms
   lastmod: '2026-12-21T16:21:06.708Z'
@@ -445,7 +445,7 @@
   lastmod: '2026-12-28T15:56:28.643Z'
 - source: code
   loc: https://code.claude.com/docs/en/plugins/code-intelligence
-  lastmod: '2026-12-16T14:37:00.489Z'
+  lastmod: '2026-12-29T04:06:57.938Z'
 - source: code
   loc: https://code.claude.com/docs/en/plugins/components
   lastmod: '2026-12-23T17:56:15.693Z'
@@ -469,7 +469,7 @@
   lastmod: '2026-12-28T15:56:28.643Z'
 - source: code
   loc: https://code.claude.com/docs/en/plugins/manifest-reference
-  lastmod: '2026-12-28T15:56:28.643Z'
+  lastmod: '2026-12-29T04:53:14.108Z'
 - source: code
   loc: https://code.claude.com/docs/en/plugins/marketplace-reference
   lastmod: '2026-12-28T15:56:28.643Z'
@@ -556,7 +556,7 @@
   lastmod: '2026-12-28T15:56:28.643Z'
 - source: code
   loc: https://code.claude.com/docs/en/sandbox-admin-config
-  lastmod: '2026-12-22T00:23:33.217Z'
+  lastmod: '2026-12-29T15:43:16.350Z'
 - source: code
   loc: https://code.claude.com/docs/en/sandbox-environments
   lastmod: '2026-12-28T15:56:28.643Z'
@@ -565,7 +565,7 @@
   lastmod: '2026-12-28T15:56:28.643Z'
 - source: code
   loc: https://code.claude.com/docs/en/sandbox-setup
-  lastmod: '2026-12-28T15:56:28.643Z'
+  lastmod: '2026-12-29T05:42:49.980Z'
 - source: code
   loc: https://code.claude.com/docs/en/sandbox-troubleshooting
   lastmod: '2026-12-16T14:35:15.413Z'
@@ -580,7 +580,7 @@
   lastmod: '2026-12-11T18:57:04.022Z'
 - source: code
   loc: https://code.claude.com/docs/en/security-guidance
-  lastmod: '2026-12-15T17:04:25.365Z'
+  lastmod: '2026-12-29T04:06:57.938Z'
 - source: code
   loc: https://code.claude.com/docs/en/self-hosted-agent-proxy
   lastmod: '2026-12-23T17:56:15.693Z'
@@ -631,7 +631,7 @@
   lastmod: '2026-12-26T03:22:09.686Z'
 - source: code
   loc: https://code.claude.com/docs/en/sessions
-  lastmod: '2026-12-28T15:56:28.643Z'
+  lastmod: '2026-12-29T04:10:05.332Z'
 - source: code
   loc: https://code.claude.com/docs/en/settings
   lastmod: '2026-12-23T17:56:15.693Z'
@@ -640,7 +640,7 @@
   lastmod: '2026-12-22T00:24:42.777Z'
 - source: code
   loc: https://code.claude.com/docs/en/settings-reference
-  lastmod: '2026-12-28T15:56:28.643Z'
+  lastmod: '2026-12-29T15:43:16.350Z'
 - source: code
   loc: https://code.claude.com/docs/en/setup
   lastmod: '2026-12-22T23:27:04.326Z'
@@ -658,7 +658,7 @@
   lastmod: '2026-12-21T14:33:15.303Z'
 - source: code
   loc: https://code.claude.com/docs/en/statusline
-  lastmod: '2026-12-17T16:28:54.806Z'
+  lastmod: '2026-12-29T05:05:08.074Z'
 - source: code
   loc: https://code.claude.com/docs/en/sub-agents
   lastmod: '2026-12-28T15:56:28.643Z'
@@ -682,13 +682,13 @@
   lastmod: '2026-12-21T23:54:59.391Z'
 - source: code
   loc: https://code.claude.com/docs/en/voice-dictation
-  lastmod: '2026-12-10T20:56:49.338Z'
+  lastmod: '2026-12-29T06:08:53.327Z'
 - source: code
   loc: https://code.claude.com/docs/en/vs-code
-  lastmod: '2026-12-10T16:02:36.722Z'
+  lastmod: '2026-12-29T05:42:49.980Z'
 - source: code
   loc: https://code.claude.com/docs/en/vs-code-guide
-  lastmod: '2026-12-16T14:35:15.413Z'
+  lastmod: '2026-12-29T05:42:49.980Z'
 - source: code
   loc: https://code.claude.com/docs/en/vs-code-settings
   lastmod: '2026-12-22T00:23:33.217Z'

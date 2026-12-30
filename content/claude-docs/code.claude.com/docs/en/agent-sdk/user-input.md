@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/agent-sdk/user-input
-fetched_at: 2026-12-28T02:13:36.438040Z
-sha256: af1916c00db04c3c6119c51b4919d9ede103657abc91f80b99c76878eb499c6e
+fetched_at: 2026-12-30T02:12:16.735158Z
+sha256: 45454678e005ce56ca020286174035c11c070155d033bd9e649b9cdf97f96a6b
 ---
 
 ---
@@ -101,7 +101,6 @@ import asyncio
 
 from claude_agent_sdk import ClaudeAgentOptions, ResultMessage, query
 from claude_agent_sdk.types import (
-    HookMatcher,
     PermissionResultAllow,
     PermissionResultDeny,
     ToolPermissionContext,
@@ -132,11 +131,6 @@ async def can_use_tool(
         return PermissionResultDeny(message="User denied this action")
 
 
-# Required workaround: dummy hook keeps the stream open for can_use_tool
-async def dummy_hook(input_data, tool_use_id, context):
-    return {"continue_": True}
-
-
 async def prompt_stream():
     yield {
         "type": "user",
@@ -151,8 +145,9 @@ async def main():
     async for message in query(
         prompt=prompt_stream(),
         options=ClaudeAgentOptions(
+            # Before SDK 0.2.140, also register a PreToolUse hook that returns
+            # {"continue_": True} to keep the input stream open for can_use_tool
             can_use_tool=can_use_tool,
-            hooks={"PreToolUse": [HookMatcher(matcher=None, hooks=[dummy_hook])]},
         ),
     ):
         if isinstance(message, ResultMessage) and message.subtype == "success":
@@ -658,7 +653,7 @@ Save the TypeScript version as `ask.ts` and run it with `npx tsx ask.ts`, or sav
 import asyncio
 
 from claude_agent_sdk import ClaudeAgentOptions, ResultMessage, query
-from claude_agent_sdk.types import HookMatcher, PermissionResultAllow
+from claude_agent_sdk.types import PermissionResultAllow
 
 
 def parse_response(response: str, options: list) -> str:
@@ -717,17 +712,13 @@ async def prompt_stream():
     }
 
 
-# Required workaround: dummy hook keeps the stream open for can_use_tool
-async def dummy_hook(input_data, tool_use_id, context):
-    return {"continue_": True}
-
-
 async def main():
     async for message in query(
         prompt=prompt_stream(),
         options=ClaudeAgentOptions(
+            # Before SDK 0.2.140, also register a PreToolUse hook that returns
+            # {"continue_": True} to keep the input stream open for can_use_tool
             can_use_tool=can_use_tool,
-            hooks={"PreToolUse": [HookMatcher(matcher=None, hooks=[dummy_hook])]},
         ),
     ):
         if isinstance(message, ResultMessage) and message.subtype == "success":

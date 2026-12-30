@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/interactive-mode
-fetched_at: 2026-12-29T02:19:26.015953Z
-sha256: 5447e1e328926a25cabf286f7c741b074fe229193f2d86c8f4c376f447ec7875
+fetched_at: 2026-12-30T02:12:16.735158Z
+sha256: 3930aa63575bf7c8daa7a094af2bf267e4a177e9f3e474b270196c9f3ff3b7db
 ---
 
 ---
@@ -225,7 +225,7 @@ Claude Code reads this setting from your user settings file, the `--settings` fl
 | `df{char}`/`dt{char}` | Delete to and including, or up to, the next occurrence of a character on the current line |
 | `dj`/`dk` | Delete the current line and the line below or above |
 | `dgg`/`dG` | Delete from the current line to the first or last line |
-| `d0`/`c0`/`y0` | Delete, change, or yank from the cursor back to the beginning of the line. Requires Claude Code v2.1.281 or later |
+| `d0`/`c0`/`y0` | Delete, change, or yank from the cursor back to the beginning of the line |
 | `d%`/`c%`/`y%` | Delete, change, or yank from the cursor through the bracket that `%` jumps to. Requires Claude Code v2.1.301 or later |
 | `cc` | Change line |
 | `C` | Change to end of line |
