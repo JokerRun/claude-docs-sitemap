@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/compliance
-fetched_at: 2026-12-25T02:12:23.857902Z
-sha256: 38be76e0eddbdea5d91312d4976edaae41ad91963a8ff0ee0fda854f972f44b5
+fetched_at: 2027-01-01T02:12:12.637710Z
+sha256: be11e3eff007755acd576f790df99b62189dfd919532aa7e97074d3823aefbd0
 ---
 
 ---
@@ -97303,6 +97303,14 @@ so keep paging until `has_more` is `false`.
 
       Organization UUID where the activity occurred. Null when the activity is not tied to an organization (for example, login and logout events or calls to the Compliance API).
 
+    - `scope: optional "member_own_data" or "unspecified" or null`
+
+      Breadth of the export: 'member_own_data' when it holds only the requesting member's own data. Absent on every other export, and on records written before this field was introduced.
+
+      - `"member_own_data"`
+
+      - `"unspecified"`
+
   - `OrgDataExportCompleted object`
 
     Organization data export was completed.
@@ -97544,6 +97552,14 @@ so keep paging until `has_more` is `false`.
     - `organization_uuid: optional string or null`
 
       Organization UUID where the activity occurred. Null when the activity is not tied to an organization (for example, login and logout events or calls to the Compliance API).
+
+    - `scope: optional "member_own_data" or "unspecified" or null`
+
+      Breadth of the export: 'member_own_data' when it holds only the requesting member's own data. Absent on every other export, and on records written before this field was introduced.
+
+      - `"member_own_data"`
+
+      - `"unspecified"`
 
   - `OrgDataExportStarted object`
 
@@ -97789,7 +97805,7 @@ so keep paging until `has_more` is `false`.
 
     - `scope: optional "member_own_data" or "organization" or "unspecified" or null`
 
-      Breadth of the export — the whole organization, or only the requesting member's own data. Absent on records written before this field was introduced.
+      Breadth of the export: 'member_own_data' when it holds only the requesting member's own data. Absent on every other export, and on records written before this field was introduced.
 
       - `"member_own_data"`
 
