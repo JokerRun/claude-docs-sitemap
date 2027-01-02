@@ -142,7 +142,7 @@
   lastmod: '2026-12-21T15:26:30.479Z'
 - source: code
   loc: https://code.claude.com/docs/en/artifacts
-  lastmod: '2026-12-28T15:56:28.643Z'
+  lastmod: '2027-01-01T16:39:39.174Z'
 - source: code
   loc: https://code.claude.com/docs/en/authentication
   lastmod: '2026-12-28T15:53:19.772Z'
@@ -235,7 +235,7 @@
   lastmod: '2026-12-22T17:12:48.785Z'
 - source: code
   loc: https://code.claude.com/docs/en/code-review-setup
-  lastmod: '2026-12-18T16:31:06.663Z'
+  lastmod: '2027-01-01T16:39:39.174Z'
 - source: code
   loc: https://code.claude.com/docs/en/code-review-troubleshooting
   lastmod: '2026-12-28T16:54:27.766Z'
@@ -304,7 +304,7 @@
   lastmod: '2026-12-28T15:56:28.643Z'
 - source: code
   loc: https://code.claude.com/docs/en/errors
-  lastmod: '2026-12-28T17:56:52.941Z'
+  lastmod: '2027-01-01T16:43:03.277Z'
 - source: code
   loc: https://code.claude.com/docs/en/eval-builder
   lastmod: '2026-12-16T14:31:20.339Z'
@@ -529,7 +529,7 @@
   lastmod: '2026-12-23T17:56:15.693Z'
 - source: code
   loc: https://code.claude.com/docs/en/pr-steward-pull-requests
-  lastmod: '2026-12-23T17:56:15.693Z'
+  lastmod: '2027-01-01T16:39:39.174Z'
 - source: code
   loc: https://code.claude.com/docs/en/pr-steward-security
   lastmod: '2026-12-03T06:12:22.722Z'
@@ -628,7 +628,7 @@
   lastmod: '2026-11-19T22:58:28.681Z'
 - source: code
   loc: https://code.claude.com/docs/en/server-managed-settings
-  lastmod: '2026-12-26T03:22:09.686Z'
+  lastmod: '2027-01-01T16:43:03.277Z'
 - source: code
   loc: https://code.claude.com/docs/en/sessions
   lastmod: '2026-12-29T04:10:05.332Z'
@@ -697,7 +697,7 @@
   lastmod: '2026-12-11T14:04:47.642Z'
 - source: code
   loc: https://code.claude.com/docs/en/web-quickstart
-  lastmod: '2026-12-21T16:12:57.320Z'
+  lastmod: '2027-01-01T16:33:07.068Z'
 - source: code
   loc: https://code.claude.com/docs/en/workflows
   lastmod: '2026-12-28T15:53:19.772Z'

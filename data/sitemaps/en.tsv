@@ -46,7 +46,7 @@ code	https://code.claude.com/docs/en/approvals-policy	2026-12-29T04:32:37.308Z
 code	https://code.claude.com/docs/en/approvals-pull-requests	2026-12-21T15:30:39.326Z
 code	https://code.claude.com/docs/en/approvals-setup	2026-12-28T16:54:27.766Z
 code	https://code.claude.com/docs/en/approvals-troubleshooting	2026-12-21T15:26:30.479Z
-code	https://code.claude.com/docs/en/artifacts	2026-12-28T15:56:28.643Z
+code	https://code.claude.com/docs/en/artifacts	2027-01-01T16:39:39.174Z
 code	https://code.claude.com/docs/en/authentication	2026-12-28T15:53:19.772Z
 code	https://code.claude.com/docs/en/auto-mode-classifier-billing	2026-12-19T15:53:18.093Z
 code	https://code.claude.com/docs/en/auto-mode-config	2026-12-29T05:06:27.721Z
@@ -77,7 +77,7 @@ code	https://code.claude.com/docs/en/code-review-costs	2026-12-28T16:54:27.766Z
 code	https://code.claude.com/docs/en/code-review-customize	2026-12-21T16:12:57.320Z
 code	https://code.claude.com/docs/en/code-review-local	2026-12-28T15:56:28.643Z
 code	https://code.claude.com/docs/en/code-review-pull-requests	2026-12-22T17:12:48.785Z
-code	https://code.claude.com/docs/en/code-review-setup	2026-12-18T16:31:06.663Z
+code	https://code.claude.com/docs/en/code-review-setup	2027-01-01T16:39:39.174Z
 code	https://code.claude.com/docs/en/code-review-troubleshooting	2026-12-28T16:54:27.766Z
 code	https://code.claude.com/docs/en/commands	2026-12-28T03:24:09.295Z
 code	https://code.claude.com/docs/en/common-workflows	2026-12-16T14:31:20.339Z
@@ -100,7 +100,7 @@ code	https://code.claude.com/docs/en/desktop-ssh-troubleshooting	2026-12-22T00:2
 code	https://code.claude.com/docs/en/desktop-wsl	2026-12-22T00:12:18.713Z
 code	https://code.claude.com/docs/en/devcontainer	2026-12-23T17:56:15.693Z
 code	https://code.claude.com/docs/en/env-vars	2026-12-28T15:56:28.643Z
-code	https://code.claude.com/docs/en/errors	2026-12-28T17:56:52.941Z
+code	https://code.claude.com/docs/en/errors	2027-01-01T16:43:03.277Z
 code	https://code.claude.com/docs/en/eval-builder	2026-12-16T14:31:20.339Z
 code	https://code.claude.com/docs/en/fast-mode	2026-12-28T15:56:28.643Z
 code	https://code.claude.com/docs/en/feature-availability	2026-12-28T17:56:52.941Z
@@ -175,7 +175,7 @@ code	https://code.claude.com/docs/en/plugins/relevance	2026-12-10T00:10:33.018Z
 code	https://code.claude.com/docs/en/plugins/security	2026-12-28T03:13:32.167Z
 code	https://code.claude.com/docs/en/plugins/troubleshooting	2026-12-28T15:56:28.643Z
 code	https://code.claude.com/docs/en/pr-steward	2026-12-23T17:56:15.693Z
-code	https://code.claude.com/docs/en/pr-steward-pull-requests	2026-12-23T17:56:15.693Z
+code	https://code.claude.com/docs/en/pr-steward-pull-requests	2027-01-01T16:39:39.174Z
 code	https://code.claude.com/docs/en/pr-steward-security	2026-12-03T06:12:22.722Z
 code	https://code.claude.com/docs/en/pr-steward-setup	2026-12-28T16:54:27.766Z
 code	https://code.claude.com/docs/en/pr-steward-troubleshooting	2026-12-28T16:54:27.766Z
@@ -208,7 +208,7 @@ code	https://code.claude.com/docs/en/self-hosted-environments-identity	2026-12-1
 code	https://code.claude.com/docs/en/self-hosted-environments-quickstart	2026-12-17T05:20:49.024Z
 code	https://code.claude.com/docs/en/self-hosted-environments-reference	2026-12-20T18:44:42.001Z
 code	https://code.claude.com/docs/en/self-hosted-environments-testing	2026-11-19T22:58:28.681Z
-code	https://code.claude.com/docs/en/server-managed-settings	2026-12-26T03:22:09.686Z
+code	https://code.claude.com/docs/en/server-managed-settings	2027-01-01T16:43:03.277Z
 code	https://code.claude.com/docs/en/sessions	2026-12-29T04:10:05.332Z
 code	https://code.claude.com/docs/en/settings	2026-12-23T17:56:15.693Z
 code	https://code.claude.com/docs/en/settings-example	2026-12-22T00:24:42.777Z
@@ -231,7 +231,7 @@ code	https://code.claude.com/docs/en/vs-code	2026-12-29T05:42:49.980Z
 code	https://code.claude.com/docs/en/vs-code-guide	2026-12-29T05:42:49.980Z
 code	https://code.claude.com/docs/en/vs-code-settings	2026-12-22T00:23:33.217Z
 code	https://code.claude.com/docs/en/vs-code-troubleshooting	2026-12-11T14:04:47.642Z
-code	https://code.claude.com/docs/en/web-quickstart	2026-12-21T16:12:57.320Z
+code	https://code.claude.com/docs/en/web-quickstart	2027-01-01T16:33:07.068Z
 code	https://code.claude.com/docs/en/workflows	2026-12-28T15:53:19.772Z
 code	https://code.claude.com/docs/en/worktrees	2026-12-28T15:56:28.643Z
 code	https://code.claude.com/docs/en/zero-data-retention	2026-12-21T19:26:28.439Z

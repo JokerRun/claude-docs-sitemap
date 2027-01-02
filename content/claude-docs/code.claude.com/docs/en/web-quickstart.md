@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/web-quickstart
-fetched_at: 2026-12-22T02:12:03.361829Z
-sha256: 281d7c35a2ec04b79a62de6239b4943a183f6a782be42e9a369c988d2befc0a8
+fetched_at: 2027-01-02T02:11:17.712911Z
+sha256: bdf68fd52a54ab57030bab9819d0d05a96407c8f7226a1956a5ca998dc2c2edb
 ---
 
 ---
@@ -186,7 +186,6 @@ You can prefill the prompt, repositories, and environment for a new session by a
 | Parameter | Description |
 | :- | :- |
 | `prompt` | Prompt text to prefill in the input box. The alias `q` is also accepted. |
-| `prompt_url` | URL to fetch the prompt text from, for prompts too long to embed in a query string. The URL must allow cross-origin requests. Ignored when `prompt` is also set. |
 | `repositories` | Comma-separated list of `owner/repo` slugs to preselect. The alias `repo` is also accepted. |
 | `environment` | Name or ID of the [environment](#connect-github) to preselect. |
 

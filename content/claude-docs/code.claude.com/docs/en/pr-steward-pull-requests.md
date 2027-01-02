@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/pr-steward-pull-requests
-fetched_at: 2026-12-24T02:12:15.003987Z
-sha256: e4cbb2067e00a56a37c8e3626b80778784afc68c96079af93bb6de77ffd598f2
+fetched_at: 2027-01-02T02:11:17.712911Z
+sha256: dde87d93a7ae5aae89c3973a3381663a62ddcc3f85d09eb9650c783a9f1e020a
 ---
 
 ---
@@ -144,7 +144,7 @@ Use the toggles in your settings to choose what PR Steward works on. A repositor
 
 With **Customize** selected, the settings look like this:
 
-![PR Steward settings with Customize selected, showing switches for failing CI and merge conflicts, review bot findings, reviewer comments, replies to reviewers, and draft PRs, and a menu for updating from the base branch.](https://mintcdn.com/claude-code/m8g1GCAfXOC2S2lu/images/pr-steward-customize.png?fit=max\&auto=format\&n=m8g1GCAfXOC2S2lu\&q=85\&s=fdcc3c276c5cfafe0bdc2a7bb3bc3bf6)
+![PR Steward settings with Customize selected, showing switches for failing CI and merge conflicts, review bot findings, reviewer comments, replies to reviewers, and draft PRs, and a menu for updating from the base branch.](https://mintcdn.com/claude-code/UCPg5ZI_NTwXUI09/images/pr-steward-customize.png?fit=max\&auto=format\&n=UCPg5ZI_NTwXUI09\&q=85\&s=265e30ca53252702649e8a5d6982aabd)
 
 > [!NOTE]
 >

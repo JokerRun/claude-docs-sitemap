@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/errors
-fetched_at: 2026-12-29T02:19:26.015953Z
-sha256: e85700eb558414205a416345046b48d1b6fdc56dca02d68ec5544a8f9ca000f8
+fetched_at: 2027-01-02T02:11:17.712911Z
+sha256: 137c712bef8af309ee5ec1d5961a4be73340feeec9141e2ad96c78117d3e4606
 ---
 
 ---
@@ -774,6 +774,7 @@ The following table lists error messages and the section or step for each.
 | `Managed settings were not approved; exiting without applying them.` | [Configuration warnings](#managed-settings-were-not-approved) |
 | `Your organization's managed settings need your approval, which couldn't be asked for here.` | [Configuration warnings](#managed-settings-need-your-approval) |
 | `Your organization may apply global configuration to Claude Code` | [Security approval dialogs](https://code.claude.com/docs/en/server-managed-settings.md#security-approval-dialogs) |
+| `Errors detected in schema. Settings may not work as expected.`, in the managed settings editor on claude.ai | [Managed settings editor shows an error for a valid setting](https://code.claude.com/docs/en/server-managed-settings.md#editor-error-for-a-valid-setting) |
 | `Claude Code can't start: your organization's managed settings block the default model` / `Claude Code can't start: your organization allows only the models listed in "availableModels"` | [Configuration warnings](#managed-settings-block-the-default-model) |
 | `Your organization's managed settings allow Claude Code to use: <providers>` | [Configuration warnings](#managed-settings-dont-allow-this-api-provider) |
 | `Your organization's managed settings allow Claude Code to use no API provider at all` | [Configuration warnings](#managed-settings-dont-allow-this-api-provider) |

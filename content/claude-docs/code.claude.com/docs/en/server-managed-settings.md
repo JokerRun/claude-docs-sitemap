@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/server-managed-settings
-fetched_at: 2026-12-27T02:12:21.848966Z
-sha256: f72d748d9453f8321c33418c9e3bacb53fe4a2929e96139e0fa09ac3cacaf52d
+fetched_at: 2027-01-02T02:11:17.712911Z
+sha256: 39f7df7986d20947b7d158fecb5ae5034ce1799f6d17f3e2736735f36c3ae3c5
 ---
 
 ---
@@ -107,11 +107,11 @@ To configure the [auto mode](https://code.claude.com/docs/en/permission-modes.md
 
 **3. Save and deploy**
 
-Save your changes. Claude Code clients receive the updated settings on their next startup or hourly polling cycle.
+Save your changes, even if you see [an error for a valid setting](#editor-error-for-a-valid-setting). Claude Code clients receive the updated settings on their next startup or hourly polling cycle.
 
-The editor checks your JSON against the published JSON schema for Claude Code settings. If it finds a problem in JSON that parses, it shows a warning and relabels the save button. The label is **Update with errors** when settings are already saved, and **Add with errors** when no settings are saved yet. That button still saves, because a schema warning doesn't block the save.
+### Managed settings editor shows an error for a valid setting
 
-The schema [can lag behind the newest releases](https://code.claude.com/docs/en/settings.md#edit-a-settings-file), so the editor can flag a key or value that the [settings reference](https://code.claude.com/docs/en/settings-reference.md#all-settings) documents. Claude Code receives the keys and values you saved and runs [its own validation](#invalid-entries-in-delivered-settings) when it loads them.
+You can still save when the managed settings editor on claude.ai shows `Errors detected in schema`. The editor's schema can lag behind Claude Code releases. If the underlined part of your JSON is a documented [setting value](https://code.claude.com/docs/en/settings-reference.md#all-settings) or [hook event](https://code.claude.com/docs/en/hooks.md#hook-events) and isn't a duplicate key, click **Save with errors**. Claude Code [validates your settings](#invalid-entries-in-delivered-settings) when it loads them.
 
 ### Verify settings delivery
 
